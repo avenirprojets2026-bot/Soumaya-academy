@@ -2313,3 +2313,12 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .ch-dipl.ok { opacity: 1; box-shadow: 0 0 0 3px #ffd23f, 0 4px 14px #0004; } .ch-dipl p { margin: 6px 0; font-size: .9rem; }
 .ch-bar { height: 8px; background: #e8dcc0; border-radius: 4px; overflow: hidden; } .ch-bar i { display: block; height: 100%; background: #b07cff; }
 .fo-clock { width: 190px; display: block; margin: 0 auto; }
+.ch-bline { display: flex; gap: 6px; justify-content: center; margin: 8px 0; min-height: 58px; flex-wrap: wrap; }
+.ch-bslot { width: 50px; height: 54px; border: 3px dashed #e9c891; border-radius: 10px; display: grid; place-items: center; font-size: 1.7rem; font-weight: 800; line-height: 1; color: #6b4318; background: #fff6; }
+.ch-bslot.plein, .ch-bslot:not(:empty) { border: 0; background: radial-gradient(circle, #f2d39b 60%, #e4b56d 61%); }
+.ch-bslot.croque { border: 3px dashed #e0407a; color: #e0407a; }
+.ch-btas { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 8px 0; }
+.ch-bisc { width: 58px; height: 62px; border: 0; border-radius: 12px; cursor: pointer; font-size: 1.9rem; font-weight: 800; line-height: 1; color: #6b4318;
+  background: radial-gradient(circle at 20% 20%, #c99a55 0 2px, transparent 3px), radial-gradient(circle at 80% 80%, #c99a55 0 2px, transparent 3px), #f0cf92;
+  box-shadow: 0 0 0 4px #f0cf92, 0 0 0 6px #d9a85e, 0 3px 6px #0004; transition: transform .2s; }
+.ch-bisc:active { transform: scale(.9); } .ch-bisc.pris { opacity: .25; } .ch-bisc.wrong { animation: ds-shake .4s; box-shadow: 0 0 0 4px #e2574c; }
