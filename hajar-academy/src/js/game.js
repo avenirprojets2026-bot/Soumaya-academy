@@ -41,6 +41,11 @@ import * as NU from './numerique.js';
 import * as VI from './vivant.js'
 import * as HIVER from './hiver.js';
 import * as TRACE from './trace.js';
+import * as MATHS2 from './maths2.js';
+import * as CHAMBRE from './chambre.js';
+import * as DESSIN from './dessin.js';
+import * as PLAGE from './plage.js';
+import * as FOIRE from './foire.js';
 import * as LV from './livre.js';
 import * as DA from './donnees.js';
 import * as Papa from './papa.js';
@@ -291,6 +296,11 @@ function openPanel(p) {
   else if (p.startsWith('vivant-')) VI.open(p.slice(7));
   else if (p.startsWith('hiver-')) HIVER.open(p.slice(6));
   else if (p.startsWith('trace-')) TRACE.open(p.slice(6));
+  else if (p.startsWith('maths2-')) MATHS2.open(p.slice(7));
+  else if (p.startsWith('chambre-')) CHAMBRE.open(p.slice(8));
+  else if (p.startsWith('studio-')) DESSIN.open(p.slice(7));
+  else if (p.startsWith('plage-')) PLAGE.open(p.slice(6));
+  else if (p.startsWith('foire-')) FOIRE.open(p.slice(6));
   else if (p.startsWith('donnees-')) DA.open(p.slice(8));
   else if (p.startsWith('corps-')) CO.open(p.slice(6));
   else if (p.startsWith('ocean-')) OC.open(p.slice(6));
@@ -706,7 +716,6 @@ const WONDER = [
   ['assets/voice/oc_wonder2.ogg', 'Regarde, une baleine géante ! Elle est plus grande que notre maison !'],
   ['assets/voice/oc_wonder4.ogg', 'C’est magique ! Des méduses qui brillent comme des lanternes !'],
   ['assets/voice/oc_wonder7.ogg', 'Je n’ai jamais rien vu d’aussi beau de toute ma vie !'],
-  ['assets/voice/oc_wonder9.ogg', 'Soumaya, regarde ! La baleine nous dit bonjour !'],
 ];
 let lastWonder = -1;
 function oceanWonder() {
