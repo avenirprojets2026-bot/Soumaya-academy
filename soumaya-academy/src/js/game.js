@@ -3,6 +3,7 @@ import * as RB from './rabat.js';
 import * as PP from './papeterie.js';
 import { asset } from './asset.js';
 import * as OC from './ocean.js';
+import * as CLIMAT from './climat.js';
 import * as Sfx from './sfx.js';
 import * as S from './save.js';
 import * as C from './content.js';
@@ -290,6 +291,7 @@ function openPanel(p) {
   else if (p.startsWith('donnees-')) DA.open(p.slice(8));
   else if (p.startsWith('corps-')) CO.open(p.slice(6));
   else if (p.startsWith('ocean-')) OC.open(p.slice(6));
+  else if (p.startsWith('climat-')) CLIMAT.open(p.slice(7));
   else if (p.startsWith('rabat-')) RB.open(p.slice(6));
   else if (p.startsWith('papeterie-')) PP.open(p.slice(10));
   else if (p.startsWith('village-')) VG.open(p.slice(8));

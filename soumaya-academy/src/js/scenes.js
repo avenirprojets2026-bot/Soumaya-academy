@@ -213,6 +213,7 @@ export const SCENES = {
       { id: 'o-bd', label: 'La BD de l’environnement', icon: '📖', cls: 'hs-actu', x: 0.86, y: 0.26, stand: { x: 0.8, y: 0.86 }, act: { type: 'panel', panel: 'ocean-bd' } },
       { id: 'o-plongee', label: 'La grande plongée', icon: '🤿', x: 0.47, y: 0.55, stand: { x: 0.47, y: 0.86 }, act: { type: 'panel', panel: 'ocean-plongee' } },
       { id: 'o-chaine', label: 'La chaîne alimentaire', icon: '🦈', x: 0.33, y: 0.3, stand: { x: 0.34, y: 0.86 }, act: { type: 'panel', panel: 'ocean-chaine' } },
+      { id: 'o-climat', label: 'L’Observatoire du Climat', icon: '🌍', x: 0.62, y: 0.7, stand: { x: 0.62, y: 0.88 }, act: { type: 'panel', panel: 'climat-serre' } },
       { id: 'o-plastique', label: 'Sauver la cité', icon: '♻️', cls: 'hs-actu', x: 0.74, y: 0.48, stand: { x: 0.7, y: 0.86 }, act: { type: 'panel', panel: 'ocean-plastique' } },
       { id: 'o-back', label: 'Retour à la bibliothèque', icon: '📚', x: 0.035, y: 0.68, stand: { x: 0.1, y: 0.9 }, act: { type: 'go', scene: 'biblio' } },
     ],

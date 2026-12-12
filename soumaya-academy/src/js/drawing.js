@@ -326,11 +326,64 @@ function bdDroites(body, talk) {
     after: 'Ensuite, va dans « Perpendiculaires et parallèles » pour t’entraîner !' });
 }
 
+
+// ---------- triangles (côtés et angles) et sortes de droites ----------
+const TRI = [
+  ['équilatéral', 'acutangle', [[0, 0], [2, 0], [1, 1.732]]], ['isocèle', 'acutangle', [[0, 0], [2, 0], [1, 2.2]]], ['isocèle', 'rectangle', [[0, 0], [2, 0], [0, 2]]],
+  ['isocèle', 'obtusangle', [[0, 0], [3, 0], [1.5, 0.6]]], ['scalène', 'acutangle', [[0, 0], [2.4, 0], [0.9, 1.8]]], ['scalène', 'rectangle', [[0, 0], [2.6, 0], [0, 1.6]]],
+  ['scalène', 'obtusangle', [[0, 0], [3, 0], [-0.8, 1.3]]],
+];
+const COTES = { 'équilatéral': 'Ses 3 côtés ont la même longueur.', 'isocèle': 'Il a 2 côtés de même longueur.', 'scalène': 'Ses 3 côtés ont des longueurs différentes.' };
+const ANGLES = { acutangle: 'Ses 3 angles sont aigus (plus petits qu’un angle droit).', rectangle: 'Il a un angle droit (90°).', obtusangle: 'Il a un angle obtus (plus grand qu’un angle droit).' };
+function triSvg(pts) {
+  const a = Math.random() * Math.PI * 2, P = pts.map(([x, y]) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]);
+  const xs = P.map((p) => p[0]), ys = P.map((p) => p[1]), sc = Math.min(200 / (Math.max(...xs) - Math.min(...xs)), 150 / (Math.max(...ys) - Math.min(...ys)));
+  const Q = P.map(([x, y]) => [130 + (x - (Math.max(...xs) + Math.min(...xs)) / 2) * sc, 105 - (y - (Math.max(...ys) + Math.min(...ys)) / 2) * sc]);
+  const svg = sv('svg', { viewBox: '0 0 260 210', class: 'dr-tri' }); svg.append(sv('rect', { width: 260, height: 210, rx: 12, fill: '#fff' }), sv('polygon', { points: Q.map((p) => p.join(',')).join(' '), fill: '#ffe9a8', stroke: '#2b2440', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+  const L = [0, 1, 2].map((i) => Math.hypot(Q[(i + 1) % 3][0] - Q[i][0], Q[(i + 1) % 3][1] - Q[i][1]));
+  [0, 1, 2].forEach((i) => { const eq = [0, 1, 2].some((j) => j !== i && Math.abs(L[j] - L[i]) / L[i] < 0.03); if (!eq) return;
+    const [x0, y0] = Q[i], [x1, y1] = Q[(i + 1) % 3], mx = (x0 + x1) / 2, my = (y0 + y1) / 2, ux = (x1 - x0) / L[i], uy = (y1 - y0) / L[i];
+    svg.append(sv('line', { x1: mx - uy * 8, y1: my + ux * 8, x2: mx + uy * 8, y2: my - ux * 8, stroke: '#d0342c', 'stroke-width': 3 })); });
+  [0, 1, 2].forEach((i) => { const V = Q[i], A = Q[(i + 1) % 3], B = Q[(i + 2) % 3], ax = A[0] - V[0], ay = A[1] - V[1], bx = B[0] - V[0], by = B[1] - V[1], la = Math.hypot(ax, ay), lb = Math.hypot(bx, by);
+    const ang = Math.acos((ax * bx + ay * by) / la / lb) * 180 / Math.PI, r = 16;
+    if (Math.abs(ang - 90) < 2) { const p1 = [V[0] + ax / la * r, V[1] + ay / la * r], p2 = [V[0] + bx / lb * r, V[1] + by / lb * r], p3 = [p1[0] + bx / lb * r, p1[1] + by / lb * r]; svg.append(sv('polyline', { points: [p1, p3, p2].map((p) => p.join(',')).join(' '), fill: 'none', stroke: '#2a7de1', 'stroke-width': 2.5 })); }
+    else if (ang > 95) { const a1 = Math.atan2(ay, ax), a2 = Math.atan2(by, bx); let d = a2 - a1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+      const e = [V[0] + Math.cos(a1 + d) * 22, V[1] + Math.sin(a1 + d) * 22]; svg.append(sv('path', { d: `M${V[0] + Math.cos(a1) * 22},${V[1] + Math.sin(a1) * 22} A22,22 0 0 ${d > 0 ? 1 : 0} ${e[0]},${e[1]}`, fill: 'none', stroke: '#e07a00', 'stroke-width': 3 })); } });
+  return svg;
+}
+function droiteSvg(kind) {
+  const svg = sv('svg', { viewBox: '0 0 260 210', class: 'dr-tri' }); svg.append(sv('rect', { width: 260, height: 210, rx: 12, fill: '#fff' }));
+  const a = Math.random() * Math.PI, ln = (cx, cy, t, col) => svg.append(sv('line', { x1: cx - Math.cos(t) * 140, y1: cy - Math.sin(t) * 140, x2: cx + Math.cos(t) * 140, y2: cy + Math.sin(t) * 140, stroke: col, 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
+  if (kind === 'parallèles') { const o = 34; ln(130 - Math.sin(a) * o, 105 + Math.cos(a) * o, a, '#2a7de1'); ln(130 + Math.sin(a) * o, 105 - Math.cos(a) * o, a, '#d0342c'); }
+  else { const b = kind === 'perpendiculaires' ? a + Math.PI / 2 : a + (Math.random() < 0.5 ? 0.75 : 2.3); ln(130, 105, a, '#2a7de1'); ln(130, 105, b, '#d0342c');
+    if (kind === 'perpendiculaires') { const r = 14, u = [Math.cos(a), Math.sin(a)], v = [Math.cos(b), Math.sin(b)]; svg.append(sv('polyline', { points: [[130 + u[0] * r, 105 + u[1] * r], [130 + u[0] * r + v[0] * r, 105 + u[1] * r + v[1] * r], [130 + v[0] * r, 105 + v[1] * r]].map((p) => p.join(',')).join(' '), fill: 'none', stroke: '#2b2440', 'stroke-width': 2 })); } }
+  return svg;
+}
+function triangles(body, talk) {
+  let n = 0, ok = 0; const N = 8; const zone = h('div');
+  const rappel = h('div', { class: 'dr-rappel' }, h('b', null, '🔺 Selon les côtés : '), 'équilatéral (3 côtés égaux), isocèle (2 côtés égaux), scalène (aucun côté égal). ',
+    h('b', null, 'Selon les angles : '), 'acutangle (3 angles aigus), rectangle (1 angle droit), obtusangle (1 angle obtus). Les petits traits rouges montrent les côtés égaux ; le carré bleu, un angle droit ; l’arc orange, un angle obtus.');
+  const ask = (q, opts, good, why, pic, next) => { zone.replaceChildren(pic, h('p', { class: 'prompt' }, q), h('div', { class: 'answers' }, ...shuffle(opts).map((o) => h('button', { class: 'choice', type: 'button', onclick: (e) => {
+    zone.querySelectorAll('.choice').forEach((b) => { b.disabled = true; }); const r = o === good; e.currentTarget.classList.add(r ? 'right' : 'wrong'); if (r) { ok++; star(); Sfx.win(); } else Sfx.tap();
+    talk((r ? 'Bravo ! ' : 'Pas tout à fait : c’est « ' + good + ' ». ') + why, false); setTimeout(next, 2400); } }, o)))); Voice.speak(q); };
+  const step = () => {
+    if (n >= N) { log('geometrie', ok); zone.replaceChildren(h('p', { class: 'prompt' }, `${ok} / ${N} bonnes réponses !`), h('button', { class: 'btn primary', type: 'button', onclick: () => triangles(body, talk) }, '↻ Recommencer')); if (ok >= N - 1) { Sfx.win(); burst(body); } talk(`${ok} sur ${N} !`); return; }
+    n++;
+    if (n % 4 === 0) { const k = pick(['parallèles', 'perpendiculaires', 'sécantes']); const lab = { 'parallèles': 'parallèles', perpendiculaires: 'perpendiculaires', 'sécantes': 'sécantes (sans angle droit)' };
+      return ask('Ces deux droites sont…', Object.values(lab), lab[k], k === 'parallèles' ? 'Elles ne se croiseront jamais.' : k === 'perpendiculaires' ? 'Elles se croisent en formant un angle droit.' : 'Elles se croisent, mais sans angle droit.', droiteSvg(k), step); }
+    const [c, a, pts] = pick(TRI), pic = triSvg(pts);
+    if (n % 2) ask('Selon ses côtés, ce triangle est…', ['équilatéral', 'isocèle', 'scalène'], c, COTES[c], pic, step);
+    else ask('Selon ses angles, ce triangle est…', ['acutangle', 'rectangle', 'obtusangle'], a, ANGLES[a], pic, step);
+  };
+  body.replaceChildren(rappel, zone); step();
+  talk('Observe bien les petits traits et les angles, puis classe chaque triangle !');
+}
+
 export function open(tab = 'droites') {
   const say = h('div', { class: 'be-say cc-say', 'aria-live': 'polite' });
   const talk = (s, v = true) => { say.textContent = s; if (v) Voice.speak(s); };
   const body = h('div');
-  const T = [['bdfig', '📖 BD les figures', bdFig], ['bddroites', '📖 BD les droites', bdDroites], ['droites', '📐 Perpendiculaires et parallèles', droites], ['symetrie', '🦋 Symétrie', symetrie], ['coord', '🗺️ Coordonnées', coord], ['bdcoord', '📖 BD s’orienter', bdCoord1], ['bdplan', '📖 BD le plan', bdCoord2], ['repro', '✏️ Reproduire', reproduire], ['prog', '🌟 Programme de construction', programme]];
+  const T = [['bdfig', '📖 BD les figures', bdFig], ['bddroites', '📖 BD les droites', bdDroites], ['droites', '📐 Perpendiculaires et parallèles', droites], ['triangles', '🔺 Triangles et droites', triangles], ['symetrie', '🦋 Symétrie', symetrie], ['coord', '🗺️ Coordonnées', coord], ['bdcoord', '📖 BD s’orienter', bdCoord1], ['bdplan', '📖 BD le plan', bdCoord2], ['repro', '✏️ Reproduire', reproduire], ['prog', '🌟 Programme de construction', programme]];
   const tabs = T.map(([k, l]) => h('button', { class: 'btn small', type: 'button', 'data-testid': 'dr-tab-' + k, onclick: () => go(k) }, l));
   UI.openDialog(h('div', { class: 'panel be-panel ws-panel dr-panel' }, UI.closeButton(), h('h2', null, '📏 La table à dessin magique'), h('div', { class: 'actions wrap' }, ...tabs), body, say), { label: 'Table à dessin', onClose: () => Voice.stop() });
   function go(k) { tabs.forEach((t, i) => t.classList.toggle('primary', T[i][0] === k)); Voice.stop(); talk('', false); T.find((x) => x[0] === k)[2](body, talk); }
