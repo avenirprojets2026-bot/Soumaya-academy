@@ -229,8 +229,8 @@ export const SCENES = {
     walk: { x0: 0.12, x1: 0.88, y0: 0.8, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.9 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'ch-doudous', label: 'Les doudous', icon: '🧸', x: 0.27, y: 0.12, stand: { x: 0.22, y: 0.86 }, act: { type: 'panel', panel: 'chambre-doudous' } },
-      { id: 'ch-squishies', label: 'Le tiroir des squishies', icon: '🍩', x: 0.47, y: 0.5, stand: { x: 0.47, y: 0.86 }, act: { type: 'panel', panel: 'chambre-squishies' } },
-      { id: 'ch-coiffeuse', label: 'La coiffeuse', icon: '💄', x: 0.6, y: 0.2, stand: { x: 0.6, y: 0.86 }, act: { type: 'panel', panel: 'chambre-coiffeuse' } },
+      { id: 'ch-squishies', label: 'Le tiroir des squishies', icon: '🍩', cls: 'hs-actu', x: 0.47, y: 0.5, stand: { x: 0.47, y: 0.86 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/chambre_squishy.webm', path: [{ x: 0.47, y: 0.86 }], say: 'Mon tiroir à squishies…', panelAfter: 'chambre-squishies', cineSub: Object.assign([{ t: 4.2, d: 4.6, txt: 'Hajar : « Oh ! Un squishy géant avec mon prénom ! Il est trop doux ! » 💖' }], { always: true }) } },
+      { id: 'ch-coiffeuse', label: 'La coiffeuse', icon: '💄', cls: 'hs-actu', x: 0.6, y: 0.2, stand: { x: 0.6, y: 0.86 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/chambre_coiffeuse.webm', path: [{ x: 0.6, y: 0.86 }], say: 'Je vais me faire toute belle !', panelAfter: 'chambre-coiffeuse', cineSub: Object.assign([{ t: 1.0, d: 13, txt: 'Hajar fredonne une petite chanson en se maquillant… 🎶💄✨' }], { always: true }) } },
       { id: 'ch-cuisine', label: 'La petite cuisine', icon: '🧁', x: 0.87, y: 0.38, stand: { x: 0.82, y: 0.86 }, act: { type: 'panel', panel: 'chambre-cuisine' } },
       { id: 'ch-gym', label: 'Le tapis de gym', icon: '🤸', x: 0.12, y: 0.66, stand: { x: 0.2, y: 0.86 }, act: { type: 'panel', panel: 'chambre-gym' } },
       { id: 'ch-sac', label: 'Mon petit sac', icon: '👜', x: 0.72, y: 0.52, stand: { x: 0.7, y: 0.86 }, act: { type: 'panel', panel: 'chambre-sac' } },
@@ -302,6 +302,7 @@ export const SCENES = {
       { id: 'nu-arbre', label: 'L’arbre de cristal', icon: '🌳', x: 0.86, y: 0.2, stand: { x: 0.84, y: 0.8 }, act: { type: 'panel', panel: 'royaumenuages-arbre' } },
       { id: 'nu-marche', label: 'Le marché des nuages', icon: '🛍️', x: 0.81, y: 0.56, stand: { x: 0.78, y: 0.86 }, act: { type: 'panel', panel: 'royaumenuages-marche' } },
       { id: 'nu-licorne', label: 'La licorne étoilée', icon: '🦄', x: 0.69, y: 0.38, stand: { x: 0.66, y: 0.82 }, act: { type: 'panel', panel: 'royaumenuages-licorne' } },
+      { id: 'nu-etoile', label: 'L’étoile magique', icon: '⭐', cls: 'hs-actu', x: 0.56, y: 0.8, stand: { x: 0.54, y: 0.86 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/chateau_etoile.webm', path: [{ x: 0.54, y: 0.86 }], say: 'Une étoile brille par terre…', goAfter: 'fables', cineSub: Object.assign([{ t: 4.8, d: 6, txt: 'Hajar : « Oh, la porte secrète du château s’ouvre ! En route vers un nouveau monde ! » ✨🏰' }], { always: true }) } },
       { id: 'nu-back', label: 'La tour des lettres', icon: '🚪', x: 0.05, y: 0.86, stand: { x: 0.12, y: 0.92 }, act: { type: 'go', scene: 'tourarabe' } },
     ],
   },
@@ -314,6 +315,29 @@ export const SCENES = {
       { id: 'cb-cadres', label: 'Les cadres de la famille', icon: '🖼️', x: 0.68, y: 0.3, stand: { x: 0.66, y: 0.82 }, act: { type: 'panel', panel: 'cabanecoeurs-famille' } },
       { id: 'cb-coin', label: 'Le coin lecture', icon: '📖', x: 0.7, y: 0.66, stand: { x: 0.68, y: 0.86 }, act: { type: 'panel', panel: 'cabanecoeurs-histoire' } },
       { id: 'cb-ascenseur', label: 'Redescendre dans la forêt', icon: '🛗', x: 0.42, y: 0.5, stand: { x: 0.42, y: 0.8 }, act: { type: 'go', scene: 'foret' } },
+    ],
+  },
+  palais: {
+    id: 'palais', title: 'Le Palais des Étoiles', img: 'assets/scenes/palais_etoiles.webp', ar: 2688 / 1504, tint: '#d8ccff',
+    walk: { x0: 0.1, x1: 0.9, y0: 0.76, y1: 0.97, yh: 0.62, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
+    hotspots: [
+      { id: 'pe-horloge', label: 'L’horloge céleste', icon: '🕰️', x: 0.14, y: 0.36, stand: { x: 0.18, y: 0.84 }, act: { type: 'panel', panel: 'palaisetoiles-horloge' } },
+      { id: 'pe-telescope', label: 'Le grand télescope', icon: '🔭', x: 0.88, y: 0.24, stand: { x: 0.82, y: 0.84 }, act: { type: 'panel', panel: 'palaisetoiles-telescope' } },
+      { id: 'pe-carrosse', label: 'Le carrosse de cristal', icon: '🎃', x: 0.88, y: 0.62, stand: { x: 0.84, y: 0.88 }, act: { type: 'panel', panel: 'palaisetoiles-carrosse' } },
+      { id: 'pe-fontaine', label: 'La fontaine d’étoiles', icon: '⛲', x: 0.71, y: 0.56, stand: { x: 0.68, y: 0.84 }, act: { type: 'panel', panel: 'palaisetoiles-fontaine' } },
+      { id: 'pe-back', label: 'Le Jardin des Fables', icon: '📜', x: 0.49, y: 0.42, stand: { x: 0.49, y: 0.8 }, act: { type: 'go', scene: 'fables' } },
+    ],
+  },
+  fables: {
+    id: 'fables', title: 'Le Jardin des Fables', img: 'assets/scenes/jardin_fables.webp', ar: 2688 / 1504, tint: '#ffe2c8',
+    walk: { x0: 0.12, x1: 0.88, y0: 0.76, y1: 0.97, yh: 0.62, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
+    hotspots: [
+      { id: 'fb-scene', label: 'Les fables de La Fontaine', icon: '📜', cls: 'hs-actu', x: 0.5, y: 0.4, stand: { x: 0.5, y: 0.8 }, act: { type: 'panel', panel: 'jardinfables-fables' } },
+      { id: 'fb-banc', label: 'Le banc de la fluence', icon: '⏱️', x: 0.88, y: 0.5, stand: { x: 0.84, y: 0.86 }, act: { type: 'panel', panel: 'jardinfables-fluence' } },
+      { id: 'fb-arbre', label: 'L’arbre à poèmes', icon: '✍️', x: 0.1, y: 0.22, stand: { x: 0.16, y: 0.84 }, act: { type: 'panel', panel: 'jardinfables-poeme' } },
+      { id: 'fb-grenouille', label: 'La mare aux rimes', icon: '🎵', x: 0.87, y: 0.74, stand: { x: 0.8, y: 0.9 }, act: { type: 'panel', panel: 'jardinfables-rimes' } },
+      { id: 'fb-palais', label: 'Le Palais des Étoiles', icon: '✨', x: 0.73, y: 0.2, stand: { x: 0.7, y: 0.8 }, act: { type: 'go', scene: 'palais' } },
+      { id: 'fb-back', label: 'Le Royaume des Nuages', icon: '☁️', x: 0.05, y: 0.86, stand: { x: 0.14, y: 0.92 }, act: { type: 'go', scene: 'nuages' } },
     ],
   },
   jardinanimaux: {

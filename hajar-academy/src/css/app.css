@@ -2407,3 +2407,28 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .cb-carte .cb-sign { text-align: right; font-weight: 700; }
 .cb-ligne { background: #fff0f6; border-color: #f783ac; }
 .cb-texte { background: #fffaf0; color: #2a1b5c; border-radius: 14px; padding: 12px 16px; line-height: 1.6; font-size: 1.1rem; }
+
+/* Coin arabe : rien ne doit dépasser à droite (grandes polices Android, tablettes pliables) */
+.ar-panel { box-sizing: border-box; overflow-x: hidden; }
+.ar-panel * { box-sizing: border-box; max-width: 100%; }
+.ar-cons .ar-txt { white-space: normal; overflow-wrap: anywhere; text-align: right; }
+.ar-panel .answers, .ar-panel .choice { width: 100%; }
+.ar-panel .choice { text-align: center; }
+
+/* Jardin des Fables */
+.fb-cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.fb-carte { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 8px; border-radius: 16px; border: 2px solid #e8c77a; background: linear-gradient(#fffaf0, #f6e7c8); color: #4a2b12; cursor: pointer; font: inherit; }
+.fb-carte .fb-emo { font-size: 2rem; }
+.fb-carte.lu { border-color: #7ac77a; }
+.fb-texte, .fb-poeme { background: #fffaf0; color: #3a2414; border-radius: 14px; padding: 12px 18px; font-family: Georgia, 'Times New Roman', serif; font-size: 1.15rem; line-height: 1.5; }
+.fb-texte b { display: block; font-family: inherit; margin-bottom: 6px; }
+.fb-texte p, .fb-poeme p { margin: 0; }
+.fb-texte small { display: block; text-align: right; font-style: italic; margin-top: 6px; }
+.fb-poeme { text-align: center; margin: 0 auto; max-width: 420px; }
+.fb-morale { background: #fff3c4; color: #5a3a00; border-radius: 12px; padding: 8px 12px; font-weight: 700; }
+.fl-tete { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.fl-chrono { font-size: 1.6rem; color: #ffd36b; font-variant-numeric: tabular-nums; }
+.fl-texte { background: #fffaf0; color: #2a1b5c; border-radius: 14px; padding: 14px 18px; font-size: 1.3rem; line-height: 1.9; margin-top: 8px; }
+.fl-texte.cache { filter: blur(7px); user-select: none; }
+.fl-texte.choix .fl-mot { cursor: pointer; border-bottom: 2px dotted #b48ae6; }
+.fl-mot.lu { background: #d3f9d8; border-radius: 4px; }
