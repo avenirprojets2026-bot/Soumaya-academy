@@ -2457,3 +2457,7 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 /* Astres en révolution (Palais des Étoiles) */
 .orbits { position: absolute; overflow: hidden; pointer-events: none; z-index: 0; border-radius: 50% 50% 4% 4% / 22% 22% 2% 2%; }
 .orb { position: absolute; height: auto; will-change: transform, left, top; }
+/* zones secrètes (cinématiques sur le décor) : discrètes, scintillantes */
+.hotspot.hs-secret .hs-ring{inset:12px;border-width:1px;border-color:#fff6c8cc;background:radial-gradient(circle,#fff3b055,#fff3b000 70%);box-shadow:0 0 14px 3px #ffe36b88;animation:hs-sparkle 2.6s ease-in-out infinite}
+.hotspot.hs-secret .hs-icon{font-size:19px;opacity:.9;filter:drop-shadow(0 0 6px #ffe36b)}
+@keyframes hs-sparkle{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.1);box-shadow:0 0 24px 7px #ffe36bbb}}
