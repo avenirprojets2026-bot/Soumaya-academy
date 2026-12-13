@@ -134,13 +134,17 @@ function eveil(body, talk) { const host = h('div'); body.replaceChildren(h('p', 
 const NL = [['de kat', '🐱', 'le chat'], ['de hond', '🐶', 'le chien'], ['de vis', '🐟', 'le poisson'], ['het konijn', '🐰', 'le lapin'], ['de appel', '🍎', 'la pomme'], ['het huis', '🏠', 'la maison'],
   ['de zon', '☀️', 'le soleil'], ['de maan', '🌙', 'la lune'], ['het boek', '📖', 'le livre'], ['de bal', '⚽', 'le ballon'], ['rood', '🔴', 'rouge'], ['blauw', '🔵', 'bleu'], ['geel', '🟡', 'jaune'], ['groen', '🟢', 'vert'],
   ['paars', '🟣', 'violet'], ['één', '1️⃣', 'un'], ['twee', '2️⃣', 'deux'], ['drie', '3️⃣', 'trois'], ['vier', '4️⃣', 'quatre'], ['vijf', '5️⃣', 'cinq'], ['papa', '👨', 'papa'], ['mama', '👩', 'maman'], ['de zus', '👧', 'la sœur'], ['de broer', '👦', 'le frère']];
-function sayNl(t) { try { const ss = window.speechSynthesis; const v = ss && (ss.getVoices().find((x) => /^nl-BE/i.test(x.lang)) || ss.getVoices().find((x) => /^nl/i.test(x.lang))); if (!v) return false; ss.cancel(); const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = 0.85; ss.speak(u); return true; } catch (e) { return false; } }
+// voix flamande enregistrée (Bram, Higgsfield) : assets/voice/nl/ecole/<n°>.ogg — jamais la voix néerlandaise (Pays-Bas) de l'appareil
+const NL_EXTRA = ['Hallo! Ik ben Hajar.', 'Dag! Tot morgen!'];
+let nlAudio = null;
+function sayNl(t) { const k = NL.findIndex((x) => x[0] === t); const n = k >= 0 ? k : NL_EXTRA.indexOf(t) >= 0 ? NL.length + NL_EXTRA.indexOf(t) : -1; if (n < 0) return false;
+  try { Voice.stop(); if (nlAudio) nlAudio.pause(); nlAudio = new Audio(`assets/voice/nl/ecole/${String(n).padStart(2, '0')}.ogg`); nlAudio.play().catch(() => {}); return true; } catch (e) { return false; } }
 function neerlandais(body, talk) {
   const host = h('div'); const L = shuffle(NL).slice(0, 7).map(([nl, e, fr], i) => { const autres = shuffle(NL.filter((x) => x[0] !== nl)).slice(0, 2);
-    return i % 2 ? { q: `Hoe zeg je « ${fr} » in het Nederlands ? (Comment dit-on « ${fr} » ?)`, opts: [nl, ...autres.map((x) => x[0])], pic: () => h('div', { class: 'ec-nl' }, h('span', { class: 'ch-big' }, e)), why: `« ${fr} » se dit « ${nl} ».` }
-      : { q: `Wat is « ${nl} » ? (Que veut dire « ${nl} » ?)`, opts: [`${e} ${fr}`, ...autres.map((x) => `${x[1]} ${x[2]}`)], pic: () => h('div', { class: 'ec-nl' }, h('b', null, nl), h('button', { class: 'btn small', type: 'button', onclick: () => sayNl(nl) }, '🔊')), why: `« ${nl} » veut dire « ${fr} ».` }; });
-  body.replaceChildren(h('p', { class: 'prompt' }, '🇧🇪 Nederlands : les premiers mots en néerlandais.'), card(h('p', null, '👋 Hallo ! Ik ben Hajar. — Bonjour ! Je suis Hajar.'), h('p', null, '🙂 Dag ! Tot morgen ! — Au revoir ! À demain !')), host);
-  talk('Hallo Hajar ! On apprend des mots en néerlandais : les animaux, les couleurs, les nombres et la famille.'); sayNl('Hallo! Ik ben Hajar.');
+    return i % 2 ? { q: `Comment dit-on « ${fr} » en néerlandais ?`, opts: [nl, ...autres.map((x) => x[0])], pic: () => h('div', { class: 'ec-nl' }, h('span', { class: 'ch-big' }, e)), why: `« ${fr} » se dit « ${nl} ».` }
+      : { q: 'Écoute bien : que veut dire ce mot néerlandais ?', opts: [`${e} ${fr}`, ...autres.map((x) => `${x[1]} ${x[2]}`)], pic: () => { setTimeout(() => sayNl(nl), 1600); return h('div', { class: 'ec-nl' }, h('b', null, nl), h('button', { class: 'btn small', type: 'button', onclick: () => sayNl(nl) }, '🔊')); }, why: `« ${nl} » veut dire « ${fr} ».` }; });
+  body.replaceChildren(h('p', { class: 'prompt' }, '🇧🇪 Nederlands : les premiers mots en néerlandais.'), card(h('p', null, '👋 Hallo ! Ik ben Hajar. — Bonjour ! Je suis Hajar. ', h('button', { class: 'btn small', type: 'button', onclick: () => sayNl('Hallo! Ik ben Hajar.') }, '🔊')), h('p', null, '🙂 Dag ! Tot morgen ! — Au revoir ! À demain ! ', h('button', { class: 'btn small', type: 'button', onclick: () => sayNl('Dag! Tot morgen!') }, '🔊'))), host);
+  talk('On apprend des mots en néerlandais : les animaux, les couleurs, les nombres et la famille.');
   qcm(host, talk, L, (ok) => { if (ok >= 5) { done('neerlandais'); Sfx.win(); burst(body); } encore(body, () => neerlandais(body, talk)); });
 }
 
