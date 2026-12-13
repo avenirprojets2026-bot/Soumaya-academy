@@ -14,7 +14,7 @@ const INTRO_SEEN = new Set();
 const POSES = ['repos', 'pas_gauche', 'pas_droit', 'bond', 'joie', 'dort', 'assis', 'toilette'];
 // Hajar : poses illustrées (assets/sprites/soumaya). Marche = 4 images, vues de profil tournées vers la droite.
 const HPOSES = ['face', 'trois_quarts', 'profil_droite', 'marche_1', 'marche_2', 'marche_3', 'marche_4', 'marche_5', 'marche_6', 'marche_7', 'marche_8', 'joie', 'oups', 'bravo', 'reflexion', 'lecture', 'ecoute', 'ecrit', 'coffre', 'assise', 'salut', 'monte_1', 'monte_2', 'remue_1', 'remue_2', 'assis_tab', 'geste_1', 'geste_2', 'dos', 'saut_ouvert', 'saut_joint'];
-const CINE_HAJAR = new Set(['merci.webm', 'hall_up.webm', 'hall_best.webm', 'passeport.webm', 'spiral.webm', 'secret.webm', 'secret_ocean.webm', 'examens_porte.webm', 'papeterie_porte.webm', 'rabat_porte.webm', 'grimoire.webm', 'canape.webm', 'globe.webm', 'ladder.webm', 'porte.webm', 'foire_manege.webm', 'foire_roue.webm', 'jardin_chaton.webm', 'jardin_lapin.webm', 'passage_nuages.webm', 'ecole_dictee.webm', 'foret_pont.webm', 'foret_plume.webm', 'foret_ascenseur.webm', 'chambre_coiffeuse.webm', 'chambre_squishy.webm', 'chateau_etoile.webm']); // vidéos refaites avec Hajar (les autres sont sautées)
+const CINE_HAJAR = new Set(['merci.webm', 'hall_up.webm', 'hall_best.webm', 'passeport.webm', 'spiral.webm', 'secret.webm', 'secret_ocean.webm', 'examens_porte.webm', 'papeterie_porte.webm', 'rabat_porte.webm', 'grimoire.webm', 'canape.webm', 'globe.webm', 'ladder.webm', 'porte.webm', 'foire_manege.webm', 'foire_roue.webm', 'jardin_chaton.webm', 'jardin_lapin.webm', 'passage_nuages.webm', 'ecole_dictee.webm', 'foret_pont.webm', 'foret_plume.webm', 'foret_ascenseur.webm', 'chambre_coiffeuse.webm', 'chambre_squishy.webm', 'chateau_etoile.webm', 'palais_carrosse.webm']); // vidéos refaites avec Hajar (les autres sont sautées)
 const heroUrl = (p) => asset(`assets/sprites/soumaya/${p}.webp`);
 const WALK = ['marche_1', 'marche_2', 'marche_3', 'marche_4', 'marche_5', 'marche_6', 'marche_7', 'marche_8'];
 
@@ -100,6 +100,30 @@ export class Room {
       }
       const startW = () => { if (!this.destroyed && !this.stopWater) this.stopWater = Sfx.water(); };
       if (this.motion !== false) { startW(); this.waterArm = () => startW(); window.addEventListener('pointerdown', this.waterArm, { once: true }); }
+    }
+    if (d.fountain) {
+      // fontaine jaillissante : jet central, gerbes de gouttes en arc, étincelles d'étoiles ; « burst » = grand jaillissement
+      const f = d.fountain, w = el('div', 'fountain'); w.setAttribute('aria-hidden', 'true');
+      const fw = f.w || 0.08; w.style.cssText = `left:${(f.x - fw / 2) * 100}%;top:${(f.y - f.h) * 100}%;width:${fw * 100}%;height:${f.h * 100}%`;
+      let html = '<i class="fo-jet"></i><i class="fo-jet b"></i><i class="fo-glow"></i>';
+      for (let k = 0; k < 18; k++) { const side = k % 2 ? 1 : -1, dx = side * (0.25 + ((k * 37) % 46) / 60), dl = (k * 0.137) % 1.6; html += `<b class="fo-drop" style="--dx:${dx.toFixed(2)};--dl:-${dl.toFixed(2)}s;--sz:${3 + (k % 3)}px"></b>`; }
+      for (let k = 0; k < 10; k++) html += `<s class="fo-star" style="--sx:${((k * 53) % 100) - 50}%;--sy:${(k * 29) % 100}%;--sd:-${((k * 0.31) % 2.4).toFixed(2)}s">✦</s>`;
+      w.innerHTML = html; this.world.append(w); this.fountainEl = w;
+      const startW = () => { if (!this.destroyed && !this.stopWater) this.stopWater = Sfx.water(0.1, true); };
+      if (this.motion !== false) { this.waterArm = () => startW(); window.addEventListener('pointerdown', this.waterArm, { once: true }); }
+    }
+    if (d.orbits) {
+      // astres en révolution (lune, planètes) dans la fenêtre du décor : ellipses calculées à chaque image, profondeur = taille
+      const o = d.orbits, box = el('div', 'orbits'); box.setAttribute('aria-hidden', 'true');
+      box.style.cssText = `left:${o.clip[0] * 100}%;top:${o.clip[1] * 100}%;width:${(o.clip[2] - o.clip[0]) * 100}%;height:${(o.clip[3] - o.clip[1]) * 100}%`;
+      const items = o.items.map((it) => { const im = el('img', 'orb'); im.src = it.src; im.alt = ''; im.draggable = false; im.style.width = `${it.w * 100}%`; box.append(im); return { it, im }; });
+      this.world.append(box);
+      const t0 = performance.now(), still = this.motion === false || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const step = (now) => { if (this.destroyed || !box.isConnected) return; const t = still ? 0 : (now - t0) / 1000;
+        for (const { it, im } of items) { const a = (t / it.T + (it.phase || 0)) * Math.PI * 2; const x = it.cx + it.rx * Math.cos(a), y = it.cy + it.ry * Math.sin(a), dep = (Math.sin(a) + 1) / 2;
+          im.style.left = `${x * 100}%`; im.style.top = `${y * 100}%`; im.style.transform = `translate(-50%,-50%) scale(${0.82 + 0.3 * dep}) rotate(${(it.spin || 0) * t}deg)`; im.style.zIndex = String(Math.round(dep * 10)); im.style.filter = `brightness(${0.8 + 0.3 * dep})`; }
+        if (!still) this.orbRaf = requestAnimationFrame(step); };
+      this.orbRaf = requestAnimationFrame(step);
     }
     if (d.fallMask) {
       // grande cascade : l'eau du décor s'anime (masque en forme de chute), brume, gouttelettes et bruit de chute
@@ -518,6 +542,7 @@ export class Room {
       // ex. la grande salle : après l'escalier, Hajar traverse d'elle-même le grand vitrail
       const gA = a.goAfter || (a.then && a.then.goAfter); if (gA) setTimeout(() => { if (!this.destroyed) this.opts.onAct && this.opts.onAct({ type: 'go', scene: gA }, h); }, 300);
       if (a.autoPass && this.passDef) setTimeout(() => { if (!this.destroyed && !this.anim) { this.unlockPassage(false); this.goPassage(this.passDef); } }, 500); };
+    if (a.burstFountain && this.fountainEl) { const fe = this.fountainEl; setTimeout(() => { fe.classList.add('burst'); try { Sfx.coin(); } catch (e) { /* */ } setTimeout(() => fe.classList.remove('burst'), 4200); }, Math.min(2500, dist * 4)); }
     const go = () => this.doAction(a, after);
     if (!this.motion) { this.doAction(a, after); return; }
     if (dist < 30) { this.pos = t; this.layoutActor(); go(); return; }
@@ -1441,6 +1466,7 @@ export class Room {
     if (this.stopValley) this.stopValley();
     if (this.stopSun) this.stopSun();
     clearInterval(this.rainT); clearTimeout(this.critterT);
+    if (this.orbRaf) cancelAnimationFrame(this.orbRaf);
     if (this.stopWater) { this.stopWater(); this.stopWater = null; }
     if (this.waterArm) window.removeEventListener('pointerdown', this.waterArm);
     this.destroyed = true;
