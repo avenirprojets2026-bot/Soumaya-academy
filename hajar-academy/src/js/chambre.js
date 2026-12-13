@@ -85,11 +85,16 @@ function cuisine(body, talk) {
 
 // ---------- 5. le tapis de gym : roulades et sport ----------
 function gym(body, talk) {
+  // vidéos 3D de Hajar (assets/cine/gym_*.webm) jouées sur le tapis ; image fixe au repos
   const hero = h('img', { class: 'ch-hero', src: 'assets/sprites/soumaya/saut_joint.webp', alt: 'Hajar' });
-  const stage = h('div', { class: 'ch-mat' }, hero); const nb = { roll: 0, roue: 0, pirouette: 0, pont: 0 }; const cpt = h('b', { class: 'ch-cpt' }, '0 figure');
-  const NOMS = { roll: 'roulade', roue: 'roue', pirouette: 'pirouette', pont: 'pont' };
-  const fig = (k) => { hero.className = 'ch-hero'; void hero.offsetWidth; hero.classList.add(k); nb[k]++; const tot = Object.values(nb).reduce((a, b) => a + b, 0);
-    cpt.textContent = `${tot} figure${tot > 1 ? 's' : ''}`; Sfx.coin(); if (tot === 6) talk('Six figures ! Roulades, roues, pirouettes et ponts, comme avec Soumaya !', false); };
+  const vid = h('video', { class: 'ch-gymvid', playsinline: '', muted: '', preload: 'auto', hidden: true }); vid.muted = true;
+  const stage = h('div', { class: 'ch-mat ch-mat3d' }, hero, vid); const nb = { roll: 0, roue: 0, pirouette: 0, pont: 0 }; const cpt = h('b', { class: 'ch-cpt' }, '0 figure');
+  const FICH = { roll: 'gym_roulade', roue: 'gym_roue', pirouette: 'gym_pirouette', pont: 'gym_pont' };
+  vid.addEventListener('ended', () => { vid.hidden = true; hero.hidden = false; });
+  const fig = (k) => { nb[k]++; const tot = Object.values(nb).reduce((a, b) => a + b, 0); cpt.textContent = `${tot} figure${tot > 1 ? 's' : ''}`; Sfx.coin();
+    vid.src = `assets/cine/${FICH[k]}.webm`; vid.hidden = false; hero.hidden = true; vid.currentTime = 0;
+    vid.play().catch(() => { vid.hidden = true; hero.hidden = false; hero.className = 'ch-hero'; void hero.offsetWidth; hero.classList.add(k); });
+    if (tot === 6) talk('Six figures ! Roulades, roues, pirouettes et ponts, comme avec Soumaya !', false); };
   const host = h('div');
   const L = shuffle([
     { q: 'Hajar fait 3 roulades, puis encore 4. Combien de roulades en tout ?', a: 7, why: '3 + 4 = 7 roulades.' },
