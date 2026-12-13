@@ -4,6 +4,7 @@ import * as Mimi from './mimi.js';
 import { asset } from './asset.js';
 import * as Sfx from './sfx.js';
 import * as Voice from './voice.js';
+import * as Cx from './cristaux_etat.js';
 import { mountRoom as mountClock, grimoireAwake } from './horloge.js';
 import { mountValley } from './eau.js';
 import { mountForest } from './soleil.js';
@@ -500,6 +501,7 @@ export class Room {
     }
     if (h.act && h.act.type === 'passage') { this.goPassage(h); return; }
     this.opts.onSpot && this.opts.onSpot(h);
+    if (h.act && h.act.type === 'action' && h.act.gate === 'cristaux' && !Cx.complet()) { this.opts.onAct && this.opts.onAct({ type: 'panel', panel: 'cristaux' }, h); return; }
     if (h.act && h.act.type === 'action') { this.goAndAct(h); return; }
     if (this.opts.onBeforeActivate && this.opts.onBeforeActivate(h) === false) return;
     if (!this.actor) { this.fire(h); return; }
@@ -837,7 +839,7 @@ export class Room {
     // Hajar Academy : seules les vidéos refaites avec Hajar sont jouées ; les autres (avec Soumaya) sont sautées
     if (!CINE_HAJAR.has(String(src).split('/').pop())) { setTimeout(() => done(false), 0); return; }
     // vidéo plein écran ; done(true) si elle a été vue (ou passée), done(false) si elle n'a pas pu se lancer
-    let fin = false, seen = false; const end = (ok) => { if (fin) return; fin = true; ov.classList.add('out'); try { let k = 0; const v0 = v.volume, tm = setInterval(() => { k++; try { v.volume = Math.max(0, v0 * (1 - k / 6)); } catch (e) { /* */ } if (k >= 6) { clearInterval(tm); try { v.pause(); } catch (e) { /* */ } } }, 50); } catch (e) { /* */ } setTimeout(() => ov.remove(), 350); done && done(ok); };
+    let fin = false, seen = false; const end = (ok) => { if (fin) return; fin = true; ov.classList.add('out'); try { let k = 0; const v0 = v.volume, tm = setInterval(() => { k++; try { v.volume = Math.max(0, v0 * (1 - k / 6)); } catch (e) { /* */ } if (k >= 6) { clearInterval(tm); try { v.pause(); } catch (e) { /* */ } } }, 50); } catch (e) { /* */ } setTimeout(() => ov.remove(), 350); if (ok) { try { const c = Cx.marquer(src); if (c) setTimeout(() => { if (!this.destroyed) { this.heroPose('joie', 2600); this.hsay(`💎 Tu as gagné ${c.nom}, le cristal de ${c.qualite} !`, 4200); try { Sfx.win(); } catch (e) { /* */ } } }, 900); } catch (e) { /* */ } } done && done(ok); };
     const ov = el('div', 'cine'), v = document.createElement('video'), skip = el('button', 'cine-skip');
     v.src = asset(src); v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.muted = !Sfx.soundOn();
     skip.type = 'button'; skip.textContent = 'Passer ⏭'; skip.onclick = (e) => { e.stopPropagation(); end(seen); };

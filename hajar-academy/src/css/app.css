@@ -2493,3 +2493,11 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 @keyframes fm-coucou{0%,100%{transform:translateX(-50%) rotate(0)}25%{transform:translateX(-50%) rotate(-12deg)}75%{transform:translateX(-50%) rotate(12deg)}}
 .fm-screen{position:relative;background:#000;border-radius:16px;padding:6px}.fm-title{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#000a;color:#ffd76a;padding:4px 12px;border-radius:12px;font-weight:800}
 .fm-bar{height:6px;background:#ffffff33;border-radius:3px;margin-top:6px;overflow:hidden}.fm-bar i{display:block;height:100%;width:0;background:#ffd76a}
+/* La porte aux six cristaux */
+.cx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.cx-card{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;padding:10px 6px;border-radius:14px;background:#1d1748;border:1px solid #ffffff22;opacity:.75}
+.cx-card.ok{opacity:1;border-color:#ffd76a;box-shadow:0 0 16px #ffd76a55}
+.cx-gem{width:42px;height:52px;clip-path:polygon(50% 0,100% 30%,82% 100%,18% 100%,0 30%);background:linear-gradient(160deg,#fff8,var(--c) 45%,#0006);filter:grayscale(1) brightness(.6)}
+.cx-card.ok .cx-gem{filter:drop-shadow(0 0 10px var(--c));animation:cx-glow 2s ease-in-out infinite}
+@keyframes cx-glow{50%{transform:scale(1.08)}}
+@media (max-width:420px){.cx-grid{grid-template-columns:repeat(2,1fr)}}
