@@ -270,6 +270,7 @@ export const SCENES = {
       { id: 'fo-barbe', label: 'La barbe à papa', icon: '🍭', x: 0.49, y: 0.46, stand: { x: 0.48, y: 0.82 }, act: { type: 'panel', panel: 'foire-barbe' } },
       { id: 'fo-confiserie', label: 'La confiserie', icon: '🍬', x: 0.86, y: 0.3, stand: { x: 0.8, y: 0.82 }, act: { type: 'panel', panel: 'foire-confiserie' } },
       { id: 'fo-peche', label: 'La pêche aux canards', icon: '🦆', x: 0.86, y: 0.62, stand: { x: 0.78, y: 0.86 }, act: { type: 'panel', panel: 'foire-peche' } },
+      { id: 'fo-place', label: 'La grande place', icon: '🏮', x: 0.68, y: 0.22, stand: { x: 0.66, y: 0.82 }, act: { type: 'go', scene: 'placefete' } },
       { id: 'fo-back', label: 'La plage', icon: '🏖️', x: 0.05, y: 0.85, stand: { x: 0.12, y: 0.92 }, act: { type: 'go', scene: 'plage' } },
     ],
   },
@@ -309,6 +310,17 @@ export const SCENES = {
       { id: 'ec-coin', label: 'Néerlandais', icon: '🇧🇪', x: 0.86, y: 0.46, stand: { x: 0.82, y: 0.84 }, act: { type: 'panel', panel: 'ecoleenchantee-neerlandais' } },
       { id: 'ec-bureau', label: 'Mini-examen', icon: '🎓', x: 0.6, y: 0.5, stand: { x: 0.58, y: 0.84 }, act: { type: 'panel', panel: 'ecoleenchantee-examen' } },
       { id: 'ec-back', label: 'Grande salle', icon: '🚪', x: 0.05, y: 0.88, stand: { x: 0.12, y: 0.93 }, act: { type: 'go', scene: 'hall' } },
+    ],
+  },
+  placefete: {
+    id: 'placefete', title: 'La grande place de la fête', img: 'assets/scenes/place_fete.webp', ar: 2688 / 1504, tint: '#d8c8ff',
+    walk: { x0: 0.1, x1: 0.9, y0: 0.72, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.4,
+    hotspots: [
+      { id: 'pf-arc', label: 'Le tir à l’arc', icon: '🏹', x: 0.18, y: 0.5, stand: { x: 0.2, y: 0.84 }, act: { type: 'panel', panel: 'placefete-arc' } },
+      { id: 'pf-scene', label: 'La scène de danse', icon: '💃', x: 0.5, y: 0.42, stand: { x: 0.5, y: 0.82 }, act: { type: 'panel', panel: 'placefete-danse' } },
+      { id: 'pf-tambours', label: 'Les tambours', icon: '🥁', x: 0.6, y: 0.62, stand: { x: 0.6, y: 0.86 }, act: { type: 'panel', panel: 'placefete-tambour' } },
+      { id: 'pf-stands', label: 'Les stands', icon: '🏮', x: 0.88, y: 0.5, stand: { x: 0.82, y: 0.84 }, act: { type: 'panel', panel: 'placefete-stands' } },
+      { id: 'pf-back', label: 'La fête foraine', icon: '🎡', x: 0.05, y: 0.88, stand: { x: 0.12, y: 0.93 }, act: { type: 'go', scene: 'foire' } },
     ],
   },
   biblio: {

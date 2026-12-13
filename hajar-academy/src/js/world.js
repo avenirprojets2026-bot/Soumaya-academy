@@ -19,7 +19,7 @@ const heroUrl = (p) => asset(`assets/sprites/soumaya/${p}.webp`);
 const WALK = ['marche_1', 'marche_2', 'marche_3', 'marche_4', 'marche_5', 'marche_6', 'marche_7', 'marche_8'];
 
 // ordre du parcours des mondes (cercle « Monde suivant ») ; on saute les salles absentes de ce jeu et on reboucle au début
-const WORLD_ORDER = ['hall', 'ecole', 'chambre', 'studio', 'plage', 'foire', 'tourarabe', 'jardinanimaux', 'biblio', 'ocean', 'foret', 'atelier', 'corps', 'nombres', 'archives', 'observatoire', 'theatre', 'tour', 'vivant', 'donnees', 'village', 'vallee', 'galerie', 'miroirs', 'etats', 'gare', 'neerlandais', 'anglais', 'philo', 'bouclier', 'poemes', 'examens'];
+const WORLD_ORDER = ['hall', 'ecole', 'chambre', 'studio', 'plage', 'foire', 'placefete', 'tourarabe', 'jardinanimaux', 'biblio', 'ocean', 'foret', 'atelier', 'corps', 'nombres', 'archives', 'observatoire', 'theatre', 'tour', 'vivant', 'donnees', 'village', 'vallee', 'galerie', 'miroirs', 'etats', 'gare', 'neerlandais', 'anglais', 'philo', 'bouclier', 'poemes', 'examens'];
 function nextWorld(id) {
   const list = WORLD_ORDER.filter((k) => SCENES[k]);
   const i = list.indexOf(id);

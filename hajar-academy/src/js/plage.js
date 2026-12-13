@@ -57,7 +57,8 @@ function piscine(body, talk) {
     { q: 'Hajar plonge 7 fois le matin et 6 fois l’après-midi. Combien de plongeons ?', a: 13, why: '7 + 6 = 13 plongeons.' },
     { q: 'Le cours de natation commence à 2 heures et dure 1 heure. À quelle heure finit-il ?', a: 3, why: '2 heures + 1 heure = 3 heures.' },
   ]).slice(0, 4);
-  body.replaceChildren(h('p', { class: 'prompt' }, '🏊‍♀️ La piscine : appuie sur « Nage ! » pour faire une longueur.'), bassin, h('div', { class: 'actions' }, h('button', { class: 'btn primary', type: 'button', 'data-testid': 'pl-nage', onclick: nage }, '🏊‍♀️ Nage !'), cpt), host);
+  const plong = h('video', { class: 'pc-clip', src: 'assets/cine/plage_plongeon.webm', playsinline: '', muted: '', autoplay: '' }); plong.muted = true; plong.play().catch(() => {}); plong.addEventListener('click', () => { plong.currentTime = 0; plong.play().catch(() => {}); });
+  body.replaceChildren(h('p', { class: 'prompt' }, '🏊‍♀️ La piscine : Hajar plonge ! Puis appuie sur « Nage ! » pour faire une longueur.'), plong, bassin, h('div', { class: 'actions' }, h('button', { class: 'btn primary', type: 'button', 'data-testid': 'pl-nage', onclick: nage }, '🏊‍♀️ Nage !'), cpt), host);
   talk('Hajar adore nager ! Une longueur, c’est dix mètres. Fais-la nager, puis réponds aux questions du maître-nageur.');
   pave(host, talk, L, (ok) => { if (ok >= 3) { done('piscine'); Sfx.win(); burst(body); } encore(body, () => piscine(body, talk)); });
 }
