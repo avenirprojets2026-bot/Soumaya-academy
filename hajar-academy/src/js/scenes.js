@@ -464,7 +464,7 @@ export const SCENES = {
     ],
   },
   foret: {
-    id: 'foret', title: 'Forêt des Mots', rain: 'HAJAR', falls: [{ x: 0.436, y: 0.495, w: 0.034, h: 0.115 }], img: 'assets/scenes/foret_n.webp', ar: 2688 / 1520, tint: '#ffe58a', sunFx: true,
+    id: 'foret', title: 'Forêt des Mots', rain: 'HAJAR', falls: [{ x: 0.436, y: 0.495, w: 0.034, h: 0.115 }], fallsVol: 0.03, img: 'assets/scenes/foret_n.webp', ar: 2688 / 1520, tint: '#ffe58a', sunFx: true,
     walk: { x0: 0.1, x1: 0.9, y0: 0.74, y1: 0.97 , yh: 0.55, fx0: 0.35, fx1: 0.75 }, start: { x: 0.25, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'f-key', label: 'La clé des phrases', icon: '🗝️', x: 0.84, y: 0.2, stand: { x: 0.8, y: 0.84 }, leap: { say: 'Je vais attraper la clé !', cine: 'assets/cine/cle.webm' }, act: { type: 'mission', subject: 'francais', domains: ['grammaire'], title: 'La clé des phrases' } },
@@ -614,7 +614,7 @@ export const SCENES = {
       { img: 'assets/sprites/papillon/bleu.webp', x: 0.842, y: 0.38, size: 0.044, perches: [[0.842, 0.38], [0.9, 0.62], [0.37, 0.68]] },
       { img: 'assets/sprites/papillon/orange.webp', x: 0.067, y: 0.257, size: 0.04, perches: [[0.067, 0.257], [0.17, 0.72], [0.28, 0.69]], area: { x0: 0.03, x1: 0.5, y0: 0.15, y1: 0.7 } },
     ],
-    fallMask: { src: 'assets/scenes/vivant_fallmask.png', x: 0.645, y: 0.29, w: 0.1, h: 0.33, vol: 0.17, mist: [[0.1, 0.86, 0.75], [0.42, 0.9, 0.7], [0.55, 0.5, 0.5]] },
+    fallMask: { src: 'assets/scenes/vivant_fallmask.png', x: 0.645, y: 0.29, w: 0.1, h: 0.33, vol: 0.06, mist: [[0.1, 0.86, 0.75], [0.42, 0.9, 0.7], [0.55, 0.5, 0.5]] },
     critter: { img: { run: 'assets/sprites/ecureuil/run.webp', sit: 'assets/sprites/ecureuil/sit.webp', jump: 'assets/sprites/ecureuil/jump.webp' }, from: { x: 0.895, y: 0.64 }, land: { x: 0.8, y: 0.83 }, size: 0.11, delay: 2600, every: 45, say: 'Oh ! Bonjour, petit écureuil ! Tu viens me dire bonjour ?' },
     walk: { x0: 0.12, x1: 0.88, y0: 0.8, y1: 0.95, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.45, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [

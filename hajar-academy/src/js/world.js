@@ -99,7 +99,7 @@ export class Room {
         w.innerHTML = '<i class="fall-water"></i><i class="fall-water b"></i><i class="fall-foam"></i>';
         this.world.append(w);
       }
-      const startW = () => { if (!this.destroyed && !this.stopWater) this.stopWater = Sfx.water(); };
+      const startW = () => { if (!this.destroyed && !this.stopWater) this.stopWater = Sfx.water(d.fallsVol ?? 0.09); };
       if (this.motion !== false) { startW(); this.waterArm = () => startW(); window.addEventListener('pointerdown', this.waterArm, { once: true }); }
     }
     if (d.fountain) {
