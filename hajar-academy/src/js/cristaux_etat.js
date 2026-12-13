@@ -15,7 +15,7 @@ export const BESOIN = 2;
 export const vus = () => { const b = S.get(); b.cinesVus = b.cinesVus || {}; return b.cinesVus; };
 export const nbVus = (c) => c.cines.filter((x) => vus()[x]).length;
 export const gagne = (c) => nbVus(c) >= Math.min(BESOIN, c.cines.length);
-export const complet = () => CRISTAUX.every(gagne);
+export const complet = () => !!S.get().cristauxForce || CRISTAUX.every(gagne);
 
 // enregistre une cinématique vue ; renvoie le cristal nouvellement gagné (ou null)
 export function marquer(file) {

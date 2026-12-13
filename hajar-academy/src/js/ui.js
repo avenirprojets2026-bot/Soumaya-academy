@@ -344,8 +344,28 @@ export function settings() {
         document.body.append(a); a.click(); a.remove(); toast('Sauvegarde téléchargée');
       } }, '💾 Exporter'),
       h('button', { class: 'btn', type: 'button', onclick: () => file.click() }, '📂 Importer'), file,
+      h('button', { class: 'btn', type: 'button', 'data-testid': 'parent', onclick: espaceParent }, '👨‍👧 Espace parent'),
       h('button', { class: 'btn danger', type: 'button', 'data-testid': 'reset', onclick: (e) => confirmInline(e.currentTarget, 'Tout effacer, définitivement ?', () => { S.reset(); location.reload(); }) }, '🗑️ Tout effacer'))),
   { label: 'Réglages' });
+}
+
+// Espace parent : protégé par un calcul d’adulte (inaccessible à une élève de P2).
+function espaceParent() {
+  const a = 12 + Math.floor(Math.random() * 8), b = 6 + Math.floor(Math.random() * 4);
+  const inp = h('input', { type: 'number', inputmode: 'numeric', class: 'pp-in', 'aria-label': 'Réponse', style: 'font-size:1.3rem;width:7em;padding:8px' });
+  const msg = h('p', { class: 'muted' });
+  const ok = () => {
+    if (Number(inp.value) !== a * b) { msg.textContent = 'Ce n’est pas la bonne réponse.'; inp.value = ''; return; }
+    const st = S.get();
+    openDialog(h('div', { class: 'panel' }, closeButton(), h('h2', null, '👨‍👧 Espace parent'),
+      h('label', { class: 'toggle' }, h('input', { type: 'checkbox', 'data-testid': 'force-cristaux', checked: !!st.cristauxForce, onchange: (e) => { st.cristauxForce = e.target.checked; S.save(); toast(e.target.checked ? 'Porte de la Grande salle ouverte ✓' : 'Porte de nouveau fermée par les cristaux'); } }),
+        'Ouvrir la porte de la Grande salle sans les six cristaux (pour tester)'),
+      h('p', { class: 'muted' }, 'Décoche pour que Hajar doive à nouveau réunir les six cristaux.')), { label: 'Espace parent' });
+  };
+  openDialog(h('div', { class: 'panel' }, closeButton(), h('h2', null, '👨‍👧 Espace parent'),
+    h('p', null, `Pour les parents : combien font ${a} × ${b} ?`), inp, msg,
+    h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', 'data-testid': 'parent-ok', onclick: ok }, 'Valider'))), { label: 'Espace parent' });
+  inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') ok(); });
 }
 
 export const speakText = (t) => Voice.speak(t);
