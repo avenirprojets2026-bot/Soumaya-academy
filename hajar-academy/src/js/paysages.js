@@ -212,7 +212,7 @@ const BD_PAY = ['La Belgique est un petit pays, mais elle présente des paysages
   'Quel paysage dans quelle région ? Le littoral est en Basse Belgique. Les plateaux limoneux et le sillon Sambre-et-Meuse sont en Moyenne Belgique. L’Ardenne est en Haute Belgique.',
   'Chaque paysage a ses caractéristiques propres : le relief, le sol, la végétation et les activités humaines.'];
 function bdPay(body, talk) {
-  BD.show(body, talk, { img: 'assets/bd/comics4-paysages-belgique.webp', title: 'Sciences Comics 4 – Les grands paysages de Belgique', alt: 'BD : le littoral, les plateaux limoneux, le sillon Sambre-et-Meuse, l’Ardenne et la Basse, Moyenne et Haute Belgique', lines: BD_PAY,
+  BD.show(body, talk, { autoZoom: true, img: 'assets/bd/comics4-paysages-belgique.webp', title: 'Sciences Comics 4 – Les grands paysages de Belgique', alt: 'BD : le littoral, les plateaux limoneux, le sillon Sambre-et-Meuse, l’Ardenne et la Basse, Moyenne et Haute Belgique', lines: BD_PAY,
     question: ['Sur une photo, tu vois des usines, une rivière, une ville et un train. Quel paysage est-ce ?', 'Le sillon Sambre-et-Meuse : une vallée avec des villes, des industries et des voies de transport (comme à Charleroi ou Liège).'],
     after: 'Ensuite, va dans « Les paysages » pour les retrouver sur le panorama !' });
 }
@@ -226,7 +226,7 @@ const BD_VIL = ['Qu’est-ce qu’une ville ? Une ville est une grande agglomér
   'Ville et village : dans la ville, il y a beaucoup d’habitants, de bâtiments, de services et de grands moyens de transport. Dans le village, il y a moins d’habitants, moins de bâtiments, moins de services et des transports plus limités.',
   'En Belgique, on trouve de grandes villes comme Bruxelles, la capitale, Liège, Charleroi, Anvers, Gand et Namur. Ce sont toutes des agglomérations urbaines.'];
 function bdVille(body, talk) {
-  BD.show(body, talk, { img: 'assets/bd/comics4-ville.webp', title: 'Sciences Comics 4 – Ce qui caractérise une ville', alt: 'BD : la ville, l’agglomération urbaine, ses caractéristiques et ses fonctions, ville et village', lines: BD_VIL,
+  BD.show(body, talk, { autoZoom: true, img: 'assets/bd/comics4-ville.webp', title: 'Sciences Comics 4 – Ce qui caractérise une ville', alt: 'BD : la ville, l’agglomération urbaine, ses caractéristiques et ses fonctions, ville et village', lines: BD_VIL,
     question: ['Écris deux éléments qui caractérisent une agglomération urbaine (question de l’épreuve de juin 2026).', 'Par exemple : beaucoup d’habitants ; des bâtiments serrés et des immeubles ; beaucoup de commerces et de services ; des transports en commun développés (bus, tram, train) ; des écoles, des hôpitaux.'],
     after: 'Ensuite, essaie « Photo → croquis » : route, champs et habitations !' });
 }
@@ -239,7 +239,7 @@ const BD_RIVES = ['Le vocabulaire de la rivière. L’amont, c’est vers la sou
   'Deux : l’eau vient vers toi. C’est le piège ! L’enfant te fait face : sa droite, c’est ta gauche. La rive droite est à gauche de l’image.',
   'À retenir : on regarde toujours vers l’aval, dans le sens du courant. Sur une photo, cherche d’abord la flèche du courant avant de nommer les rives.'];
 function bdRives(body, talk) {
-  BD.show(body, talk, { img: 'assets/bd/rive-droite-gauche.webp', title: 'Rive droite ou rive gauche ?', alt: 'Schéma : quand l’eau s’éloigne, la rive droite est à droite de l’image ; quand l’eau vient vers toi, elle est à gauche', lines: BD_RIVES,
+  BD.show(body, talk, { autoZoom: true, img: 'assets/bd/rive-droite-gauche.webp', title: 'Rive droite ou rive gauche ?', alt: 'Schéma : quand l’eau s’éloigne, la rive droite est à droite de l’image ; quand l’eau vient vers toi, elle est à gauche', lines: BD_RIVES,
     question: ['Sur la photo de Bouillon (épreuve 2026), la flèche montre que l’eau vient vers le photographe. Où est la rive droite ?', 'L’eau vient vers toi : tu te retournes pour regarder vers l’aval. La rive droite est donc du côté gauche de la photo (la rive de devant, avec les maisons en bas).'],
     after: 'Ensuite, entraîne-toi dans « La vallée en 3D » !' });
 }

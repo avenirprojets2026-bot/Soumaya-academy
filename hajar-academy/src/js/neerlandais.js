@@ -8,6 +8,7 @@ import * as S from './save.js';
 import * as Sfx from './sfx.js';
 import * as Voice from './voice.js';
 import { asset } from './asset.js';
+import * as BD from './bd.js';
 import { playFile } from './papa.js';
 import { burst, shuffle } from './workshop.js';
 import * as VL from './vlaanderen.js';
@@ -166,7 +167,7 @@ function provincies(body, talk) {
       ...PV.map(([n, , nl, fr, cl]) => h('tr', null, h('td', null, h('b', null, n)), h('td', null, hear(nl), ' ', h('b', null, nl)), h('td', null, fr), h('td', null, cl))));
     body.replaceChildren(h('h3', null, '🗺️ De provincies van België — Les provinces de Belgique'),
       h('p', null, 'België heeft ', h('b', null, '10 provincies'), ' : 5 in Vlaanderen 🟨 en 5 in Wallonië 🟥. Brussel 🟦 is geen provincie. ', h('small', { class: 'muted' }, '(La Belgique a 10 provinces : 5 en Flandre et 5 en Wallonie. Bruxelles n’est pas une province.)')),
-      h('div', { class: 'nlp-wrap' }, svg), tab,
+      h('div', { class: 'nlp-wrap' }, BD.zoomable(svg, 'Carte des provinces de Belgique')), h('div', { class: 'actions' }, BD.zoomBtn(svg, 'Carte des provinces de Belgique')), tab,
       h('p', { class: 'vi-memo' }, '💡 Truc : Luik = Liège · Namen = Namur · Henegouwen = Hainaut · « Vlaams » = flamand · « Waals » = wallon · « West » = occidentale · « Oost » = orientale.'),
       h('div', { class: 'actions wrap' }, h('button', { class: 'btn primary', type: 'button', 'data-testid': 'nlp-go', onclick: oef }, '✏️ Oefenen ! (10 vragen)')));
     talk('België heeft tien provincies. Regarde la carte : chaque province a un numéro.');
@@ -307,7 +308,7 @@ function hikma(body, talk) {
       } }, o)))); };
     nx(); q.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
   body.replaceChildren(
-    h('img', { class: 'hk-img', src: 'assets/scenes/nl_hikma.webp', alt: 'Hajar raconte sa journée à Papa' }),
+    BD.zoomable(h('img', { class: 'hk-img', src: 'assets/scenes/nl_hikma.webp', alt: 'Hajar raconte sa journée à Papa' }), 'Hajar raconte sa journée à Papa'),
     h('p', { class: 'prompt' }, '🏫 Ma journée à El Hikma : Hajar raconte sa journée d’école à Papa, en néerlandais.'),
     h('div', { class: 'actions wrap' }, h('button', { class: 'btn primary', type: 'button', 'data-testid': 'hk-play', onclick: () => { role = false; play(); } }, '▶️ Écouter le dialogue'), h('button', { class: 'btn', type: 'button', 'data-testid': 'hk-role', onclick: () => { role = true; play(); } }, '🎤 Je joue Hajar'), h('button', { class: 'btn small', type: 'button', onclick: all }, '📜 Tout le texte'), tFr, h('button', { class: 'btn small', type: 'button', 'data-testid': 'hk-quiz', onclick: quizHK }, '❓ Questions')),
     chat, q);
@@ -346,7 +347,7 @@ const ROULETTE = { i: 6, x: 51.88, y: 18.52, w: 20.73, h: 51.85 };
 function expose(body, lang = 'nl') {
   const FR = lang === 'fr', N = FR ? ZF.length : ZX.length;
   let k = 0, auto = true, el = null, tm = 0, lipIdx = 0;
-  const shot = h('img', { class: 'zx-slide', alt: '', src: asset(`assets/expose/zidane_${lang}_1.webp`) });
+  const shot = h('img', { class: 'zx-slide', alt: '', src: asset(`assets/expose/zidane_${lang}_1.webp`) }); BD.zoomable(shot, 'Diapositive de l’exposé');
   const vid = h('video', { class: 'zx-vid', muted: true, loop: true, playsinline: true, preload: 'auto', 'data-testid': 'zx-roulette', src: asset('assets/expose/roulette.webm') });
   vid.muted = true; vid.style.cssText = `left:${ROULETTE.x}%;top:${ROULETTE.y}%;width:${ROULETTE.w}%;height:${ROULETTE.h}%`;
   const sl = h('div', { class: 'zx-sl' }, shot, vid);

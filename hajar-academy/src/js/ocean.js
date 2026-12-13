@@ -159,7 +159,7 @@ const BD_ENV = ['L’environnement, c’est tout ce qui nous entoure : l’air, 
   'Les bons réflexes : trier correctement ses déchets, ne rien jeter dans la nature, utiliser une gourde et une boîte réutilisable, économiser l’eau et l’énergie, participer aux actions de nettoyage.',
   'Grâce aux petits gestes de chacun, nous pouvons garder une Belgique propre et une planète en bonne santé. Muezza compte sur toi pour bien trier !'];
 function bdEnv(body, talk) {
-  BD.show(body, talk, { img: 'assets/bd/comics4-environnement-dechets.webp', title: 'Sciences Comics 4 – L’environnement, les déchets et le tri en Belgique', alt: 'BD : l’environnement, les déchets, réduire, réutiliser, réparer, recycler et le tri dans la bonne poubelle', lines: BD_ENV,
+  BD.show(body, talk, { autoZoom: true, img: 'assets/bd/comics4-environnement-dechets.webp', title: 'Sciences Comics 4 – L’environnement, les déchets et le tri en Belgique', alt: 'BD : l’environnement, les déchets, réduire, réutiliser, réparer, recycler et le tri dans la bonne poubelle', lines: BD_ENV,
     question: ['Dans quelle poubelle mets-tu une canette, un journal, un trognon de pomme et un pot de confiture vide ?', 'Canette → PMC. Journal → papiers-cartons. Trognon de pomme → déchets organiques (compost). Pot de confiture en verre → verre (conteneur vert). Canette → sac bleu PMC ; journal → conteneur jaune ; trognon → conteneur brun.'],
     after: 'Ensuite, va « Sauver la cité » pour nettoyer l’océan des plastiques !' });
 }

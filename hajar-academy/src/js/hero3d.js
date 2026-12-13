@@ -12,7 +12,7 @@ export const CLIP = {
   face: ['idle'], trois_quarts: ['idle'], profil_droite: ['idle'], lecture: ['idle'], ecoute: ['idle'], ecrit: ['idle'], coffre: ['idle'],
   marche_1: ['walk', 2.1], marche_2: ['walk', 2.1], marche_3: ['walk', 2.1], marche_4: ['walk', 2.1], marche_5: ['walk', 2.1], marche_6: ['walk', 2.1], marche_7: ['walk', 2.1], marche_8: ['walk', 2.1],
   joie: ['cheer', 1.25, 1], bravo: ['cheer', 1.0, 1], salut: ['wave', 1.2, 1], oups: ['confused', 1.3, 1], reflexion: ['confused', 1.0, 1],
-  assise: ['sit_idle'], remue_1: ['spell', 1.0], remue_2: ['spell', 1.0], geste_1: ['wave', 1.2, 1], geste_2: ['wave', 1.0, 1], monte_1: ['climb', 1.0], monte_2: ['climb', 1.0],
+  assise: ['sit_idle'], remue_1: ['spell', 1.0], remue_2: ['spell', 1.0], geste_1: ['wave', 1.2, 1], geste_2: ['wave', 1.0, 1], monte_1: ['climb', 1.0], monte_2: ['climb', 1.0], grimpe_1: ['climb', 1.0], grimpe_2: ['climb', 1.0],
   saut_ouvert: ['cheer', 1.4, 1], saut_joint: ['idle'],
 };
 

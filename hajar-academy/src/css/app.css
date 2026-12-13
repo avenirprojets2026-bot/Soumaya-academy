@@ -2525,3 +2525,17 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .region-bar .rb-chip{flex:none;display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:2px solid var(--rc);background:#2b1a4eee;color:#fff;font:inherit;font-weight:800;font-size:13px;box-shadow:0 0 12px 1px color-mix(in srgb,var(--rc) 55%,transparent);cursor:pointer}
 .region-bar .rb-chip span{font-size:17px}
 @media (orientation:portrait){.region-bar{display:flex}.region-bar[hidden]{display:none}}
+/* BD en plein écran (zoom) */
+.bd-zoom{position:fixed;inset:0;z-index:10000;background:rgba(12,6,30,.94);display:flex;align-items:center;justify-content:center;animation:bdz-bg .35s ease-out}
+.bd-zoom.out{animation:bdz-bg .25s ease-in reverse forwards}
+.bdz-box{width:100%;height:100%;overflow:auto;display:flex;align-items:center;justify-content:center;-webkit-overflow-scrolling:touch}
+.bdz-img{max-width:100vw;max-height:100vh;object-fit:contain;cursor:zoom-in;animation:bdz-in .7s cubic-bezier(.2,.9,.25,1.12) both;box-shadow:0 0 60px #000a}
+.bdz-node{width:min(96vw,150vh);background:#fffaf0;border-radius:14px;padding:1.5vh}.bdz-node svg{width:100%;height:auto;display:block;max-height:94vh}
+.zoomable{cursor:zoom-in}
+.bdz-box.big{display:block}
+.bdz-box.big .bdz-node{width:200vw;max-height:none}.bdz-box.big .bdz-node svg{max-height:none}
+.bdz-box.big .bdz-img{max-width:none;max-height:none;width:200vw;cursor:zoom-out;animation:none}
+.bdz-x{position:fixed;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:2px solid #ffd96a;background:#2b1a4eee;color:#fff;font-size:22px;cursor:pointer;z-index:2}
+.bdz-lire{position:fixed;bottom:14px;left:50%;translate:-50% 0;z-index:2}
+@keyframes bdz-in{from{transform:scale(.12) translateY(30vh);opacity:0;filter:blur(6px)}60%{opacity:1;filter:none}to{transform:none;opacity:1}}
+@keyframes bdz-bg{from{opacity:0}to{opacity:1}}
