@@ -56,6 +56,8 @@ import * as CABANE from './cabane.js';
 import * as PALAIS from './palais.js';
 import * as CINEMA from './cinema.js';
 import * as SKI from './ski.js';
+import * as MEDINA from './medina.js';
+import * as FILM from './film.js';
 import * as FABLES from './fables.js';
 import * as LV from './livre.js';
 import * as DA from './donnees.js';
@@ -322,6 +324,8 @@ function openPanel(p) {
   else if (p.startsWith('palaisetoiles-')) PALAIS.open(p.slice(14));
   else if (p.startsWith('cinemaetoiles-')) CINEMA.open(p.slice(14));
   else if (p.startsWith('pisteski-')) SKI.open(p.slice(9));
+  else if (p.startsWith('medina-')) MEDINA.open(p.slice(7));
+  else if (p.startsWith('studiofilm-')) FILM.open(p.slice(11));
   else if (p.startsWith('jardinfables-')) FABLES.open(p.slice(13));
   else if (p.startsWith('donnees-')) DA.open(p.slice(8));
   else if (p.startsWith('corps-')) CO.open(p.slice(6));
