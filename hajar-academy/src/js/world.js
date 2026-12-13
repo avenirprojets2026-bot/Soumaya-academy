@@ -14,7 +14,7 @@ const INTRO_SEEN = new Set();
 const POSES = ['repos', 'pas_gauche', 'pas_droit', 'bond', 'joie', 'dort', 'assis', 'toilette'];
 // Hajar : poses illustrées (assets/sprites/soumaya). Marche = 4 images, vues de profil tournées vers la droite.
 const HPOSES = ['face', 'trois_quarts', 'profil_droite', 'marche_1', 'marche_2', 'marche_3', 'marche_4', 'marche_5', 'marche_6', 'marche_7', 'marche_8', 'joie', 'oups', 'bravo', 'reflexion', 'lecture', 'ecoute', 'ecrit', 'coffre', 'assise', 'salut', 'monte_1', 'monte_2', 'remue_1', 'remue_2', 'assis_tab', 'geste_1', 'geste_2', 'dos', 'saut_ouvert', 'saut_joint'];
-const CINE_HAJAR = new Set(['merci.webm', 'hall_up.webm', 'hall_best.webm', 'passeport.webm', 'spiral.webm', 'secret.webm', 'secret_ocean.webm', 'examens_porte.webm', 'papeterie_porte.webm', 'rabat_porte.webm', 'grimoire.webm', 'canape.webm', 'globe.webm', 'ladder.webm', 'porte.webm']); // vidéos refaites avec Hajar (les autres sont sautées)
+const CINE_HAJAR = new Set(['merci.webm', 'hall_up.webm', 'hall_best.webm', 'passeport.webm', 'spiral.webm', 'secret.webm', 'secret_ocean.webm', 'examens_porte.webm', 'papeterie_porte.webm', 'rabat_porte.webm', 'grimoire.webm', 'canape.webm', 'globe.webm', 'ladder.webm', 'porte.webm', 'foire_manege.webm', 'foire_roue.webm', 'jardin_chaton.webm', 'jardin_lapin.webm']); // vidéos refaites avec Hajar (les autres sont sautées)
 const heroUrl = (p) => asset(`assets/sprites/soumaya/${p}.webp`);
 const WALK = ['marche_1', 'marche_2', 'marche_3', 'marche_4', 'marche_5', 'marche_6', 'marche_7', 'marche_8'];
 
@@ -364,10 +364,10 @@ export class Room {
   scaleAt(y) {
     const w = this.def.walk || {};
     // perspective : la taille diminue en s'approchant de la ligne d'horizon du décor
-    if (w.yh != null) return Math.max(0.2, ((y - w.yh) / (0.88 - w.yh)) * 0.96);
+    if (w.yh != null) return Math.min(1, Math.max(0.88, ((y - w.yh) / (0.88 - w.yh)) * 0.96)); // taille quasi constante (demande de Karim)
     const { y0, y1 } = this.def.walk || { y0: 0.8, y1: 0.97 };
     const t = Math.max(0, Math.min(1, (y - y0) / Math.max(0.001, y1 - y0)));
-    return 0.72 + 0.42 * t; // plus loin = plus petit
+    return 0.9 + 0.08 * t; // taille quasi constante
   }
 
   layoutActor() {

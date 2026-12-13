@@ -4,7 +4,7 @@ export const SCENES = {
   hall: {
     id: 'hall', title: 'Grande salle d’accueil', img: 'assets/scenes/hall_nouveau.webp', ar: 2688 / 1520,
     tint: '#ffd27a', walk: { x0: 0.12, x1: 0.88, y0: 0.72, y1: 0.97 , yh: 0.535, fx0: 0.3, fx1: 0.7 }, start: { x: 0.4, y: 0.88 },
-    mimiBase: 0.12, heroH: 0.36,
+    mimiBase: 0.12, heroH: 0.32,
     intro: { kind: 'cross', delay: 2600, hold: 60, cine: 'assets/cine/hall_best.webm', path: [{ x: 0.46, y: 0.84 }], say: 'Coucou Soumaya ! Tu es ma best sister !', cineSub: [{ t: 0.3, d: 5.6, txt: 'Hajar : « Coucou Soumaya ! Tu es ma best sister ! » 💙' }, { t: 9.5, d: 4.5, txt: 'Hajar et Soumaya montent ensemble… et se font un gros câlin ! 🤗' }] },
     critter: { kid: 0.84, walk: ['assets/sprites/zakaria/marche_1.webp', 'assets/sprites/zakaria/marche_2.webp', 'assets/sprites/zakaria/marche_3.webp', 'assets/sprites/zakaria/marche_4.webp'], stepDur: 0.12, img: { run: 'assets/sprites/zakaria/court.webp', jump: 'assets/sprites/zakaria/court.webp', sit: 'assets/sprites/zakaria/salut.webp' }, from: { x: 1.08, y: 0.87 }, land: { x: 0.86, y: 0.87 }, leapH: 0, leapDur: 0.8, hopDur: 0.26, hopH: 0.012, hold: 5.8, delay: 6500, every: 70, after: 'h-stairs', puff: '💙', voice: 'assets/voice/coucou_zakaria.mp3', say: 'Coucou Zakaria ! Tu viens jouer avec moi, mon petit héros ?' },
     hotspots: [
@@ -14,12 +14,15 @@ export const SCENES = {
       { id: 'mimi', label: 'Le coin de Muezza', icon: '🐾', x: 0.64, y: 0.8, stand: { x: 0.62, y: 0.9 }, act: { type: 'panel', panel: 'mimi' } },
       { id: 'h-chambre', label: 'Ma chambre', icon: '🎀', cls: 'hs-actu', x: 0.12, y: 0.6, stand: { x: 0.18, y: 0.86 }, act: { type: 'go', scene: 'chambre' } },
       { id: 'h-ecole', label: 'L’école enchantée', icon: '🏫', cls: 'hs-actu', x: 0.36, y: 0.6, stand: { x: 0.36, y: 0.86 }, act: { type: 'go', scene: 'ecole' } },
+      { id: 'h-plage', label: 'La plage', icon: '🏖️', cls: 'hs-actu', x: 0.3, y: 0.4, stand: { x: 0.3, y: 0.86 }, act: { type: 'go', scene: 'plage' } },
+      { id: 'h-foire', label: 'La fête foraine', icon: '🎡', cls: 'hs-actu', x: 0.72, y: 0.38, stand: { x: 0.72, y: 0.86 }, act: { type: 'go', scene: 'foire' } },
+      { id: 'h-place', label: 'La grande place', icon: '🏮', cls: 'hs-actu', x: 0.42, y: 0.84, stand: { x: 0.42, y: 0.88 }, act: { type: 'go', scene: 'placefete' } },
       { id: 'h-stairs', label: 'Monter l’escalier', icon: '👑', x: 0.64, y: 0.6, stand: { x: 0.5, y: 0.8 }, act: { type: 'action', cine: 'assets/cine/hall_up.webm', kind: 'climb', path: [{ x: 0.5, y: 0.62 }, { x: 0.5, y: 0.4 }], path3d: 'grand', endScale: 0.36, autoPass: true, say: 'Je monte l’escalier !', topSay: 'Quelle belle salle !' } },
     ],
   },
   galerie: {
     id: 'galerie', title: 'Galerie royale', img: 'assets/scenes/galerie.webp', ar: 2688 / 1520, tint: '#ffe39a',
-    walk: { x0: 0.22, x1: 0.78, y0: 0.66, y1: 0.98 , yh: 0.6, fx0: 0.42, fx1: 0.58 }, start: { x: 0.5, y: 0.92 }, mimiBase: 0.12, heroH: 0.40,
+    walk: { x0: 0.22, x1: 0.78, y0: 0.66, y1: 0.98 , yh: 0.6, fx0: 0.42, fx1: 0.58 }, start: { x: 0.5, y: 0.92 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'g-cases', label: 'Mes récompenses', icon: '🏆', x: 0.12, y: 0.55, stand: { x: 0.3, y: 0.9 }, act: { type: 'panel', panel: 'gallery' } },
       { id: 'g-medals', label: 'Mes badges', icon: '🏅', x: 0.88, y: 0.5, stand: { x: 0.7, y: 0.9 }, act: { type: 'panel', panel: 'gallery' } },
@@ -29,7 +32,7 @@ export const SCENES = {
   },
   miroirs: {
     id: 'miroirs', title: 'Palais des Miroirs Jumeaux', img: 'assets/scenes/palais_miroirs.webp', ar: 2688 / 1520, tint: '#e8d0ff',
-    walk: { x0: 0.1, x1: 0.9, y0: 0.74, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.9 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.74, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.9 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'm-s', label: 'Le grand miroir des -s', icon: '🪞', x: 0.5, y: 0.64, stand: { x: 0.5, y: 0.82 }, act: { type: 'panel', panel: 'pluriels-s' } },
       { id: 'm-ou', label: 'Le miroir des bijoux (-ou)', icon: '💎', x: 0.16, y: 0.38, stand: { x: 0.2, y: 0.84 }, act: { type: 'panel', panel: 'pluriels-ou' } },
@@ -43,7 +46,7 @@ export const SCENES = {
   },
   etats: {
     id: 'etats', title: 'Laboratoire des Trois États', img: 'assets/scenes/labo_etats.webp', ar: 2688 / 1520, tint: '#bfe8ff',
-    walk: { x0: 0.1, x1: 0.9, y0: 0.78, y1: 0.97, yh: 0.62, fx0: 0.25, fx1: 0.75 }, start: { x: 0.35, y: 0.9 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.78, y1: 0.97, yh: 0.62, fx0: 0.25, fx1: 0.75 }, start: { x: 0.35, y: 0.9 }, mimiBase: 0.12, heroH: 0.32,
     mimiTrick: { x: 0.09, y: 0.7, dx: 0.08, floor: 0.88, delay: 4500, hold: 1.8, icon: '❄️', say: 'Muezza ! Pas dans le seau de glaçons, tu vas avoir froid ! 🥶' },
     hotspots: [
       { id: 'e-thermo', label: 'Le thermomètre magique', icon: '🌡️', x: 0.5, y: 0.36, stand: { x: 0.5, y: 0.84 }, act: { type: 'panel', panel: 'etats-thermo' } },
@@ -57,7 +60,7 @@ export const SCENES = {
   },
   gare: {
     id: 'gare', title: 'Gare des Étoiles d’Europe', img: 'assets/scenes/gare_europe.webp', ar: 2688 / 1520, tint: '#c8d8ff',
-    walk: { x0: 0.1, x1: 0.9, y0: 0.82, y1: 0.97, yh: 0.62, fx0: 0.25, fx1: 0.75 }, start: { x: 0.45, y: 0.9 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.82, y1: 0.97, yh: 0.62, fx0: 0.25, fx1: 0.75 }, start: { x: 0.45, y: 0.9 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'g-drapeau', label: 'Le drapeau européen', icon: '🇪🇺', x: 0.47, y: 0.13, stand: { x: 0.47, y: 0.86 }, act: { type: 'panel', panel: 'europe-drapeau' } },
       { id: 'g-carte', label: 'Les 27 pays', icon: '🗺️', x: 0.8, y: 0.38, stand: { x: 0.76, y: 0.86 }, act: { type: 'panel', panel: 'europe-carte' } },
@@ -68,7 +71,7 @@ export const SCENES = {
   },
   neerlandais: {
     id: 'neerlandais', title: 'La Maison du Néerlandais', img: 'assets/scenes/maison_neerlandais.webp', ar: 2688 / 1504, tint: '#ffd9a0', spin: { src: 'assets/scenes/moulin_ailes.webp', x: 654 / 2688, y: 384 / 1504, w: 160 / 2688, dur: 9 },
-    walk: { x0: 0.1, x1: 0.9, y0: 0.66, y1: 0.97, yh: 0.5, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.4,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.66, y1: 0.97, yh: 0.5, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'nl-zidane', label: 'Mon exposé : Zidane', icon: '⚽', x: 0.53, y: 0.42, stand: { x: 0.52, y: 0.84 }, act: { type: 'panel', panel: 'nl-zidane' } },
       { id: 'nl-moi', label: 'Me présenter', icon: '👋', x: 0.37, y: 0.4, stand: { x: 0.38, y: 0.82 }, act: { type: 'panel', panel: 'nl-moi' } },
@@ -89,7 +92,7 @@ export const SCENES = {
   },
   anglais: {
     id: 'anglais', title: 'La Maison de l’Anglais', img: 'assets/scenes/maison_anglais.webp', ar: 2688 / 1504, tint: '#ffd9a0',
-    walk: { x0: 0.1, x1: 0.9, y0: 0.66, y1: 0.97, yh: 0.5, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.4,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.66, y1: 0.97, yh: 0.5, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'en-moi', label: 'Me présenter', icon: '👋', x: 0.37, y: 0.4, stand: { x: 0.38, y: 0.82 }, act: { type: 'panel', panel: 'en-moi' } },
       { id: 'en-chiffres', label: 'Les nombres', icon: '🔢', x: 0.62, y: 0.3, stand: { x: 0.62, y: 0.82 }, act: { type: 'panel', panel: 'en-chiffres' } },
@@ -107,7 +110,7 @@ export const SCENES = {
   },
   philo: {
     id: 'philo', title: 'Le Jardin des Philosophes', img: 'assets/scenes/jardin_philosophes.webp', ar: 2688 / 1504, tint: '#fff0b0',
-    walk: { x0: 0.1, x1: 0.9, y0: 0.68, y1: 0.97, yh: 0.5, fx0: 0.25, fx1: 0.75 }, start: { x: 0.45, y: 0.88 }, mimiBase: 0.12, heroH: 0.4,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.68, y1: 0.97, yh: 0.5, fx0: 0.25, fx1: 0.75 }, start: { x: 0.45, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
     mimiTrick: { kind: 'swim', delay: 16000, path: [{ x: 0.68, y: 0.66 }, { x: 0.72, y: 0.6 }, { x: 0.88, y: 0.46 }, { x: 0.9, y: 0.39 }], swimDur: 4.5, rest: 2.6, floor: 0.88, say: 'Regarde ! Muezza traverse le lac à la nage ! 🐱🌊' },
     intro: { kind: 'cross', delay: 5600, hold: 60, stay: true, cine: 'assets/cine/philo_fontaine.webm', path: [{ x: 0.36, y: 0.76 }, { x: 0.3, y: 0.72 }], say: 'Pfff, il fait chaud ! Je vais me rafraîchir…', afterSay: '« Het is warm vandaag! » = Il fait chaud aujourd’hui ! ☀️ Et si on faisait le tour du lac ? 🦆' },
     hotspots: [
@@ -123,7 +126,7 @@ export const SCENES = {
   },
   bouclier: {
     id: 'bouclier', title: 'Le Bouclier numérique', img: 'assets/scenes/bouclier_numerique.webp', ar: 2688 / 1504, tint: '#a8c8ff',
-    walk: { x0: 0.1, x1: 0.9, y0: 0.74, y1: 0.97, yh: 0.55, fx0: 0.25, fx1: 0.75 }, start: { x: 0.55, y: 0.9 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.74, y1: 0.97, yh: 0.55, fx0: 0.25, fx1: 0.75 }, start: { x: 0.55, y: 0.9 }, mimiBase: 0.12, heroH: 0.32,
     intro: { kind: 'marelle', delay: 2200, hold: 1, scaleMin: 0.62, entry: { x: 0.36, y: 0.575 }, quads: { B1: [[0.412, 0.505], [0.47, 0.505], [0.464, 0.53], [0.393, 0.53]], B2: [[0.472, 0.505], [0.532, 0.505], [0.538, 0.53], [0.468, 0.53]], B3: [[0.534, 0.505], [0.59, 0.505], [0.608, 0.53], [0.541, 0.53]], B4: [[0.592, 0.505], [0.65, 0.505], [0.672, 0.53], [0.611, 0.53]], F1: [[0.39, 0.531], [0.462, 0.531], [0.458, 0.571], [0.37, 0.571]], F2: [[0.466, 0.531], [0.538, 0.531], [0.54, 0.571], [0.46, 0.571]], F3: [[0.542, 0.531], [0.611, 0.531], [0.615, 0.571], [0.543, 0.571]], F4: [[0.613, 0.531], [0.683, 0.531], [0.69, 0.571], [0.618, 0.571]] }, steps: [{ x: 0.415, y: 0.556, open: false, tiles: ['F1'], say: '⬅️ Pieds joints !' }, { x: 0.468, y: 0.53, open: true, tiles: ['B1', 'B2'], say: '⬆️⬆️ Écarté !' }, { x: 0.5, y: 0.556, open: false, tiles: ['F2'], say: '⬇️ Joint !' }, { x: 0.535, y: 0.53, open: true, tiles: ['B2', 'B3'], say: '⬆️⬆️ Écarté !' }, { x: 0.578, y: 0.556, open: false, tiles: ['F3'], say: '➡️ Joint !' }, { x: 0.6, y: 0.53, open: true, tiles: ['B3', 'B4'], say: '⬆️⬆️ Écarté !' }, { x: 0.652, y: 0.556, open: false, tiles: ['F4'], say: '↔️ Joint !' }, { x: 0.615, y: 0.553, open: true, tiles: ['F3', 'F4'], say: '🌈 Écarté !' }], hopDur: 0.68, hopH: 0.045, say: 'Oh, un tapis magique ! On joue à la marelle ?', endSay: 'J’ai suivi toutes les flèches : quel arc-en-ciel ! 🌈🎉' },
     hotspots: [
       { id: 'bc-marelle', label: 'La marelle des couleurs', icon: '🦶', x: 0.53, y: 0.5, stand: { x: 0.45, y: 0.8 }, act: { type: 'action', kind: 'marelle', hold: 1, scaleMin: 0.62, entry: { x: 0.36, y: 0.575 }, quads: { B1: [[0.412, 0.505], [0.47, 0.505], [0.464, 0.53], [0.393, 0.53]], B2: [[0.472, 0.505], [0.532, 0.505], [0.538, 0.53], [0.468, 0.53]], B3: [[0.534, 0.505], [0.59, 0.505], [0.608, 0.53], [0.541, 0.53]], B4: [[0.592, 0.505], [0.65, 0.505], [0.672, 0.53], [0.611, 0.53]], F1: [[0.39, 0.531], [0.462, 0.531], [0.458, 0.571], [0.37, 0.571]], F2: [[0.466, 0.531], [0.538, 0.531], [0.54, 0.571], [0.46, 0.571]], F3: [[0.542, 0.531], [0.611, 0.531], [0.615, 0.571], [0.543, 0.571]], F4: [[0.613, 0.531], [0.683, 0.531], [0.69, 0.571], [0.618, 0.571]] }, steps: [{ x: 0.415, y: 0.556, open: false, tiles: ['F1'], say: '⬅️ Pieds joints !' }, { x: 0.468, y: 0.53, open: true, tiles: ['B1', 'B2'], say: '⬆️⬆️ Écarté !' }, { x: 0.5, y: 0.556, open: false, tiles: ['F2'], say: '⬇️ Joint !' }, { x: 0.535, y: 0.53, open: true, tiles: ['B2', 'B3'], say: '⬆️⬆️ Écarté !' }, { x: 0.578, y: 0.556, open: false, tiles: ['F3'], say: '➡️ Joint !' }, { x: 0.6, y: 0.53, open: true, tiles: ['B3', 'B4'], say: '⬆️⬆️ Écarté !' }, { x: 0.652, y: 0.556, open: false, tiles: ['F4'], say: '↔️ Joint !' }, { x: 0.615, y: 0.553, open: true, tiles: ['F3', 'F4'], say: '🌈 Écarté !' }], hopDur: 0.68, hopH: 0.045, say: 'Encore une partie de marelle !', endSay: 'Bravo, j’ai gagné la marelle ! 🎉' } },
@@ -137,7 +140,7 @@ export const SCENES = {
   },
   papeterie: {
     id: 'papeterie', title: 'La Papeterie Enchantée', img: 'assets/scenes/papeterie.webp', ar: 1344 / 752, tint: '#ffd6f0',
-    walk: { x0: 0.08, x1: 0.92, y0: 0.76, y1: 0.97, yh: 0.62, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.9 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.08, x1: 0.92, y0: 0.76, y1: 0.97, yh: 0.62, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.9 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'pp-gommette', label: 'Gommette', icon: '🩷', cls: 'hs-actu', x: 0.58, y: 0.62, stand: { x: 0.56, y: 0.84 }, act: { type: 'panel', panel: 'papeterie-accueil' } },
       { id: 'pp-magasin', label: 'Le magasin de fournitures', icon: '🛒', x: 0.18, y: 0.45, stand: { x: 0.18, y: 0.84 }, act: { type: 'panel', panel: 'papeterie-magasin' } },
@@ -151,7 +154,7 @@ export const SCENES = {
   },
   rabat: {
     id: 'rabat', title: 'El Hikma, l’école de la Sagesse', img: 'assets/scenes/rabat.webp', ar: 2688 / 1504, tint: '#ffd59a',
-    walk: { x0: 0.08, x1: 0.92, y0: 0.74, y1: 0.97, yh: 0.62, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.9 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.08, x1: 0.92, y0: 0.74, y1: 0.97, yh: 0.62, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.9 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'rb-cigogne', label: 'Bellarej la cigogne', icon: '🪶', cls: 'hs-actu', x: 0.34, y: 0.1, stand: { x: 0.4, y: 0.84 }, act: { type: 'panel', panel: 'rabat-accueil' } },
       { id: 'rb-zellige', label: 'L’atelier du zellige', icon: '🎨', x: 0.09, y: 0.45, stand: { x: 0.14, y: 0.84 }, act: { type: 'panel', panel: 'rabat-zellige' } },
@@ -163,7 +166,7 @@ export const SCENES = {
     ],
   },  poemes: {
     id: 'poemes', title: 'Le Kiosque à poèmes', img: 'assets/scenes/kiosque_poemes.webp', ar: 2688 / 1504, tint: '#e8c8ff',
-    walk: { x0: 0.1, x1: 0.9, y0: 0.76, y1: 0.97, yh: 0.58, fx0: 0.25, fx1: 0.75 }, start: { x: 0.4, y: 0.9 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.76, y1: 0.97, yh: 0.58, fx0: 0.25, fx1: 0.75 }, start: { x: 0.4, y: 0.9 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'po-boite', label: 'La chasse aux rimes', icon: '🎵', x: 0.78, y: 0.42, stand: { x: 0.74, y: 0.86 }, act: { type: 'panel', panel: 'poemes-rimes' } },
       { id: 'po-pages', label: 'Vers et strophes', icon: '📏', x: 0.36, y: 0.24, stand: { x: 0.38, y: 0.86 }, act: { type: 'panel', panel: 'poemes-vers' } },
@@ -171,6 +174,8 @@ export const SCENES = {
       { id: 'po-micro', label: 'Réciter par cœur', icon: '🎤', x: 0.83, y: 0.6, stand: { x: 0.8, y: 0.86 }, act: { type: 'panel', panel: 'poemes-reciter' } },
       { id: 'po-expose', label: 'Expression orale : exposé Zidane', icon: '🎙️', cls: 'hs-actu', x: 0.34, y: 0.6, stand: { x: 0.36, y: 0.86 }, act: { type: 'panel', panel: 'expose-fr' } },
       { id: 'po-antho', label: 'L’Anthologie : 20 poèmes', icon: '📚', x: 0.1, y: 0.45, stand: { x: 0.16, y: 0.88 }, act: { type: 'panel', panel: 'poemes-antho' } },
+      { id: 'po-espoir', label: 'Chanson « Espoir »', icon: '🎵', cls: 'hs-actu', x: 0.5, y: 0.2, stand: { x: 0.5, y: 0.86 }, act: { type: 'panel', panel: 'chansonyt-espoir' } },
+      { id: 'po-soubhan', label: 'Chanson « Wa Soubhanallah »', icon: '🎶', cls: 'hs-actu', x: 0.62, y: 0.2, stand: { x: 0.6, y: 0.86 }, act: { type: 'panel', panel: 'chansonyt-soubhanallah' } },
       { id: 'po-chanson', label: 'Chanter une chanson', icon: '🎤', cls: 'hs-actu', x: 0.66, y: 0.5, stand: { x: 0.6, y: 0.86 }, act: { type: 'action', kind: 'cross', turn: true, hold: 7, scaleMin: 0.62, endPose: 'salut', path: [{ x: 0.63, y: 0.78 }, { x: 0.655, y: 0.68 }, { x: 0.66, y: 0.615 }], icon: '🎤', voice: 'assets/voice/chanson_nl.ogg', say: 'Je vais au micro !', endSay: 'Je vais vous chanter une chanson en néerlandais ! 🎶' } },
       { id: 'po-foret', label: 'Forêt des Mots', icon: '🌳', x: 0.06, y: 0.62, stand: { x: 0.14, y: 0.9 }, act: { type: 'go', scene: 'foret' } },
     ],
@@ -207,7 +212,7 @@ export const SCENES = {
   },
   ocean: {
     id: 'ocean', title: 'La Cité sous l’Océan', img: 'assets/scenes/ocean.webp', ar: 2688 / 1520, tint: '#9fe8ff',
-    walk: { x0: 0.1, x1: 0.9, y0: 0.8, y1: 0.97, yh: 0.62, fx0: 0.25, fx1: 0.75 }, start: { x: 0.2, y: 0.9 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.8, y1: 0.97, yh: 0.62, fx0: 0.25, fx1: 0.75 }, start: { x: 0.2, y: 0.9 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'o-baleine', label: 'Le chant de la baleine', icon: '🐋', x: 0.6, y: 0.3, stand: { x: 0.5, y: 0.84 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/oc_baleine.webm', path: [{ x: 0.5, y: 0.84 }], say: 'Regarde ! Une baleine géante !', panelAfter: 'ocean-animaux', panelDelay: 7500, pauseSfx: 'whale', pauseSay: 'Chut… écoute… la baleine chante ! 🐋🎶' } },
       { id: 'o-perle', label: 'La perle magique', icon: '🫧', x: 0.15, y: 0.56, stand: { x: 0.2, y: 0.86 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/oc_perle.webm', path: [{ x: 0.2, y: 0.86 }], say: 'Je touche la perle magique…', panelAfter: 'ocean-flotte' } },
@@ -221,7 +226,7 @@ export const SCENES = {
   },
   chambre: {
     id: 'chambre', title: 'La chambre de Hajar', img: 'assets/scenes/chambre_hajar.webp', ar: 2688 / 1504, tint: '#ffc8ee',
-    walk: { x0: 0.12, x1: 0.88, y0: 0.8, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.9 }, mimiBase: 0.12, heroH: 0.4,
+    walk: { x0: 0.12, x1: 0.88, y0: 0.8, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.9 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'ch-doudous', label: 'Les doudous', icon: '🧸', x: 0.27, y: 0.12, stand: { x: 0.22, y: 0.86 }, act: { type: 'panel', panel: 'chambre-doudous' } },
       { id: 'ch-squishies', label: 'Le tiroir des squishies', icon: '🍩', x: 0.47, y: 0.5, stand: { x: 0.47, y: 0.86 }, act: { type: 'panel', panel: 'chambre-squishies' } },
@@ -240,7 +245,7 @@ export const SCENES = {
   },
   studio: {
     id: 'studio', title: 'Le studio de dessin', img: 'assets/scenes/studio_dessin.webp', ar: 2688 / 1504, tint: '#ffc8ee',
-    walk: { x0: 0.1, x1: 0.9, y0: 0.76, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.9 }, mimiBase: 0.12, heroH: 0.4,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.76, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.9 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'st-chevalet', label: 'Le chevalet', icon: '🖍️', x: 0.13, y: 0.32, stand: { x: 0.18, y: 0.86 }, act: { type: 'panel', panel: 'studio-libre' } },
       { id: 'st-table', label: 'Coloriage magique', icon: '🎨', x: 0.5, y: 0.55, stand: { x: 0.5, y: 0.86 }, act: { type: 'panel', panel: 'studio-code' } },
@@ -252,7 +257,7 @@ export const SCENES = {
   },
   plage: {
     id: 'plage', title: 'La plage de Hajar', img: 'assets/scenes/plage_hajar.webp', ar: 2688 / 1504, tint: '#ffe9b0',
-    walk: { x0: 0.1, x1: 0.9, y0: 0.7, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.4,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.7, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'pl-piscine', label: 'La piscine', icon: '🏊‍♀️', x: 0.16, y: 0.46, stand: { x: 0.2, y: 0.82 }, act: { type: 'panel', panel: 'plage-piscine' } },
       { id: 'pl-chateau', label: 'Le château de sable', icon: '🏰', x: 0.44, y: 0.4, stand: { x: 0.44, y: 0.8 }, act: { type: 'panel', panel: 'plage-chateau' } },
@@ -264,42 +269,43 @@ export const SCENES = {
   },
   foire: {
     id: 'foire', title: 'La fête foraine', img: 'assets/scenes/foire_hajar.webp', ar: 2688 / 1504, tint: '#ffd0f0',
-    walk: { x0: 0.1, x1: 0.9, y0: 0.72, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.4,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.72, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
-      { id: 'fo-carrousel', label: 'Le carrousel', icon: '🎠', x: 0.17, y: 0.38, stand: { x: 0.2, y: 0.84 }, act: { type: 'panel', panel: 'foire-carrousel' } },
+      { id: 'fo-carrousel', label: 'Le carrousel', icon: '🎠', x: 0.17, y: 0.38, stand: { x: 0.2, y: 0.84 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/foire_manege.webm', path: [{ x: 0.2, y: 0.84 }], say: 'Je monte sur le cheval du manège !', panelAfter: 'foire-carrousel' } },
       { id: 'fo-barbe', label: 'La barbe à papa', icon: '🍭', x: 0.49, y: 0.46, stand: { x: 0.48, y: 0.82 }, act: { type: 'panel', panel: 'foire-barbe' } },
       { id: 'fo-confiserie', label: 'La confiserie', icon: '🍬', x: 0.86, y: 0.3, stand: { x: 0.8, y: 0.82 }, act: { type: 'panel', panel: 'foire-confiserie' } },
       { id: 'fo-peche', label: 'La pêche aux canards', icon: '🦆', x: 0.86, y: 0.62, stand: { x: 0.78, y: 0.86 }, act: { type: 'panel', panel: 'foire-peche' } },
+      { id: 'fo-roue', label: 'La grande roue', icon: '🎡', x: 0.42, y: 0.3, stand: { x: 0.42, y: 0.82 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/foire_roue.webm', path: [{ x: 0.42, y: 0.82 }], say: 'Je monte dans la grande roue ! Regarde, mon prénom est écrit dessus !', panelAfter: 'foire-horloge' } },
       { id: 'fo-place', label: 'La grande place', icon: '🏮', x: 0.68, y: 0.22, stand: { x: 0.66, y: 0.82 }, act: { type: 'go', scene: 'placefete' } },
       { id: 'fo-back', label: 'La plage', icon: '🏖️', x: 0.05, y: 0.85, stand: { x: 0.12, y: 0.92 }, act: { type: 'go', scene: 'plage' } },
     ],
   },
   tourarabe: {
     id: 'tourarabe', title: 'La tour des lettres magiques', img: 'assets/scenes/tour_lettres.webp', ar: 2688 / 1504, tint: '#e8d0ff',
-    walk: { x0: 0.1, x1: 0.9, y0: 0.66, y1: 0.95, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.86 }, mimiBase: 0.12, heroH: 0.4,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.66, y1: 0.95, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.86 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'ta-pupitre', label: 'Le pupitre : tracer', icon: '✍️', x: 0.6, y: 0.42, stand: { x: 0.58, y: 0.8 }, act: { type: 'panel', panel: 'coinarabe-tracer' } },
       { id: 'ta-lune', label: 'La fenêtre de la lune', icon: '🌙', x: 0.6, y: 0.16, stand: { x: 0.6, y: 0.78 }, act: { type: 'panel', panel: 'coinarabe-trouver' } },
       { id: 'ta-livres', label: 'Les livres', icon: '📚', x: 0.3, y: 0.3, stand: { x: 0.3, y: 0.8 }, act: { type: 'panel', panel: 'coinarabe-mots' } },
       { id: 'ta-fontaine', label: 'La fontaine des points', icon: '⛲', x: 0.1, y: 0.44, stand: { x: 0.15, y: 0.82 }, act: { type: 'panel', panel: 'coinarabe-points' } },
-      { id: 'ta-miroir', label: 'Le miroir magique', icon: '🪄', x: 0.87, y: 0.38, stand: { x: 0.82, y: 0.82 }, act: { type: 'panel', panel: 'coinarabe-formes' } },
+      { id: 'ta-miroir', label: 'Le miroir magique', icon: '🪄', x: 0.87, y: 0.38, stand: { x: 0.82, y: 0.82 }, act: { type: 'panel', panel: 'coinarabe-miroir' } },
       { id: 'ta-back', label: 'Le studio', icon: '🚪', x: 0.05, y: 0.86, stand: { x: 0.12, y: 0.92 }, act: { type: 'go', scene: 'studio' } },
     ],
   },
   jardinanimaux: {
     id: 'jardinanimaux', title: 'Le jardin des animaux', img: 'assets/scenes/jardin_animaux.webp', ar: 2688 / 1504, tint: '#e0f5c8',
-    walk: { x0: 0.1, x1: 0.9, y0: 0.7, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.4,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.7, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'ja-chat', label: 'Muezza le chat', icon: '🐈', x: 0.26, y: 0.5, stand: { x: 0.28, y: 0.82 }, act: { type: 'panel', panel: 'jardinanimaux-chat' } },
-      { id: 'ja-chatons', label: 'Les chatons', icon: '🐾', x: 0.53, y: 0.44, stand: { x: 0.52, y: 0.8 }, act: { type: 'panel', panel: 'jardinanimaux-chatons' } },
-      { id: 'ja-lapin', label: 'Le lapin', icon: '🐰', x: 0.85, y: 0.44, stand: { x: 0.8, y: 0.82 }, act: { type: 'panel', panel: 'jardinanimaux-lapin' } },
+      { id: 'ja-chatons', label: 'Les chatons', icon: '🐾', x: 0.53, y: 0.44, stand: { x: 0.52, y: 0.8 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/jardin_chaton.webm', path: [{ x: 0.52, y: 0.8 }], say: 'Coucou les chatons !', panelAfter: 'jardinanimaux-chatons' } },
+      { id: 'ja-lapin', label: 'Le lapin', icon: '🐰', x: 0.85, y: 0.44, stand: { x: 0.8, y: 0.82 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/jardin_lapin.webm', path: [{ x: 0.8, y: 0.82 }], say: 'Regarde, le lapin a faim !', panelAfter: 'jardinanimaux-lapin' } },
       { id: 'ja-soins', label: 'Prendre soin', icon: '💜', x: 0.24, y: 0.22, stand: { x: 0.25, y: 0.8 }, act: { type: 'panel', panel: 'jardinanimaux-soins' } },
       { id: 'ja-back', label: 'Ma chambre', icon: '🚪', x: 0.05, y: 0.88, stand: { x: 0.12, y: 0.93 }, act: { type: 'go', scene: 'chambre' } },
     ],
   },
   ecole: {
     id: 'ecole', title: 'L’école enchantée', img: 'assets/scenes/ecole_enchantee.webp', ar: 2688 / 1504, tint: '#f0d8ff',
-    walk: { x0: 0.1, x1: 0.9, y0: 0.72, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.4,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.72, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'ec-livres', label: 'Lecture', icon: '📖', x: 0.1, y: 0.22, stand: { x: 0.14, y: 0.82 }, act: { type: 'panel', panel: 'ecoleenchantee-lecture' } },
       { id: 'ec-pupitres', label: 'Dictée', icon: '✏️', x: 0.17, y: 0.58, stand: { x: 0.2, y: 0.84 }, act: { type: 'panel', panel: 'ecoleenchantee-dictee' } },
@@ -314,7 +320,7 @@ export const SCENES = {
   },
   placefete: {
     id: 'placefete', title: 'La grande place de la fête', img: 'assets/scenes/place_fete.webp', ar: 2688 / 1504, tint: '#d8c8ff',
-    walk: { x0: 0.1, x1: 0.9, y0: 0.72, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.4,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.72, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'pf-arc', label: 'Le tir à l’arc', icon: '🏹', x: 0.18, y: 0.5, stand: { x: 0.2, y: 0.84 }, act: { type: 'panel', panel: 'placefete-arc' } },
       { id: 'pf-scene', label: 'La scène de danse', icon: '💃', x: 0.5, y: 0.42, stand: { x: 0.5, y: 0.82 }, act: { type: 'panel', panel: 'placefete-danse' } },
@@ -325,15 +331,15 @@ export const SCENES = {
   },
   biblio: {
     id: 'biblio', title: 'Bibliothèque enchantée', img: 'assets/scenes/biblio_nouvelle.webp', ar: 2688 / 1520, tint: '#ffe39a',
-    walk: { x0: 0.08, x1: 0.92, y0: 0.7, y1: 0.97 , yh: 0.49, fx0: 0.15, fx1: 0.85 }, start: { x: 0.2, y: 0.88 }, mimiBase: 0.12, heroH: 0.38,
-    critter: { kid: 1.12, walk: ['assets/sprites/hajar/marche_1.webp', 'assets/sprites/hajar/marche_2.webp', 'assets/sprites/hajar/marche_3.webp', 'assets/sprites/hajar/marche_4.webp'], stepDur: 0.14, img: { run: 'assets/sprites/hajar/marche.webp', jump: 'assets/sprites/hajar/marche.webp', sit: 'assets/sprites/hajar/salut.webp' }, from: { x: -0.08, y: 0.9 }, land: { x: 0.1, y: 0.9 }, leapH: 0, leapDur: 1.1, hopDur: 0.42, hopH: 0.008, hold: 3.6, delay: 6000, every: 75, puff: '📖', say: 'Coucou Soumaya ! Tu viens lire avec moi ?' },
+    walk: { x0: 0.08, x1: 0.92, y0: 0.7, y1: 0.97 , yh: 0.49, fx0: 0.15, fx1: 0.85 }, start: { x: 0.2, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
+    critter: { kid: 1.3, walk: ['assets/sprites/hajar/marche_1.webp', 'assets/sprites/hajar/marche_2.webp', 'assets/sprites/hajar/marche_3.webp', 'assets/sprites/hajar/marche_4.webp'], stepDur: 0.14, img: { run: 'assets/sprites/hajar/marche.webp', jump: 'assets/sprites/hajar/marche.webp', sit: 'assets/sprites/hajar/salut.webp' }, from: { x: -0.08, y: 0.9 }, land: { x: 0.1, y: 0.9 }, leapH: 0, leapDur: 1.1, hopDur: 0.42, hopH: 0.008, hold: 3.6, delay: 6000, every: 75, puff: '📖', say: 'Soumaya ! On lit une histoire ensemble ?' },
     hotspots: [
       { id: 'b-books', label: 'Lire une histoire', icon: '📖', x: 0.31, y: 0.4, stand: { x: 0.33, y: 0.82 }, act: { type: 'mission', subject: 'francais', mode: 'passage', domain: 'lecture', title: 'Les livres volants' } },
       { id: 'b-mage', label: 'Écouter le sage', icon: '🎧', x: 0.88, y: 0.6, stand: { x: 0.8, y: 0.88 }, act: { type: 'mission', subject: 'francais', mode: 'passage', domain: 'ecoute', title: 'Le sage du balcon' } },
       { id: 'b-bigbook', label: 'Vocabulaire', icon: '🔤', x: 0.6, y: 0.38, stand: { x: 0.58, y: 0.86 }, act: { type: 'mission', subject: 'francais', domains: ['vocabulaire', 'orthographe'], title: 'Le gros dictionnaire' } },
       { id: 'b-spiral', label: 'Escalier en colimaçon', icon: '🌀', x: 0.6, y: 0.5, stand: { x: 0.62, y: 0.7 }, act: { type: 'action', cine: 'assets/cine/spiral.webm', kind: 'climb', path: [{ x: 0.62, y: 0.61 }, { x: 0.585, y: 0.53 }, { x: 0.545, y: 0.45 }, { x: 0.565, y: 0.37 }, { x: 0.63, y: 0.31 }, { x: 0.675, y: 0.24 }, { x: 0.65, y: 0.14 }], path3d: 'spiral', endScale: 0.38, lean: true, topHold: 3.2, say: 'Je monte jusqu’en haut !', topSay: 'Waouh ! C’est trop beau d’ici !', then: { kind: 'cross', hold: 60, cine: 'assets/cine/secret_ocean.webm', path: [{ x: 0.62, y: 0.7 }], say: 'Regarde ce livre doré…', goAfter: 'ocean', cineSub: [{ t: 0.6, d: 2.6, txt: '« Waouh ! » 😍' }, { t: 5.5, d: 3.2, txt: 'Un livre doré… et si c’était un passage secret ? 📖✨' }, { t: 10.5, d: 3.4, txt: 'Direction : la Cité sous l’Océan ! 🌊' }] } } },
-      { id: 'b-ladder', label: 'Monter à l’échelle', icon: '🪜', x: 0.17, y: 0.52, stand: { x: 0.21, y: 0.72 }, act: { type: 'action', then: { kind: 'sit', cine: 'assets/cine/canape.webm', cineSub: [{ t: 9.5, d: 2.8, txt: 'Soumaya : « Oh oui, trop chouette ! » 💛' }], seat: { x: 0.86, y: 0.555 }, floor: { x: 0.86, y: 0.63 }, seatLift: 0.14, dIn: 2.4, dur: 3, say: 'Je vais lire mon livre sur le canapé !', sitSay: 'Quelle belle histoire !' }, cine: 'assets/cine/ladder.webm', kind: 'climb', path: [{ x: 0.19, y: 0.62 }, { x: 0.17, y: 0.45 }, { x: 0.155, y: 0.3 }], path3d: 'ladder', endScale: 0.66, say: 'Je grimpe à l’échelle !', topSay: 'Quel beau rayon !' } },
-      { id: 'b-sofa', label: 'Lire sur le canapé', icon: '🛋️', x: 0.82, y: 0.5, stand: { x: 0.8, y: 0.74 }, act: { type: 'action', kind: 'sit', panelAfter: 'lecture', cine: 'assets/cine/canape.webm', cineSub: [{ t: 9.5, d: 2.8, txt: 'Soumaya : « Oh oui, trop chouette ! » 💛' }], seat: { x: 0.86, y: 0.555 }, floor: { x: 0.86, y: 0.63 }, seatLift: 0.14, dIn: 1.6, dur: 3, say: 'Soumaya, tu viens lire avec moi sur le canapé ?', sitSay: 'Quelle belle histoire !' } },
+      { id: 'b-ladder', label: 'Monter à l’échelle', icon: '🪜', x: 0.17, y: 0.52, stand: { x: 0.21, y: 0.72 }, act: { type: 'action', then: { kind: 'sit', cine: 'assets/cine/canape.webm', cineSub: [{ t: 0.6, d: 3.2, txt: 'Hajar : « Soumaya ! On lit une histoire ensemble ? » 📖💜' }, { t: 4.2, d: 2.8, txt: 'Soumaya : « Oh oui, Hajar, trop chouette ! » 💛' }], seat: { x: 0.86, y: 0.555 }, floor: { x: 0.86, y: 0.63 }, seatLift: 0.14, dIn: 2.4, dur: 3, say: 'Je vais lire mon livre sur le canapé !', sitSay: 'Quelle belle histoire !' }, cine: 'assets/cine/ladder.webm', kind: 'climb', path: [{ x: 0.19, y: 0.62 }, { x: 0.17, y: 0.45 }, { x: 0.155, y: 0.3 }], path3d: 'ladder', endScale: 0.66, say: 'Je grimpe à l’échelle !', topSay: 'Quel beau rayon !' } },
+      { id: 'b-sofa', label: 'Lire sur le canapé', icon: '🛋️', x: 0.82, y: 0.5, stand: { x: 0.8, y: 0.74 }, act: { type: 'action', kind: 'sit', panelAfter: 'lecture', cine: 'assets/cine/canape.webm', cineSub: [{ t: 0.6, d: 3.2, txt: 'Hajar : « Soumaya ! On lit une histoire ensemble ? » 📖💜' }, { t: 4.2, d: 2.8, txt: 'Soumaya : « Oh oui, Hajar, trop chouette ! » 💛' }], seat: { x: 0.86, y: 0.555 }, floor: { x: 0.86, y: 0.63 }, seatLift: 0.14, dIn: 1.6, dur: 3, say: 'Soumaya ! On lit une histoire ensemble ?', sitSay: 'Quelle belle histoire !' } },
       { id: 'b-secret', label: 'Le livre mystérieux', icon: '📕', x: 0.46, y: 0.33, stand: { x: 0.5, y: 0.86 }, act: { type: 'action', kind: 'cross', turn: true, hold: 2.4, cine: 'assets/cine/secret.webm', path: [{ x: 0.47, y: 0.74 }, { x: 0.455, y: 0.68 }], icon: '✨', voice: 'assets/voice/zakaria.mp3', say: 'Ce livre rouge brille… je le tire ?', endSay: 'Zakaria ! Tu étais bien caché dans la chambre secrète ! 💙' } },
       { id: 'b-plume', label: 'La plume enchantée', icon: '🪶', x: 0.36, y: 0.24, stand: { x: 0.36, y: 0.82 }, act: { type: 'panel', panel: 'plume' } },
       { id: 'b-verbes', label: 'L’escalier des verbes', icon: '⏳', x: 0.67, y: 0.6, stand: { x: 0.66, y: 0.8 }, act: { type: 'panel', panel: 'verbes' } },
@@ -346,7 +352,7 @@ export const SCENES = {
   },
   foret: {
     id: 'foret', title: 'Forêt des Mots', rain: 'HAJAR', falls: [{ x: 0.436, y: 0.495, w: 0.034, h: 0.115 }], img: 'assets/scenes/foret_n.webp', ar: 2688 / 1520, tint: '#ffe58a', sunFx: true,
-    walk: { x0: 0.1, x1: 0.9, y0: 0.74, y1: 0.97 , yh: 0.55, fx0: 0.35, fx1: 0.75 }, start: { x: 0.25, y: 0.88 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.74, y1: 0.97 , yh: 0.55, fx0: 0.35, fx1: 0.75 }, start: { x: 0.25, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'f-key', label: 'La clé des phrases', icon: '🗝️', x: 0.84, y: 0.2, stand: { x: 0.8, y: 0.84 }, leap: { say: 'Je vais attraper la clé !', cine: 'assets/cine/cle.webm' }, act: { type: 'mission', subject: 'francais', domains: ['grammaire'], title: 'La clé des phrases' } },
       { id: 'f-bdphrase', label: 'Les BD de français', icon: '📖', cls: 'hs-actu', x: 0.47, y: 0.18, stand: { x: 0.47, y: 0.86 }, act: { type: 'panel', panel: 'bd-francais' } },
@@ -368,7 +374,7 @@ export const SCENES = {
   },
   atelier: {
     id: 'atelier', title: 'Atelier des merveilles', img: 'assets/scenes/atelier_n.webp', ar: 2688 / 1520, tint: '#ffb3f0',
-    walk: { x0: 0.1, x1: 0.9, y0: 0.64, y1: 0.97 , yh: 0.33, fx0: 0.2, fx1: 0.8 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.64, y1: 0.97 , yh: 0.33, fx0: 0.2, fx1: 0.8 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'a-potions', label: 'Mesures & grandeurs', icon: '⚗️', x: 0.18, y: 0.3, stand: { x: 0.22, y: 0.82 }, act: { type: 'mission', subject: 'maths', domains: ['grandeurs'], title: 'Les potions mesurées' } },
       { id: 'a-door', label: 'Problèmes', icon: '🧩', x: 0.66, y: 0.34, stand: { x: 0.66, y: 0.8 }, pre: { kind: 'door', cine: 'assets/cine/porte.webm', door: { x: 0.592, y: 0.105, w: 0.136, h: 0.455 }, at: { x: 0.66, y: 0.66 }, inside: { x: 0.66, y: 0.585 }, say: 'J’ouvre la porte aux énigmes !', inSay: 'Allons résoudre des problèmes !' }, act: { type: 'mission', subject: 'maths', domains: ['problemes'], title: 'La porte aux énigmes' } },
@@ -395,7 +401,7 @@ export const SCENES = {
   nombres: {
     id: 'nombres', title: 'Salle des Nombres', img: 'assets/scenes/salle_maths.webp', ar: 2688 / 1520, tint: '#9fd0ff',
     intro: { kind: 'cross', run: true, delay: 5600, hold: 60, scaleMin: 0.5, stay: true, cine: 'assets/cine/nombres_fenetre.webm', path: [{ x: 0.7, y: 0.78 }, { x: 0.715, y: 0.66 }, { x: 0.73, y: 0.57 }, { x: 0.79, y: 0.545 }], say: 'Oh, la fenêtre !', failVoice: 'assets/voice/nombres_sublime.ogg', afterSay: 'Papa, c’est magnifique ! Cette salle des nombres est sublime !' },
-    walk: { x0: 0.1, x1: 0.9, y0: 0.7, y1: 0.97 , yh: 0.52, fx0: 0.2, fx1: 0.8 }, start: { x: 0.3, y: 0.88 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.7, y1: 0.97 , yh: 0.52, fx0: 0.2, fx1: 0.8 }, start: { x: 0.3, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'n-bdops', label: 'Les BD des opérations', icon: '📖', cls: 'hs-actu', x: 0.3, y: 0.16, stand: { x: 0.32, y: 0.82 }, act: { type: 'panel', panel: 'bd-operations' } },
       { id: 'n-jardin', label: 'Le Jardin des Maths', icon: '🌻', cls: 'hs-actu', x: 0.5, y: 0.12, stand: { x: 0.5, y: 0.84 }, act: { type: 'panel', panel: 'maths2-droites' } },
@@ -416,7 +422,7 @@ export const SCENES = {
   archives: {
     id: 'archives', title: 'Archives du temps', img: 'assets/scenes/archives_n.webp', ar: 2688 / 1520, tint: '#8fc8ff',
     bigClock: { x: 0.185, y: 0.095, w: 0.122 },
-    walk: { x0: 0.12, x1: 0.88, y0: 0.73, y1: 0.97 , yh: 0.55, fx0: 0.2, fx1: 0.8 }, start: { x: 0.45, y: 0.88 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.12, x1: 0.88, y0: 0.73, y1: 0.97 , yh: 0.55, fx0: 0.2, fx1: 0.8 }, start: { x: 0.45, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'r-horloge', label: 'La Grande Horloge du Temps', icon: '🕰️', x: 0.246, y: 0.37, stand: { x: 0.27, y: 0.82 }, act: { type: 'panel', panel: 'grande-horloge' } },
       { id: 'r-orb', label: 'Histoire', icon: '🏛️', x: 0.48, y: 0.3, stand: { x: 0.5, y: 0.8 }, act: { type: 'mission', subject: 'eveil', domains: ['histoire'], title: 'La sphère du temps' } },
@@ -440,7 +446,7 @@ export const SCENES = {
       { img: 'assets/sprites/const/lion.webp', x: 0.7198, y: 0.2339, w: 0.0776, h: 0.1446, cls: 'c-roar' },
       { img: 'assets/sprites/const/renard.webp', x: 0.7276, y: 0.0157, w: 0.0771, h: 0.1363, cls: 'c-hop' },
     ], ar: 2688 / 1520, tint: '#ffe6a0',
-    walk: { x0: 0.1, x1: 0.9, y0: 0.7, y1: 0.97 , yh: 0.51, fx0: 0.2, fx1: 0.8 }, start: { x: 0.25, y: 0.88 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.7, y1: 0.97 , yh: 0.51, fx0: 0.2, fx1: 0.8 }, start: { x: 0.25, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'o-dome', label: 'Sciences', icon: '🔬', x: 0.84, y: 0.42, stand: { x: 0.78, y: 0.75 }, pre: { kind: 'sit', cine: 'assets/cine/microscope.webm', sitPose: 'assis_tab', seat: { x: 0.81, y: 0.615 }, floor: { x: 0.81, y: 0.7 }, dur: 2.5, say: 'Je monte sur le tabouret !', sitSay: 'Je regarde dans le microscope… waouh !', icons: ['🔬', '✨'] }, act: { type: 'mission', subject: 'eveil', domains: ['sciences'], title: 'Le dôme lumineux' } },
       { id: 'o-micro', label: 'Le Monde invisible', icon: '🦠', x: 0.9, y: 0.3, stand: { x: 0.78, y: 0.75 }, act: { type: 'action', kind: 'sit', panelAfter: 'micro', cine: 'assets/cine/microscope.webm', sitPose: 'assis_tab', seat: { x: 0.81, y: 0.615 }, floor: { x: 0.81, y: 0.7 }, dur: 2.5, say: 'Je vais explorer le monde invisible !', sitSay: 'Je regarde dans l’oculaire…', icons: ['🔬', '🦠'] } },
@@ -455,7 +461,7 @@ export const SCENES = {
   },
   theatre: {
     id: 'theatre', title: 'Théâtre des Harmonies', img: 'assets/scenes/theatre.webp', ar: 2688 / 1520, tint: '#ffd27a',
-    walk: { x0: 0.1, x1: 0.9, y0: 0.82, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.68, y: 0.9 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.1, x1: 0.9, y0: 0.82, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.68, y: 0.9 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 't-concert', label: 'Le concert de Hajar', icon: '🎼', x: 0.2, y: 0.47, stand: { x: 0.22, y: 0.86 }, act: { type: 'action', kind: 'sit', panelAfter: 'theatre-partition', cine: 'assets/cine/concert.webm', seat: { x: 0.19, y: 0.625 }, floor: { x: 0.19, y: 0.7 }, seatLift: 0.1, dIn: 1.8, dur: 3, say: 'Oh… une partition sur le piano !', sitSay: 'Papa, écoute bien… 🎶' } },
       { id: 't-piano', label: 'Le piano magique', icon: '🎹', x: 0.25, y: 0.55, stand: { x: 0.27, y: 0.86 }, act: { type: 'panel', panel: 'theatre-piano' } },
@@ -472,7 +478,7 @@ export const SCENES = {
 
   tour: {
     id: 'tour', title: 'Tour des Secrets Numériques', img: 'assets/scenes/tour.webp', ar: 2688 / 1520, tint: '#9fd0ff',
-    walk: { x0: 0.12, x1: 0.88, y0: 0.8, y1: 0.97, yh: 0.58, fx0: 0.25, fx1: 0.75 }, start: { x: 0.68, y: 0.9 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.12, x1: 0.88, y0: 0.8, y1: 0.97, yh: 0.58, fx0: 0.25, fx1: 0.75 }, start: { x: 0.68, y: 0.9 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'tn-ia', label: 'La Machine des Idées', icon: '🤖', x: 0.47, y: 0.2, stand: { x: 0.48, y: 0.85 }, act: { type: 'panel', panel: 'ia' } },
       { id: 'tn-recherche', label: 'Le moteur de recherche', icon: '🔍', x: 0.61, y: 0.49, stand: { x: 0.6, y: 0.85 }, act: { type: 'panel', panel: 'num-recherche' } },
@@ -496,7 +502,7 @@ export const SCENES = {
     ],
     fallMask: { src: 'assets/scenes/vivant_fallmask.png', x: 0.645, y: 0.29, w: 0.1, h: 0.33, vol: 0.17, mist: [[0.1, 0.86, 0.75], [0.42, 0.9, 0.7], [0.55, 0.5, 0.5]] },
     critter: { img: { run: 'assets/sprites/ecureuil/run.webp', sit: 'assets/sprites/ecureuil/sit.webp', jump: 'assets/sprites/ecureuil/jump.webp' }, from: { x: 0.895, y: 0.64 }, land: { x: 0.8, y: 0.83 }, size: 0.11, delay: 2600, every: 45, say: 'Oh ! Bonjour, petit écureuil ! Tu viens me dire bonjour ?' },
-    walk: { x0: 0.12, x1: 0.88, y0: 0.8, y1: 0.95, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.45, y: 0.88 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.12, x1: 0.88, y0: 0.8, y1: 0.95, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.45, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'v-renard', label: 'Les régimes alimentaires', icon: '🥕', x: 0.1, y: 0.48, stand: { x: 0.18, y: 0.85 }, act: { type: 'panel', panel: 'vivant-regimes' } },
       { id: 'v-bd', label: 'La BD des régimes alimentaires', icon: '📖', cls: 'hs-actu', x: 0.5, y: 0.24, stand: { x: 0.5, y: 0.86 }, act: { type: 'panel', panel: 'vivant-bd' } },
@@ -513,7 +519,7 @@ export const SCENES = {
   },
   donnees: {
     id: 'donnees', title: 'Salle des Mille Données', img: 'assets/scenes/donnees.webp', ar: 2688 / 1520, tint: '#e0b8ff',
-    walk: { x0: 0.12, x1: 0.88, y0: 0.78, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.62, y: 0.9 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.12, x1: 0.88, y0: 0.78, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.62, y: 0.9 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'd-trier', label: 'Trier et classer', icon: '🗂️', x: 0.12, y: 0.6, stand: { x: 0.2, y: 0.86 }, act: { type: 'panel', panel: 'donnees-trier' } },
       { id: 'd-colonnes', label: 'Sondage et diagramme', icon: '📊', x: 0.5, y: 0.42, stand: { x: 0.5, y: 0.84 }, act: { type: 'panel', panel: 'donnees-sondage' } },
@@ -525,7 +531,7 @@ export const SCENES = {
   },
   corps: {
     id: 'corps', title: 'Sanctuaire du Corps Humain', img: 'assets/scenes/sanctuaire.webp', ar: 2688 / 1520, tint: '#ffc8e0',
-    walk: { x0: 0.12, x1: 0.88, y0: 0.8, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.62, y: 0.9 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.12, x1: 0.88, y0: 0.8, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.62, y: 0.9 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'c-squelette', label: 'Le squelette', icon: '🦴', x: 0.23, y: 0.42, stand: { x: 0.26, y: 0.86 }, act: { type: 'panel', panel: 'corps-squelette' } },
       { id: 'c-mannequin', label: 'Le mannequin transparent', icon: '🫀', x: 0.47, y: 0.325, stand: { x: 0.47, y: 0.86 }, act: { type: 'panel', panel: 'corps-mannequin' } },
@@ -542,7 +548,7 @@ export const SCENES = {
   },
   vallee: {
     id: 'vallee', title: 'Vallée des Paysages de Belgique', img: 'assets/scenes/vallee.webp', ar: 2688 / 1520, tint: '#ffe8a0', valleyFx: true,
-    walk: { x0: 0.12, x1: 0.88, y0: 0.82, y1: 0.97, yh: 0.62, fx0: 0.25, fx1: 0.75 }, start: { x: 0.55, y: 0.9 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.12, x1: 0.88, y0: 0.82, y1: 0.97, yh: 0.62, fx0: 0.25, fx1: 0.75 }, start: { x: 0.55, y: 0.9 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'p-longuevue', label: 'Les paysages de Belgique', icon: '🔭', x: 0.21, y: 0.55, stand: { x: 0.26, y: 0.88 }, act: { type: 'panel', panel: 'vallee-panorama' } },
       { id: 'p-bd', label: 'La BD des paysages', icon: '📖', cls: 'hs-actu', x: 0.33, y: 0.24, stand: { x: 0.34, y: 0.88 }, act: { type: 'panel', panel: 'vallee-bd' } },
@@ -560,7 +566,7 @@ export const SCENES = {
   examens: {
     id: 'examens', title: 'La Salle des Examens', img: 'assets/scenes/examens.webp', ar: 1344 / 752, tint: '#ffe2a8',
     intro: { kind: 'cross', delay: 2600, hold: 60, cine: 'assets/cine/examens_porte.webm', path: [{ x: 0.5, y: 0.86 }], say: 'Respire… Je suis prête !', cineSub: [{ t: 0.3, d: 4, txt: 'Hajar prend une grande inspiration… 🌬️' }, { t: 4.5, d: 5, txt: 'Elle pousse la grande porte de la Salle des Examens. Ses amis l’attendent ! ✏️' }] },
-    walk: { x0: 0.08, x1: 0.92, y0: 0.66, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.08, x1: 0.92, y0: 0.66, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'ex-prof', label: 'Le bureau du professeur : mon cahier d’exercices', icon: '📒', cls: 'hs-actu', x: 0.11, y: 0.4, stand: { x: 0.16, y: 0.84 }, act: { type: 'panel', panel: 'cahier' } },
       { id: 'ex-tableau', label: 'Le tableau des évaluations', icon: '📝', x: 0.28, y: 0.24, stand: { x: 0.3, y: 0.84 }, act: { type: 'panel', panel: 'examens-tableau' } },
@@ -571,7 +577,7 @@ export const SCENES = {
   },
   village: {
     id: 'village', title: 'Village des Petits Citoyens', img: 'assets/scenes/village.webp', ar: 2688 / 1520, tint: '#ffd8a0',
-    walk: { x0: 0.15, x1: 0.85, y0: 0.78, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.9 }, mimiBase: 0.12, heroH: 0.38,
+    walk: { x0: 0.15, x1: 0.85, y0: 0.78, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.9 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'vg-famille', label: 'La famille et l’arbre généalogique', icon: '🌳', cls: 'hs-actu', x: 0.3, y: 0.22, stand: { x: 0.32, y: 0.86 }, act: { type: 'panel', panel: 'village-bdfamille' } },
       { id: 'vg-marche', label: 'Le marché', icon: '🧺', x: 0.1, y: 0.72, stand: { x: 0.2, y: 0.88 }, act: { type: 'panel', panel: 'village-marche' } },

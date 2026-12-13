@@ -114,7 +114,28 @@ function formesTab(body, talk, idx) {
   qcm(host, talk, L, (ok) => { if (ok >= L.length - 1) { done('formes'); Sfx.win(); burst(body); } encore(body, () => formesTab(body, talk)); });
 }
 
+// Miroir magique : défilé de photos de famille (≈15 s), puis retour aux formes.
+const PHOTOS = Array.from({ length: 10 }, (_, i) => `assets/photos/m${String(i + 1).padStart(2, '0')}.webp`);
+function miroir() {
+  const imgs = PHOTOS.map((src, i) => h('img', { src, alt: '', class: 'mi-ph' + (i === 0 ? ' on' : ''), draggable: 'false' }));
+  const sp = h('div', { class: 'mi-sparks', 'aria-hidden': 'true' }, ...Array.from({ length: 14 }, (_, i) => h('i', { style: `--d:${(i * 0.37) % 3}s;--x:${(i * 53) % 100}%;--y:${(i * 31) % 100}%` }, '✦')));
+  const glass = h('div', { class: 'mi-glass' }, ...imgs, sp);
+  const fin = h('div', { class: 'actions wrap mi-fin', hidden: true });
+  let t = null, k = 0;
+  const stop = () => { if (t) clearInterval(t); t = null; };
+  function play() { fin.hidden = true; k = 0; imgs.forEach((im, i) => im.classList.toggle('on', i === 0)); stop();
+    t = setInterval(() => { k++; if (k >= imgs.length) { stop(); fin.hidden = false; Sfx.win(); return; } imgs.forEach((im, i) => im.classList.toggle('on', i === k)); Sfx.tap(); }, 1500); }
+  fin.append(
+    h('button', { class: 'btn primary', type: 'button', 'data-testid': 'mi-formes', onclick: () => { stop(); UI.closeDialog(); setTimeout(() => open('formes'), 50); } }, '🪄 Les formes magiques'),
+    h('button', { class: 'btn', type: 'button', 'data-testid': 'mi-revoir', onclick: play }, '🔁 Revoir'));
+  UI.openDialog(h('div', { class: 'panel mi-panel', 'data-testid': 'miroir' }, UI.closeButton(), h('h2', null, '🪞 Miroir, joli miroir…'), h('div', { class: 'mi-frame' }, glass), fin),
+    { label: 'Le miroir magique', onClose: stop });
+  Voice.speak('Miroir, joli miroir, montre-moi ma famille !');
+  play();
+}
+
 export function open(tab = 'tracer') {
+  if (tab === 'miroir') return miroir();
   const say = h('div', { class: 'be-say cc-say', 'aria-live': 'polite' });
   const talk = (s, v = true) => { say.textContent = s; if (v) Voice.speak(s); };
   const body = h('div'), head = h('div');
