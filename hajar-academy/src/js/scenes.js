@@ -305,6 +305,17 @@ export const SCENES = {
       { id: 'nu-back', label: 'La tour des lettres', icon: '🚪', x: 0.05, y: 0.86, stand: { x: 0.12, y: 0.92 }, act: { type: 'go', scene: 'tourarabe' } },
     ],
   },
+  cabane: {
+    id: 'cabane', title: 'La cabane des cœurs', img: 'assets/scenes/cabane_coeurs.webp', ar: 2688 / 1504, tint: '#ffe0ef',
+    walk: { x0: 0.1, x1: 0.9, y0: 0.76, y1: 0.97, yh: 0.62, fx0: 0.25, fx1: 0.75 }, start: { x: 0.45, y: 0.86 }, mimiBase: 0.12, heroH: 0.32,
+    hotspots: [
+      { id: 'cb-bureau', label: 'Écrire une carte', icon: '💌', x: 0.12, y: 0.72, stand: { x: 0.18, y: 0.86 }, act: { type: 'panel', panel: 'cabanecoeurs-carte' } },
+      { id: 'cb-boite', label: 'Les mots doux', icon: '💗', x: 0.23, y: 0.58, stand: { x: 0.26, y: 0.84 }, act: { type: 'panel', panel: 'cabanecoeurs-mots' } },
+      { id: 'cb-cadres', label: 'Les cadres de la famille', icon: '🖼️', x: 0.68, y: 0.3, stand: { x: 0.66, y: 0.82 }, act: { type: 'panel', panel: 'cabanecoeurs-famille' } },
+      { id: 'cb-coin', label: 'Le coin lecture', icon: '📖', x: 0.7, y: 0.66, stand: { x: 0.68, y: 0.86 }, act: { type: 'panel', panel: 'cabanecoeurs-histoire' } },
+      { id: 'cb-ascenseur', label: 'Redescendre dans la forêt', icon: '🛗', x: 0.42, y: 0.5, stand: { x: 0.42, y: 0.8 }, act: { type: 'go', scene: 'foret' } },
+    ],
+  },
   jardinanimaux: {
     id: 'jardinanimaux', title: 'Le jardin des animaux', img: 'assets/scenes/jardin_animaux.webp', ar: 2688 / 1504, tint: '#e0f5c8',
     walk: { x0: 0.1, x1: 0.9, y0: 0.7, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
@@ -371,8 +382,8 @@ export const SCENES = {
       { id: 'f-bdphrase', label: 'Les BD de français', icon: '📖', cls: 'hs-actu', x: 0.47, y: 0.18, stand: { x: 0.47, y: 0.86 }, act: { type: 'panel', panel: 'bd-francais' } },
       { id: 'f-mush', label: 'Les verbes champignons', icon: '🍄', x: 0.1, y: 0.47, stand: { x: 0.2, y: 0.86 }, act: { type: 'mission', subject: 'francais', domains: ['conjugaison'], title: 'Les verbes champignons' } },
       { id: 'f-flower', label: 'Accords & orthographe', icon: '🌸', x: 0.66, y: 0.72, stand: { x: 0.62, y: 0.9 }, act: { type: 'mission', subject: 'francais', domains: ['orthographe'], title: 'Le sentier des accords' } },
-      { id: 'f-quill', label: 'Écrire une histoire', icon: '🪶', x: 0.32, y: 0.2, stand: { x: 0.3, y: 0.84 }, climb: { path: [{ x: 0.25, y: 0.66 }, { x: 0.22, y: 0.48 }, { x: 0.22, y: 0.36 }, { x: 0.26, y: 0.27 }], endScale: 0.62, say: 'Je grimpe dans l’arbre !', topSay: 'J’ai attrapé la feuille magique !', grab: { x: 0.32, y: 0.2 }, cine: 'assets/cine/arbre.webm' }, act: { type: 'open', subject: 'francais', domain: 'expression' } },
-      { id: 'f-bridge', label: 'Courir sur le pont', icon: '🌉', x: 0.565, y: 0.585, stand: { x: 0.5, y: 0.88 }, act: { type: 'action', cine: 'assets/cine/pont.webm', kind: 'climb', run: true, path: [{ x: 0.62, y: 0.82 }, { x: 0.7, y: 0.78 }, { x: 0.66, y: 0.73 }, { x: 0.61, y: 0.665 }, { x: 0.6, y: 0.643 }, { x: 0.565, y: 0.628 }, { x: 0.53, y: 0.642 }], endScale: 0.22, say: 'Je cours jusqu’au pont !', topSay: 'Je traverse le pont !', backSay: 'Je reviens !' } },
+      { id: 'f-quill', label: 'Écrire une histoire', icon: '🪶', x: 0.32, y: 0.2, stand: { x: 0.3, y: 0.84 }, climb: { path: [{ x: 0.25, y: 0.66 }, { x: 0.22, y: 0.48 }, { x: 0.22, y: 0.36 }, { x: 0.26, y: 0.27 }], endScale: 0.62, say: 'Je grimpe dans l’arbre !', topSay: 'J’ai attrapé la feuille magique !', grab: { x: 0.32, y: 0.2 }, cine: 'assets/cine/foret_plume.webm' }, act: { type: 'open', subject: 'francais', domain: 'expression' } },
+      { id: 'f-bridge', label: 'Courir sur le pont', icon: '🌉', x: 0.565, y: 0.585, stand: { x: 0.5, y: 0.88 }, act: { type: 'action', cine: 'assets/cine/foret_pont.webm', kind: 'climb', run: true, path: [{ x: 0.62, y: 0.82 }, { x: 0.7, y: 0.78 }, { x: 0.66, y: 0.73 }, { x: 0.61, y: 0.665 }, { x: 0.6, y: 0.643 }, { x: 0.565, y: 0.628 }, { x: 0.53, y: 0.642 }], endScale: 0.22, say: 'Je cours jusqu’au pont !', topSay: 'Je traverse le pont !', backSay: 'Je reviens !' } },
       { id: 'f-river', label: 'Les mots de la rivière', icon: '🪧', x: 0.53, y: 0.5, stand: { x: 0.55, y: 0.86 }, act: { type: 'action', kind: 'signs', say: 'Je t’explique les mots de la rivière !', signs: [
         { x: 0.455, y: 0.645, t: '⬆ Amont', s: 'L’amont, c’est vers la source, d’où vient l’eau : vers la cascade !' },
         { x: 0.6, y: 0.76, t: '⬇ Aval', s: 'L’aval, c’est vers où l’eau descend, en suivant le courant.' },
@@ -381,6 +392,7 @@ export const SCENES = {
         { x: 0.395, y: 0.47, t: '↘ Versant', s: 'Le versant, c’est la pente de la colline qui descend jusqu’à la rivière.' },
       ], endSay: 'Amont, aval, rive droite, rive gauche, versant : je connais tout !' } },
       { id: 'f-soleil', label: 'Le soleil et les points cardinaux', icon: '🧭', cls: 'hs-actu', x: 0.74, y: 0.43, stand: { x: 0.8, y: 0.86 }, act: { type: 'panel', panel: 'soleil' } },
+      { id: 'f-ascenseur', label: 'L’ascenseur de l’arbre', icon: '🛗', cls: 'hs-actu', x: 0.145, y: 0.42, stand: { x: 0.16, y: 0.84 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/foret_ascenseur.webm', path: [{ x: 0.16, y: 0.84 }], say: 'Une petite porte dans le tronc…', goAfter: 'cabane', cineSub: Object.assign([{ t: 3.0, d: 5.2, txt: 'Hajar : « Waouh, un ascenseur dans l’arbre ! Papa, Maman, je vous aime ! » 💖' }], { always: true }) } },
       { id: 'f-poemes', label: 'Le Kiosque à poèmes', icon: '🪶', x: 0.2, y: 0.62, stand: { x: 0.22, y: 0.88 }, act: { type: 'go', scene: 'poemes' } },
       { id: 'f-back', label: 'Carte des mondes', icon: '🗺️', x: 0.83, y: 0.5, stand: { x: 0.86, y: 0.88 }, act: { type: 'go', scene: 'map' } },
     ],
