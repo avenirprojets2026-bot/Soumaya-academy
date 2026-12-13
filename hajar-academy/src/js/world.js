@@ -14,12 +14,12 @@ const INTRO_SEEN = new Set();
 const POSES = ['repos', 'pas_gauche', 'pas_droit', 'bond', 'joie', 'dort', 'assis', 'toilette'];
 // Hajar : poses illustrées (assets/sprites/soumaya). Marche = 4 images, vues de profil tournées vers la droite.
 const HPOSES = ['face', 'trois_quarts', 'profil_droite', 'marche_1', 'marche_2', 'marche_3', 'marche_4', 'marche_5', 'marche_6', 'marche_7', 'marche_8', 'joie', 'oups', 'bravo', 'reflexion', 'lecture', 'ecoute', 'ecrit', 'coffre', 'assise', 'salut', 'monte_1', 'monte_2', 'remue_1', 'remue_2', 'assis_tab', 'geste_1', 'geste_2', 'dos', 'saut_ouvert', 'saut_joint'];
-const CINE_HAJAR = new Set(['merci.webm', 'hall_up.webm', 'hall_best.webm', 'passeport.webm', 'spiral.webm', 'secret.webm', 'secret_ocean.webm', 'examens_porte.webm', 'papeterie_porte.webm', 'rabat_porte.webm', 'grimoire.webm', 'canape.webm', 'globe.webm', 'ladder.webm', 'porte.webm', 'foire_manege.webm', 'foire_roue.webm', 'jardin_chaton.webm', 'jardin_lapin.webm']); // vidéos refaites avec Hajar (les autres sont sautées)
+const CINE_HAJAR = new Set(['merci.webm', 'hall_up.webm', 'hall_best.webm', 'passeport.webm', 'spiral.webm', 'secret.webm', 'secret_ocean.webm', 'examens_porte.webm', 'papeterie_porte.webm', 'rabat_porte.webm', 'grimoire.webm', 'canape.webm', 'globe.webm', 'ladder.webm', 'porte.webm', 'foire_manege.webm', 'foire_roue.webm', 'jardin_chaton.webm', 'jardin_lapin.webm', 'passage_nuages.webm', 'ecole_dictee.webm']); // vidéos refaites avec Hajar (les autres sont sautées)
 const heroUrl = (p) => asset(`assets/sprites/soumaya/${p}.webp`);
 const WALK = ['marche_1', 'marche_2', 'marche_3', 'marche_4', 'marche_5', 'marche_6', 'marche_7', 'marche_8'];
 
 // ordre du parcours des mondes (cercle « Monde suivant ») ; on saute les salles absentes de ce jeu et on reboucle au début
-const WORLD_ORDER = ['hall', 'ecole', 'chambre', 'studio', 'plage', 'foire', 'placefete', 'tourarabe', 'jardinanimaux', 'biblio', 'ocean', 'foret', 'atelier', 'corps', 'nombres', 'archives', 'observatoire', 'theatre', 'tour', 'vivant', 'donnees', 'village', 'vallee', 'galerie', 'miroirs', 'etats', 'gare', 'neerlandais', 'anglais', 'philo', 'bouclier', 'poemes', 'examens'];
+const WORLD_ORDER = ['hall', 'ecole', 'chambre', 'studio', 'plage', 'foire', 'placefete', 'tourarabe', 'nuages', 'jardinanimaux', 'biblio', 'ocean', 'foret', 'atelier', 'corps', 'nombres', 'archives', 'observatoire', 'theatre', 'tour', 'vivant', 'donnees', 'village', 'vallee', 'galerie', 'miroirs', 'etats', 'gare', 'neerlandais', 'anglais', 'philo', 'bouclier', 'poemes', 'examens'];
 function nextWorld(id) {
   const list = WORLD_ORDER.filter((k) => SCENES[k]);
   const i = list.indexOf(id);
@@ -529,6 +529,11 @@ export class Room {
     this.hero.querySelectorAll('.hero-say').forEach((n) => n.remove());
     const b = el('div', 'hero-say'); b.textContent = text; b.setAttribute('aria-hidden', 'true');
     this.hero.append(b); if (ms >= 2500 || text.length > 24) this.talking(ms);
+    // bulle près d'un bord : on la décale pour qu'elle reste entièrement visible
+    const fit = () => { try { if (!b.isConnected) return; b.style.translate = ''; const r = b.getBoundingClientRect(), W = window.innerWidth, m = 8, cx = (r.left + r.right) / 2, w = b.offsetWidth * (r.width ? Math.sign(r.width) : 1);
+      const L = cx - w / 2, R = cx + w / 2; let dx = L < m ? m - L : R > W - m ? W - m - R : 0; if (!dx) return; b.style.translate = `calc(-50% + ${Math.round(dx)}px) 0`;
+      const r2 = b.getBoundingClientRect(); if (Math.abs((r2.left + r2.right) / 2 - (cx + dx)) > Math.abs(dx)) b.style.translate = `calc(-50% - ${Math.round(dx)}px) 0`; } catch (e) { /* */ } };
+    requestAnimationFrame(fit); setTimeout(fit, 320);
     setTimeout(() => b.remove(), ms);
   }
 

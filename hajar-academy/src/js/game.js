@@ -51,6 +51,7 @@ import * as ANIMAUX from './animaux.js';
 import * as ECOLE from './ecole.js';
 import * as PLACE from './place.js';
 import * as CHANSONS from './chansons.js';
+import * as NUAGES from './nuages.js';
 import * as LV from './livre.js';
 import * as DA from './donnees.js';
 import * as Papa from './papa.js';
@@ -311,6 +312,7 @@ function openPanel(p) {
   else if (p.startsWith('ecoleenchantee-')) ECOLE.open(p.slice(15));
   else if (p.startsWith('placefete-')) PLACE.open(p.slice(10));
   else if (p.startsWith('chansonyt-')) CHANSONS.open(p.slice(10));
+  else if (p.startsWith('royaumenuages-')) NUAGES.open(p.slice(14));
   else if (p.startsWith('donnees-')) DA.open(p.slice(8));
   else if (p.startsWith('corps-')) CO.open(p.slice(6));
   else if (p.startsWith('ocean-')) OC.open(p.slice(6));

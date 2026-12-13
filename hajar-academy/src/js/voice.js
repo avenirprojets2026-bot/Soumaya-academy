@@ -97,6 +97,21 @@ export function speak(text, { onEnd, force = false } = {}) {
   return true;
 }
 
+// Lecture immédiate sur un clic (ex. « Réécouter ») : on coupe les autres voix et on parle tout de suite,
+// dans le geste de l'enfant (Android ignore parfois une lecture lancée plus tard ou juste après cancel()).
+export function speakNow(text) {
+  if (!supported()) return false;
+  try { for (const e of live) { try { e.pause(); } catch (x) { /* */ } } if (clipEl) clipEl.pause(); } catch (e) { /* */ }
+  stop(); const my = token, st = S.get().settings, v = pickVoice(); const list = chunks(prepare(text)); let i = 0;
+  const mk = (t) => { const u = new SpeechSynthesisUtterance(t); u.lang = v ? v.lang : 'fr-FR'; if (v) u.voice = v; u.rate = Math.min(1.2, Math.max(0.6, +st.voiceRate || 0.92)); u.pitch = Math.min(1.5, Math.max(0.7, +st.voicePitch || 1.05)); return u; };
+  const next = () => { if (my !== token || i >= list.length) return; const u = mk(list[i++]); u.onend = () => setTimeout(next, 120); u.onerror = () => { if (my === token) setTimeout(next, 60); }; try { speechSynthesis.speak(u); } catch (e) { /* */ } };
+  try { speechSynthesis.resume(); } catch (e) { /* */ }
+  next();
+  // filet de sécurité : si le moteur n'a rien lancé, on réessaie une fois
+  setTimeout(() => { try { if (my === token && i <= 1 && !speechSynthesis.speaking && !speechSynthesis.pending) { i = 0; next(); } } catch (e) { /* */ } }, 350);
+  return true;
+}
+
 // Phrases enregistrées (voix clonée du papa) : bienvenue, bravo, courage. Repli silencieux si le fichier ne se lit pas.
 let clipEl = null, clipAt = 0;
 export function clip(name) {

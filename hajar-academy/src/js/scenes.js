@@ -286,10 +286,23 @@ export const SCENES = {
     hotspots: [
       { id: 'ta-pupitre', label: 'Le pupitre : tracer', icon: '✍️', x: 0.6, y: 0.42, stand: { x: 0.58, y: 0.8 }, act: { type: 'panel', panel: 'coinarabe-tracer' } },
       { id: 'ta-lune', label: 'La fenêtre de la lune', icon: '🌙', x: 0.6, y: 0.16, stand: { x: 0.6, y: 0.78 }, act: { type: 'panel', panel: 'coinarabe-trouver' } },
-      { id: 'ta-livres', label: 'Les livres', icon: '📚', x: 0.3, y: 0.3, stand: { x: 0.3, y: 0.8 }, act: { type: 'panel', panel: 'coinarabe-mots' } },
+      { id: 'ta-livres', label: 'Le livre secret', icon: '📚', cls: 'hs-actu', x: 0.3, y: 0.3, stand: { x: 0.3, y: 0.8 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/passage_nuages.webm', path: [{ x: 0.3, y: 0.8 }], say: 'Oh, ce livre brille…', goAfter: 'nuages', cineSub: Object.assign([{ t: 4.3, d: 3.6, txt: 'Hajar : « Soumaya, regarde ! Un passage secret ! » ✨' }, { t: 8.0, d: 2, txt: 'Bienvenue au Royaume des Nuages Lilas ! ☁️💜' }], { always: true }) } },
+      { id: 'ta-mots', label: 'Première lettre', icon: '🍎', x: 0.18, y: 0.5, stand: { x: 0.2, y: 0.82 }, act: { type: 'panel', panel: 'coinarabe-mots' } },
       { id: 'ta-fontaine', label: 'La fontaine des points', icon: '⛲', x: 0.1, y: 0.44, stand: { x: 0.15, y: 0.82 }, act: { type: 'panel', panel: 'coinarabe-points' } },
       { id: 'ta-miroir', label: 'Le miroir magique', icon: '🪄', x: 0.87, y: 0.38, stand: { x: 0.82, y: 0.82 }, act: { type: 'panel', panel: 'coinarabe-miroir' } },
       { id: 'ta-back', label: 'Le studio', icon: '🚪', x: 0.05, y: 0.86, stand: { x: 0.12, y: 0.92 }, act: { type: 'go', scene: 'studio' } },
+    ],
+  },
+  nuages: {
+    id: 'nuages', title: 'Le Royaume des Nuages Lilas', img: 'assets/scenes/royaume_nuages.webp', ar: 2688 / 1504, tint: '#f3dcff',
+    walk: { x0: 0.1, x1: 0.9, y0: 0.74, y1: 0.97, yh: 0.62, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
+    hotspots: [
+      { id: 'nu-pont', label: 'Le pont arc-en-ciel', icon: '🌈', x: 0.14, y: 0.5, stand: { x: 0.16, y: 0.84 }, act: { type: 'panel', panel: 'royaumenuages-pont' } },
+      { id: 'nu-cascade', label: 'La cascade d’étoiles', icon: '💫', x: 0.48, y: 0.36, stand: { x: 0.48, y: 0.8 }, act: { type: 'panel', panel: 'royaumenuages-cascade' } },
+      { id: 'nu-arbre', label: 'L’arbre de cristal', icon: '🌳', x: 0.86, y: 0.2, stand: { x: 0.84, y: 0.8 }, act: { type: 'panel', panel: 'royaumenuages-arbre' } },
+      { id: 'nu-marche', label: 'Le marché des nuages', icon: '🛍️', x: 0.81, y: 0.56, stand: { x: 0.78, y: 0.86 }, act: { type: 'panel', panel: 'royaumenuages-marche' } },
+      { id: 'nu-licorne', label: 'La licorne étoilée', icon: '🦄', x: 0.69, y: 0.38, stand: { x: 0.66, y: 0.82 }, act: { type: 'panel', panel: 'royaumenuages-licorne' } },
+      { id: 'nu-back', label: 'La tour des lettres', icon: '🚪', x: 0.05, y: 0.86, stand: { x: 0.12, y: 0.92 }, act: { type: 'go', scene: 'tourarabe' } },
     ],
   },
   jardinanimaux: {
@@ -308,7 +321,7 @@ export const SCENES = {
     walk: { x0: 0.1, x1: 0.9, y0: 0.72, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'ec-livres', label: 'Lecture', icon: '📖', x: 0.1, y: 0.22, stand: { x: 0.14, y: 0.82 }, act: { type: 'panel', panel: 'ecoleenchantee-lecture' } },
-      { id: 'ec-pupitres', label: 'Dictée', icon: '✏️', x: 0.17, y: 0.58, stand: { x: 0.2, y: 0.84 }, act: { type: 'panel', panel: 'ecoleenchantee-dictee' } },
+      { id: 'ec-pupitres', label: 'Dictée', icon: '✏️', x: 0.17, y: 0.58, stand: { x: 0.16, y: 0.84 }, act: { type: 'action', kind: 'sit', panelAfter: 'ecoleenchantee-dictee', cine: 'assets/cine/ecole_dictee.webm', cineSub: Object.assign([{ t: 4.4, d: 4.8, txt: 'Hajar : « C’est une bonne journée pour faire une dictée ! » ✏️' }], { always: true }), sitPose: 'assis_tab', seat: { x: 0.075, y: 0.66 }, seatLift: 0.1, dIn: 1.6, dur: 3.2, say: 'Je vais m’asseoir à mon pupitre…', sitSay: 'C’est une bonne journée pour faire une dictée !', icons: ['📖', '✨'] } },
       { id: 'ec-chiffres', label: 'Maths', icon: '🔢', x: 0.3, y: 0.14, stand: { x: 0.3, y: 0.8 }, act: { type: 'panel', panel: 'ecoleenchantee-maths' } },
       { id: 'ec-tableau', label: 'Géométrie', icon: '📐', x: 0.47, y: 0.22, stand: { x: 0.46, y: 0.8 }, act: { type: 'panel', panel: 'ecoleenchantee-geometrie' } },
       { id: 'ec-magie', label: 'Nombre caché', icon: '🪄', x: 0.66, y: 0.14, stand: { x: 0.64, y: 0.8 }, act: { type: 'panel', panel: 'ecoleenchantee-algebre' } },

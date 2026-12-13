@@ -33,7 +33,7 @@ const SONS = [['ou', ['la roue', 'le lit', 'la tasse']], ['on', ['le ballon', 'l
 function lecture(body, talk) {
   const T = pick(TEXTES); const host = h('div');
   body.replaceChildren(h('p', { class: 'prompt' }, '📖 Lis bien le texte, puis réponds aux questions.'), card(h('b', null, T.t), h('p', { class: 'ec-texte' }, T.x)),
-    h('div', { class: 'actions' }, h('button', { class: 'btn small', type: 'button', onclick: () => Voice.speak(T.x, { force: true }) }, '🔊 Écouter le texte')), host);
+    h('div', { class: 'actions' }, h('button', { class: 'btn small', type: 'button', onclick: () => Voice.speakNow(T.x) }, '🔊 Écouter le texte')), host);
   talk('Lis bien le texte. Tu peux le relire autant que tu veux !', false);
   const sons = shuffle(SONS).slice(0, 3).map(([s, o]) => ({ q: `Dans quel mot entends-tu le son « ${s} » ?`, opts: o, why: `On entend « ${s} » dans ${o[0]}.` }));
   qcm(host, talk, [...T.q.map(([q, o]) => ({ q, opts: o, why: `C’est écrit dans le texte : ${o[0]}.` })), ...sons], (ok) => { if (ok >= 5) { done('lecture'); Sfx.win(); burst(body); } encore(body, () => lecture(body, talk)); });
@@ -54,7 +54,7 @@ function dictee(body, talk) {
       if (g) { ok++; Sfx.coin(); burst(zone); fb.textContent = 'Bravo, c’est parfait !'; } else { Sfx.tap(); fb.textContent = `On écrit : ${it.m}`; } i++; setTimeout(show, 2200); };
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') valider(); });
     zone.replaceChildren(h('p', { class: 'prompt' }, it.phrase ? '✏️ Écoute la phrase et écris-la (majuscule et point !).' : '✏️ Écoute le mot et écris-le.'), card(h('span', { class: 'ch-big' }, it.e), h('small', null, `${i + 1} / ${L.length}`)),
-      h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', onclick: dire }, '🔊 Réécouter')), inp, h('div', { class: 'actions' }, h('button', { class: 'btn primary', type: 'button', onclick: valider }, '✅ Valider')), fb);
+      h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', 'data-testid': 'ec-reecouter', onclick: () => Voice.speakNow(it.phrase ? it.m : `${it.m}. ${it.m}.`) }, '🔊 Réécouter')), inp, h('div', { class: 'actions' }, h('button', { class: 'btn primary', type: 'button', onclick: valider }, '✅ Valider')), fb);
     setTimeout(() => { inp.focus(); dire(); }, 300); };
   body.replaceChildren(zone); show();
 }
@@ -166,6 +166,6 @@ export function open(tab = 'lecture') {
   const TABS = [['lecture', '📖 Lecture', lecture], ['dictee', '✏️ Dictée', dictee], ['maths', '🔢 Maths', maths], ['algebre', '🪄 Nombre caché', algebre], ['geometrie', '📐 Géométrie', geometrie], ['eveil', '🌍 Éveil', eveil], ['neerlandais', '🇧🇪 Néerlandais', neerlandais], ['examen', '🎓 Mini-examen', examen]];
   const tabs = TABS.map(([k, l]) => h('button', { class: 'btn small', type: 'button', 'data-testid': 'ec-tab-' + k, onclick: () => go(k) }, l));
   UI.openDialog(h('div', { class: 'panel be-panel ws-panel ec-panel' }, UI.closeButton(), h('h2', null, '🏫 L’école enchantée de Hajar'), head, h('div', { class: 'actions wrap' }, ...tabs), body, say), { label: 'L’école enchantée', onClose: () => { Voice.stop(); try { window.speechSynthesis.cancel(); } catch (e) { /* */ } } });
-  function go(k) { Voice.stop(); const st = ST(); head.replaceChildren(h('small', { class: 'muted' }, `${Object.keys(st.ok).length}/${TABS.length} matières réussies · meilleur examen ${st.best || 0}/10`)); tabs.forEach((t, i) => t.classList.toggle('primary', TABS[i][0] === k)); TABS.find((x) => x[0] === k)[2](body, talk); }
+  function go(k) { Voice.stop(); say.textContent = ''; const st = ST(); head.replaceChildren(h('small', { class: 'muted' }, `${Object.keys(st.ok).length}/${TABS.length} matières réussies · meilleur examen ${st.best || 0}/10`)); tabs.forEach((t, i) => t.classList.toggle('primary', TABS[i][0] === k)); TABS.find((x) => x[0] === k)[2](body, talk); }
   go(tab);
 }
