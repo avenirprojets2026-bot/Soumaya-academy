@@ -5,7 +5,7 @@ export const SCENES = {
     id: 'hall', title: 'Grande salle d’accueil', img: 'assets/scenes/hall_nouveau.webp', ar: 2688 / 1520,
     tint: '#ffd27a', walk: { x0: 0.12, x1: 0.88, y0: 0.72, y1: 0.97 , yh: 0.535, fx0: 0.3, fx1: 0.7 }, start: { x: 0.4, y: 0.88 },
     mimiBase: 0.12, heroH: 0.32,
-    intro: { kind: 'cross', delay: 2600, hold: 60, cine: 'assets/cine/hall_best.webm', path: [{ x: 0.46, y: 0.84 }], say: 'Coucou Soumaya ! Tu es ma best sister !', cineSub: [{ t: 0.3, d: 5.6, txt: 'Hajar : « Coucou Soumaya ! Tu es ma best sister ! » 💙' }, { t: 9.5, d: 4.5, txt: 'Hajar et Soumaya montent ensemble… et se font un gros câlin ! 🤗' }] },
+    intro: { kind: 'cross', delay: 2600, hold: 60, cine: 'assets/cine/hall_best.webm', path: [{ x: 0.46, y: 0.84 }], say: 'Coucou Soumaya ! Tu es ma best sister !', cineSub: [{ t: 0.3, d: 5, txt: 'Hajar : « Coucou Soumaya ! Tu es ma best sister ! » 💙' }, { t: 6.8, d: 5, txt: 'Hajar et Soumaya montent ensemble… et se font un gros câlin ! 🤗' }] },
     critter: { kid: 0.84, walk: ['assets/sprites/zakaria/marche_1.webp', 'assets/sprites/zakaria/marche_2.webp', 'assets/sprites/zakaria/marche_3.webp', 'assets/sprites/zakaria/marche_4.webp'], stepDur: 0.12, img: { run: 'assets/sprites/zakaria/court.webp', jump: 'assets/sprites/zakaria/court.webp', sit: 'assets/sprites/zakaria/salut.webp' }, from: { x: 1.08, y: 0.87 }, land: { x: 0.86, y: 0.87 }, leapH: 0, leapDur: 0.8, hopDur: 0.26, hopH: 0.012, hold: 5.8, delay: 6500, every: 70, after: 'h-stairs', puff: '💙', voice: 'assets/voice/coucou_zakaria.mp3', say: 'Coucou Zakaria ! Tu viens jouer avec moi, mon petit héros ?' },
     hotspots: [
       { id: 'gate', label: 'Carte des mondes', icon: '🗺️', x: 0.5, y: 0.5, stand: { x: 0.5, y: 0.78 }, act: { type: 'go', scene: 'map' } },
@@ -331,7 +331,7 @@ export const SCENES = {
     ],
   },
   palais: {
-    id: 'palais', title: 'Le Palais des Étoiles', img: 'assets/scenes/palais_etoiles.webp', ar: 2688 / 1504, tint: '#d8ccff', fountain: { x: 0.712, y: 0.585, h: 0.2, w: 0.07 },
+    id: 'palais', title: 'Le Palais des Étoiles', img: 'assets/scenes/palais_etoiles.webp', ar: 2688 / 1504, tint: '#d8ccff', fountain: { x: 0.712, y: 0.585, h: 0.2, w: 0.07, vol: 0.03, big: false },
     orbits: { clip: [0.678, 0.146, 0.778, 0.505], items: [{ src: 'assets/orbits/lune.webp', w: 0.46, cx: 0.5, cy: 0.42, rx: 0.2, ry: 0.22, T: 40, phase: 0, spin: 2 }, { src: 'assets/orbits/saturne.webp', w: 0.42, cx: 0.5, cy: 0.5, rx: 0.24, ry: 0.26, T: 64, phase: 0.5 }, { src: 'assets/orbits/petite.webp', w: 0.11, cx: 0.5, cy: 0.46, rx: 0.4, ry: 0.14, T: 13, phase: 0.2, spin: 20 }] },
     walk: { x0: 0.1, x1: 0.9, y0: 0.76, y1: 0.97, yh: 0.62, fx0: 0.25, fx1: 0.75 }, start: { x: 0.38, y: 0.9 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
@@ -383,7 +383,7 @@ export const SCENES = {
     ],
   },
   grandesalle: {
-    id: 'grandesalle', title: 'La Grande salle du Royaume', img: 'assets/scenes/grande_salle.webp', ar: 2688 / 1504, tint: '#eedcff', fountain: { x: 0.37, y: 0.62, h: 0.26, w: 0.08 },
+    id: 'grandesalle', title: 'La Grande salle du Royaume', img: 'assets/scenes/grande_salle.webp', ar: 2688 / 1504, tint: '#eedcff', fountain: { x: 0.37, y: 0.62, h: 0.26, w: 0.08, vol: 0.03, big: false },
     walk: { x0: 0.14, x1: 0.86, y0: 0.8, y1: 0.97, yh: 0.66, fx0: 0.25, fx1: 0.75 }, start: { x: 0.5, y: 0.9 }, mimiBase: 0.12, heroH: 0.32,
     hotspots: [
       { id: 'gs-trone', label: 'Mon trône royal', icon: '👑', cls: 'hs-actu', x: 0.49, y: 0.4, stand: { x: 0.49, y: 0.8 }, act: { type: 'action', kind: 'cross', hold: 3.2, path: [{ x: 0.49, y: 0.8 }], say: 'Je monte jusqu’à mon trône…', endSay: 'Je suis la reine du Royaume de Hajar ! 👑' } },

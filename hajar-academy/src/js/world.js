@@ -110,7 +110,7 @@ export class Room {
       for (let k = 0; k < 18; k++) { const side = k % 2 ? 1 : -1, dx = side * (0.25 + ((k * 37) % 46) / 60), dl = (k * 0.137) % 1.6; html += `<b class="fo-drop" style="--dx:${dx.toFixed(2)};--dl:-${dl.toFixed(2)}s;--sz:${3 + (k % 3)}px"></b>`; }
       for (let k = 0; k < 10; k++) html += `<s class="fo-star" style="--sx:${((k * 53) % 100) - 50}%;--sy:${(k * 29) % 100}%;--sd:-${((k * 0.31) % 2.4).toFixed(2)}s">✦</s>`;
       w.innerHTML = html; this.world.append(w); this.fountainEl = w;
-      const startW = () => { if (!this.destroyed && !this.stopWater) this.stopWater = Sfx.water(0.1, true); };
+      const startW = () => { if (!this.destroyed && !this.stopWater) this.stopWater = Sfx.water(f.vol ?? 0.1, f.big !== false); };
       if (this.motion !== false) { this.waterArm = () => startW(); window.addEventListener('pointerdown', this.waterArm, { once: true }); }
     }
     if (d.orbits) {
