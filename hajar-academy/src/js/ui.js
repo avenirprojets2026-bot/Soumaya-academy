@@ -53,7 +53,21 @@ export function openDialog(content, { kind = 'sheet', closable = true, onClose, 
   const box = h('div', { class: `dialog ${kind}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': label }, content);
   box.addEventListener('click', (e) => e.stopPropagation());
   const wrap = h('div', { class: 'dlg-wrap' }, back, box);
+  box.dataset.p = (content && content.className) || '';
   layer().append(wrap);
+  // garde-fou : si un contenu dépasse la largeur du panneau (petits écrans, grandes polices, anciens navigateurs), on le réduit pour qu'il tienne
+  if (content && content.style) {
+    let busy = false;
+    const fit = () => {
+      if (busy || !box.isConnected) return; busy = true;
+      content.style.zoom = '';
+      const cw = content.clientWidth, sw = content.scrollWidth;
+      if (cw > 0 && sw > cw + 6) content.style.zoom = String(Math.max(0.6, cw / sw));
+      requestAnimationFrame(() => { busy = false; });
+    };
+    try { const ro = new ResizeObserver(fit); ro.observe(box); ro.observe(content); } catch (e) { /* ancien navigateur */ }
+    setTimeout(fit, 60); setTimeout(fit, 600);
+  }
   current = { onClose, prevFocus, closable };
   document.getElementById('app').dataset.dialog = kind;
   const f = box.querySelector('[data-autofocus]') || box.querySelector('button, input');

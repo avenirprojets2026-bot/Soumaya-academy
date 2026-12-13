@@ -1037,7 +1037,9 @@ ul.nu-list{padding-left:26px}
 canvas.globe-spin{background:none;animation:none;border-radius:50%;box-shadow:0 0 22px #ffe9a877,inset 0 0 0 1px #0000}
 canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 /* ---------- armoire magique des fichiers (Tour numérique) ---------- */
-.ar-panel{max-width:min(980px,96vw);width:96vw}
+.arm-panel{box-sizing:border-box;width:100%;max-width:100%}
+.dialog:has(.arm-panel){width:min(980px,100%)}
+.arm-panel .prompt,.arm-panel .ar-say{overflow-wrap:anywhere}
 .ar-body{min-height:200px}
 .ar-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
 .ar-lvl{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;min-height:84px}
@@ -2539,3 +2541,19 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .bdz-lire{position:fixed;bottom:14px;left:50%;translate:-50% 0;z-index:2}
 @keyframes bdz-in{from{transform:scale(.12) translateY(30vh);opacity:0;filter:blur(6px)}60%{opacity:1;filter:none}to{transform:none;opacity:1}}
 @keyframes bdz-bg{from{opacity:0}to{opacity:1}}
+
+/* même règles sans :has() pour les navigateurs plus anciens (TV, tablettes) */
+.dialog[data-p~="be-panel"]{width:min(980px,100%)}
+.dialog[data-p~="abq-panel"]{width:min(760px,100%)}
+.dialog[data-p~="tl-panel"]{width:min(980px,100%)}
+.dialog[data-p~="lb-panel"]{width:min(860px,100%)}
+.dialog[data-p~="jb-panel"]{width:min(1000px,100%)}
+.dialog[data-p~="ia-panel"]{width:min(980px,100%)}
+.dialog[data-p~="ac-panel"]{width:min(960px,100%)}
+.dialog[data-p~="ho-panel"]{width:min(960px,100%)}
+.dialog[data-p~="arm-panel"]{width:min(980px,100%)}
+.dialog[data-p~="lx-panel"]{width:min(1180px,98vw);padding:0;overflow:hidden;max-height:96dvh;background:#1a0f08;border-color:#e8c27a}
+.dialog[data-p~="lx-panel"]{height:96dvh;display:flex;flex-direction:column}
+.dialog[data-p~="zx-panel"]{width:min(1100px,97vw)!important}
+.dialog{overflow-x:hidden}
+.dialog>.panel{max-width:100%;box-sizing:border-box}

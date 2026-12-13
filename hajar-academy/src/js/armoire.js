@@ -40,7 +40,7 @@ export function open() {
   const say = h('div', { class: 'ar-say', 'aria-live': 'polite' });
   const talk = (s, v = true) => { say.textContent = s; if (v) Voice.speak(s); };
   const body = h('div', { class: 'ar-body' });
-  UI.openDialog(h('div', { class: 'panel ar-panel' }, UI.closeButton(), h('h2', null, '🗄️ L’armoire magique des fichiers'), body,
+  UI.openDialog(h('div', { class: 'panel arm-panel' }, UI.closeButton(), h('h2', null, '🗄️ L’armoire magique des fichiers'), body,
     h('div', { class: 'ar-guide' }, h('img', { src: 'assets/sprites/soumaya/face.webp', alt: '', draggable: 'false' }), say)), { label: 'L’armoire magique', onClose: () => Voice.stop() });
   const menu = () => {
     const s = ST();
