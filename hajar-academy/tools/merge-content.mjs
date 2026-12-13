@@ -57,7 +57,15 @@ function validate(q) {
   out.passages = out.passages.filter((p) => used.has(p.id));
   // niveaux 1 à 10 répartis régulièrement dans chaque matière (du plus facile au plus difficile)
   for (const s of ['maths', 'francais', 'eveil']) {
-    const qs = out.questions.filter((q) => q.subject === s && !q.passage).sort((a, b) => a.level - b.level || (a.source === 'p2' ? -1 : 1));
+    // difficulté réelle en maths : la taille des nombres et le passage de la dizaine comptent (les anciens générateurs étaient notés trop bas)
+    const diff = (q) => {
+      if (s !== 'maths' || q.source === 'p2') return q.level;
+      const t = String(q.prompt || q.q || ''), ns = (t.match(/\d+/g) || []).map(Number), mx = ns.length ? Math.max(...ns) : 0;
+      let d = mx <= 10 ? 1 : mx <= 20 ? 2.5 : mx <= 50 ? 4 : mx <= 100 ? 5.5 : 8;
+      const m = t.match(/(\d+)\s*([+−-])\s*(\d+)/); if (m) { const x = +m[1], y = +m[3]; if (m[2] === '+' ? (x % 10) + (y % 10) >= 10 : (x % 10) < (y % 10)) d += 1.5; }
+      return Math.max(q.level, d);
+    };
+    const qs = out.questions.filter((q) => q.subject === s && !q.passage).map((q) => [q, diff(q)]).sort((a, b) => a[1] - b[1] || (a[0].source === 'p2' ? -1 : 1)).map((x) => x[0]);
     qs.forEach((q, i) => { q.level = 1 + Math.floor((i * 10) / qs.length); });
     for (const q of out.questions) if (q.subject === s && q.passage) q.level = Math.min(10, Math.max(1, Math.round(1 + (q.level - 1) * 1.6)));
   }
