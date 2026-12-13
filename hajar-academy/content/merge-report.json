@@ -1,6 +1,621 @@
 {
  "dropped": [
   {
+   "id": "p2-0005",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0022",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0029",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0030",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0039",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0041",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0042",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0044",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0062",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0063",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0066",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0071",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0082",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0084",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0086",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0088",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0090",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0092",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0094",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0096",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0098",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0100",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0102",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0104",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0106",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0108",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0110",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0112",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0114",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0116",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0118",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0120",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0122",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0124",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0126",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0128",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0130",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0132",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0134",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0136",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0138",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0140",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0142",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0144",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0146",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0148",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0150",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0152",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0179",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0180",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0195",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0196",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0205",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0206",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0209",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0210",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0243",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0245",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0250",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0272",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0278",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0282",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0284",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0287",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0300",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0305",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0306",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0313",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0314",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0323",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0344",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0349",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0358",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0384",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0457",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0502",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0505",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0507",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0510",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0512",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0513",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0514",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0527",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0533",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0548",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0549",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0557",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0563",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0569",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0570",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0571",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0572",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0574",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0576",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0598",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0607",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0608",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0609",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0612",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0614",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0615",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0616",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0622",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0625",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0626",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0630",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0632",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0639",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0642",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0655",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0664",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0666",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0668",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0750",
+   "f": "p2/p2-bank.json",
+   "why": "doublon"
+  },
+  {
+   "id": "p2-0815",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0816",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0822",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0943",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0944",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0945",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0946",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0947",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
+   "id": "p2-0948",
+   "f": "p2/p2-bank.json",
+   "why": "choix"
+  },
+  {
    "id": "h0049",
    "f": "harvest.json",
    "why": "choix"
@@ -91,6 +706,16 @@
    "why": "choix"
   },
   {
+   "id": "g-ma-0427",
+   "f": "generated-maths.json",
+   "why": "doublon"
+  },
+  {
+   "id": "g-ma-0438",
+   "f": "generated-maths.json",
+   "why": "doublon"
+  },
+  {
    "id": "a-fr-0072",
    "f": "authored/authored-francais.json",
    "why": "choix"
@@ -159,9 +784,6573 @@
    "id": "a-fr-0194",
    "f": "authored/authored-francais.json",
    "why": "choix"
+  },
+  {
+   "id": "h0010",
+   "why": "P2 : multiplication hors tables"
+  },
+  {
+   "id": "h0012",
+   "why": "P2 : multiplication hors tables"
+  },
+  {
+   "id": "h0013",
+   "why": "P2 : partage trop difficile"
+  },
+  {
+   "id": "h0018",
+   "why": "P2 : fraction"
+  },
+  {
+   "id": "h0019",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "h0020",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "h0021",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "h0022",
+   "why": "P2 : conversion / durée P3"
+  },
+  {
+   "id": "h0023",
+   "why": "P2 : conversion / durée P3"
+  },
+  {
+   "id": "h0024",
+   "why": "P2 : conversion / durée P3"
+  },
+  {
+   "id": "h0025",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0026",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0027",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0028",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0029",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0030",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0037",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0038",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0039",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0052",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0055",
+   "why": "P2 : multiplication hors tables"
+  },
+  {
+   "id": "h0056",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0057",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0059",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0060",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0061",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "h0062",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0063",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0064",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "h0065",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0066",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0067",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0068",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0069",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "h0070",
+   "why": "P2 : nombre décimal"
+  },
+  {
+   "id": "h0071",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0084",
+   "why": "P2 : conversion / durée P3"
+  },
+  {
+   "id": "h0085",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0086",
+   "why": "P2 : multiplication hors tables"
+  },
+  {
+   "id": "h0088",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0089",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0090",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "h0092",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "h0093",
+   "why": "P2 : multiplication hors tables"
+  },
+  {
+   "id": "h0094",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0095",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0096",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0097",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0098",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0099",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0100",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "h0101",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0102",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0103",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0108",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0110",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0111",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0112",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0113",
+   "why": "P2 : nombre décimal"
+  },
+  {
+   "id": "h0115",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "h0116",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0117",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0118",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0119",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0120",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0121",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0122",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0123",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0134",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0135",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0136",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0137",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0138",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0139",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0140",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0141",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0148",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0149",
+   "why": "P2 : conversion / durée P3"
+  },
+  {
+   "id": "h0150",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0151",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0157",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "h0158",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0159",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0160",
+   "why": "P2 : fraction"
+  },
+  {
+   "id": "h0161",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0163",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0165",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0166",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0167",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0168",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0169",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0170",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0171",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0172",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0173",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0174",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0175",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0179",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0180",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0181",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0183",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0184",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0185",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0186",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0195",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0196",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0197",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0199",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0200",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0201",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0202",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0208",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0209",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0210",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0214",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0215",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0216",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0218",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0220",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0222",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0225",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0227",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0237",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0239",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0240",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0248",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0249",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0250",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0251",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0252",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0253",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0254",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0256",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0258",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0260",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0261",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0262",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0263",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0264",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0265",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0266",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0267",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0276",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0277",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0278",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0279",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0281",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0292",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0294",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0297",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0298",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0299",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0300",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0301",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0302",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0303",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0308",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0309",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0320",
+   "why": "P2 : multiplication hors tables"
+  },
+  {
+   "id": "h0323",
+   "why": "P2 : multiplication hors tables"
+  },
+  {
+   "id": "h0324",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0325",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0326",
+   "why": "P2 : nombre décimal"
+  },
+  {
+   "id": "h0327",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0328",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0330",
+   "why": "P2 : conversion / durée P3"
+  },
+  {
+   "id": "h0331",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0332",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0333",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "h0335",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0336",
+   "why": "P2 : nombre décimal"
+  },
+  {
+   "id": "h0337",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0338",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0341",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0343",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0344",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0345",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0356",
+   "why": "P2 : fraction"
+  },
+  {
+   "id": "h0358",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0360",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0362",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0367",
+   "why": "P2 : multiplication hors tables"
+  },
+  {
+   "id": "h0368",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "h0369",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0370",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0371",
+   "why": "P2 : nombre décimal"
+  },
+  {
+   "id": "h0372",
+   "why": "P2 : conversion / durée P3"
+  },
+  {
+   "id": "h0375",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0379",
+   "why": "P2 : fraction"
+  },
+  {
+   "id": "h0381",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "h0384",
+   "why": "P2 : multiplication hors tables"
+  },
+  {
+   "id": "h0386",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "h0387",
+   "why": "P2 : partage trop difficile"
+  },
+  {
+   "id": "h0388",
+   "why": "P2 : conversion / durée P3"
+  },
+  {
+   "id": "h0390",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0391",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0393",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0394",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0395",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0396",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0397",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0398",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0399",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0403",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0404",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0406",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0408",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0409",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0416",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0417",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0418",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0420",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0421",
+   "why": "P2 : éveil P4"
+  },
+  {
+   "id": "h0422",
+   "why": "P2 : éveil P4"
+  },
+  {
+   "id": "h0423",
+   "why": "P2 : éveil P4"
+  },
+  {
+   "id": "h0426",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0443",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0444",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0445",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0446",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0447",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0448",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0450",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0451",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0452",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0453",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0456",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0457",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0458",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0459",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0460",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0461",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0465",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0468",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0469",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0470",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0471",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0473",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0476",
+   "why": "P2 : multiplication hors tables"
+  },
+  {
+   "id": "h0477",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0478",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0479",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0480",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "h0481",
+   "why": "P2 : nombre décimal"
+  },
+  {
+   "id": "h0482",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0486",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0489",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0490",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0491",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0492",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0493",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0494",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0495",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0496",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0497",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0498",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0499",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0500",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0501",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0509",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0510",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0515",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0516",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0517",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0518",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0519",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0520",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0521",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0522",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0523",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0524",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0525",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0526",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0527",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0528",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "h0529",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0530",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0540",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "h0541",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0542",
+   "why": "P2 : fraction"
+  },
+  {
+   "id": "h0543",
+   "why": "P2 : nombre décimal"
+  },
+  {
+   "id": "h0544",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0545",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0546",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0549",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0553",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0554",
+   "why": "P2 : nombre décimal"
+  },
+  {
+   "id": "h0555",
+   "why": "P2 : nombre décimal"
+  },
+  {
+   "id": "h0556",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0558",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0560",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0561",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0569",
+   "why": "P2 : multiplication hors tables"
+  },
+  {
+   "id": "h0570",
+   "why": "P2 : nombre décimal"
+  },
+  {
+   "id": "h0571",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0572",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0573",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0574",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0575",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0576",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0583",
+   "why": "P2 : nombre décimal"
+  },
+  {
+   "id": "h0585",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0586",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0587",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "h0588",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0590",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0591",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0592",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0593",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0598",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0605",
+   "why": "P2 : nombre décimal"
+  },
+  {
+   "id": "h0608",
+   "why": "P2 : multiplication hors tables"
+  },
+  {
+   "id": "h0609",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0611",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "h0612",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0613",
+   "why": "P2 : nombre décimal"
+  },
+  {
+   "id": "h0614",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "h0615",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0616",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0617",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0618",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0620",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0621",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0622",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0623",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0624",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0625",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0626",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "h0628",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0631",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0634",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0635",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0636",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0638",
+   "why": "P2 : nombre décimal"
+  },
+  {
+   "id": "h0644",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0645",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0646",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0647",
+   "why": "P2 : nombre décimal"
+  },
+  {
+   "id": "h0656",
+   "why": "P2 : texte trop long"
+  },
+  {
+   "id": "h0657",
+   "why": "P2 : texte trop long"
+  },
+  {
+   "id": "h0658",
+   "why": "P2 : texte trop long"
+  },
+  {
+   "id": "h0659",
+   "why": "P2 : texte trop long"
+  },
+  {
+   "id": "h0660",
+   "why": "P2 : texte trop long"
+  },
+  {
+   "id": "h0661",
+   "why": "P2 : texte trop long"
+  },
+  {
+   "id": "h0662",
+   "why": "P2 : texte trop long"
+  },
+  {
+   "id": "h0663",
+   "why": "P2 : texte trop long"
+  },
+  {
+   "id": "h0665",
+   "why": "P2 : nombre décimal"
+  },
+  {
+   "id": "h0666",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0667",
+   "why": "P2 : partage trop difficile"
+  },
+  {
+   "id": "h0668",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "h0669",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0670",
+   "why": "P2 : fraction"
+  },
+  {
+   "id": "h0671",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "h0672",
+   "why": "P2 : fraction"
+  },
+  {
+   "id": "h0673",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0674",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0675",
+   "why": "P2 : fraction"
+  },
+  {
+   "id": "h0676",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0677",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0678",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0679",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0680",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0682",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0684",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "h0686",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "h0687",
+   "why": "P2 : partage trop difficile"
+  },
+  {
+   "id": "h0689",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "h0690",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0691",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0692",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0693",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0694",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0695",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0696",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0697",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0698",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0705",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0708",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0711",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "h0712",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "h0713",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "h0717",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "h0718",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "h0719",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "h0720",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "h0721",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "h0722",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "h0723",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0724",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0740",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0742",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0743",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0744",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0745",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0746",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0747",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0748",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0749",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0750",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0751",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0752",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0753",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0757",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0758",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "h0759",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "h0760",
+   "why": "P2 : conversion / durée P3"
+  },
+  {
+   "id": "g-ma-0002",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0005",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0009",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0010",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0011",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0012",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0014",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0017",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0020",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0024",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0025",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0026",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0027",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0028",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0029",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0030",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0031",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0032",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0033",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0034",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0035",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0036",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0037",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0038",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0039",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0040",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0041",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0042",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0043",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0044",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0045",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0046",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0047",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0048",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0049",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0050",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0051",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0052",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0053",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0054",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0055",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0056",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0057",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0058",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0059",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0060",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0061",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0062",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0063",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0064",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0065",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0066",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0067",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0068",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0069",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0070",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0071",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0072",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0073",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0074",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0075",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0076",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0077",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0078",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0079",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0080",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0081",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0082",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0083",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0084",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0085",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0086",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0087",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0088",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0099",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0100",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0101",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0107",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0108",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0112",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0113",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0114",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0115",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0116",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0118",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0120",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0121",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0125",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0126",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0127",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0128",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0129",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0130",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0131",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0133",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0134",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0136",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0137",
+   "why": "P2 : multiplication hors tables"
+  },
+  {
+   "id": "g-ma-0138",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0139",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0140",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0141",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0143",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0145",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0146",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0147",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0148",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0149",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0150",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0151",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0152",
+   "why": "P2 : multiplication hors tables"
+  },
+  {
+   "id": "g-ma-0153",
+   "why": "P2 : multiplication hors tables"
+  },
+  {
+   "id": "g-ma-0155",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0156",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0157",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0158",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0159",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0160",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0161",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0162",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0163",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0164",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0165",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0166",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0167",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0168",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0169",
+   "why": "P2 : multiplication hors tables"
+  },
+  {
+   "id": "g-ma-0170",
+   "why": "P2 : multiplication hors tables"
+  },
+  {
+   "id": "g-ma-0171",
+   "why": "P2 : multiplication hors tables"
+  },
+  {
+   "id": "g-ma-0172",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0173",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0174",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0175",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0176",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0177",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0178",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0179",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0180",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0181",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0182",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0183",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0184",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0185",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0186",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0187",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0188",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0189",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0190",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0191",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0192",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0193",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0194",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0195",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0196",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0197",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0198",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0199",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0200",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0201",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0202",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0203",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0204",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0205",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0206",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0207",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0208",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0209",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0210",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0211",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0212",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0213",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0214",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0215",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0216",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0217",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0218",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0219",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0220",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0221",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0222",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0223",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0224",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0225",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0226",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0227",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0228",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0229",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0230",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0231",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0232",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0233",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0234",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0235",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0236",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0237",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0238",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0239",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0240",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0241",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0242",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0243",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0244",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0245",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0246",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0247",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0252",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0254",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0255",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0256",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0257",
+   "why": "P2 : fraction"
+  },
+  {
+   "id": "g-ma-0258",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0259",
+   "why": "P2 : nombre décimal"
+  },
+  {
+   "id": "g-ma-0260",
+   "why": "P2 : nombre décimal"
+  },
+  {
+   "id": "g-ma-0261",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0262",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0263",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0264",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0265",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0266",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0267",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0268",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0269",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0270",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0271",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0272",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0273",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0274",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0275",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0276",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0277",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0278",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0279",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0280",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0281",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0282",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0283",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0284",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0285",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0286",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0287",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0288",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0289",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0290",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0291",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0292",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0293",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0294",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0295",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0296",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0297",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0298",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0299",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0300",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0301",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0303",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "g-ma-0304",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "g-ma-0305",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0306",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0307",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0308",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0310",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "g-ma-0311",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "g-ma-0312",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0313",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0314",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0315",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0317",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0318",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "g-ma-0319",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "g-ma-0320",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0321",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0322",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0323",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0324",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0325",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0326",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "g-ma-0327",
+   "why": "P2 : lecture de l’heure à la minute"
+  },
+  {
+   "id": "g-ma-0328",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0329",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0330",
+   "why": "P2 : nombre > 1000"
+  },
+  {
+   "id": "g-ma-0331",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0332",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0333",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0334",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0335",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0336",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0337",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0338",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0339",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0340",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0341",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0342",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0343",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0344",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0345",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0346",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0347",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0348",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0349",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0350",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0351",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0352",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0353",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0354",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0355",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0356",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0357",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0358",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0359",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0360",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0361",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0362",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0363",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0364",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0365",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0366",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0367",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0368",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0369",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0370",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0371",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0372",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0373",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0374",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0375",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0376",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0377",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0378",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0379",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0380",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0381",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0382",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0383",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0384",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0385",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0386",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0387",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0388",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0389",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0390",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0391",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0392",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0393",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0394",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0395",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0396",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0397",
+   "why": "P2 : problème à étapes multiples"
+  },
+  {
+   "id": "g-ma-0398",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0399",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0400",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0401",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0402",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0403",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0404",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0405",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0406",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0407",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0408",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0409",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0410",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0411",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0412",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0413",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0414",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0415",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0416",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0417",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0418",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0419",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0420",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0421",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0422",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0423",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0424",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0425",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0426",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0428",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0429",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0432",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0434",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0435",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0436",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0439",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0440",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0441",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0442",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0443",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0444",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0445",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0446",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0447",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0448",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0449",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0450",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "g-ma-0451",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0452",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0453",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "g-ma-0454",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0018",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "a-fr-0037",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "a-fr-0040",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0041",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0042",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0043",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0044",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0045",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0046",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0047",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0048",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0049",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0050",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0051",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0052",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0053",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0054",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0055",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0059",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0060",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0061",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0062",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0063",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0064",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0065",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0066",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0067",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0068",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0069",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0070",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0084",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "a-fr-0093",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "a-fr-0099",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "a-fr-0109",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "a-fr-0113",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0114",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0115",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0116",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0117",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0119",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0120",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0121",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0122",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0123",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0124",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0125",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0127",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0128",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0129",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0130",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0131",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0132",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0133",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0134",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0135",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0136",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0137",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0138",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0139",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0140",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0180",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0181",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0183",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0184",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0185",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0186",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0187",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0188",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0189",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0190",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0191",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0195",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0199",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0200",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0201",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0202",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0203",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0204",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0205",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0206",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0207",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0208",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0209",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0210",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0238",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "a-fr-0256",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0257",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0258",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0259",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0260",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0261",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0262",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0263",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0264",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0265",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0266",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0267",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0268",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0269",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0270",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0271",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0272",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0273",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0274",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0275",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0276",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0277",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0278",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0279",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0280",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0281",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0282",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0283",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0284",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0285",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0306",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0307",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0308",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0309",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0310",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0311",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0312",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0313",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0314",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0315",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0327",
+   "why": "P2 : notion hors P2"
+  },
+  {
+   "id": "a-fr-0356",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0357",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0358",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0359",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0360",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0361",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0362",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0363",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0364",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0365",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0366",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0367",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0368",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0369",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0370",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0371",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0372",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0373",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0374",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0375",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0378",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0379",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0380",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0381",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0382",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0383",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0384",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-fr-0385",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0006",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0011",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0012",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0013",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0014",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0015",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0016",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0018",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0019",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0020",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0021",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0022",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0023",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0024",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0025",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0026",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0027",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0028",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0029",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0033",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0034",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0035",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0036",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0037",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0038",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0039",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0040",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0041",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0042",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0043",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0044",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0045",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0046",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0047",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0048",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0049",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0050",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0051",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0052",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0053",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0054",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0055",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0056",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0057",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0058",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0059",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0060",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0061",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0062",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0063",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0064",
+   "why": "P2 : géographie P4"
+  },
+  {
+   "id": "a-ev-0065",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0066",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0067",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0068",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0069",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0070",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0072",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0075",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0076",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0080",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0081",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0085",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0086",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0087",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0088",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0089",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0090",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0092",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0093",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0094",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0095",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0096",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0097",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0098",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0099",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0100",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0101",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0102",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0103",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0104",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0105",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0106",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0107",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0108",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0109",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0110",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0111",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0112",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0113",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0114",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0115",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0116",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0117",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0118",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0119",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0120",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0121",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0122",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0123",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0124",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0125",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0126",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0127",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0128",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0129",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0130",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0131",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0132",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0133",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0134",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0135",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0136",
+   "why": "P2 : histoire P4"
+  },
+  {
+   "id": "a-ev-0137",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0138",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0139",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0140",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0142",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0150",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0153",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0154",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0155",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0156",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0158",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0159",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0160",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0162",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0163",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0165",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0167",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0168",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0169",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0170",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0171",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0173",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0174",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0176",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0177",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0178",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0181",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0182",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0183",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0184",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0186",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0187",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0188",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0189",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0190",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0191",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0192",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0193",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0195",
+   "why": "P2 : sciences P4"
+  },
+  {
+   "id": "a-ev-0196",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0197",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0198",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0199",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0200",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0201",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0202",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0203",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0204",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0205",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0206",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0207",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0208",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0209",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0210",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0211",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0212",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0213",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0214",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0215",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0216",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0217",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0218",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0219",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "a-ev-0220",
+   "why": "P2 : niveau P4 avancé"
+  },
+  {
+   "id": "i25-doc01-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-12",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-13",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-14",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-15",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-16",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-17",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-18",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-19",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-20",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc01-21",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc02-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc02-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc02-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc02-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc02-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc02-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc02-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc02-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc02-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc02-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc02-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc02-12",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc02-13",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc02-14",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc02-15",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc02-16",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc02-17",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc02-18",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc02-19",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc03-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc03-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc03-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc03-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc03-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc03-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc03-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc03-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc03-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc03-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc03-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc03-12",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc03-13",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc03-14",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc03-15",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc03-16",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc03-17",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc03-18",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc03-19",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc04-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc04-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc04-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc04-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc04-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc04-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc04-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc04-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc04-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc04-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc04-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc04-12",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc04-13",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc04-14",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc04-15",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc04-16",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc04-17",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc05-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc05-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc05-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc05-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc05-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc05-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc05-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc05-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc05-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc05-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc05-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc05-12",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc05-13",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc05-14",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc05-15",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc05-16",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc05-17",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc05-18",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc05-19",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc06-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc06-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc06-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc06-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc06-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc06-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc06-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc06-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc06-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc06-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc06-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc06-12",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc06-13",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc06-14",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc06-15",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc06-16",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc06-17",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc06-18",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-12",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-13",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-14",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-15",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-16",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-17",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-18",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-19",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-20",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-21",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-22",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-23",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-24",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-25",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-26",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-27",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-28",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-29",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-30",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-31",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-32",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-33",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-34",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc07-35",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-12",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-13",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-14",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-15",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-16",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-17",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-18",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-19",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-20",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-21",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-22",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-23",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-24",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-25",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-26",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-27",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-28",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-29",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-30",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-31",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-32",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-33",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-34",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-35",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-36",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-37",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-38",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-39",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-40",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc08-41",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-12",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-13",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-14",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-15",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-16",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-17",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-18",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-19",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-20",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-21",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-22",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-23",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-24",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc09-25",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-12",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-13",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-14",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-15",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-16",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-17",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-18",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-19",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-20",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-21",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-22",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-23",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-24",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-25",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-26",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-27",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-28",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-29",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-30",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-31",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-32",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-33",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc10-34",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-12",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-13",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-14",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-15",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-16",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-17",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-18",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-19",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-20",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-21",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-22",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-23",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-24",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-25",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-26",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-27",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-28",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-29",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-30",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-31",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-32",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-33",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-doc11-34",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-12",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-13",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-14",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-15",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-16",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-17",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-18",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-19",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-20",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-21",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-fmttn-22",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-religion-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-religion-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-religion-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-religion-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-religion-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-religion-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-religion-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-religion-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-religion-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-religion-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-religion-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-religion-12",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-religion-13",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-religion-14",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-religion-15",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-religion-16",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-religion-17",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i25-religion-18",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc01-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc01-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc01-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc01-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc01-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc01-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc01-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc01-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc01-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc01-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc01-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc01-12",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc01-13",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc01-14",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc01-15",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc01-16",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-12",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-13",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-14",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-15",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-16",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-17",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-18",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-19",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc02-20",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc03-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc03-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc03-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc03-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc03-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc03-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc03-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc03-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc03-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc04-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc04-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc04-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc04-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc04-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc04-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc04-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc04-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc04-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc04-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc04-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc05-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc05-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc05-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc05-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc05-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc05-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc05-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc05-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc05-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc05-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc05-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc06-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc06-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc06-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc06-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc06-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc06-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc06-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc06-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc06-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc06-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc06-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc06-12",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc06-13",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc07-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc07-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc07-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc07-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc07-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc07-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc07-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc07-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc07-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc07-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc08-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc08-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc08-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc08-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc08-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc08-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc08-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc08-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc08-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc08-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc08-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc08-12",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc09-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc09-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc09-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc10-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc10-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc10-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc10-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc10-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc10-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc10-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc10-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc10-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc10-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc10-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc11-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc11-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc11-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc11-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc11-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc11-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc11-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc11-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc11-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc11-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc11-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc12-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc12-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc12-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc12-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc12-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc12-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc12-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc12-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc12-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc12-10",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc12-11",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc12-12",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc12-13",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc12-14",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc12-15",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc12-16",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc12-17",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc12-18",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc13-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc13-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc13-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc13-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc13-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc13-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc13-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc13-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc14-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc14-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc14-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc14-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc14-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc14-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc14-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc14-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc14-09",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc15-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc15-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc15-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc15-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc16-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc16-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc16-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc16-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc16-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc16-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc16-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc16-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc17-01",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc17-02",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc17-03",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc17-04",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc17-05",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc17-06",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc17-07",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc17-08",
+   "why": "P2 : évaluation P4"
+  },
+  {
+   "id": "i26-doc17-09",
+   "why": "P2 : évaluation P4"
   }
  ],
  "used": {
+  "p2/p2-bank.json": {
+   "questions": 1090,
+   "passages": 6
+  },
   "harvest.json": {
    "questions": 760,
    "passages": 39

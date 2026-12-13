@@ -20,7 +20,7 @@ const heroUrl = (p) => asset(`assets/sprites/soumaya/${p}.webp`);
 const WALK = ['marche_1', 'marche_2', 'marche_3', 'marche_4', 'marche_5', 'marche_6', 'marche_7', 'marche_8'];
 
 // ordre du parcours des mondes (cercle « Monde suivant ») ; on saute les salles absentes de ce jeu et on reboucle au début
-const WORLD_ORDER = ['hall', 'ecole', 'chambre', 'studio', 'plage', 'foire', 'placefete', 'tourarabe', 'nuages', 'fables', 'palais', 'cinema', 'ski', 'jardinanimaux', 'biblio', 'ocean', 'foret', 'atelier', 'corps', 'nombres', 'archives', 'observatoire', 'theatre', 'tour', 'vivant', 'donnees', 'village', 'vallee', 'galerie', 'miroirs', 'etats', 'gare', 'neerlandais', 'anglais', 'philo', 'bouclier', 'poemes', 'examens'];
+const WORLD_ORDER = ['hall', 'ecole', 'chambre', 'studio', 'plage', 'foire', 'placefete', 'tourarabe', 'nuages', 'fables', 'palais', 'cinema', 'ski', 'jardinanimaux', 'biblio', 'ocean', 'foret', 'atelier', 'corps', 'nombres', 'archives', 'observatoire', 'theatre', 'tour', 'vivant', 'donnees', 'village', 'vallee', 'galerie', 'miroirs', 'etats', 'gare', 'neerlandais', 'anglais', 'philo', 'bouclier', 'poemes'];
 function nextWorld(id) {
   const list = WORLD_ORDER.filter((k) => SCENES[k]);
   const i = list.indexOf(id);
@@ -182,6 +182,7 @@ export class Room {
       if (h.act && h.act.type === 'passage') { b.classList.toggle('locked', !this.opts.passOpen); b.insertAdjacentHTML('beforeend', '<span class="hs-lock" aria-hidden="true">🔒</span>'); this.passEl = b; this.passDef = h; }
       return { def: h, el: b, fixed };
     });
+    if (d.regions) this.mountRegions();
 
     if (d.actor !== false) {
       this.hero = el('div', 'hero');
@@ -224,22 +225,24 @@ export class Room {
     wrap.append(this.world, this.rays, this.fx, this.fore, this.vign, ...wrapLater);
     this.root.append(wrap);
     this.wrap = wrap;
+    if (this.regBack) wrap.append(this.regBack, this.regBar);
 
     // toucher sur le sol = déplacement ; glisser = regarder autour (utile sur écran étroit)
     let drag = null;
     this.world.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.hotspot')) return;
+      if (e.target.closest('.hotspot,.region-hs')) return;
       drag = { x: e.clientX, y: e.clientY, ox: this.camNow ? this.camNow.ox : 0, oy: this.camNow ? this.camNow.oy : 0, moved: false, id: e.pointerId };
     });
     window.addEventListener('pointermove', this.onDrag = (e) => {
       if (!drag || e.pointerId !== drag.id) return;
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (!drag.moved && Math.hypot(dx, dy) > 10) drag.moved = true;
-      if (drag.moved) { this.manual = { ox: clamp(drag.ox + dx, this.W - this.iw, 0), oy: this.def.fit === 'contain' ? drag.oy : clamp(drag.oy + dy, this.H - this.ih, 0), until: performance.now() + (this.def.fit === 'contain' && this.iw > this.W ? 1e12 : 5000) }; }
+      if (drag.moved) { this.manual = { ox: clamp(drag.ox + dx, this.W - this.iw, 0), oy: this.def.fit === 'contain' && !this.zoomF ? drag.oy : clamp(drag.oy + dy, this.H - this.ih, this.zoomF ? 56 : 0), until: performance.now() + (this.def.fit === 'contain' && this.iw > this.W ? 1e12 : 5000) }; }
     });
     window.addEventListener('pointerup', this.onUp = (e) => {
       if (!drag || e.pointerId !== drag.id) return;
       const d = drag; drag = null;
+      if (!d.moved && this.regBtns && !this.region && !this.zooming) { this.tapRegion(e); return; }
       if (d.moved || !this.actor) return;
       const r = this.world.getBoundingClientRect();
       this.manual = null;
@@ -307,8 +310,9 @@ export class Room {
     });
   }
 
-  resize() {
+  resize(opt) {
     if (this.destroyed) return;
+    const light = opt === 'light';
     const W = this.root.clientWidth || innerWidth, H = this.root.clientHeight || innerHeight;
     const ar = this.def.ar;
     // « cover » : l'illustration remplit toujours l'écran, la caméra se déplace dans le surplus
@@ -317,14 +321,14 @@ export class Room {
     let w = contain ? Math.min(W, (H - top) * ar) : Math.max(W, H * ar), h = w / ar;
     // carte : sur écran étroit, on agrandit (au moins minH de la hauteur) et on fait glisser horizontalement
     if (contain && this.def.minH && h < (H - top) * this.def.minH) { h = (H - top) * this.def.minH; w = h * ar; }
-    const zoom = contain ? 1 : 1.04;
+    this.iw0 = w; this.ih0 = h;
+    const zoom = contain ? (this.zoomK || 1) : 1.04;
     w *= zoom; h *= zoom;
     this.W = W; this.H = H; this.iw = w; this.ih = h;
     this.world.style.width = w + 'px';
     this.world.style.height = h + 'px';
     const q = Math.min(1, 560 / W); this.fx.width = Math.round(W * q); this.fx.height = Math.round(H * q); this.fxScale = q; this.glow = null;
-    this.layoutHotspots();
-    this.layoutActor();
+    if (!light) { this.layoutHotspots(); this.layoutActor(); }
     this.updateCamera(true);
   }
 
@@ -1131,7 +1135,11 @@ export class Room {
     const fx = this.actor ? focus.x : 0.5, fy = this.actor ? Math.min(focus.y, 0.7) : 0.5;
     let tx = clamp(W / 2 - fx * this.iw, W - this.iw, 0);
     let ty = clamp(H / 2 - fy * this.ih, H - this.ih, 0);
-    if (this.def.fit === 'contain') { tx = this.iw > W ? (this.manual ? tx : (W - this.iw) / 2) : (W - this.iw) / 2; ty = 56 + (H - 56 - this.ih) / 2; }
+    if (this.def.fit === 'contain' && this.zoomF) {
+      const T = 56, z = this.zoomF;
+      tx = this.iw > W ? clamp(W / 2 - z.x * this.iw, W - this.iw, 0) : (W - this.iw) / 2;
+      ty = this.ih > H - T ? clamp(T + (H - T) / 2 - z.y * this.ih, H - this.ih, T) : T + (H - T - this.ih) / 2;
+    } else if (this.def.fit === 'contain') { tx = this.iw > W ? (this.manual ? tx : (W - this.iw) / 2) : (W - this.iw) / 2; ty = 56 + (H - 56 - this.ih) / 2; }
     if (this.manual) {
       if (performance.now() > this.manual.until && !this.target) this.manual = null;
       else { tx = this.manual.ox; ty = this.manual.oy; }
@@ -1348,9 +1356,86 @@ export class Room {
       h.el.classList.toggle('done', !!m.done);
       h.el.classList.toggle('suggest', !!m.suggest);
     });
+    if (this.regBtns) this.regBtns.forEach(({ r, el: b }) => {
+      const lv = this.hotspots.filter((h) => r.worlds.includes(h.def.id.slice(2))).map((h) => h.el.querySelector('.hs-meta').textContent).filter(Boolean);
+      b.querySelector('.rg-meta').textContent = `${r.worlds.length} mondes` + (lv.length ? ' · ' + lv.join(' · ') : '');
+    });
   }
 
-  suggest(id) { this.hotspots.forEach((h) => h.el.classList.toggle('suggest', h.def.id === id)); }
+  suggest(id) { this.hotspots.forEach((h) => h.el.classList.toggle('suggest', h.def.id === id)); if (this.regBtns) this.regBtns.forEach(({ r, el: b }) => b.classList.toggle('suggest', r.worlds.includes(String(id || '').slice(2)))); }
+
+  // ——— Carte des mondes en régions : vue d'ensemble (7 régions) → zoom sur une région → ses mondes ———
+  mountRegions() {
+    const d = this.def; this.region = null; this.zoomK = 1; this.zoomF = null;
+    this.root.classList.add('map-regions');
+    this.regBtns = d.regions.map((r) => {
+      const b = el('button', 'region-hs'); b.type = 'button'; b.dataset.id = 'r-' + r.id;
+      b.style.left = r.x * 100 + '%'; b.style.top = r.y * 100 + '%'; b.style.setProperty('--rc', r.color || '#ffd96a');
+      b.innerHTML = `<span class="rg-icon" aria-hidden="true">${r.icon}</span><span class="rg-txt"><span class="rg-name">${r.label}</span><span class="rg-meta">${r.worlds.length} mondes</span></span>`;
+      b.setAttribute('aria-label', `${r.label} : ${r.worlds.length} mondes`);
+      b.addEventListener('click', (e) => { e.stopPropagation(); Sfx.tap(); this.enterRegion(r); });
+      this.hsLayer.append(b); return { r, el: b };
+    });
+    // bandeau des régions (écran en portrait : la carte déborde, on garde les 7 régions sous le doigt)
+    this.regBar = el('div', 'region-bar');
+    d.regions.forEach((r) => { const c = el('button', 'rb-chip'); c.type = 'button'; c.dataset.id = 'rb-' + r.id; c.style.setProperty('--rc', r.color || '#ffd96a'); c.innerHTML = `<span aria-hidden="true">${r.icon}</span>${r.label}`; c.addEventListener('click', (e) => { e.stopPropagation(); Sfx.tap(); this.enterRegion(r); }); this.regBar.append(c); });
+    this.regBack = el('button', 'region-back'); this.regBack.type = 'button'; this.regBack.dataset.testid = 'region-back';
+    this.regBack.addEventListener('click', (e) => { e.stopPropagation(); Sfx.tap(); this.leaveRegion(); });
+    this.applyRegion();
+  }
+
+  applyRegion() {
+    const r = this.region, set = r ? new Set(r.worlds.map((w) => 'n-' + w)) : null;
+    this.hotspots.forEach((h) => { if (!h.fixed) h.el.hidden = !(set && set.has(h.def.id)); });
+    this.regBtns.forEach(({ el: b }) => { b.hidden = !!r; });
+    if (this.regBar) this.regBar.hidden = !!r;
+    this.regBack.hidden = !r;
+    if (r) this.regBack.innerHTML = `<b aria-hidden="true">↩</b> Toutes les régions<span class="rb-cur"> · ${r.icon} ${r.label}</span>`;
+    this.root.classList.toggle('map-zoomed', !!r);
+  }
+
+  tapRegion(e) {
+    const rc = this.world.getBoundingClientRect(), px = (e.clientX - rc.left) / rc.width, py = (e.clientY - rc.top) / rc.height, ar = this.def.ar || 1;
+    let best = null, bd = Infinity;
+    for (const { r } of this.regBtns) for (const p of [{ x: r.x, y: r.y }, ...r.worlds.map((w) => this.def.hotspots.find((h) => h.id === 'n-' + w)).filter(Boolean)]) {
+      const dd = Math.hypot((p.x - px) * ar, p.y - py); if (dd < bd) { bd = dd; best = r; }
+    }
+    if (best && bd < 0.12) { Sfx.tap(); this.enterRegion(best); }
+  }
+
+  enterRegion(r) {
+    if (this.zooming) return;
+    const P = r.worlds.map((w) => this.def.hotspots.find((h) => h.id === 'n-' + w)).filter(Boolean);
+    const xs = P.map((p) => p.x), ys = P.map((p) => p.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const bw = Math.max(0.12, x1 - x0) + 0.12, bh = Math.max(0.12, y1 - y0) + 0.22;
+    const kx = this.W / (bw * this.iw0), ky = (this.H - 56) / (bh * this.ih0);
+    let k = Math.min(kx, ky);
+    if (k < 1.6 && this.H > this.W) k = Math.min(ky, 2.1); // portrait : on remplit la hauteur, on glisse sur les côtés
+    k = clamp(k, 1.3, 3.4);
+    this.region = r; this.zoomF = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 + 0.025 }; this.manual = null;
+    this.animZoom(k);
+  }
+
+  leaveRegion() {
+    if (this.zooming || !this.region) return;
+    this.region = null; this.manual = null;
+    this.animZoom(1, () => { this.zoomF = null; });
+  }
+
+  animZoom(k1, done) {
+    const k0 = this.zoomK || 1, t0 = performance.now(), dur = this.motion === false ? 0 : 700;
+    this.zooming = true; this.root.classList.add('map-zooming');
+    cancelAnimationFrame(this.zRaf);
+    const step = (now) => {
+      if (this.destroyed) return;
+      const t = dur ? Math.min(1, (now - t0) / dur) : 1, ez = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      this.zoomK = k0 + (k1 - k0) * ez; this.resize('light');
+      if (t < 1) { this.zRaf = requestAnimationFrame(step); return; }
+      done && done(); this.zooming = false; this.applyRegion(); this.resize();
+      this.root.classList.remove('map-zooming');
+    };
+    this.zRaf = requestAnimationFrame(step);
+  }
 
   // poussière d'étoiles qui suit Hajar quand elle se déplace (Observatoire)
   dust(now) {
@@ -1462,6 +1547,7 @@ export class Room {
   }
 
   destroy() {
+    cancelAnimationFrame(this.zRaf);
     clearTimeout(this.introT);
     if (this.onGrim) document.removeEventListener('grimoire:awake', this.onGrim);
     if (this.stopClock) this.stopClock();

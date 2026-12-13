@@ -2501,3 +2501,27 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .cx-card.ok .cx-gem{filter:drop-shadow(0 0 10px var(--c));animation:cx-glow 2s ease-in-out infinite}
 @keyframes cx-glow{50%{transform:scale(1.08)}}
 @media (max-width:420px){.cx-grid{grid-template-columns:repeat(2,1fr)}}
+/* Carte des mondes de Hajar : 7 régions → zoom cinématique → mondes de la région */
+.map-regions .region-hs{position:absolute;translate:-50% -50%;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;border:2px solid var(--rc);background:linear-gradient(180deg,#2b1a4ee6,#1a1033e6);color:#fff;font:inherit;cursor:pointer;pointer-events:auto;box-shadow:0 0 18px 3px color-mix(in srgb,var(--rc) 55%,transparent),0 6px 16px #0007;animation:rg-float 3.2s ease-in-out infinite;white-space:nowrap;z-index:3}
+.map-regions .region-hs:nth-child(2n){animation-delay:-1.6s}
+.map-regions .region-hs:hover,.map-regions .region-hs:focus-visible{scale:1.08}
+.map-regions .region-hs.suggest{box-shadow:0 0 26px 8px color-mix(in srgb,var(--rc) 80%,transparent),0 6px 16px #0007}
+.region-hs .rg-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--rc) 70%,#fff) 60%,var(--rc));font-size:21px;box-shadow:inset 0 -2px 4px #0003}
+.region-hs .rg-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.region-hs .rg-name{font-weight:800;font-size:14px;text-shadow:0 1px 2px #000}
+.region-hs .rg-meta{font-size:10.5px;opacity:.85;margin-top:2px}
+@keyframes rg-float{50%{transform:translateY(-4px)}}
+.map-regions.map-zooming .hotspot,.map-regions.map-zooming .region-hs{opacity:0;pointer-events:none;transition:opacity .2s}
+.map-regions.map-zoomed .hotspot:not(.hs-fixed){animation:rg-pop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes rg-pop{from{opacity:0;scale:.3}}
+.map-regions .region-hs[hidden]{display:none}
+.region-back{position:absolute;left:12px;bottom:14px;z-index:20;display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:2px solid #ffd96a;background:#2b1a4eee;color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 0 16px 2px #ffd96a66,0 6px 14px #0007}
+.region-back[hidden]{display:none}
+.region-back b{font-size:17px}
+.region-back .rb-cur{font-weight:600;opacity:.9}
+@media (max-width:520px),(max-height:500px){.region-hs .rg-icon{width:30px;height:30px;font-size:17px}.region-hs .rg-name{font-size:12px}.region-hs .rg-meta{font-size:9.5px}.map-regions .region-hs{padding:4px 10px 4px 4px;gap:6px}.region-back{font-size:12.5px;padding:7px 12px}.region-back .rb-cur{display:none}}
+.region-bar{position:absolute;left:0;right:0;bottom:10px;z-index:20;display:none;gap:8px;overflow-x:auto;padding:4px 12px;scrollbar-width:none}
+.region-bar::-webkit-scrollbar{display:none}
+.region-bar .rb-chip{flex:none;display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:2px solid var(--rc);background:#2b1a4eee;color:#fff;font:inherit;font-weight:800;font-size:13px;box-shadow:0 0 12px 1px color-mix(in srgb,var(--rc) 55%,transparent);cursor:pointer}
+.region-bar .rb-chip span{font-size:17px}
+@media (orientation:portrait){.region-bar{display:flex}.region-bar[hidden]{display:none}}
