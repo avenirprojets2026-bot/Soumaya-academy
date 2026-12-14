@@ -35,6 +35,7 @@ export const ESCALES = {
       G('c2-classe', 'L’école extraordinaire', '🎓', 0.16, 0.78, 'es-classe'),
       G('c2-futur', 'Le monde du futur', '🚀', 0.8, 0.78, 'es-futur'),
       G('c2-page1', '⬅ Page 1 du carnet', '📖', 0.07, 0.93, 'carnet'),
+      G('c2-page3', 'Tourner la page ➜', '📖', 0.95, 0.93, 'carnet3'),
     ],
   },
   'es-chambre': base('es-chambre', 'La chambre panoramique', 'chambre', '#e3d2ff', { hotspots: [

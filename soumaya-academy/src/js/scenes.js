@@ -1,4 +1,5 @@
 import { ESCALES } from './escales_scenes.js';
+import { ESCALES3 } from './escales_scenes3.js';
 // Définition des salles du château. Coordonnées en fraction (0-1) de l'illustration.
 // act: description de l'activité déclenchée par la zone interactive.
 export const SCENES = {
@@ -482,4 +483,4 @@ export const SCENES = {
 export const ROOM_SUBJECT = {
   biblio: 'francais', foret: 'francais', theatre: 'eveil', atelier: 'maths', nombres: 'maths', archives: 'eveil', observatoire: 'eveil',
 };
-Object.assign(SCENES, ESCALES);
+Object.assign(SCENES, ESCALES, ESCALES3);

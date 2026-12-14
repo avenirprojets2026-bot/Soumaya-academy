@@ -1,0 +1,185 @@
+<title>Sommaire de Soumaya Academy</title>
+<meta name="claude:search" content="Sommaire illustré du jeu éducatif Soumaya Academy (P4) : les deux pages du carnet des Escales, les mondes du château, les évaluations interdiocésaines, chaque lieu avec ses activités et ses scènes en vidéo. On filtre par matière, on cherche un mot et on lit le scénario de chaque scène. Ressemble à la table des matières d'un livre d'aventures avec une carte.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, un guide pour un papa
+   IDEA la table des matières d'un livre d'aventures, chapitres = pages du carnet et quartiers du château
+   PICTURE la vraie carte du jeu avec les 7 régions numérotées et cliquables
+   COLOUR blanc, encre prune, lilas en dominante, couleurs des régions du jeu
+   TYPE Baloo 2 + Nunito
+   LAYOUT titre et chiffres en haut, carte large + liste des régions à droite, puis barre de filtres et chapitres */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17101d);--ink:light-dark(#2a1736,#f3eaf8);--soft:light-dark(#6b5878,#bfaecb);--lil:light-dark(#7b3fb5,#c49af0);--card:light-dark(#faf6fd,#221829);--line:light-dark(#e6dcef,#3a2c45);--gold:light-dark(#b8860b,#f0c75e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+.lead{color:var(--soft);max-width:62ch;margin:.5rem 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-family:"Baloo 2";font-size:30px;line-height:1;color:var(--lil)}
+.stat span{font-size:14px;color:var(--soft)}
+.atlas{display:grid;gap:18px;margin-top:22px}
+@media(min-width:900px){.atlas{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
+.map{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1600/905;background:#cfe7f7}
+.maptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.maptabs button{font:700 14px "Baloo 2",system-ui;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;cursor:pointer;min-height:40px}.maptabs button[aria-pressed=true]{background:var(--lil);color:#fff;border-color:var(--lil)}
+.pin.ico{width:32px;height:32px;font-size:16px;line-height:1}
+.act .d{display:block;font-size:14px;color:var(--soft)}
+.map img{width:100%;height:100%;object-fit:cover;display:block}
+.pin{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:3px solid #fff;font:800 17px "Baloo 2";color:#2a1736;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pin:hover,.pin:focus-visible{transform:translate(-50%,-50%) scale(1.15);outline:none}
+.legend{display:flex;flex-direction:column;gap:6px}
+.reg{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.reg:hover{border-color:var(--lil)}
+.num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 15px "Baloo 2";color:#2a1736}
+.reg small{color:var(--soft);white-space:nowrap}
+.reg .ws{display:block;overflow:hidden;text-overflow:ellipsis}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-block:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:10px}
+#q{flex:1 1 220px;font:16px Nunito;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chip{font:600 14px Nunito;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 11px;border-radius:999px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--lil);border-color:var(--lil);color:var(--bg)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.count{font-size:14px;color:var(--soft);margin-left:auto}
+.chap{margin-top:34px;scroll-margin-top:120px}
+.chap>header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:14px;color:#2a1736}
+.chap>header h2{font-size:clamp(24px,3vw,32px)}
+.chap>header span{margin-left:auto;font-weight:700;font-size:14px}
+.grid{display:grid;gap:14px;margin-top:14px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.world{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.world h3{font-size:24px}
+.from{font-size:14px;color:var(--soft);margin:2px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.tag{font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,var(--bg));color:var(--ink);border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.sec{margin-top:10px}
+.sec h4{margin:0 0 6px;font:800 15px Nunito;color:var(--lil)}
+.sec ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.act{display:grid;grid-template-columns:1.6em 1fr;gap:4px;font-size:15px}
+.act em{font-style:normal;color:var(--soft);font-size:14px}
+.vid{border-top:1px dashed var(--line);padding-top:7px}
+.vid .t{font-weight:800}
+.badge{font-size:12px;font-weight:800;padding:1px 7px;border-radius:6px;margin-left:6px;white-space:nowrap;background:var(--line);color:var(--ink)}
+.badge.new{background:var(--gold);color:#241500}
+.story{font-size:15px;color:var(--soft);margin:2px 0 0}
+details{margin-top:4px;font-size:14px}
+summary{cursor:pointer;color:var(--lil);font-weight:700}
+details p{margin:3px 0 0 1em}
+.bank{display:grid;gap:6px;margin-top:14px}
+.brow{display:grid;grid-template-columns:minmax(9em,13em) 1fr auto;gap:12px;align-items:center;font-size:15px}
+.btrack{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.btrack i{display:block;height:100%;border-radius:7px}
+.brow em{grid-column:2/4;font-style:normal;color:var(--soft);font-size:14px;margin-top:-4px}
+.brow b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.empty{color:var(--soft);margin-top:30px}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+@media(max-width:600px){.brow{grid-template-columns:1fr auto}.btrack{grid-column:1/3;order:3}.brow em{grid-column:1/3}.pin{width:30px;height:30px;font-size:14px}}
+</style>
+
+<div class="band"><div class="wrap">
+  <h1>Le sommaire des aventures de Soumaya</h1>
+  <p class="lead">Les deux pages du carnet des Escales, puis les mondes du château, avec leurs activités P4, les évaluations interdiocésaines et les scènes en vidéo. Touche un lieu sur la carte, choisis une matière ou cherche un mot.</p>
+  <div class="stats" id="stats"></div>
+  <div class="atlas">
+    <div><div class="maptabs" id="maptabs"></div><div class="map" id="map"><img id="mapimg" alt=""></div></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</div></div>
+
+<div class="bar"><div class="wrap">
+  <input id="q" type="search" placeholder="Chercher : budget, angles, interdiocésaines, Muezza…" aria-label="Chercher">
+  <div id="chips" style="display:contents"></div>
+  <button class="chip" id="onlyVid" aria-pressed="false">🎬 Vidéos seulement</button>
+  <button class="chip" id="onlyNew" aria-pressed="false">✨ Nouveautés</button>
+  <span class="count" id="count"></span>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <div id="toc"></div>
+  <p class="empty" id="empty" hidden>Rien ne correspond. Essaie un autre mot ou enlève un filtre.</p>
+  <section class="chap" id="banque">
+    <header style="background:#e9dcf7"><h2>La banque de questions</h2><span id="bankTot"></span></header>
+    <p class="note">Ces questions de niveau P4 alimentent les missions (Bibliothèque, Forêt des Mots, Atelier, Salle des Nombres, Archives, Observatoire) et les niveaux, du plus facile au plus difficile. Un exemple sous chaque domaine. Les épreuves interdiocésaines sont à part, dans la Salle des Examens et le Grand Défi P4.</p>
+    <div class="bank" id="bank"></div>
+  </section>
+  <p class="note">État au 14 décembre 2026, 23 h, tout est en ligne. « Nouveau » : les Escales (pages 1 et 2 du carnet) et la complainte de Mandrin. Les pages 3 et 4 du carnet sont en maquette. « Cachée » : zone discrète à trouver dans le décor.</p>
+</div></div>
+
+<script>
+{
+const COL={F:'#ff8fb1',M:'#ffc94d',E:'#6cc7f5',NL:'#ff9a3c',EN:'#7c9cff',AR:'#3fbf8f',C:'#9a8cff',A:'#ff6fd2',V:'#b8d86b',R:'#d9b45a',X:'#8a6cff'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null;const st={q:'',m:new Set(),vid:false,neu:false};
+const $=id=>document.getElementById(id);
+
+function statsHtml(){
+  const W=Object.values(D.worlds);
+  const vids=W.reduce((a,w)=>a+w.sec.length,0),hid=W.reduce((a,w)=>a+w.sec.filter(s=>s.hid).length,0),acts=W.reduce((a,w)=>a+w.acts.length,0);
+  return [[W.length,'mondes et lieux'],[acts,'activités'],[vids,'scènes en vidéo'],[hid,'dont cachées'],[D.nq,"questions dans le jeu"]].filter(([n])=>n>0).map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+}
+function regActs(r){return r.w.reduce((a,k)=>a+(D.worlds[k]?D.worlds[k].acts.length:0),0)}
+function regCount(r){return r.w.reduce((a,k)=>a+(D.worlds[k]?D.worlds[k].sec.length:0),0)}
+
+function matchAct(a,w){if(st.vid||(st.neu&&!a.new))return false;if(st.m.size&&!st.m.has(a.m))return false;return !st.q||(a.l+' '+(a.d||'')+' '+(a.q||[]).join(' ')+' '+(a.ex||'')+' '+w.t).toLowerCase().includes(st.q)}
+function matchVid(s,w,k){if(st.neu&&!s.new)return false;if(st.m.size&&!st.m.has(worldMat(k)))return false;return !st.q||(s.l+' '+s.say+' '+s.after+' '+s.subs.join(' ')+' '+w.t).toLowerCase().includes(st.q)}
+function worldMat(k){const c={};for(const a of D.worlds[k].acts)c[a.m]=(c[a.m]||0)+1;return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0]||'V'}
+function worldTags(w){return [...new Set(w.acts.map(a=>a.m))].map(m=>`<span class="tag" style="--c:${COL[m]}">${esc(D.mat[m])}</span>`).join('')}
+
+function actHtml(a){
+  const q=a.q?` <em>· questions : ${esc(a.q.join(', '))} (${a.n})</em>`+(a.ex?`<br><em>ex. « ${esc(a.ex)} »</em>`:''):` <em>· ${esc(D.mat[a.m])}</em>`;
+  return `<li class="act"><span>${esc(a.i)}</span><span>${esc(a.l)}${a.new?'<span class="badge new">nouveau</span>':''}${q}${a.d?`<span class="d">${esc(a.d)}</span>`:''}</span></li>`;
+}
+function vidHtml(s){
+  const b=(s.hid?'<span class="badge">cachée</span>':'')+(s.long?'<span class="badge">30 s</span>':'')+(s.new?'<span class="badge new">nouveau</span>':'');
+  const story=[s.say,s.after].filter(Boolean).map(esc).join(' → ');
+  const subs=s.subs.length?`<details><summary>Ce qui se dit (${s.subs.length})</summary>${s.subs.map(t=>`<p>${esc(t)}</p>`).join('')}</details>`:'';
+  return `<li class="vid"><div class="t">${esc(s.i)} ${esc(s.l)}${b}</div>${story?`<p class="story">${story}</p>`:''}${subs}</li>`;
+}
+function render(){
+  let shown=0,html='';
+  D.regions.forEach((r,i)=>{
+    const cards=r.w.map(k=>{
+      const w=D.worlds[k];if(!w)return '';
+      const A=w.acts.filter(a=>matchAct(a,w)),V=w.sec.filter(s=>matchVid(s,w,k));
+      const titleHit=st.q&&w.t.toLowerCase().includes(st.q)&&!st.vid&&!st.neu&&!st.m.size;
+      if(!A.length&&!V.length&&!titleHit)return '';
+      shown+=A.length+V.length;
+      return `<article class="world" id="w-${k}"><h3>${esc(w.t)}</h3>${w.from.length?`<p class="from">On y entre depuis : ${esc(w.from.slice(0,3).join(', '))}</p>`:''}<div class="tags">${worldTags(w)}</div>`+
+        (A.length?`<div class="sec"><h4>Activités et questions (${A.length})</h4><ul>${A.map(actHtml).join('')}</ul></div>`:'')+
+        (V.length?`<div class="sec"><h4>Scènes en vidéo (${V.length})</h4><ul>${V.map(vidHtml).join('')}</ul></div>`:'')+`</article>`;
+    }).join('');
+    if(cards)html+=`<section class="chap" id="r-${r.id}"><header style="background:${r.c}"><span class="num" style="background:#fff">${i+1}</span><h2>${esc(r.l)}</h2><span>${r.w.length} lieux · ${regActs(r)} activités · ${regCount(r)} vidéos</span></header><div class="grid">${cards}</div></section>`;
+  });
+  $('toc').innerHTML=html;$('empty').hidden=!!html;
+  $('count').textContent=shown+' éléments affichés';
+}
+function init(){
+  $('stats').innerHTML=statsHtml();
+  const showMap=j=>{const m=D.maps[j];$('mapimg').src=m.img;$('mapimg').alt=m.alt;$('map').querySelectorAll('.pin').forEach(p=>p.remove());
+    $('map').insertAdjacentHTML('beforeend',m.pins.map(p=>`<button class="pin${p.i?' ico':''}" style="left:${p.x*100}%;top:${p.y*100}%;background:${p.c}" data-to="${p.to}" aria-label="${esc(p.l)}" title="${esc(p.l)}">${esc(p.i||p.n)}</button>`).join(''));
+    $('map').querySelectorAll('[data-to]').forEach(b=>b.addEventListener('click',()=>jump(b.dataset.to)));
+    $('maptabs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===j));};
+  $('maptabs').innerHTML=D.maps.length>1?D.maps.map((m,i)=>`<button data-mi="${i}">${esc(m.label)}</button>`).join(''):'';
+  $('maptabs').querySelectorAll('[data-mi]').forEach(b=>b.addEventListener('click',()=>showMap(+b.dataset.mi)));
+  showMap(0);
+  $('legend').innerHTML=D.regions.map((r,i)=>`<button class="reg" data-r="${r.id}"><span class="num" style="background:${r.c}">${i+1}</span><span><b>${esc(r.l)}</b><small class="ws">${r.w.map(k=>D.worlds[k]?.t).filter(Boolean).map(esc).join(', ')}</small></span><small>${regActs(r)} 🎯 · ${regCount(r)} 🎬</small></button>`).join('');
+  document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>jump('r-'+b.dataset.r)));
+  $('chips').innerHTML=Object.entries(D.mat).map(([k,l])=>`<button class="chip" data-m="${k}" aria-pressed="false"><span class="dot" style="background:${COL[k]}"></span>${esc(l)}</button>`).join('');
+  document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.m;st.m.has(m)?st.m.delete(m):st.m.add(m);syncChips();render()}));
+  $('onlyVid').onclick=()=>{st.vid=!st.vid;syncChips();render()};
+  $('onlyNew').onclick=()=>{st.neu=!st.neu;syncChips();render()};
+  $('q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();render()});
+  const max=Math.max(...D.bank.map(b=>b.n));
+  $('bankTot').textContent=D.nq+' questions · '+D.np+' textes';
+  $('bank').innerHTML=D.bank.map(b=>`<div class="brow"><span><span class="dot" style="background:${COL[b.s]}"></span>${esc(b.d)}</span><div class="btrack"><i style="width:${b.n/max*100}%;background:${COL[b.s]}"></i></div><b>${b.n}</b><em>ex. « ${esc(b.ex)} »</em></div>`).join('');
+  render();
+}
+function jump(id){st.q='';$('q').value='';st.m.clear();st.vid=st.neu=false;syncChips();render();const el=$(id);el&&el.scrollIntoView({behavior:'smooth',block:'start'})}
+function syncChips(){document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',st.m.has(b.dataset.m)));$('onlyVid').setAttribute('aria-pressed',st.vid);$('onlyNew').setAttribute('aria-pressed',st.neu)}
+fetch('guide.json').then(r=>r.json()).then(j=>{D=j;init()}).catch(()=>{$('toc').innerHTML='<p class="empty">Le sommaire n’a pas pu se charger. Recharge la page.</p>'});
+}
+</script>
