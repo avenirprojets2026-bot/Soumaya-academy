@@ -68,6 +68,7 @@ import * as BOUC from './bouclier.js';
 import * as POEM from './poemes.js';
 import * as MANDRIN from './mandrin.js';
 import * as ESC from './escales.js';
+import * as ESC2 from './escales2.js';
 import { ES as ESC_ST } from './escales_kit.js';
 import * as ORDI from './ordi.js';
 import * as CH from './chemin.js';
@@ -323,6 +324,7 @@ function openPanel(p) {
   else if (p.startsWith('poemes-')) POEM.open(p.slice(7));
   else if (p.startsWith('mandrin')) MANDRIN.open(p.slice(8) || 'film');
   else if (p === 'escales-intro') ESC.intro(() => goScene('carnet'));
+  else if (p.startsWith('escales2-')) ESC2.open(p.slice(9));
   else if (p.startsWith('escales-')) ESC.open(p.slice(8));
   else if (p === 'ordi') ORDI.open();
   else if (p === 'eau-littoral') EAU.open('littoral');
