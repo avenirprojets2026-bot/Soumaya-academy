@@ -9,7 +9,7 @@ const ATLAS = (x, y) => P('es-atlas', 'L’atlas de l’exploratrice', '🗺️'
 const Q = (lieu, tab) => 'escales3-' + lieu + '-' + tab;
 
 /** Scènes sans annonce vocale enregistrée (pas de fichier room_<id>.ogg pour l'instant). */
-export const SANS_VOIX = new Set(['carnet3', 'carnet4', 'es-sakura', 'es-equestre', 'es-patisserie', 'es-arts', 'es-meteo', 'es-animaux', 'es-civil', 'es-sagesse', 'es-ville', 'es-legende']);
+export const SANS_VOIX = new Set();
 
 export const ESCALES3 = {
   carnet3: {
