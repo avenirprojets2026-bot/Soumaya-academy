@@ -591,7 +591,7 @@ function lgFutur(body, talk) {
     const D = [['Soumaya', 'Papa, tu aimerais que je fasse quoi quand je serai grande ?'], ['Papa', 'J’aimerais surtout que tu découvres ce que tu aimes vraiment. Tu as encore tellement de choses à explorer.'], ['Soumaya', 'Même si je change plusieurs fois d’avis ?'], ['Papa', 'Autant de fois que tu veux, ma chérie. Je serai toujours là pour toi.']];
     host.replaceChildren(P('Papa t’attend sur un banc.'), ...D.map(([q, t]) => h('p', { class: 'es-client' }, h('span', null, q === 'Papa' ? '👨' : '👧'), h('b', null, q + ' : '), '« ' + t + ' »')),
       h('div', { class: 'es3-page' }, h('p', null, 'Tu refermes ton carnet. Une nouvelle page blanche apparaît, avec cette inscription :'), h('b', null, '« La suite de mon histoire, c’est moi qui vais l’écrire. »')));
-    Voice.speak('Papa, tu aimerais que je fasse quoi quand je serai grande ?'); gagne('lg-futur', 'legende', body);
+    Voice.stop(); Voice.playUrl('assets/voice/es3_banc.ogg'); gagne('lg-futur', 'legende', body);
   }
   body.append(P('🪞 Une salle remplie de miroirs. Dans chacun, une version possible de ton avenir. Entre dans au moins trois miroirs pour découvrir une journée de ce métier.'), grid, host);
 }

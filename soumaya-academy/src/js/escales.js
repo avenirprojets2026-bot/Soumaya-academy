@@ -13,8 +13,8 @@ const INTRO = [['', 'Un dimanche matin, il neige derrière la fenêtre. Soumaya 
   ['', 'Muezza se réveille et pousse le carnet de voyage avec sa patte… La carte entière se déploie dans la chambre !'], ['Muezza', '🐾 (Sur la première page, une petite empreinte de patte : « Soumaya, ce carnet peut t’emmener partout. Mais c’est toi qui vas écrire notre histoire ! »)']];
 export function intro(onEnd) {
   let k = 0; const txt = h('p', { class: 'es-intro-txt' }); const btn = h('button', { class: 'btn primary', type: 'button', 'data-testid': 'es-intro-next' }, 'Suivant →');
-  const draw = () => { const [qui, t] = INTRO[k]; txt.replaceChildren(qui ? h('b', null, qui + ' : ') : '', t); btn.textContent = k === INTRO.length - 1 ? '📖 Ouvrir le carnet' : 'Suivant →'; Voice.speak((qui && qui !== 'Muezza' ? qui + ' : ' : '') + t.replace(/[«»🐾()]/g, '')); };
-  btn.onclick = () => { if (k < INTRO.length - 1) { k++; draw(); } else { ES().introVu = 1; S.save(); UI.closeDialog(); onEnd && onEnd(); } };
+  const draw = () => { const [qui, t] = INTRO[k]; txt.replaceChildren(qui ? h('b', null, qui + ' : ') : '', t); btn.textContent = k === INTRO.length - 1 ? '📖 Ouvrir le carnet' : 'Suivant →'; Voice.stop(); Voice.playUrl(`assets/voice/es_intro_${k}.ogg`); };
+  btn.onclick = () => { if (k < INTRO.length - 1) { k++; draw(); } else { Voice.hush(); ES().introVu = 1; S.save(); UI.closeDialog(); onEnd && onEnd(); } };
   UI.openDialog(h('div', { class: 'panel es-intro' }, h('img', { src: asset('assets/escales/intro.webp'), alt: 'Soumaya à son bureau, un dimanche matin' }), txt,
     h('div', { class: 'actions' }, btn, h('button', { class: 'btn ghost', type: 'button', onclick: () => { ES().introVu = 1; S.save(); UI.closeDialog(); onEnd && onEnd(); } }, 'Passer'))), { kind: 'story', closable: false, label: 'Le carnet de voyage' });
   draw();
