@@ -67,6 +67,8 @@ import * as PHILO from './philo.js';
 import * as BOUC from './bouclier.js';
 import * as POEM from './poemes.js';
 import * as MANDRIN from './mandrin.js';
+import * as ESC from './escales.js';
+import { ES as ESC_ST } from './escales_kit.js';
 import * as ORDI from './ordi.js';
 import * as CH from './chemin.js';
 AC.injectSpots(SCENES); // actualités : points de découverte discrets dans les décors
@@ -84,7 +86,7 @@ export function boot() {
   S.onChange(updateHud);
   updateHud();
   try { if (!sessionStorage.getItem('sa-welcome')) document.addEventListener('pointerdown', () => { try { sessionStorage.setItem('sa-welcome', '1'); } catch (e) {} setTimeout(() => Voice.say('bienvenue'), 400); }, { once: true }); } catch (e) { /* ignoré */ }
-  document.getElementById('btn-home').addEventListener('click', () => { UI.closeDialog(); goScene(sceneId === 'map' ? 'hall' : 'map'); });
+  document.getElementById('btn-home').addEventListener('click', () => { UI.closeDialog(); goScene(sceneId === 'carnet' ? 'map' : 'carnet'); });
   document.getElementById('btn-menu').addEventListener('click', () => UI.passport());
   // Muezza réagit aux réponses et au lien d'amitié
   document.addEventListener('quiz:answered', (e) => { e.detail.ok ? Sfx.ok() : Sfx.ko(); if (!e.detail.exam) { streak = e.detail.ok ? streak + 1 : 0; if (e.detail.ok && [3, 5, 8, 12].includes(streak)) Voice.say('streak', { delay: 300 }); else Voice.say(e.detail.ok ? 'ok' : 'ko', { chance: e.detail.ok ? 0.45 : 0.65, delay: 300 }); } if (!e.detail.exam) room && room.mimiReact(e.detail.ok ? 'ok' : 'ko'); });
@@ -145,7 +147,8 @@ function begin() {
   document.getElementById('hud').hidden = false;
   Papa.init(() => room);
   document.addEventListener('muezza:jump', () => { if (room && room.mimiReact) room.mimiReact('win'); });
-  goScene('hall');
+  goScene('carnet');
+  if (!ESC_ST().introVu) setTimeout(() => ESC.intro(), 900);
 }
 
 // ---------- scènes ----------
@@ -183,8 +186,8 @@ function enterScene(id, { quiet = false } = {}) {
   arriveVia = null;
   if (id === 'hall' && prevScene && prevScene !== 'hall' && !quiet) Papa.event('retour');
   document.getElementById('hud-title').textContent = def.title;
-  document.getElementById('btn-home').textContent = id === 'map' ? '🏰' : '🗺️';
-  document.getElementById('btn-home').setAttribute('aria-label', id === 'map' ? 'Aller à la grande salle' : 'Aller à la carte des mondes');
+  document.getElementById('btn-home').textContent = id === 'carnet' ? '🏰' : '📖';
+  document.getElementById('btn-home').setAttribute('aria-label', id === 'carnet' ? 'Aller aux mondes du château' : 'Ouvrir le carnet de voyage');
   if (!quiet) S.visitRoom(id);
   decorate();
   if (!quiet) scheduleHint();
@@ -319,6 +322,8 @@ function openPanel(p) {
   else if (p.startsWith('bouclier-')) BOUC.open(p.slice(9));
   else if (p.startsWith('poemes-')) POEM.open(p.slice(7));
   else if (p.startsWith('mandrin')) MANDRIN.open(p.slice(8) || 'film');
+  else if (p === 'escales-intro') ESC.intro(() => goScene('carnet'));
+  else if (p.startsWith('escales-')) ESC.open(p.slice(8));
   else if (p === 'ordi') ORDI.open();
   else if (p === 'eau-littoral') EAU.open('littoral');
   else if (p === 'concert') CONC.open(window.__game && window.__game.room);

@@ -133,7 +133,7 @@ export class Room {
     this.hsLayer = el('div', 'hotspots');
     this.world.append(this.hsLayer);
     const wrapLater = [];
-    const isMap = (h) => h.act && h.act.type === 'go' && h.act.scene === 'map';
+    const isMap = (h) => h.act && h.act.type === 'go' && (h.act.scene === 'map' || h.act.scene === 'carnet');
     let defs = d.id === 'map' || d.fit === 'contain' || d.hotspots.some(isMap) ? [...d.hotspots] : [...d.hotspots, { id: d.id + '-carte', label: 'Carte des mondes', icon: '🗺️', x: 0.5, y: 0.92, act: { type: 'go', scene: 'map' } }];
     if (d.id !== 'map' && d.fit !== 'contain') defs.push({ id: d.id + '-surprise', label: 'Salle surprise', icon: '🎲', fixed2: true, act: { type: 'go', scene: 'random' } });
     // cercle « Monde suivant » : dans toutes les salles, on peut passer au monde suivant du parcours

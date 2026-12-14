@@ -1,0 +1,21 @@
+perso (Soumaya voyageuse) b9201ac8-9282-4fb5-a2c5-2ddb0179e245
+chalet ff6ee811-7b70-4c16-8e1f-bd8faf592bee
+papeterie cd314039-a7c5-40d9-a35a-e6b2b4269fbe
+avenue 660966b3-47de-456f-9b81-08f36426c741
+alpes 368e33fe-470c-49a6-9a01-ed40f6e81610
+gym 7c3d0670-849b-4a3c-b6df-07df4d3f3893
+campus 5fcff90f-ee26-4079-bacc-516cae040ec9
+aeroport 1b7e3ddd-a77c-4941-ae05-034e411a47b7
+ile 10e2fd73-306d-43a4-8abd-ec01b8768207
+carte 99c8c72f-d7cc-4973-87da-fa5dad13831a
+intro 8fbe60f3-531d-4ac5-80fc-3b88a6dc3d9c
+upload carte_karim 45baace5-b502-4eb6-93eb-e2baaadcaf20 ; soumaya_ref 941bd3b8-aea4-4e2b-972b-864fed300fc3
+chambre c7492b80-ba11-4fea-b467-518c6a5a19e9
+shopping 8759aca5-fd86-42ee-8753-fca0191d51fe
+classe e7dafcce-b820-4939-a97e-b246972e2947
+agence a295ea15-4071-4526-a697-6e287927acec
+hopital 9424146b-836f-43ad-8826-218402ef4d56
+studio 0a1a43aa-4435-4d49-86d8-5be46b22168c
+futur bdd314b9-6cad-4404-816d-38657afd2f6f
+souvenirs 79248e44-f8c8-4e48-ad9e-c1980d9316c1
+carte2 d76f39d6-89ad-4d0e-ae44-94048e89dfd1

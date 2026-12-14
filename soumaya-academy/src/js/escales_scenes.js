@@ -1,0 +1,103 @@
+// Scènes des « Escales de Soumaya » : le carnet de voyage (nouvel accueil) et ses huit escales. Coordonnées en fraction de l'illustration.
+const W = { x0: 0.08, x1: 0.92, y0: 0.76, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 };
+const base = (id, title, img, tint, extra = {}) => ({ id, title, img: `assets/escales/${img}.webp`, ar: 2688 / 1520, tint, walk: W, start: { x: 0.5, y: 0.9 }, mimiBase: 0.12, heroH: 0.38, ...extra });
+const P = (id, label, icon, x, y, panel, o = {}) => ({ id, label, icon, x, y, stand: { x: Math.min(0.9, Math.max(0.1, x)), y: 0.86 }, act: { type: 'panel', panel }, ...o });
+const G = (id, label, icon, x, y, scene, o = {}) => ({ id, label, icon, x, y, stand: { x: Math.min(0.9, Math.max(0.1, x)), y: 0.86 }, act: { type: 'go', scene }, ...o });
+const RET = G('es-ret', 'Retour au carnet', '📖', 0.5, 0.93, 'carnet');
+
+export const ESCALES = {
+  carnet: {
+    id: 'carnet', title: 'Les Escales de Soumaya', img: 'assets/escales/carte.webp', ar: 2688 / 1520, actor: false, labelAlways: true, fit: 'contain', minH: 0.78, tint: '#ffe7c2',
+    hotspots: [
+      G('c-chalet', 'Le Chalet de Soumaya', '🏡', 0.5, 0.42, 'es-chalet'),
+      G('c-papeterie', 'La Papeterie des Mille Couleurs', '✏️', 0.2, 0.42, 'es-papeterie'),
+      G('c-avenue', 'Soumaya Fashion Avenue', '👟', 0.22, 0.76, 'es-avenue'),
+      G('c-alpes', 'Les Alpes de Cristal', '⛷️', 0.24, 0.2, 'es-alpes'),
+      G('c-gym', 'La Gym Academy', '🤸‍♀️', 0.82, 0.48, 'es-gym'),
+      G('c-campus', 'Le Campus des Savoirs', '🎓', 0.46, 0.1, 'es-campus'),
+      G('c-aeroport', 'Soumaya World Travel', '✈️', 0.79, 0.12, 'es-aeroport'),
+      G('c-ile', 'L’île des Vacances', '🌴', 0.85, 0.28, 'es-ile'),
+      P('c-intro', 'Le dimanche matin', '❄️', 0.9, 0.7, 'escales-intro', { cls: 'hs-actu' }),
+      G('c-chateau', 'Les mondes du château', '🏰', 0.06, 0.93, 'map'),
+      G('c-hall', 'La Grande salle', '🚪', 0.18, 0.93, 'hall'),
+    ],
+  },
+  'es-chalet': base('es-chalet', 'Le Chalet de Soumaya', 'chalet', '#ffd9b0', { hotspots: [
+    G('ch-globe', 'Le globe interactif', '🌍', 0.44, 0.44, 'es-aeroport'),
+    P('ch-bureau', 'Mon bureau : mes fiches', '🗂️', 0.86, 0.6, 'escales-chalet-fiches'),
+    P('ch-dressing', 'Mon dressing de la semaine', '👗', 0.13, 0.35, 'escales-chalet-dressing'),
+    G('ch-chaussures', 'Le mur de chaussures', '👟', 0.04, 0.45, 'es-avenue'),
+    P('ch-photos', 'Le mur de souvenirs', '🖼️', 0.72, 0.28, 'escales-chalet-mur'),
+    G('ch-biblio', 'Ma bibliothèque', '📚', 0.58, 0.3, 'biblio'),
+    P('ch-lecture', 'Le coin lecture près du feu', '🔥', 0.53, 0.48, 'lecture'),
+    P('ch-muezza', 'Le coin de Muezza', '🐾', 0.66, 0.55, 'mimi'),
+    P('ch-terrasse', 'La terrasse et le jacuzzi', '🛁', 0.9, 0.42, 'escales-chalet-jacuzzi'),
+    RET] }),
+  'es-papeterie': base('es-papeterie', 'La Papeterie des Mille Couleurs', 'papeterie', '#ffd1ea', { hotspots: [
+    P('pa-rentree', 'Préparer ma rentrée (75 €)', '🎒', 0.12, 0.38, 'escales-papeterie-rentree'),
+    P('pa-tiroirs', 'Les tiroirs des crayons', '📏', 0.15, 0.74, 'escales-papeterie-crayons'),
+    P('pa-agenda', 'La table des agendas', '📅', 0.46, 0.55, 'escales-papeterie-agenda'),
+    P('pa-etage', 'L’étage : comparer 3 papeteries', '🏪', 0.66, 0.4, 'escales-papeterie-comparer'),
+    P('pa-stickers', 'Le mur d’autocollants : ma publicité', '📣', 0.74, 0.42, 'escales-papeterie-pub'),
+    P('pa-japon', 'Le coin des fournitures japonaises', '✨', 0.88, 0.34, 'escales-papeterie-magie'),
+    P('pa-geo', 'Le matériel de géométrie', '📦', 0.88, 0.66, 'escales-papeterie-boite'),
+    P('pa-sacs', 'Les sacs : commander en néerlandais', '🌷', 0.9, 0.12, 'escales-papeterie-nl'),
+    RET] }),
+  'es-avenue': base('es-avenue', 'Soumaya Fashion Avenue', 'avenue', '#c8f2ee', { hotspots: [
+    P('av-lab', 'La galerie des sneakers : Sneaker Lab', '👟', 0.1, 0.45, 'escales-avenue-lab'),
+    P('av-vetements', 'La boutique de vêtements : promotions', '🏷️', 0.27, 0.46, 'escales-avenue-promo'),
+    P('av-sport', 'Le dressing sportif : mon budget', '💶', 0.41, 0.46, 'escales-avenue-budget'),
+    P('av-maroq', 'La maroquinerie : prix de revient', '🧮', 0.51, 0.46, 'escales-avenue-revient'),
+    P('av-acc', 'L’atelier des accessoires', '🪞', 0.61, 0.46, 'escales-avenue-sym'),
+    P('av-studio', 'Le studio de création', '✍️', 0.7, 0.46, 'escales-avenue-desc'),
+    G('av-ski', 'La boutique de ski', '⛷️', 0.79, 0.46, 'es-alpes'),
+    G('av-gym', 'Le magasin de gymnastique', '🤸‍♀️', 0.88, 0.46, 'es-gym'),
+    P('av-nl', 'Présenter ma collection en néerlandais', '🌷', 0.33, 0.12, 'escales-avenue-nl', { cls: 'hs-actu' }),
+    RET] }),
+  'es-alpes': base('es-alpes', 'Les Alpes de Cristal', 'alpes', '#d8ecff', { hotspots: [
+    P('al-cabine', 'La télécabine', '🚡', 0.1, 0.25, 'escales-alpes-cabine'),
+    P('al-resto', 'Le restaurant panoramique', '🍽️', 0.82, 0.15, 'escales-alpes-resto'),
+    P('al-patinoire', 'La patinoire', '⛸️', 0.25, 0.72, 'escales-alpes-eau'),
+    P('al-pistes', 'Le plan des pistes', '🗺️', 0.62, 0.42, 'escales-alpes-plan'),
+    P('al-thermo', 'La météo de la station', '🌡️', 0.4, 0.5, 'escales-alpes-thermo'),
+    P('al-location', 'Le magasin de location : forfaits', '🎟️', 0.88, 0.62, 'escales-alpes-forfait'),
+    P('al-cristal', 'La piste secrète du Palais de Glace', '💎', 0.66, 0.1, 'escales-alpes-glace', { cls: 'hs-secret' }),
+    RET] }),
+  'es-gym': base('es-gym', 'La Gym Academy', 'gym', '#ffd6e6', { hotspots: [
+    P('gy-poutre', 'La poutre', '📐', 0.1, 0.6, 'escales-gym-angles'),
+    P('gy-barres', 'Les barres asymétriques', '🔄', 0.2, 0.42, 'escales-gym-rot'),
+    P('gy-praticable', 'Le praticable', '🪞', 0.5, 0.6, 'escales-gym-sym'),
+    P('gy-trampo', 'Le trampoline', '🏅', 0.42, 0.46, 'escales-gym-scores'),
+    P('gy-saut', 'Le saut : muscles et os', '💪', 0.6, 0.5, 'escales-gym-corps'),
+    P('gy-chore', 'La salle de chorégraphie', '🎵', 0.72, 0.44, 'escales-gym-choree'),
+    P('gy-medailles', 'La galerie des médailles', '📊', 0.85, 0.2, 'escales-gym-class'),
+    RET] }),
+  'es-campus': base('es-campus', 'Le Campus des Savoirs', 'campus', '#ffeec8', { hotspots: [
+    G('cp-biblio', 'Grande bibliothèque', '📖', 0.11, 0.22, 'biblio'),
+    G('cp-maths', 'Institut des mathématiques', '🔢', 0.24, 0.26, 'nombres'),
+    G('cp-labo', 'Laboratoire scientifique', '🔬', 0.36, 0.26, 'etats'),
+    P('cp-geo', 'Institut de géographie', '🌍', 0.65, 0.26, 'atlas'),
+    G('cp-histoire', 'Galerie du temps', '🏛️', 0.78, 0.26, 'archives'),
+    G('cp-nl', 'Nederlands Academie', '🌷', 0.91, 0.26, 'neerlandais'),
+    G('cp-en', 'English Studio', '🇬🇧', 0.1, 0.6, 'anglais'),
+    G('cp-corps', 'Faculté du corps humain', '🩺', 0.24, 0.6, 'corps'),
+    G('cp-futur', 'Laboratoire du futur', '🤖', 0.36, 0.6, 'tour'),
+    P('cp-journal', 'Le Journal de Soumaya', '📰', 0.77, 0.6, 'actu-semaine'),
+    G('cp-exam', 'Salle des examens (interdiocésains P4)', '🎓', 0.9, 0.6, 'examens'),
+    G('cp-escalier', 'Le grand escalier : les mondes du château', '🏰', 0.5, 0.45, 'map'),
+    RET] }),
+  'es-aeroport': base('es-aeroport', 'Soumaya World Travel', 'aeroport', '#ffd1e0', { hotspots: [
+    P('ae-depart', 'Le tableau des départs', '✈️', 0.18, 0.22, 'escales-aeroport-voyage'),
+    P('ae-carte', 'La carte du monde', '🗺️', 0.4, 0.35, 'escales-aeroport-voyage'),
+    P('ae-porte', 'La porte d’embarquement', '🛫', 0.66, 0.42, 'escales-aeroport-voyage'),
+    P('ae-passeport', 'Le contrôle des passeports', '🛂', 0.87, 0.42, 'escales-aeroport-passeport'),
+    RET] }),
+  'es-ile': base('es-ile', 'L’île des Vacances', 'ile', '#c9f4ff', { hotspots: [
+    P('il-glace', 'Le glacier et la crêperie', '🍦', 0.27, 0.42, 'escales-ile-glacier'),
+    P('il-souv', 'La boutique de souvenirs', '🐢', 0.1, 0.46, 'escales-ile-souv'),
+    P('il-aqua', 'Les toboggans aquatiques', '🌊', 0.56, 0.32, 'escales-ile-aqua'),
+    P('il-hotel', 'L’hôtel : Soumaya directrice', '🏨', 0.38, 0.2, 'escales-ile-hotel'),
+    G('il-bateau', 'Le bateau : plongée sous-marine', '🤿', 0.9, 0.5, 'ocean'),
+    P('il-soleil', 'La promenade au coucher du soleil', '🌅', 0.94, 0.3, 'escales-ile-coucher'),
+    RET] }),
+};
