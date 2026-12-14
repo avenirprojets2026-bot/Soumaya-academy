@@ -183,3 +183,5 @@ export function open(tab = 'drapeau') {
   function go(k) { Voice.stop(); head.replaceChildren(...(ST().badge ? [h('b', { class: 'tb-badge' }, '🇪🇺 Petite Européenne !')] : [])); tabs.forEach((t, i) => t.classList.toggle('primary', T[i][0] === k)); T.find((x) => x[0] === k)[2](body, talk); }
   go(tab);
 }
+
+export { billet, piece };

@@ -1,0 +1,611 @@
+Hajar Academy — Audit pédagogique et stratégique
+Version du 14 décembre 2026 · Deuxième primaire
+Karim, après avoir étudié ton sommaire, je pense que Hajar Academy arrive à un tournant. Tu as construit un univers éducatif extrêmement riche. Le prochain enjeu consiste à en faire une véritable école personnalisée, capable de connaître les acquis de Hajar, ses difficultés et ses centres d’intérêt.
+Mon ambition serait qu’à terme, chaque aventure fasse progresser Hajar sans qu’elle ait nécessairement l’impression de travailler.
+Cet audit repose sur le sommaire fourni et sur une comparaison ciblée avec les référentiels de la Fédération Wallonie-Bruxelles. Je n’ai pas encore testé l’application en fonctionnement, ni examiné individuellement les 1 090 questions.
+1. Mon évaluation générale
+Domaine
+Mon appréciation
+Richesse de l’univers
+⭐⭐⭐⭐⭐
+Personnalisation pour Hajar
+⭐⭐⭐⭐⭐
+Diversité des activités
+⭐⭐⭐⭐⭐
+Potentiel d’immersion
+⭐⭐⭐⭐⭐
+Mathématiques
+⭐⭐⭐⭐
+Français
+⭐⭐⭐⭐
+Sciences et découverte
+⭐⭐⭐⭐
+Langues étrangères
+⭐⭐⭐⭐
+Compréhension à la lecture
+⭐⭐⭐
+Expression écrite
+⭐⭐⭐
+Compréhension à l’audition
+⭐⭐
+Progression pédagogique visible
+⭐⭐
+Suivi individualisé visible
+⭐⭐
+Ces appréciations portent sur les contenus documentés. Les fonctionnalités éventuellement présentes dans l’application mais absentes du sommaire restent à vérifier.
+2. Radiographie des sept régions
+J’ai recompté les activités et les scènes de chaque région.
+Région
+Lieux
+Activités
+Vidéos
+Cachées
+🌳 Forêt des Mots
+8
+62
+8
+0
+👑 Palais des Étoiles
+9
+37
+25
+12
+🔬 Cimes des sciences
+6
+46
+20
+11
+🔢 Îles des nombres
+4
+29
+21
+18
+🎨 Quartier des arts
+4
+21
+19
+14
+🌊 Rivages enchantés
+5
+15
+20
+10
+⏳ Terres du temps
+5
+31
+27
+21
+Total
+41
+241
+140
+86
+Première anomalie
+La Forêt des Mots possède 62 activités, mais seulement 8 vidéos et aucune scène cachée recensée.
+C’est pourtant la région qui devrait donner le plus envie à Hajar de lire, d’écouter, de découvrir des histoires et de chercher des indices.
+À l’inverse, les Îles des nombres disposent déjà de 18 scènes cachées pour 29 activités.
+Je rééquilibrerais immédiatement cette partie.
+3. Analyse des 1 090 questions
+Domaine
+Questions
+Proportion
+Opérations
+268
+24,6 %
+Numération
+266
+24,4 %
+Grandeurs et mesures
+105
+9,6 %
+Conjugaison
+74
+6,8 %
+Orthographe
+71
+6,5 %
+Problèmes
+40
+3,7 %
+Sciences
+39
+3,6 %
+Fractions
+36
+3,3 %
+Grammaire
+32
+2,9 %
+Vocabulaire
+32
+2,9 %
+Logique
+24
+2,2 %
+Lecture
+24
+2,2 %
+Tableaux et graphiques
+20
+1,8 %
+Géométrie
+16
+1,5 %
+Géographie
+16
+1,5 %
+Histoire
+11
+1 %
+Éveil artistique
+7
+0,6 %
+Citoyenneté
+6
+0,6 %
+Numérique
+3
+0,3 %
+Écoute
+0
+0 %
+Le déséquilibre principal
+Les opérations et la numération représentent ensemble 49 % de toute la banque de questions.
+En revanche, le sommaire indique seulement :
+6 textes de lecture ;
+24 questions de lecture ;
+16 questions de géométrie ;
+11 questions d’histoire ;
+aucune question associée à « Écouter le sage ».
+Certaines activités autonomes peuvent disposer de leurs propres exercices. Ces chiffres concernent la banque centrale.
+4. Audit du programme scolaire P2
+📚 A. Français — Ma première priorité
+Le référentiel de français de P2 articule les apprentissages autour de quatre compétences fondamentales, parler, écouter, lire et écrire. Il prévoit notamment la reformulation d’une consigne, l’explication d’un raisonnement et l’adaptation à une situation d’écoute. �
+FRANÇAIS +1
+Ce qui est déjà très intéressant
+Les fables de La Fontaine.
+La fluence.
+Les poèmes et les rimes.
+Les miroirs des pluriels.
+Les verbes champignons.
+La création d’histoires.
+Les bandes dessinées.
+Les cartes et les messages familiaux.
+Ce que je renforcerais
+Compétence
+Proposition
+Compréhension explicite
+Retrouver une information dans un texte
+Compréhension implicite
+Déduire une information grâce aux indices
+Chronologie
+Remettre une histoire dans l’ordre
+Anticipation
+Imaginer la suite d’un récit
+Compréhension orale
+Écouter une histoire sans support écrit
+Production écrite
+Rédiger progressivement plusieurs phrases
+Dictée
+Mots, phrases et autodictées
+Ponctuation
+Reconstituer un texte
+Vocabulaire
+Synonymes, contraires et familles de mots
+Lecture fonctionnelle
+Recettes, invitations, affiches et horaires
+Expression orale
+Raconter une aventure avec ses propres mots
+Nouveau monde proposé — Le Royaume des Histoires Oubliées
+Hajar découvre un livre dont les personnages ont disparu. Pour les faire revenir, elle doit comprendre ce qui leur est arrivé.
+Je créerais une bibliothèque de 100 histoires progressives.
+Collection
+Textes
+Les aventures de Muezza
+15
+Hajar et Soumaya
+15
+Les aventures de Zakaria
+10
+Les animaux extraordinaires
+10
+Les enquêtes mystérieuses
+10
+Les contes enchantés
+10
+Les petites découvertes scientifiques
+10
+Les documents du quotidien
+10
+Les voyages autour du monde
+10
+Chaque histoire comporterait une narration, une lecture autonome, des questions, du vocabulaire et une petite production personnelle.
+Exemple de compréhension implicite
+Hajar rentre dans la maison. Elle dépose son parapluie mouillé près de la porte. Muezza regarde les gouttes glisser sur la fenêtre.
+Question — Quel temps fait-il dehors ?
+Il neige.
+Il pleut.
+Il fait très chaud.
+Puis Muezza demande :
+« Comment as-tu fait pour le deviner ? Montre-moi les indices dans le texte. »
+C’est cette deuxième étape que je trouve particulièrement intéressante.
+🔢 B. Mathématiques — Très bonne base
+La Salle des Nombres et l’Atelier des merveilles sont particulièrement riches.
+Le référentiel de P2 prévoit notamment la décomposition des nombres jusqu’à 100, la manipulation des solides, leurs caractéristiques ainsi que le travail concret des demis et des quarts. �
+P2 +1
+Les points à renforcer
+Domaine
+Nouvelle activité
+Calcul mental
+Les chemins qui font 100
+Passage de la dizaine
+Le pont des dizaines
+Décomposition
+La machine à transformer les nombres
+Problèmes
+Les enquêtes mathématiques
+Géométrie
+Le château des architectes
+Repérage spatial
+Le labyrinthe de Muezza
+Monnaie
+La boutique de Hajar
+Durées
+Une journée dans le royaume
+Estimation
+La balance mystérieuse
+Fractions
+La pâtisserie enchantée
+Une modification essentielle
+Je développerais davantage les problèmes qui obligent Hajar à choisir elle-même l’opération.
+Hajar possède 30 €. Elle achète un sac à 12 € et une paire de chaussures à 9 €. Combien lui reste-t-il ?
+Elle pourrait réellement déplacer les pièces, payer la vendeuse et récupérer sa monnaie.
+Je conserverais également les notions plus avancées, comme certains décimaux, dans une rubrique « Pour aller plus loin », accessible librement.
+🔬 C. Sciences — Passer davantage à l’expérimentation
+Tu as déjà des univers remarquables.
+Le Laboratoire des Trois États.
+Le Sanctuaire du Corps Humain.
+La Forêt des Mystères Vivants.
+L’Observatoire.
+Le Jardin Botanique.
+Le référentiel scientifique accorde également une place à la réalisation d’expériences simples et à la verbalisation des observations. �
+P2
+Mes ajouts
+Nouvelle mission
+Apprentissage
+🌱 Faire pousser une graine
+Besoins des végétaux
+🧲 Les objets mystérieux
+Magnétisme
+🛁 Le bateau de Muezza
+Flotter ou couler
+🔦 Le théâtre des ombres
+Lumière et ombre
+🌬️ Le moulin enchanté
+Air et déplacement
+🦷 La petite dentiste
+Hygiène dentaire
+🦋 La serre aux papillons
+Métamorphose
+🐝 La ruche secrète
+Pollinisation
+🧊 Le glaçon disparu
+Changements d’état
+🌈 Le prisme magique
+Découverte des couleurs
+Chaque expérience suivrait cinq étapes.
+Je me pose une question.
+Je donne mon hypothèse.
+Je réalise l’expérience.
+J’observe.
+J’explique ce que j’ai compris.
+Certaines expériences pourraient être réalisées à la maison avec Papa.
+🌍 D. Histoire et géographie
+La Vallée des Paysages de Belgique et la Gare des Étoiles d’Europe constituent une excellente ouverture sur le monde.
+Je renforcerais cependant les apprentissages liés à l’environnement immédiat de Hajar.
+Ma chambre et son plan.
+Ma maison.
+Mon école.
+Mon quartier.
+Le trajet entre la maison et l’école.
+Les commerces.
+La ville et la campagne.
+Les moyens de transport.
+Les générations de ma famille.
+Les objets d’autrefois.
+Mon calendrier.
+Les saisons.
+Nouveau monde — La Machine à remonter le temps
+Hajar pourrait découvrir Papa lorsqu’il était enfant, comparer les téléphones, les voitures, les écoles et les vêtements d’autrefois avec ceux d’aujourd’hui.
+Une excellente manière d’introduire les notions de passé, présent, futur et de générations.
+🇧🇪 E. Néerlandais — Une personnalisation à approfondir
+La Maison du Néerlandais possède déjà 15 activités.
+Je développerais une véritable progression linguistique, particulièrement utile si Hajar poursuit un enseignement immersif.
+Module
+Objectif proposé
+Mini-dialogues
+100
+Histoires illustrées
+50
+Mots illustrés
+500
+Exercices d’écoute
+150
+Dictées progressives
+50
+Petites comptines
+20
+Avec une prononciation néerlandaise de Belgique et une synchronisation entre la voix et les mots.
+Muezza pourrait occasionnellement parler uniquement en néerlandais pendant une mission.
+« Hajar, waar zijn mijn schoenen? »
+Hajar doit retrouver ses chaussures.
+« Ze liggen onder het bed! »
+Elle les découvre sous le lit.
+5. Les dix nouveaux mondes que je créerais
+Je conserverais les sept grandes régions actuelles et j’y intégrerais progressivement ces nouveaux lieux.
+Monde
+Matières principales
+Priorité
+👗 Le Dressing magique
+Calcul, lecture, langues
+⭐⭐⭐
+📖 Le Royaume des Histoires Oubliées
+Lecture, compréhension
+⭐⭐⭐
+🎧 La Vallée des Voix
+Compréhension orale
+⭐⭐⭐
+🕵️ L’Agence des Petits Détectives
+Logique, raisonnement
+⭐⭐⭐
+🛒 Le Supermarché enchanté
+Monnaie, calcul
+⭐⭐⭐
+🏗️ Le Château des Architectes
+Géométrie, espace
+⭐⭐⭐
+🏥 L’Hôpital des Doudous
+Corps humain, émotions
+⭐⭐
+🍰 La Pâtisserie des Merveilles
+Fractions, mesures
+⭐⭐
+⏳ La Machine à remonter le temps
+Histoire
+⭐⭐
+🐾 Le Refuge des Animaux
+Sciences, responsabilité
+⭐⭐
+6. Mon coup de cœur pour Hajar — Le Dressing magique
+Je développerais particulièrement ce monde en tenant compte de ce qu’elle aime réellement.
+Une immense boutique personnelle dans son château
+Hajar ouvre son dressing dans sa chambre. Une petite chaussure dorée s’illumine. Lorsqu’elle la touche, les deux portes s’écartent et révèlent un immense palais de la mode.
+Les espaces interactifs
+Espace
+Activités
+👠 Le mur des chaussures
+Pointures, paires, classement
+👗 La penderie royale
+Couleurs, vocabulaire, accords
+👜 La galerie des sacs
+Prix, addition, soustraction
+💍 Le coffre aux bijoux
+Suites logiques, symétrie
+🎀 L’atelier des accessoires
+Formes et couleurs
+🪞 Le miroir magique
+Description et expression orale
+🧵 L’atelier de couture
+Longueurs et mesures
+💶 La caisse
+Paiement et monnaie
+📸 Le studio photo
+Création et description
+🌦️ Le balcon météo
+Saisons et choix vestimentaires
+👑 Le podium royal
+Présentation orale
+📔 Mon album de tenues
+Écriture et créativité
+Quelques missions
+Mission 1 — Les chaussures disparues
+Muezza a mélangé 16 chaussures. Hajar doit reconstituer les huit paires.
+Mission 2 — L’invitation de Soumaya
+Hajar reçoit une invitation écrite qu’elle doit lire pour découvrir le lieu, l’heure et la tenue demandée.
+Mission 3 — Mon budget shopping
+Hajar dispose de 50 € et doit composer une tenue sans dépasser son budget.
+Mission 4 — Le miroir des accords
+Une chaussure blanche.
+Deux chaussures …
+Un joli sac.
+Trois … sacs.
+Mission 5 — La vendeuse néerlandophone
+« Ik wil graag de rode schoenen en de blauwe tas. »
+Hajar sélectionne les bons articles.
+Mission 6 — La styliste
+Hajar crée librement sa tenue, lui donne un nom et rédige une petite description.
+Je lui laisserais également un mode entièrement libre, sans exercice obligatoire, pour le plaisir de créer et d’essayer ses tenues.
+7. Ce qui transformerait réellement Hajar Academy
+🧠 Un moteur pédagogique adaptatif
+C’est probablement l’évolution la plus importante.
+Imaginons que Hajar rencontre des difficultés avec le passage de la dizaine.
+L’application pourrait automatiquement lui proposer la même compétence dans différents univers.
+Jour
+Univers
+Exercice
+Lundi
+Salle des Nombres
+8 + 7
+Mardi
+Dressing
+Chaussures à 8 € et sac à 7 €
+Jeudi
+Pâtisserie
+8 biscuits et 7 cupcakes
+Dimanche
+Jardin des animaux
+8 chats et 7 lapins
+L’objectif est qu’elle généralise son apprentissage.
+Une mémoire pédagogique individuelle
+Pour chaque compétence, l’application conserverait :
+le nombre de tentatives ;
+les réussites ;
+les erreurs fréquentes ;
+les aides utilisées ;
+la date de dernière révision ;
+le niveau d’autonomie ;
+la prochaine révision.
+Avec une révision espacée proposée à J+1, J+3, J+7, J+14 et J+30, ajustable selon les résultats.
+8. Une journée personnalisée pour Hajar
+Lorsque Hajar ouvre son application, Muezza l’accueille.
+« Bonjour Hajar ! Aujourd’hui, j’ai trouvé une invitation mystérieuse dans ta chambre. Mais avant de l’ouvrir, j’ai besoin de ton aide ! »
+Parcours quotidien proposé
+Activité
+Durée
+🧠 Révision des acquis
+3 min
+📖 Lecture du jour
+5 min
+🔢 Défi mathématique
+5 min
+🎧 Néerlandais ou écoute
+4 min
+🌍 Découverte du jour
+3 min
+🎁 Récompense et découverte libre
+5 min
+Total
+25 min
+Le parcours pourrait être interrompu et repris librement.
+9. Un véritable espace Papa
+Je créerais un tableau de bord séparé, permettant de suivre les apprentissages de Hajar.
+Exemple fictif de présentation
+Compétence
+Maîtrise illustrative
+Évolution
+Numération
+94 %
+🟢
+Addition
+88 %
+🟢
+Soustraction
+72 %
+🟠
+Lecture
+81 %
+🟢
+Compréhension implicite
+58 %
+🔴
+Orthographe
+76 %
+🟠
+Néerlandais
+69 %
+🟠
+Géométrie
+85 %
+🟢
+Ces valeurs sont uniquement illustratives.
+Chaque dimanche, tu pourrais disposer d’un bilan avec :
+les progrès de la semaine ;
+les difficultés persistantes ;
+les compétences nouvellement acquises ;
+les exercices à revoir ;
+trois suggestions d’activités à réaliser ensemble ;
+une fiche PDF personnalisée imprimable.
+À terme, ce tableau pourrait être intégré à ton Jarvis, dans l’onglet Enfants.
+10. Les améliorations ludiques et graphiques
+Je développerais progressivement les éléments suivants.
+Un monde vivant
+Alternance jour et nuit.
+Décors adaptés aux saisons.
+Pluie, neige, vent et feuilles animées.
+Personnages qui se déplacent.
+Objets qui réagissent au toucher.
+Passages secrets entre les univers.
+Musiques propres à chaque région.
+Dialogues entre Hajar, Soumaya et Zakaria.
+Muezza comme véritable compagnon
+En conservant fidèlement son apparence de Bengal marron-gris tacheté, avec son museau clair.
+Muezza pourrait :
+accompagner Hajar d’un monde à l’autre ;
+donner des indices ;
+commettre volontairement des erreurs que Hajar doit corriger ;
+découvrir des passages secrets ;
+proposer des missions ;
+réagir aux réussites ;
+encourager Hajar lorsqu’elle rencontre une difficulté.
+Des récompenses personnalisées
+Nouvelles chaussures.
+Robes de princesse.
+Sacs à main.
+Doudous.
+Squishies.
+Accessoires pour Muezza.
+Décoration de sa chambre.
+Fournitures scolaires.
+Livres secrets.
+Nouvelles aventures familiales.
+Je privilégierais des récompenses liées aux efforts, à la curiosité et aux progrès, sans pénaliser une absence ou une mauvaise réponse.
+11. Ma feuille de route pour la prochaine grande version
+Phase
+Développement
+1
+Sauvegarde intégrale et audit technique de l’existant
+2
+Cartographie des compétences P2 et identification des lacunes
+3
+Renforcement de la lecture, de l’écoute et de l’écriture
+4
+Moteur adaptatif et révisions personnalisées
+5
+Dressing magique et nouvelles aventures
+6
+Tableau de bord Papa
+7
+Nouvelles scènes cachées et monde vivant
+8
+Évaluations progressives et bilans de fin de P2
+Objectifs éditoriaux à terme
+Contenu
+Actuellement
+Objectif proposé
+Mondes
+41
+51
+Activités
+241
+350
+Scènes vidéo
+140
+220
+Scènes cachées
+86
+140
+Questions centrales
+1 090
+3 000
+Textes de lecture
+6
+100
+Questions d’écoute centrales
+0
+200
+Problèmes
+40
+200
+Géométrie
+16
+120
+12. Ma recommandation finale
+Je conserverais absolument tout le travail déjà réalisé avec Claude.
+Je ferais évoluer l’ensemble vers une nouvelle génération baptisée :
+✨ Hajar Academy 2.0 — Le Royaume des Mille Savoirs
+Avec trois piliers :
+L’aventure, pour donner à Hajar l’envie de découvrir.
+L’apprentissage personnalisé, pour l’accompagner durant toute sa deuxième primaire.
+La famille, pour faire de cet univers un souvenir de son enfance.
+Et je respecterais une règle de développement pour chaque nouveau monde : présentation des maquettes visuelles, des scènes, des interactions et des exercices avant toute intégration dans l’application existante.
+Je commencerais par le Dressing magique, la Vallée des Voix et le Royaume des Histoires Oubliées. Ces trois projets réunissent ses passions personnelles et les besoins pédagogiques les plus visibles dans le sommaire.
