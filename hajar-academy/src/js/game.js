@@ -87,6 +87,7 @@ import * as EN from './anglais.js';
 import * as PHILO from './philo.js';
 import * as BOUC from './bouclier.js';
 import * as POEM from './poemes.js';
+import * as MANDRIN from './mandrin.js';
 import * as ORDI from './ordi.js';
 import * as CH from './chemin.js';
 AC.injectSpots(SCENES); // actualités : points de découverte discrets dans les décors
@@ -359,6 +360,7 @@ function openPanel(p) {
   else if (p.startsWith('philo-')) PHILO.open(p.slice(6));
   else if (p.startsWith('bouclier-')) BOUC.open(p.slice(9));
   else if (p.startsWith('poemes-')) POEM.open(p.slice(7));
+  else if (p.startsWith('mandrin')) MANDRIN.open(p.slice(8) || 'film');
   else if (p === 'ordi') ORDI.open();
   else if (p === 'eau-littoral') EAU.open('littoral');
   else if (p === 'concert') CONC.open(window.__game && window.__game.room);

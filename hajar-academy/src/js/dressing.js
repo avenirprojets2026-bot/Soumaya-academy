@@ -11,6 +11,7 @@ import { pave } from './maths2.js';
 import { billet, piece } from './europe.js';
 import { SCENES } from './scenes.js';
 import { asset } from './asset.js';
+import * as DEFILE from './defile.js';
 
 const pick = (a) => a[ri(0, a.length - 1)];
 const star = (n = 1) => { const b = S.get(); b.bonusStars = (b.bonusStars || 0) + n; b.coins += 2 * n; S.save(); };
@@ -390,7 +391,14 @@ function winkel(body, talk) {
   talk('De winkel ! Une cliente parle néerlandais. Écoute bien les couleurs : rood, blauw, roze, geel, groen, wit, paars, zwart.'); setTimeout(ask, 3500);
 }
 
-const TABS = [['tenues', '👗 Mes tenues', tenues], ['boutique', '🛍️ La boutique', boutique], ['budget', '💶 Mon budget', budget], ['invitation', '💌 L’invitation', invitation], ['paires', '👟 Les paires', paires], ['couture', '🧵 La couture', couture], ['motifs', '📿 Les motifs', motifs], ['symetrie', '🪞 La symétrie', symetrie],
+function defileTab(body, talk) {
+  body.replaceChildren(h('p', { class: 'prompt' }, '✨ Le grand défilé : habille Hajar avec 165 vêtements, choisis ton podium, puis défile devant les doudous, Soumaya, Zakaria et Papa !'),
+    h('div', { class: 'dr-photo' }, h('img', { class: 'bg', src: asset('assets/defile/podiums/palais_mini.webp'), alt: '' }), h('img', { class: 'fg', src: asset('assets/defile/poupee/base_3.webp'), alt: '' })),
+    h('div', { class: 'actions' }, h('button', { class: 'btn primary big', type: 'button', 'data-testid': 'dr-defile-go', onclick: () => { done('defile'); DEFILE.open(); } }, '🎀 Entrer dans les coulisses')));
+  talk('Entre dans les coulisses du grand défilé !');
+}
+
+const TABS = [['tenues', '👗 Mes tenues', tenues], ['defile', '✨ Le grand défilé', defileTab], ['boutique', '🛍️ La boutique', boutique], ['budget', '💶 Mon budget', budget], ['invitation', '💌 L’invitation', invitation], ['paires', '👟 Les paires', paires], ['couture', '🧵 La couture', couture], ['motifs', '📿 Les motifs', motifs], ['symetrie', '🪞 La symétrie', symetrie],
   ['inventaire', '📊 L’inventaire', inventaire], ['accords', '🪞 Les accords', accords], ['consignes', '📜 Les consignes', consignes], ['etiquettes', '🏷️ Les étiquettes', etiquettes], ['nl', '🌷 De kleerkast', neerlandais], ['winkel', '🛒 De winkel', winkel],
   ['meteo', '🌦️ La météo', meteo], ['valise', '🧳 La valise', valise], ['collections', '👠 Les chaussures', collections], ['album', '📸 Mon album', album]];
 const SECRETS = { muezza: ['🐱 Le dressing de Muezza', muezza] };

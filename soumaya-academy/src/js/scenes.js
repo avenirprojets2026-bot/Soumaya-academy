@@ -168,6 +168,7 @@ export const SCENES = {
       { id: 'po-plume', label: 'Fabrique ton poème', icon: '✍️', x: 0.92, y: 0.48, stand: { x: 0.84, y: 0.88 }, act: { type: 'panel', panel: 'poemes-fabrique' } },
       { id: 'po-micro', label: 'Réciter par cœur', icon: '🎤', x: 0.83, y: 0.6, stand: { x: 0.8, y: 0.86 }, act: { type: 'panel', panel: 'poemes-reciter' } },
       { id: 'po-expose', label: 'Expression orale : exposé Zidane', icon: '🎙️', cls: 'hs-actu', x: 0.34, y: 0.6, stand: { x: 0.36, y: 0.86 }, act: { type: 'panel', panel: 'expose-fr' } },
+      { id: 'po-mandrin', label: 'La complainte de Mandrin', icon: '🎻', cls: 'hs-actu', x: 0.5, y: 0.2, stand: { x: 0.5, y: 0.86 }, act: { type: 'panel', panel: 'mandrin' } },
       { id: 'po-antho', label: 'L’Anthologie : 20 poèmes', icon: '📚', x: 0.1, y: 0.45, stand: { x: 0.16, y: 0.88 }, act: { type: 'panel', panel: 'poemes-antho' } },
       { id: 'po-chanson', label: 'Chanter une chanson', icon: '🎤', cls: 'hs-actu', x: 0.66, y: 0.5, stand: { x: 0.6, y: 0.86 }, act: { type: 'action', kind: 'cross', turn: true, hold: 7, scaleMin: 0.62, endPose: 'salut', path: [{ x: 0.63, y: 0.78 }, { x: 0.655, y: 0.68 }, { x: 0.66, y: 0.615 }], icon: '🎤', voice: 'assets/voice/chanson_nl.ogg', say: 'Je vais au micro !', endSay: 'Je vais vous chanter une chanson en néerlandais ! 🎶' } },
       { id: 'po-foret', label: 'Forêt des Mots', icon: '🌳', x: 0.06, y: 0.62, stand: { x: 0.14, y: 0.9 }, act: { type: 'go', scene: 'foret' } },

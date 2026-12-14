@@ -2201,3 +2201,29 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .cl-temp { position: absolute; right: 12px; bottom: 10px; background: #fff; color: #c0392b; border-radius: 10px; padding: 2px 8px; }
 .cl-bin.right { box-shadow: 0 0 0 3px #3fb26b; } .cl-bin.wrong { box-shadow: 0 0 0 3px #e2574c; }
 .cl-grid { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 6px; } .cl-mini { display: flex; flex-direction: column; align-items: center; width: 92px; font-size: .78rem; text-align: center; } .cl-mini span { font-size: 1.6rem; }
+
+/* ---------- La complainte de Mandrin ---------- */
+.md-panel { max-width: 980px; }
+.md-player { position: relative; width: 100%; border-radius: 14px; overflow: hidden; background: #000; }
+.md-video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.md-sub { position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%); max-width: 90%; text-align: center; color: #fff; font-size: clamp(15px, 2.2vw, 22px); font-weight: 700; text-shadow: 0 2px 4px #000, 0 0 8px #000; pointer-events: none; }
+.md-planche { display: block; width: min(520px, 100%); margin: 6px auto; border-radius: 10px; border: 4px solid #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); cursor: zoom-in; background: #fff; }
+.md-zoom { position: fixed; inset: 0; z-index: 9500; background: rgba(10, 5, 20, .88); display: flex; align-items: center; justify-content: center; padding: 10px; overflow: auto; }
+.md-zoom img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+.md-zx { position: fixed; top: 10px; right: 12px; color: #fff; font-size: 24px; }
+.md-tas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+.md-card { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border-radius: 12px; border: 2px solid #d9c6f2; background: #fff; color: #2d1d40; cursor: pointer; }
+.md-card img { width: 100%; aspect-ratio: 328 / 402; object-fit: cover; border-radius: 8px; }
+.md-card small { font-size: 12.5px; line-height: 1.25; text-align: center; }
+.md-card.txt { padding: 12px 10px; font-size: 15px; text-align: left; min-height: 74px; }
+.md-card.shake { animation: mdShake .45s; border-color: #e45b5b; }
+@keyframes mdShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.md-pose { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; padding: 6px; border: 2px dashed #b48ae6; border-radius: 12px; }
+.md-posee { position: relative; display: flex; align-items: center; gap: 6px; background: #f6efff; color: #2d1d40; border-radius: 8px; padding: 3px 8px 3px 3px; font-size: 13px; max-width: 100%; }
+.md-posee img { width: 54px; height: 66px; object-fit: cover; border-radius: 6px; }
+.md-posee b { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; border-radius: 50%; background: #7a3fb0; color: #fff; font-size: 12px; }
+.cf-ligne { min-height: 52px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 8px; margin: 8px 0; border: 2px dashed #b48ae6; border-radius: 14px; background: #faf5ff; }
+.cf-banque { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.cf-mot { font-size: 1.1rem; }
+.cf-mot.pris { background: #7a3fb0; color: #fff; padding: 6px 10px; border-radius: 10px; font-weight: 700; }
+.cf-banque .cf-mot:disabled { opacity: .25; }

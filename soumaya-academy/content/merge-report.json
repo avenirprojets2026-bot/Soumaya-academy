@@ -229,6 +229,10 @@
   "i2025/religion.json": {
    "questions": 18,
    "passages": 1
+  },
+  "i2026/i2026.json": {
+   "questions": 183,
+   "passages": 3
   }
  }
 }
