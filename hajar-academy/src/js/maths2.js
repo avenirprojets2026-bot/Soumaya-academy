@@ -6,6 +6,7 @@ import * as S from './save.js';
 import * as Sfx from './sfx.js';
 import * as Voice from './voice.js';
 import { burst, shuffle, ri, qcm } from './workshop.js';
+import * as Mem from './memoire.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const sv = (tag, a = {}, ...kids) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); kids.forEach((c) => c != null && e.append(c)); return e; };
@@ -24,6 +25,7 @@ export function pave(host, talk, list, onEnd) {
   const show = () => { disp.textContent = val || '…'; };
   const valider = () => { if (!val) return; const it = list[i], good = +val === it.a; keys.querySelectorAll('button').forEach((b) => { b.disabled = true; });
     disp.classList.add(good ? 'right' : 'wrong');
+    Mem.record({ subject: 'maths', domain: it.domain || 'operations' }, good); S.save();
     if (good) { ok++; star(); Sfx.win(); burst(host); talk('Bravo ! ' + it.why, false); } else { Sfx.tap(); talk(`Pas tout à fait : la réponse est ${it.a}. ` + it.why, false); }
     i++; setTimeout(ask, 2600); };
   [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0, 'OK'].forEach((k) => keys.append(h('button', { class: 'btn m2-key' + (k === 'OK' ? ' primary' : ''), type: 'button', 'data-testid': 'm2-k' + k, onclick: () => {

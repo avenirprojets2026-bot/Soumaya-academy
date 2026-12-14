@@ -59,8 +59,8 @@ function tenues(body, talk) {
 const ART = [['👗', 'la robe rose', 8], ['👟', 'les baskets', 7], ['👜', 'le sac à main', 5], ['🎀', 'le nœud', 2], ['💍', 'la bague', 3], ['🕶️', 'les lunettes', 4], ['🧦', 'les chaussettes', 2], ['👑', 'la couronne', 6]];
 const etal = (onPick) => h('div', { class: 'dr-etal' }, ...ART.map((a) => card(a[0], `${a[1]} · ${a[2]} €`, { onclick: (e) => onPick && onPick(a, e.currentTarget) })));
 function boutique(body, talk) {
-  let etape = 0, ok = 0; const zone = h('div'); const N = 6;
-  const fin = () => { zone.replaceChildren(h('p', { class: 'prompt' }, `🛍️ ${ok} / ${N} ! Quelle bonne vendeuse !`)); if (ok >= 5) { done('boutique'); Sfx.win(); burst(body); } encore(zone, () => boutique(body, talk)); };
+  let etape = 0, ok = 0; const zone = h('div'); const N = 7;
+  const fin = () => { zone.replaceChildren(h('p', { class: 'prompt' }, `🛍️ ${ok} / ${N} ! Quelle bonne vendeuse !`)); if (ok >= 6) { done('boutique'); Sfx.win(); burst(body); } encore(zone, () => boutique(body, talk)); };
   const next = () => { etape++; if (etape > N) return fin(); PLAN[etape - 1](); };
   const calc = () => { const [a, b] = shuffle(ART).slice(0, 2);
     zone.replaceChildren(h('p', { class: 'prompt' }, 'Hajar a 20 € dans sa bourse.'), etal()); const host = h('div'); zone.append(host);
@@ -86,14 +86,17 @@ function boutique(body, talk) {
       piece([100, '1', '€', 'bi1'], { onclick: () => add(1, piece([100, '1', '€', 'bi1'], { class: 'eu-piece mini bi1' })) }),
       piece([200, '2', '€', 'bi2'], { onclick: () => add(2, piece([200, '2', '€', 'bi2'], { class: 'eu-piece mini bi2' })) }),
       billet(5, { onclick: () => add(5, billet(5, { class: 'eu-note mini' })) })), h('p', null, 'Donné : ', t), hand); talk(`Paie ${a[1]} : ${a[2]} euros.`); };
-  const PLAN = [calc, rendre, trois, payer, assez, dix];
+  const deux = () => { const avoir = pick([20, 25, 30]), a = ri(6, 12), b = ri(4, 9); const host = h('div');
+    zone.replaceChildren(h('p', { class: 'prompt' }, `Hajar a ${avoir} € dans sa bourse.`), h('div', { class: 'dr-etal' }, card('👜', `un sac · ${a} €`), card('👟', `des chaussures · ${b} €`)), host);
+    pave(host, talk, [{ q: `Elle achète un sac à ${a} € et des chaussures à ${b} €. Combien lui reste-t-il ?`, a: avoir - a - b, why: `D’abord ${a} + ${b} = ${a + b} €, puis ${avoir} − ${a + b} = ${avoir - a - b} €.` }], (o) => { ok += o; next(); }); };
+  const PLAN = [calc, rendre, trois, payer, deux, assez, dix];
   body.replaceChildren(zone); talk('Bienvenue dans la boutique de Hajar ! Tu as 20 euros pour faire tes achats.'); next();
 }
 
 // ---------- 2. retrouve les paires ----------
 const CH = ['👟', '👠', '🥿', '🩰', '👢', '🩴', '👞', '🥾'];
 function paires(body, talk) {
-  const zone = h('div'); const k = ri(3, 5); const types = shuffle(CH).slice(0, k);
+  const st0 = ST(); const k = Math.min(8, st0.niveauPaires || 4); const zone = h('div'); const types = shuffle(CH).slice(0, k);
   const pieds = shuffle(types.flatMap((e) => [[e, 'G'], [e, 'D']])); let sel = null, trouve = 0;
   const grid = h('div', { class: 'dr-paires' }, ...pieds.map(([e, c]) => { const b = h('button', { class: 'dr-pied' + (c === 'G' ? ' g' : ''), type: 'button', 'aria-label': `${e} pied ${c === 'G' ? 'gauche' : 'droit'}` }, h('span', null, e), h('small', null, c === 'G' ? 'gauche' : 'droit'));
     b.onclick = () => { if (b.classList.contains('ok')) return; Sfx.tap();
@@ -107,7 +110,7 @@ function paires(body, talk) {
       { q: `Combien de paires peux-tu former avec ${b} chaussures assorties ?`, a: b / 2, why: `${b} chaussures, c’est ${b / 2} paires de 2.` },
       { q: `Hajar a ${c} paires et en reçoit ${d}. Combien a-t-elle de chaussures ?`, a: 2 * (c + d), why: `${c} + ${d} = ${c + d} paires, donc ${2 * (c + d)} chaussures.` },
       { q: `Avec ${e} chaussures, combien de paires complètes au maximum ?`, a: (e - 1) / 2, why: `${e - 1} chaussures font ${(e - 1) / 2} paires ; il en reste une toute seule.` }],
-    (o) => { if (o >= 3) { done('paires'); burst(body); } encore(zone, () => paires(body, talk)); }); };
+    (o) => { if (o >= 3) { done('paires'); burst(body); const st = ST(); st.niveauPaires = Math.min(8, k + 1); S.save(); } encore(zone, () => paires(body, talk)); }); };
   zone.append(h('p', { class: 'prompt' }, `👟 Muezza a renversé les boîtes ! Retrouve les ${k} paires : un pied gauche et un pied droit.`), grid);
   body.replaceChildren(zone); talk('Oh non, Muezza a renversé toutes les boîtes ! Retrouve les paires : un pied gauche avec un pied droit.');
 }
@@ -320,20 +323,75 @@ const DECORS = [['Le château', 'assets/scenes/palais_etoiles.webp'], ['La plage
 function album(body, talk) {
   const st = ST(); const dispo = TENUES.filter(([w]) => gagnee(w)); let tenue = (dispo.find((t) => t[0] === st.porte) || dispo[0] || [null])[0]; let decor = 0; let sticker = '';
   const photo = h('div', { class: 'dr-photo' }); const nom = h('input', { type: 'text', maxlength: 28, placeholder: 'Nom de ma création', class: 'dr-nom', 'aria-label': 'Nom de la création' });
+  const desc = h('textarea', { maxlength: 160, rows: 2, placeholder: 'Décris ta tenue : « Ma robe est violette. Mes chaussures brillent. »', class: 'dr-desc', 'aria-label': 'Description de la tenue' });
   const draw = () => photo.replaceChildren(h('img', { class: 'bg', src: asset(DECORS[decor][1]), alt: '' }), tenue ? h('img', { class: 'fg', src: tenueImg(tenue), alt: '' }) : h('img', { class: 'fg', src: asset('assets/sprites/soumaya/face.webp'), alt: '' }), sticker ? h('span', { class: 'st' }, sticker) : '', st.muezza.length ? h('span', { class: 'mz' }, '🐱' + st.muezza.map((k) => MZ.find((m) => m[1] === k)?.[0] || '').join('')) : '');
   const liste = h('div', { class: 'dr-album' });
-  const drawAlbum = () => liste.replaceChildren(...st.album.slice().reverse().map((p) => h('figure', null, h('div', { class: 'dr-photo mini' }, h('img', { class: 'bg', src: asset(DECORS[p.d] ? DECORS[p.d][1] : DECORS[0][1]), alt: '' }), h('img', { class: 'fg', src: p.t ? tenueImg(p.t) : asset('assets/sprites/soumaya/face.webp'), alt: '' }), p.s ? h('span', { class: 'st' }, p.s) : ''), h('figcaption', null, p.n || 'Sans titre'))));
+  const drawAlbum = () => liste.replaceChildren(...st.album.slice().reverse().map((p) => h('figure', null, h('div', { class: 'dr-photo mini' }, h('img', { class: 'bg', src: asset(DECORS[p.d] ? DECORS[p.d][1] : DECORS[0][1]), alt: '' }), h('img', { class: 'fg', src: p.t ? tenueImg(p.t) : asset('assets/sprites/soumaya/face.webp'), alt: '' }), p.s ? h('span', { class: 'st' }, p.s) : ''), h('figcaption', null, h('b', null, p.n || 'Sans titre'), p.desc ? h('small', null, ' ' + p.desc) : ''))));
   body.replaceChildren(h('p', { class: 'prompt' }, '📸 Mon album de mode : choisis une tenue, un décor, un autocollant, puis donne un nom à ta création.'), photo,
     h('div', { class: 'dr-row' }, h('small', null, 'Tenue :'), ...(dispo.length ? dispo : [[null, 'Ma robe lilas']]).map((t) => h('button', { class: 'btn small', type: 'button', onclick: () => { tenue = t[0]; draw(); Sfx.tap(); } }, t[1]))),
     h('div', { class: 'dr-row' }, h('small', null, 'Décor :'), ...DECORS.map((d, i) => h('button', { class: 'btn small', type: 'button', onclick: () => { decor = i; draw(); Sfx.tap(); } }, d[0]))),
     h('div', { class: 'dr-row' }, h('small', null, 'Autocollant :'), ...['', '⭐', '💖', '🌸', '🦋', '👑', '🌈'].map((s) => h('button', { class: 'btn small', type: 'button', onclick: () => { sticker = s; draw(); } }, s || 'aucun'))),
-    h('div', { class: 'dr-row' }, nom, h('button', { class: 'btn primary', type: 'button', onclick: () => { st.album.push({ t: tenue, d: decor, s: sticker, n: nom.value.trim().slice(0, 28), at: Date.now() }); st.album = st.album.slice(-12); S.save(); done('album'); Sfx.win(); burst(photo); drawAlbum(); talk('Clic ! Ta création est rangée dans ton album.'); } }, '📸 Prendre la photo')),
+    h('div', { class: 'dr-row' }, desc),
+    h('div', { class: 'dr-row' }, nom, h('button', { class: 'btn primary', type: 'button', onclick: () => { st.album.push({ t: tenue, d: decor, s: sticker, n: nom.value.trim().slice(0, 28), desc: desc.value.trim().slice(0, 160), at: Date.now() }); desc.value = ''; st.album = st.album.slice(-12); S.save(); done('album'); Sfx.win(); burst(photo); drawAlbum(); talk('Clic ! Ta création est rangée dans ton album.'); } }, '📸 Prendre la photo')),
     h('h3', null, '📒 Mon catalogue'), liste);
   draw(); drawAlbum(); talk('Choisis une tenue et un décor, puis prends ta photo pour ton album !');
 }
 
-const TABS = [['tenues', '👗 Mes tenues', tenues], ['boutique', '🛍️ La boutique', boutique], ['paires', '👟 Les paires', paires], ['couture', '🧵 La couture', couture], ['motifs', '📿 Les motifs', motifs], ['symetrie', '🪞 La symétrie', symetrie],
-  ['inventaire', '📊 L’inventaire', inventaire], ['accords', '🪞 Les accords', accords], ['consignes', '📜 Les consignes', consignes], ['etiquettes', '🏷️ Les étiquettes', etiquettes], ['nl', '🌷 De kleerkast', neerlandais],
+// ---------- le budget shopping (50 €) ----------
+const CAT = [['👗 La robe', [['robe princesse', 22], ['robe à fleurs', 15], ['robe pailletée', 18]]], ['👟 Les chaussures', [['ballerines dorées', 12], ['baskets lumineuses', 14], ['sandales', 9]]],
+  ['👜 Le sac', [['petit sac rose', 8], ['sac étoilé', 11], ['pochette', 6]]], ['🎀 L’accessoire', [['nœud', 3], ['serre-tête', 5], ['couronne', 7]]]];
+function budget(body, talk) {
+  const choix = {}; const tot = h('b', null, '0 €'); const reste = h('b', null, '50 €'); const host = h('div');
+  const maj = () => { const t = Object.values(choix).reduce((a, x) => a + x[1], 0); tot.textContent = t + ' €'; reste.textContent = (50 - t) + ' €'; tot.className = t > 50 ? 'bad' : ''; };
+  const rows = CAT.map(([cat, L]) => h('div', { class: 'dr-row' }, h('small', null, cat + ' :'), ...L.map((it) => h('button', { class: 'btn small', type: 'button', onclick: (e) => { choix[cat] = it; e.currentTarget.parentNode.querySelectorAll('button').forEach((b) => b.classList.remove('primary')); e.currentTarget.classList.add('primary'); Sfx.tap(); maj(); } }, `${it[0]} · ${it[1]} €`))));
+  body.replaceChildren(h('p', { class: 'prompt' }, '💶 Mon budget shopping : compose une tenue complète (une robe, des chaussures, un sac, un accessoire) avec 50 € maximum.'), ...rows,
+    h('p', null, 'Total : ', tot, ' · Il reste : ', reste),
+    h('div', { class: 'actions' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { const L = Object.values(choix); const t = L.reduce((a, x) => a + x[1], 0);
+      if (L.length < 4) { talk('Choisis une chose dans chaque rayon !', false); return; }
+      if (t > 50) { talk(`Oh là là, ${t} euros ! C’est plus que 50. Change un article.`, false); return; }
+      host.replaceChildren(); pave(host, talk, [{ q: `Ta tenue coûte ${L.map((x) => x[1]).join(' + ')}. Combien cela fait-il en tout ?`, a: t, why: `${L.map((x) => x[1]).join(' + ')} = ${t} €.` }, { q: `Tu avais 50 €. Combien te reste-t-il ?`, a: 50 - t, why: `50 − ${t} = ${50 - t} €.` }],
+        (o) => { if (o >= 2) { done('budget'); burst(body); } encore(host, () => budget(body, talk)); }); } }, '🛍️ Je passe à la caisse')), host);
+  talk('Tu as 50 euros. Compose une tenue complète sans dépasser ton budget !');
+}
+
+// ---------- l'invitation de Soumaya (lecture) ----------
+const INV = [{ txt: 'Chère Hajar,\nJe t’invite à mon anniversaire samedi à 15 heures, au parc des roses.\nViens habillée en princesse !\nBisous, Soumaya', jour: 'samedi', heure: '15 heures', lieu: 'au parc des roses', tenue: ['👑', 'une tenue de princesse'], faux: [['🩱', 'un maillot de bain'], ['🛌', 'un pyjama']] },
+  { txt: 'Coucou Hajar,\nOn va à la plage dimanche à 10 heures avec Papa et Zakaria.\nN’oublie pas ton maillot et ton chapeau !\nSoumaya', jour: 'dimanche', heure: '10 heures', lieu: 'à la plage', tenue: ['🩱', 'un maillot et un chapeau'], faux: [['🧥', 'un manteau et des bottes'], ['👑', 'une robe de princesse']] },
+  { txt: 'Hajar,\nGrand spectacle de danse mercredi à 14 heures, dans la salle du château.\nMets ta jupe de danse et tes chaussons !\nTa sœur Soumaya', jour: 'mercredi', heure: '14 heures', lieu: 'dans la salle du château', tenue: ['🩰', 'une jupe de danse et des chaussons'], faux: [['🥾', 'des bottes de neige'], ['🩱', 'un maillot de bain']] }];
+function invitation(body, talk) {
+  const I = pick(INV); const host = h('div');
+  body.replaceChildren(h('p', { class: 'prompt' }, '💌 Soumaya t’a écrit une invitation ! Lis-la bien.'), h('div', { class: 'dr-carte' }, ...I.txt.split('\n').map((l) => h('p', null, l))), h('div', { class: 'actions' }, h('button', { class: 'btn small', type: 'button', onclick: () => Voice.speak(I.txt.replace(/\n/g, ' ')) }, '🔊 Écouter')), host);
+  const jours = shuffle(['samedi', 'dimanche', 'mercredi', 'lundi'].filter((x) => x !== I.jour)).slice(0, 2);
+  qcm(host, talk, [{ q: 'Qui a écrit l’invitation ?', opts: ['Soumaya', 'Zakaria', 'Muezza'], why: 'C’est signé : Soumaya.' },
+    { q: 'Quel jour ?', opts: [I.jour, ...jours], why: `C’est écrit : ${I.jour}.` },
+    { q: 'À quelle heure ?', opts: [I.heure, ...shuffle(['9 heures', '11 heures', '16 heures', '18 heures']).slice(0, 2)], why: `C’est à ${I.heure}.` },
+    { q: 'Où ?', opts: [I.lieu, ...shuffle(INV.filter((x) => x !== I).map((x) => x.lieu))], why: `C’est ${I.lieu}.` },
+    { q: 'Quelle tenue faut-il mettre ?', opts: [`${I.tenue[0]} ${I.tenue[1]}`, ...I.faux.map((f) => `${f[0]} ${f[1]}`)], why: `L’invitation demande ${I.tenue[1]}.` }],
+  (o) => { if (o >= 4) { done('invitation'); burst(body); } encore(host, () => invitation(body, talk)); });
+}
+
+// ---------- de winkel : la vendeuse néerlandophone ----------
+const WINKEL = [['Ik wil graag de rode schoenen en de blauwe tas.', [['👟', 'rode', '#e23b3b'], ['👜', 'blauwe', '#3b72e2']], 'des chaussures rouges et un sac bleu'],
+  ['Ik wil graag de roze jurk en de gele hoed.', [['👗', 'roze', '#ff7eb6'], ['👒', 'gele', '#f2d03b']], 'une robe rose et un chapeau jaune'],
+  ['Ik wil graag de groene jas en de witte sokken.', [['🧥', 'groene', '#38b56a'], ['🧦', 'witte', '#ffffff']], 'une veste verte et des chaussettes blanches'],
+  ['Ik wil graag de paarse rok en de zwarte laarzen.', [['🩱', 'paarse', '#9b5cff'], ['👢', 'zwarte', '#222222']], 'une jupe violette et des bottes noires']];
+const KL = [['rode', '#e23b3b'], ['blauwe', '#3b72e2'], ['roze', '#ff7eb6'], ['gele', '#f2d03b'], ['groene', '#38b56a'], ['witte', '#ffffff'], ['paarse', '#9b5cff'], ['zwarte', '#222222']];
+function winkel(body, talk) {
+  let n = 0, ok = 0; const zone = h('div'); body.replaceChildren(zone); const L = shuffle(WINKEL).slice(0, 3);
+  const ask = () => { if (n >= L.length) { zone.replaceChildren(h('p', { class: 'prompt' }, `🛒 ${ok} / ${L.length} ! Dank je wel, Hajar!`)); if (ok >= 2) { done('winkel'); burst(body); } encore(zone, () => winkel(body, talk)); return; }
+    const [nl, want, fr] = L[n++]; const types = [...new Set(want.map((w) => w[0]).concat(shuffle(['👟', '👜', '👗', '👒', '🧥', '🧦', '🩱', '👢']).slice(0, 2)))];
+    const items = shuffle(types.flatMap((t) => shuffle(KL).slice(0, 2).map((k) => [t, k[0], k[1]]).concat(want.filter((w) => w[0] === t)))).filter((v, i, a) => a.findIndex((x) => x[0] === v[0] && x[1] === v[1]) === i);
+    const pris = new Set();
+    zone.replaceChildren(h('p', { class: 'prompt' }, '🛒 Tu es la vendeuse ! Écoute la cliente et donne-lui ce qu’elle demande.', ' ', h('button', { class: 'btn small', type: 'button', onclick: () => nlPlay(nl) }, '🔊 Encore')), h('p', { class: 'dr-nl' }, '« ' + nl + ' »'),
+      h('div', { class: 'dr-etal' }, ...items.map(([t, c, col]) => { const b = h('button', { class: 'dr-card', type: 'button' }, h('span', { class: 'dr-emo' }, t), h('i', { class: 'dr-sw', style: `background:${col}` })); b.onclick = () => { const k = t + c; pris.has(k) ? pris.delete(k) : pris.add(k); b.classList.toggle('on'); Sfx.tap(); }; return b; })),
+      h('div', { class: 'actions' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { const g = pris.size === 2 && want.every((w) => pris.has(w[0] + w[1]));
+        if (g) { ok++; Sfx.win(); burst(zone); } talk((g ? 'Bravo ! ' : 'Pas tout à fait. ') + `La cliente voulait ${fr}.`, false); setTimeout(ask, 2800); } }, '🛍️ Voilà, madame !')));
+    nlPlay(nl); };
+  talk('De winkel ! Une cliente parle néerlandais. Écoute bien les couleurs : rood, blauw, roze, geel, groen, wit, paars, zwart.'); setTimeout(ask, 3500);
+}
+
+const TABS = [['tenues', '👗 Mes tenues', tenues], ['boutique', '🛍️ La boutique', boutique], ['budget', '💶 Mon budget', budget], ['invitation', '💌 L’invitation', invitation], ['paires', '👟 Les paires', paires], ['couture', '🧵 La couture', couture], ['motifs', '📿 Les motifs', motifs], ['symetrie', '🪞 La symétrie', symetrie],
+  ['inventaire', '📊 L’inventaire', inventaire], ['accords', '🪞 Les accords', accords], ['consignes', '📜 Les consignes', consignes], ['etiquettes', '🏷️ Les étiquettes', etiquettes], ['nl', '🌷 De kleerkast', neerlandais], ['winkel', '🛒 De winkel', winkel],
   ['meteo', '🌦️ La météo', meteo], ['valise', '🧳 La valise', valise], ['collections', '👠 Les chaussures', collections], ['album', '📸 Mon album', album]];
 const SECRETS = { muezza: ['🐱 Le dressing de Muezza', muezza] };
 

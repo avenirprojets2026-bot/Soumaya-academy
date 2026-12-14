@@ -5,6 +5,7 @@ import * as C from './content.js';
 import { BADGES, pagesRestored, pageLine, PAGES } from './rewards.js';
 import * as Mimi from './mimi.js';
 import * as Voice from './voice.js';
+import * as Mem from './memoire.js';
 
 export function h(tag, attrs, ...kids) {
   const e = document.createElement(tag);
@@ -156,6 +157,7 @@ export function runQuiz(mission, { title, onDone, onQuit, examMode = false }) {
       if (ok) correct++;
       answers.push({ id: q.id, ok, given });
       S.recordAnswer(q.id, ok);
+      Mem.record(q, ok);
       feedback.hidden = false;
       feedback.className = `feedback ${ok ? 'ok' : 'ko'}`;
       if (!examMode && ok) Mimi.addBond(1);
@@ -374,7 +376,7 @@ function espaceParent() {
     openDialog(h('div', { class: 'panel' }, closeButton(), h('h2', null, '👨‍👧 Espace parent'),
       h('label', { class: 'toggle' }, h('input', { type: 'checkbox', 'data-testid': 'force-cristaux', checked: !!st.cristauxForce, onchange: (e) => { st.cristauxForce = e.target.checked; S.save(); toast(e.target.checked ? 'Porte de la Grande salle ouverte ✓' : 'Porte de nouveau fermée par les cristaux'); } }),
         'Ouvrir la porte de la Grande salle sans les six cristaux (pour tester)'),
-      h('p', { class: 'muted' }, 'Décoche pour que Hajar doive à nouveau réunir les six cristaux.')), { label: 'Espace parent' });
+      h('p', { class: 'muted' }, 'Décoche pour que Hajar doive à nouveau réunir les six cristaux.'), Mem.tableau()), { label: 'Espace parent' });
   };
   openDialog(h('div', { class: 'panel' }, closeButton(), h('h2', null, '👨‍👧 Espace parent'),
     h('p', null, `Pour les parents : combien font ${a} × ${b} ?`), inp, msg,
