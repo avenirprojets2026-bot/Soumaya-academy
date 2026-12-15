@@ -2697,3 +2697,45 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .bb-ajouts img{max-height:180px}
 .bb-soir{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
 .bb-soir-h{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px;border-radius:14px;border:2px solid #7b6bd6;background:linear-gradient(#2a2160,#1a1540);color:#ffe9a8;cursor:pointer;font:600 15px Georgia,serif}
+
+/* ---------- Galerie royale : le palais des rêves de Soumaya ---------- */
+.gr-marches { display: flex; flex-direction: column-reverse; gap: 6px; margin: 10px 0; }
+.gr-marche { margin-left: calc(var(--i) * 3%); padding: 8px 12px; border-radius: 14px; background: linear-gradient(90deg, #3b2f17, #5a4520); color: #e9dcc0; border: 2px solid #8a6d2f; opacity: .72; }
+.gr-marche b { display: block; color: #fff3d0; }
+.gr-marche small { color: #e9dcc0; }
+.gr-marche.on { opacity: 1; background: linear-gradient(90deg, #b8860b, #ffd36b); color: #3a2600; border-color: #fff1b8; box-shadow: 0 0 14px rgba(255, 215, 120, .7); }
+.gr-marche.on b, .gr-marche.on small { color: #3a2600; }
+.gr-ecrire { margin: 10px 0; padding: 10px; border-radius: 12px; background: rgba(255, 240, 210, .12); }
+.gr-pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+.gr-piece { display: flex; flex-direction: column; gap: 4px; padding: 8px; border-radius: 14px; border: 2px solid #8a6d2f; background: rgba(40, 28, 10, .55); color: #fff3d0; text-align: left; font: inherit; cursor: pointer; }
+.gr-piece img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; filter: grayscale(.6) brightness(.8); }
+.gr-piece small { color: #ffe9a8; }
+.gr-piece.on { border-color: #ffd36b; box-shadow: 0 0 12px rgba(255, 211, 107, .6); }
+.gr-piece.on img { filter: none; }
+.gr-texte { padding: 10px 14px; border-radius: 12px; background: #fff8e8; color: #3a2a10; margin: 8px 0; }
+.gr-bulle { padding: 10px 14px; border-radius: 18px; background: #fff; color: #3a2a10; font-weight: 600; margin: 8px 0; }
+.gr-futur { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.gr-futur img { width: min(240px, 42%); border-radius: 14px; }
+.gr-futur > div { flex: 1; min-width: 180px; }
+.gr-ciel-box { background: radial-gradient(ellipse at top, #1b2a6b, #080d24); border-radius: 16px; padding: 14px; border: 2px solid #c9a44a; }
+.gr-ciel { width: 100%; height: auto; display: block; }
+.gr-star { animation: gr-scint 2.4s ease-in-out infinite; }
+@keyframes gr-scint { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.gr-big { font-size: clamp(1.6rem, 5vw, 2.6rem); font-weight: 800; text-align: center; color: #ffd36b; letter-spacing: .12em; margin: 10px 0; text-shadow: 0 0 12px rgba(255, 211, 107, .7); }
+.gr-souv { margin: 8px 0; }
+.gr-souv video { width: 100%; max-height: 52vh; border-radius: 12px; background: #000; }
+.gr-souv figcaption, .gr-cadres figcaption { color: #ffe9a8; font-size: .9rem; margin-top: 4px; }
+.gr-lettre { background: #fff8e8; color: #3a2a10; border-radius: 12px; padding: 12px 16px; font-family: Georgia, serif; line-height: 1.55; box-shadow: inset 0 0 0 2px #e6cf9a; }
+.gr-coffre { text-align: center; }
+.gr-cadres { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.gr-cadres figure { margin: 0; padding: 8px; border-radius: 10px; background: linear-gradient(135deg, #b8860b, #ffd36b); }
+.gr-cadres img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.gr-cadres figcaption { color: #3a2600; }
+.gr-choix { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+.gr-choix-b { padding: 6px; border-radius: 10px; border: 2px solid #c9a44a; background: rgba(40, 28, 10, .5); color: #ffe9a8; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+.gr-choix-b img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.gr-tq { display: grid; gap: 3px; width: min(92vw, 460px); aspect-ratio: 1; margin: 10px auto; background: #2a1d08; padding: 3px; border-radius: 10px; }
+.gr-tq-c { border: 0; padding: 0; border-radius: 4px; cursor: pointer; background-color: #000; background-repeat: no-repeat; }
+.gr-tq-c.vide { background: rgba(255, 255, 255, .08); cursor: default; }
+.gr-tq-info { display: flex; justify-content: center; gap: 24px; font-size: 1.15rem; color: #ffe9a8; font-weight: 700; }
+.gr-tq-modele { display: block; width: min(60vw, 260px); margin: 8px auto; border-radius: 10px; border: 3px solid #ffd36b; }

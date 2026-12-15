@@ -78,6 +78,7 @@ import * as GH from './grandhall.js';
 import * as FM from './foretmots.js';
 import * as MD from './mdonnees.js';
 import * as BB from './bibenchant.js';
+import * as GR from './galroyale.js';
 import { SANS_VOIX } from './escales_scenes3.js';
 import { ES as ESC_ST } from './escales_kit.js';
 import * as ORDI from './ordi.js';
@@ -346,6 +347,7 @@ function openPanel(p) {
   else if (p.startsWith('foretm-')) FM.open(p.slice(7));
   else if (p.startsWith('mdon-')) MD.open(p.slice(5));
   else if (p.startsWith('bibe-')) BB.open(p.slice(5));
+  else if (p.startsWith('gr-')) GR.open(p.slice(3));
   else if (p === 'ordi') ORDI.open();
   else if (p === 'eau-littoral') EAU.open('littoral');
   else if (p === 'concert') CONC.open(window.__game && window.__game.room);
