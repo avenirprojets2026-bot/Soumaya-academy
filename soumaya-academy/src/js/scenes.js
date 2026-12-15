@@ -517,6 +517,7 @@ export const SCENES = {
   },
   donnees: {
     id: 'donnees', title: 'Salle des Mille Données', img: 'assets/scenes/donnees.webp', ar: 2688 / 1520, tint: '#e0b8ff',
+    intro: { kind: 'cross', delay: 2600, hold: 60, cine: 'assets/cine/md_phenomenes.webm', path: [{ x: 0.6, y: 0.88 }], say: 'Mon petit chat… tu as vu ? Les cristaux bougent tout seuls !', cineSub: [{ t: 0.3, d: 5, txt: 'Soumaya : « Mon petit chat… tu as vu ? Les cristaux bougent tout seuls ! »' }, { t: 5.5, d: 4.5, txt: 'Des secrets se cachent dans la salle… 🔎' }] },
     walk: { x0: 0.12, x1: 0.88, y0: 0.78, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.75 }, start: { x: 0.62, y: 0.9 }, mimiBase: 0.12, heroH: 0.38,
     hotspots: [
       { id: 'd-trier', label: 'Trier et classer', icon: '🗂️', x: 0.12, y: 0.6, stand: { x: 0.2, y: 0.86 }, act: { type: 'panel', panel: 'donnees-trier' } },
@@ -524,7 +525,44 @@ export const SCENES = {
       { id: 'd-tableau', label: 'Tableau à double entrée', icon: '🔢', x: 0.74, y: 0.3, stand: { x: 0.72, y: 0.85 }, act: { type: 'panel', panel: 'donnees-tableau' } },
       { id: 'd-graph', label: 'Les graphiques', icon: '📈', x: 0.28, y: 0.38, stand: { x: 0.32, y: 0.86 }, act: { type: 'panel', panel: 'donnees-graphiques' } },
       { id: 'd-enigme', label: 'L’énigme logique', icon: '🕵️', x: 0.88, y: 0.6, stand: { x: 0.8, y: 0.86 }, act: { type: 'panel', panel: 'donnees-enigme' } },
+      { id: 'd-carnet', label: 'Mes découvertes secrètes', icon: '📔', cls: 'hs-actu', x: 0.64, y: 0.6, stand: { x: 0.64, y: 0.88 }, act: { type: 'panel', panel: 'mdon-carnet' } },
+      { id: 'ds-livres', label: 'Les livres bleus du balcon', icon: '📚', cls: 'hs-secret', x: 0.09, y: 0.27, stand: { x: 0.14, y: 0.88 }, act: { type: 'panel', panel: 'mdon-c-dossiers' } },
+      { id: 'ds-diamant', label: 'Le diamant du socle', icon: '💎', cls: 'hs-secret', x: 0.48, y: 0.62, stand: { x: 0.48, y: 0.88 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/md_descente.webm', path: [{ x: 0.5, y: 0.88 }], say: 'Ce diamant brille… je garde le doigt dessus !', cineSub: Object.assign([{ t: 0.4, d: 5, txt: 'Un ascenseur secret descend sous la salle ! 💎' }, { t: 6, d: 4, txt: 'Soumaya : « Waouh ! Une ville entière faite de données ! »' }], { always: true }), goAfter: 'statistica' } },
+      { id: 'ds-pomme', label: 'La pomme dorée', icon: '🍎', cls: 'hs-secret', x: 0.75, y: 0.64, stand: { x: 0.75, y: 0.88 }, act: { type: 'panel', panel: 'mdon-c-marche' } },
+      { id: 'ds-etoiles', label: 'Le panier d’étoiles', icon: '⭐', cls: 'hs-secret', x: 0.9, y: 0.75, stand: { x: 0.86, y: 0.88 }, act: { type: 'panel', panel: 'mdon-c-carte' } },
+      { id: 'ds-lustre', label: 'Le grand lustre', icon: '🕯️', cls: 'hs-secret', x: 0.53, y: 0.06, stand: { x: 0.53, y: 0.88 }, act: { type: 'panel', panel: 'mdon-c-nacelle' } },
+      { id: 'ds-bocal', label: 'Le bocal violet', icon: '🫙', cls: 'hs-secret', x: 0.07, y: 0.43, stand: { x: 0.14, y: 0.88 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/md_bille.webm', path: [{ x: 0.5, y: 0.88 }], say: 'Une bille brille dans le bocal… il y a un petit train dedans !', cineSub: Object.assign([{ t: 3, d: 4.5, txt: 'Soumaya : « Une bille brille… il y a un petit train dedans ! »' }, { t: 8, d: 4, txt: 'Soumaya : « On devient tout petits ! » 🫙✨' }], { always: true }), goAfter: 'paperia' } },
+      { id: 'ds-miroir', label: 'Le reflet du sol', icon: '🪞', cls: 'hs-secret', x: 0.3, y: 0.79, stand: { x: 0.3, y: 0.88 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/md_miroir.webm', path: [{ x: 0.5, y: 0.88 }], say: 'Mon reflet a huit cristaux… et moi, sept ?', cineSub: Object.assign([{ t: 3, d: 5, txt: 'Soumaya : « Mon reflet a huit cristaux… et moi, sept ? »' }, { t: 9, d: 6, txt: 'Soumaya : « Mon petit chat ?! Mais… comment tu es passé de l’autre côté ? »' }], { always: true }), goAfter: 'statistica' } },
+      { id: 'ds-marche', label: 'La septième marche', icon: '🪜', cls: 'hs-secret', x: 0.21, y: 0.5, stand: { x: 0.21, y: 0.88 }, act: { type: 'panel', panel: 'mdon-c-escalier' } },
+      { id: 'ds-tableau', label: 'La case secrète du tableau', icon: '📊', cls: 'hs-secret', x: 0.86, y: 0.13, stand: { x: 0.86, y: 0.88 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/md_tableau.webm', path: [{ x: 0.5, y: 0.88 }], say: 'Une case du tableau s’allume…', cineSub: Object.assign([{ t: 1, d: 4, txt: 'Soumaya : « Une case du tableau s’allume… »' }, { t: 7, d: 3.5, txt: 'Soumaya : « Un quartier général de détective ! » 🕵️' }], { always: true }), panelAfter: 'mdon-enquete' } },
+      { id: 'ds-plantes', label: 'Les plantes suspendues', icon: '🌿', cls: 'hs-secret', x: 0.97, y: 0.22, stand: { x: 0.86, y: 0.88 }, act: { type: 'panel', panel: 'mdon-c-terrasse' } },
       { id: 'd-back', label: 'Carte des mondes', icon: '🗺️', x: 0.05, y: 0.85, stand: { x: 0.12, y: 0.92 }, act: { type: 'go', scene: 'map' } },
+    ],
+  },
+  statistica: {
+    id: 'statistica', title: 'Statistica, la cité sous le miroir', img: 'assets/scenes/statistica.webp', ar: 2688 / 1520, tint: '#b8d4ff',
+    walk: { x0: 0.1, x1: 0.9, y0: 0.76, y1: 0.97, yh: 0.6, fx0: 0.3, fx1: 0.7 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.36,
+    intro: { kind: 'cross', delay: 2000, hold: 60, cine: 'assets/cine/md_descente.webm', path: [{ x: 0.5, y: 0.88 }], say: 'Waouh ! Une ville entière faite de données !', cineSub: [{ t: 6, d: 4, txt: 'Soumaya : « Waouh ! Une ville entière faite de données ! »' }] },
+    hotspots: [
+      { id: 'st-tours', label: 'Les tours de cristal', icon: '🏙️', x: 0.24, y: 0.5, stand: { x: 0.26, y: 0.86 }, act: { type: 'panel', panel: 'mdon-tours' } },
+      { id: 'st-telepherique', label: 'Le téléphérique', icon: '🚡', x: 0.69, y: 0.19, stand: { x: 0.66, y: 0.86 }, act: { type: 'panel', panel: 'mdon-telepherique' } },
+      { id: 'st-pont', label: 'Le pont suspendu', icon: '🌉', x: 0.79, y: 0.59, stand: { x: 0.78, y: 0.86 }, act: { type: 'panel', panel: 'mdon-pont' } },
+      { id: 'st-banque', label: 'La banque royale', icon: '🏦', x: 0.22, y: 0.22, stand: { x: 0.24, y: 0.86 }, act: { type: 'panel', panel: 'mdon-banque' } },
+      { id: 'st-palais', label: 'Le palais rose', icon: '🏰', x: 0.54, y: 0.35, stand: { x: 0.54, y: 0.86 }, act: { type: 'panel', panel: 'mdon-palais' } },
+      { id: 'st-redaction', label: 'La rédaction', icon: '📰', x: 0.85, y: 0.28, stand: { x: 0.82, y: 0.86 }, act: { type: 'panel', panel: 'mdon-redaction' } },
+      { id: 'st-mairie', label: 'La mairie : deviens la maire !', icon: '👑', cls: 'hs-actu', x: 0.42, y: 0.64, stand: { x: 0.42, y: 0.88 }, act: { type: 'panel', panel: 'mdon-mairie' } },
+      { id: 'st-back', label: 'Remonter dans la Salle des Mille Données', icon: '🛗', x: 0.07, y: 0.8, stand: { x: 0.12, y: 0.88 }, act: { type: 'go', scene: 'donnees' } },
+    ],
+  },
+  paperia: {
+    id: 'paperia', title: 'Papéria, la capitale des fournitures', img: 'assets/scenes/paperia.webp', ar: 2688 / 1520, tint: '#ffc8e6',
+    walk: { x0: 0.1, x1: 0.9, y0: 0.78, y1: 0.97, yh: 0.62, fx0: 0.3, fx1: 0.7 }, start: { x: 0.5, y: 0.88 }, mimiBase: 0.12, heroH: 0.36,
+    hotspots: [
+      { id: 'pp-poste', label: 'La poste royale : mon bureau de directrice', icon: '✉️', cls: 'hs-actu', x: 0.62, y: 0.6, stand: { x: 0.62, y: 0.88 }, act: { type: 'panel', panel: 'mdon-poste' } },
+      { id: 'pp-train', label: 'Le train-trousse', icon: '🚂', x: 0.14, y: 0.54, stand: { x: 0.18, y: 0.88 }, act: { type: 'panel', panel: 'mdon-train' } },
+      { id: 'pp-usine', label: 'L’usine de surligneurs', icon: '🖍️', x: 0.83, y: 0.22, stand: { x: 0.82, y: 0.88 }, act: { type: 'panel', panel: 'mdon-usine' } },
+      { id: 'pp-tubes', label: 'Les tubes pneumatiques', icon: '📮', x: 0.47, y: 0.5, stand: { x: 0.47, y: 0.88 }, act: { type: 'panel', panel: 'mdon-tube' } },
+      { id: 'pp-back', label: 'Retour dans la Salle des Mille Données', icon: '🫙', x: 0.06, y: 0.8, stand: { x: 0.1, y: 0.88 }, act: { type: 'go', scene: 'donnees' } },
     ],
   },
   corps: {
@@ -590,6 +628,6 @@ export const SCENES = {
 };
 
 export const ROOM_SUBJECT = {
-  biblio: 'francais', foret: 'francais', arbre: 'francais', fleuve: 'francais', theatre: 'eveil', atelier: 'maths', nombres: 'maths', archives: 'eveil', observatoire: 'eveil',
+  biblio: 'francais', foret: 'francais', arbre: 'francais', fleuve: 'francais', statistica: 'maths', paperia: 'maths', theatre: 'eveil', atelier: 'maths', nombres: 'maths', archives: 'eveil', observatoire: 'eveil',
 };
 Object.assign(SCENES, ESCALES, ESCALES3);
