@@ -2863,3 +2863,15 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .cc2-nav { justify-content:center; }
 .cc2-fb { color:#ffdc94; font-size:.9rem; min-height:1.2em; }
 .cc2-lettre { font-family:Georgia,serif; text-align:left; padding:.8rem 1rem; border-radius:12px; background:#fff8ec; color:#4a2f14; }
+.jk-yt { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; }
+.jk-yt iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.jk-cartes { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:.5rem; margin:.5rem 0; }
+.jk-carte { padding:.6rem; border-radius:12px; background:#f3f7ff; color:#203050; text-align:center; }
+.jk-carte span { font-size:2rem; }
+.jk-carte p { margin:.3rem 0 0; font-size:.9rem; }
+.cc2-p { font-size:clamp(15px,2.2vw,19px); margin:.6rem 0; }
+.nj-temp { width:min(320px,90%); }
+.nj-deg { font-weight:700; font-size:1.3rem; color:#9fe3ff; }
+.nj-flocons { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.nj-flocons b { position:absolute; top:-5%; color:#fff; text-shadow:0 0 6px #bfe6ff; animation:njneige 5s linear infinite; }
+@keyframes njneige { to { transform:translateY(110vh) rotate(180deg); } }

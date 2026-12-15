@@ -249,6 +249,7 @@ export const SCENES = {
       { id: 'e-glace', label: 'Réversible ou pas ?', icon: '🍫', x: 0.18, y: 0.5, stand: { x: 0.22, y: 0.86 }, act: { type: 'panel', panel: 'etats-rev' } },
       { id: 'e-cycle', label: 'Le cycle de l’eau', icon: '🌦️', x: 0.78, y: 0.3, stand: { x: 0.76, y: 0.86 }, act: { type: 'panel', panel: 'etats-cycle' } },
       { id: 'e-bd', label: 'La BD des états de l’eau', icon: '📖', cls: 'hs-actu', x: 0.34, y: 0.28, stand: { x: 0.36, y: 0.86 }, act: { type: 'panel', panel: 'etats-bd' } },
+      { id: 'e-neige', label: 'La clé des neiges', icon: '❄️', cls: 'hs-actu', x: 0.88, y: 0.62, stand: { x: 0.84, y: 0.88 }, act: { type: 'panel', panel: 'cle-neiges' } },
       { id: 'e-diss', label: 'Les mélanges', icon: '🧂', x: 0.68, y: 0.5, stand: { x: 0.68, y: 0.86 }, act: { type: 'panel', panel: 'etats-diss' } },
       { id: 'e-atelier', label: 'Retour à l’atelier', icon: '⚗️', x: 0.06, y: 0.7, stand: { x: 0.12, y: 0.9 }, act: { type: 'go', scene: 'atelier' } },
     ],
@@ -587,6 +588,7 @@ export const SCENES = {
     bigClock: { x: 0.185, y: 0.095, w: 0.122 },
     walk: { x0: 0.12, x1: 0.88, y0: 0.73, y1: 0.97 , yh: 0.55, fx0: 0.2, fx1: 0.8 }, start: { x: 0.45, y: 0.88 }, mimiBase: 0.12, heroH: 0.38,
     hotspots: [
+      { id: 'r-juke', label: 'Le juke-box de l’époque de Papa', icon: '📻', cls: 'hs-actu', x: 0.72, y: 0.5, stand: { x: 0.7, y: 0.84 }, act: { type: 'panel', panel: 'juke' } },
       { id: 'r-horloge', label: 'La Grande Horloge du Temps', icon: '🕰️', x: 0.246, y: 0.37, stand: { x: 0.27, y: 0.82 }, act: { type: 'panel', panel: 'grande-horloge' } },
       { id: 'r-orb', label: 'Histoire', icon: '🏛️', x: 0.48, y: 0.3, stand: { x: 0.5, y: 0.8 }, act: { type: 'mission', subject: 'eveil', domains: ['histoire'], title: 'La sphère du temps' } },
       { id: 'r-scrolls', label: 'Géographie', icon: '🌍', x: 0.07, y: 0.52, stand: { x: 0.18, y: 0.84 }, act: { type: 'mission', subject: 'eveil', domains: ['geographie'], title: 'Les cartes anciennes' } },
