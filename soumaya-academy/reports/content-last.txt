@@ -1,0 +1,22 @@
+PASS  ids uniques  — 2292 questions
+PASS  niveaux 1–10 valides
+PASS  QCM : réponse dans les choix
+PASS  QCM : choix tous distincts
+PASS  QCM : 2 à 5 choix
+PASS  saisie : réponses acceptées
+PASS  explication présente partout
+PASS  passages référencés existent
+PASS  aucune question flaggée dans le jeu
+PASS  maths générées : réponse = calcul indépendant  — 397 vérifiées, 0 écarts
+PASS  mélange des choix conserve la bonne réponse
+PASS  checkAnswer saisie (formats FR)
+PASS  checkAnswer ignore casse/accents/espaces
+PASS  couverture : ≥ 5 questions par matière et niveau
+PASS  couverture : ≥ 15 questions par matière et niveau (variété)
+PASS  mission de 5 questions constructible partout
+PASS  missions de lecture constructibles
+PASS  examens blancs : 10 questions pour 4 sessions × 3 niveaux
+PASS  progression : 5/5 = 3 étoiles et niveau 2 débloqué
+PASS  progression : 2/5 = 0 étoile, pas de déblocage
+PASS  progression : niveau 10 atteignable et plafonné
+PASS  export / import JSON restitue la progression

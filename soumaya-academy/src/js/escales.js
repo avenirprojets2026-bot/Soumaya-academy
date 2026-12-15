@@ -278,8 +278,15 @@ function choree(body, talk) {
       nombres(host, talk, [{ q: 'Combien de degrés de rotation fait ton enchaînement ?', a: t, unit: '°', why: seq.map((m) => m[1]).join(' + ') + ' = ' + t + '°.' }, { q: 'Combien de tours complets cela représente-t-il ? (360° = 1 tour ; arrondis vers le bas)', a: Math.floor(t / 360), unit: 'tours', why: `${t} ÷ 360 → ${Math.floor(t / 360)} tour(s) complet(s).` }], (o) => { if (o >= 1) reussi('gym-choree', body); }); } }, '✅ Présenter mon enchaînement')), h('p', null, 'Rotation : ', tot));
 }
 function gymSym(body, talk) { body.append(h('p', { class: 'prompt' }, '🪞 Le praticable : reproduis la figure de l’autre côté de l’axe de symétrie.')); symetrie(body, talk, pick(MOT), '#ff5aa5', (f) => { talk(f ? `Encore ${f} case${f > 1 ? 's' : ''} à corriger.` : 'Symétrie parfaite !', false); if (!f) { reussi('gym-sym', body); encore(body, () => { body.replaceChildren(); gymSym(body, talk); }); } }); }
+function zumba(body, talk) {
+  body.append(h('p', { class: 'prompt' }, '💃 La zumba, c’est du rythme… et des maths ! Compte les temps de la musique.'));
+  nombres(body, talk, [{ q: 'La musique a 128 battements par minute. Combien de battements en 30 secondes ?', a: 64, why: '30 secondes = une demi-minute : 128 ÷ 2 = 64.' },
+    { q: 'Le refrain dure 8 temps et on le danse 4 fois. Combien de temps en tout ?', a: 32, why: '8 × 4 = 32 temps.' },
+    { q: 'Le cours de zumba commence à 16 h 20 et dure 45 minutes. À quelle heure finit-il ?', a: '17 h 05', why: '16 h 20 + 40 min = 17 h 00, + 5 min = 17 h 05.' },
+    { q: 'Tu fais 3 cours de 45 minutes par semaine. Combien de minutes de zumba ?', a: 135, unit: 'min', why: '3 × 45 = 135 minutes (2 h 15).' }], (o) => { if (o >= 3) reussi('gym-zumba', body); });
+}
 function gym(tab) {
-  panneau('🤸‍♀️ La Gym Academy', [['angles', '📐 Poutre et angles', angles], ['rot', '🔄 Rotations', rotations], ['sym', '🪞 Symétries', gymSym], ['scores', '🏅 Les scores', scores], ['class', '📊 Classement', classement], ['corps', '💪 Muscles et os', corps], ['choree', '🎵 Mon enchaînement', choree]],
+  panneau('🤸‍♀️ La Gym Academy', [['angles', '📐 Poutre et angles', angles], ['zumba', '💃 Zumba', zumba], ['rot', '🔄 Rotations', rotations], ['sym', '🪞 Symétries', gymSym], ['scores', '🏅 Les scores', scores], ['class', '📊 Classement', classement], ['corps', '💪 Muscles et os', corps], ['choree', '🎵 Mon enchaînement', choree]],
     { first: tab, sous: 'Angles, rotations, symétrie, décimaux, graphiques et corps humain.' });
 }
 

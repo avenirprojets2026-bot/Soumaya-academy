@@ -3,6 +3,7 @@ const W = { x0: 0.08, x1: 0.92, y0: 0.76, y1: 0.97, yh: 0.6, fx0: 0.25, fx1: 0.7
 const base = (id, title, img, tint, extra = {}) => ({ id, title, img: `assets/escales/${img}.webp`, ar: 2688 / 1520, tint, walk: W, start: { x: 0.5, y: 0.9 }, mimiBase: 0.12, heroH: 0.38, ...extra });
 const P = (id, label, icon, x, y, panel, o = {}) => ({ id, label, icon, x, y, stand: { x: Math.min(0.9, Math.max(0.1, x)), y: 0.86 }, act: { type: 'panel', panel }, ...o });
 const G = (id, label, icon, x, y, scene, o = {}) => ({ id, label, icon, x, y, stand: { x: Math.min(0.9, Math.max(0.1, x)), y: 0.86 }, act: { type: 'go', scene }, ...o });
+const V = (id, label, icon, x, y, vid, panel, say, endSay, sub) => ({ id, label, icon, x, y, stand: { x: Math.min(0.9, Math.max(0.1, x)), y: 0.86 }, act: { type: 'action', kind: 'cross', turn: true, hold: 1, cine: `assets/cine/${vid}.webm`, ...(panel ? { panelAfter: panel } : {}), path: [{ x: Math.min(0.88, Math.max(0.12, x)), y: 0.84 }], icon, say, endSay, ...(sub ? { cineSub: sub } : {}) } });
 const RET = G('es-ret', 'Retour au carnet', '📖', 0.5, 0.93, 'carnet');
 
 export const ESCALES = {
@@ -78,7 +79,8 @@ export const ESCALES = {
     P('ho-stetho', 'Le stéthoscope de Papa', '🩺', 0.35, 0.42, 'stetho', { cls: 'hs-secret' }),
     G('es-ret2', 'Retour au carnet', '📖', 0.5, 0.93, 'carnet2')] }),
   'es-studio': base('es-studio', 'La cité des créateurs', 'studio', '#ffd9ea', { hotspots: [
-    P('st-journal', 'Le journal télévisé de Soumaya', '📺', 0.26, 0.55, 'actu-semaine'),
+    P('st-journal', 'Le bureau du JT d’El Hikma', '📺', 0.26, 0.55, 'jt'),
+    P('st-actu', 'Les actualités de la semaine', '🗞️', 0.44, 0.72, 'actu-semaine'),
     P('st-podcast', 'Le studio de podcast', '🎙️', 0.63, 0.5, 'expose-fr'),
     P('st-magazine', 'La rédaction du magazine', '📰', 0.9, 0.55, 'escales2-studio-mag'),
     P('st-carte', 'L’écran du monde', '🗺️', 0.18, 0.38, 'atlas'),
@@ -140,12 +142,14 @@ export const ESCALES = {
     P('al-cristal', 'La piste secrète du Palais de Glace', '💎', 0.66, 0.1, 'escales-alpes-glace', { cls: 'hs-secret' }),
     RET] }),
   'es-gym': base('es-gym', 'La Gym Academy', 'gym', '#ffd6e6', { hotspots: [
-    P('gy-poutre', 'La poutre', '📐', 0.1, 0.6, 'escales-gym-angles'),
-    P('gy-barres', 'Les barres asymétriques', '🔄', 0.2, 0.42, 'escales-gym-rot'),
-    P('gy-praticable', 'Le praticable', '🪞', 0.5, 0.6, 'escales-gym-sym'),
-    P('gy-trampo', 'Le trampoline', '🏅', 0.42, 0.46, 'escales-gym-scores'),
-    P('gy-saut', 'Le saut : muscles et os', '💪', 0.6, 0.5, 'escales-gym-corps'),
-    P('gy-chore', 'La salle de chorégraphie', '🎵', 0.72, 0.44, 'escales-gym-choree'),
+    V('gy-vestiaire', 'Le vestiaire : je me change', '👚', 0.95, 0.45, 'gym_vestiaire', null, 'Je vais me changer au vestiaire !', 'Prête pour la gym !', [{ t: 0.4, d: 4, txt: 'Soumaya entre dans la cabine… ✨' }, { t: 7, d: 4, txt: 'Tenue de gym : prête ! 🤸‍♀️' }]),
+    V('gy-poutre', 'La poutre', '📐', 0.1, 0.6, 'gym_poutre', 'escales-gym-angles', 'Je vais essayer la poutre !', 'Maintenant, les angles de la poutre !'),
+    V('gy-barres', 'Les barres asymétriques', '🔄', 0.2, 0.42, 'gym_barres', 'escales-gym-rot', 'À moi les barres asymétriques !', 'Et maintenant, les rotations !'),
+    V('gy-praticable', 'Le praticable', '🪞', 0.5, 0.6, 'gym_sol', 'escales-gym-sym', 'Une roue sur le tapis !', 'Et maintenant, la symétrie !'),
+    V('gy-trampo', 'Le trampoline', '🏅', 0.42, 0.46, 'gym_trampo', 'escales-gym-scores', 'Je saute sur le trampoline !', 'Les juges donnent leurs notes !'),
+    V('gy-saut', 'Le saut de cheval', '💪', 0.6, 0.5, 'gym_saut', 'escales-gym-corps', 'Je vais sauter par-dessus le cheval !', 'Quels muscles ont travaillé ?'),
+    V('gy-chore', 'La salle de chorégraphie : zumba', '💃', 0.72, 0.42, 'gym_zumba', 'escales-gym-zumba', 'On danse la zumba !', 'Ouf ! Quelle énergie !'),
+    V('gy-ruban', 'Le ruban : mon enchaînement', '🎵', 0.32, 0.72, 'gym_ruban', 'escales-gym-choree', 'Mon enchaînement au ruban !', 'À toi de composer ton enchaînement !'),
     P('gy-medailles', 'La galerie des médailles', '📊', 0.85, 0.2, 'escales-gym-class'),
     RET] }),
   'es-campus': base('es-campus', 'Le Campus des Savoirs', 'campus', '#ffeec8', { hotspots: [

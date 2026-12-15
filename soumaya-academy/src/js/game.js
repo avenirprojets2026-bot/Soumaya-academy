@@ -70,6 +70,7 @@ import * as MANDRIN from './mandrin.js';
 import * as ESC from './escales.js';
 import * as ESC2 from './escales2.js';
 import * as ESC3 from './escales3.js';
+import * as JT from './jt.js';
 import { SANS_VOIX } from './escales_scenes3.js';
 import { ES as ESC_ST } from './escales_kit.js';
 import * as ORDI from './ordi.js';
@@ -329,6 +330,7 @@ function openPanel(p) {
   else if (p.startsWith('escales2-')) ESC2.open(p.slice(9));
   else if (p.startsWith('escales3-')) ESC3.open(p.slice(9));
   else if (p.startsWith('escales-')) ESC.open(p.slice(8));
+  else if (p === 'jt') JT.open();
   else if (p === 'ordi') ORDI.open();
   else if (p === 'eau-littoral') EAU.open('littoral');
   else if (p === 'concert') CONC.open(window.__game && window.__game.room);
