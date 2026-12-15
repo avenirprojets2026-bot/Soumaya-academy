@@ -2527,3 +2527,39 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .pa-card small.muted, .pa-pop .muted { color: #8a6a80; }
 .pa-pop .prompt { color: #3b2340; }
 .es-nl { font-size: clamp(17px, 2.4vw, 22px); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; }
+
+/* ---------- Le Grand Hall des Mille Destinées ---------- */
+.hotspot.hs-secret{width:46px;height:46px}
+.hotspot.hs-secret .hs-ring{inset:8px;border-color:#ffffff66;box-shadow:0 0 12px 2px #ffe8a655;animation:ac-twinkle 2.8s ease-in-out infinite}
+.hotspot.hs-secret .hs-icon{font-size:18px;opacity:.55}
+.hotspot.hs-secret:hover .hs-icon{opacity:1}
+.gh-regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:8px 0}
+.gh-reg{display:flex;flex-direction:column;gap:4px;padding:12px 10px;border-radius:14px;border:2px solid var(--c);background:linear-gradient(135deg,#ffffff,color-mix(in srgb,var(--c) 30%,#fff));color:#2a1f4a;font:700 14px/1.25 system-ui,sans-serif;cursor:pointer;text-align:left}
+.gh-reg small{font-weight:600;color:#5a4a80}
+.gh-reg.ok{box-shadow:0 0 0 3px #ffe58a,0 0 18px #ffd86a}
+.gh-zone{margin-top:10px}
+.gh-vitrail{position:relative;border-radius:14px;overflow:hidden}
+.gh-vitrail img{display:block;width:100%}
+.gh-crisbar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.gh-c{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:10px;background:#ffffff10;border:1px solid #ffffff22}
+.gh-c b{font-size:24px;filter:grayscale(1) brightness(.55);opacity:.6}
+.gh-c small{font-size:11px;opacity:.75;text-align:center}
+.gh-c.on{background:color-mix(in srgb,var(--c) 25%,transparent);border-color:var(--c)}
+.gh-c.on b{filter:drop-shadow(0 0 8px var(--c)) brightness(1.2);opacity:1}
+.gh-etoiles{display:flex;gap:18px;justify-content:center;margin:10px 0}
+.gh-et{font-size:36px;width:64px;height:64px;border-radius:50%;border:2px solid #ffffff55;background:radial-gradient(#2b2366,#120d33);cursor:pointer;opacity:.6;transition:.25s}
+.gh-et.flash,.gh-et.on{opacity:1;box-shadow:0 0 24px 8px #ffe58a;transform:scale(1.12)}
+.gh-terrain{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:560px;padding:10px;border-radius:14px;background:linear-gradient(#bdf0c8,#8fd6a0)}
+.gh-case{aspect-ratio:1;border-radius:8px;border:1px dashed #ffffffaa;background:#ffffff33;font-size:clamp(16px,3vw,28px);cursor:pointer}
+.gh-env{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:10px 0}
+.gh-envel{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:14px 10px;border-radius:16px;border:3px solid var(--c);background:linear-gradient(160deg,#fff,color-mix(in srgb,var(--c) 35%,#fff));color:#2a1f4a;cursor:pointer;font:inherit}
+.gh-envel.fait{opacity:.7}.gh-envel.fait::after{content:'✔ ouverte';font-size:12px;color:#2b8a57;font-weight:700}
+.gh-album{text-align:center}
+.gh-photo{max-width:100%;max-height:52vh;border-radius:12px;border:6px solid #f5dc95;box-shadow:0 8px 24px #0006}
+.gh-mini{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.gh-th{width:84px;height:84px;padding:0;border-radius:10px;overflow:hidden;border:3px solid #f5dc95;cursor:pointer;background:none}
+.gh-th img{width:100%;height:100%;object-fit:cover}
+.gh-desc{font-size:clamp(15px,2vw,18px);line-height:1.45}
+
+.hotspot.hs-secret .hs-label{opacity:0 !important}
+.hotspot.hs-secret:hover .hs-label,.hotspot.hs-secret:focus-visible .hs-label{opacity:1 !important}

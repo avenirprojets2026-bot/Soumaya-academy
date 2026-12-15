@@ -74,6 +74,7 @@ import * as JT from './jt.js';
 import * as CHANT from './chant.js';
 import * as URGP from './urgences.js';
 import * as PALAIS from './palais.js';
+import * as GH from './grandhall.js';
 import { SANS_VOIX } from './escales_scenes3.js';
 import { ES as ESC_ST } from './escales_kit.js';
 import * as ORDI from './ordi.js';
@@ -337,6 +338,8 @@ function openPanel(p) {
   else if (p.startsWith('chant-')) CHANT.open(p.slice(6));
   else if (p.startsWith('urgences-papa')) URGP.open(p.slice(14) || 'film');
   else if (p === 'palais' || p.startsWith('palais-')) PALAIS.open(p.slice(7) || 'accueil');
+  else if (p.startsWith('hall-')) GH.open(p.slice(5));
+  else if (p.startsWith('salle-')) GH.open(p);
   else if (p === 'ordi') ORDI.open();
   else if (p === 'eau-littoral') EAU.open('littoral');
   else if (p === 'concert') CONC.open(window.__game && window.__game.room);
