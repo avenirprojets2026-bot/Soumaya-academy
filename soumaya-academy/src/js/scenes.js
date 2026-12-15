@@ -741,6 +741,7 @@ export const SCENES = {
       { id: 'c-voyage', label: 'Le voyage miniature', icon: '🚀', x: 0.38, y: 0.66, stand: { x: 0.42, y: 0.86 }, act: { type: 'panel', panel: 'corps-voyage' } },
       { id: 'c-labo', label: 'Le laboratoire du corps', icon: '🥼', cls: 'hs-actu', x: 0.665, y: 0.47, stand: { x: 0.6, y: 0.86 }, act: { type: 'panel', panel: 'labo' } },
       { id: 'c-stetho', label: 'Le stéthoscope de Papa', icon: '🩺', cls: 'hs-actu', x: 0.27, y: 0.6, stand: { x: 0.3, y: 0.86 }, act: { type: 'action', kind: 'cross', turn: true, hold: 1, cine: 'assets/cine/stetho.webm', panelAfter: 'stetho', path: [{ x: 0.32, y: 0.84 }, { x: 0.34, y: 0.82 }], icon: '🩺', say: 'Papa, j’emprunte ton stéthoscope !', endSay: 'À moi d’écouter !' } },
+      { id: 'c-coeur', label: 'Le cœur caché', icon: '💗', cls: 'hs-actu', x: 0.13, y: 0.36, stand: { x: 0.18, y: 0.86 }, act: { type: 'panel', panel: 'coeur-cache' } },
       { id: 'c-medecin', label: 'Le petit médecin', icon: '🩺', x: 0.93, y: 0.62, stand: { x: 0.84, y: 0.86 }, act: { type: 'panel', panel: 'corps-medecin' } },
       { id: 'c-back', label: 'Retour à l’atelier', icon: '🚪', x: 0.05, y: 0.85, stand: { x: 0.12, y: 0.92 }, act: { type: 'go', scene: 'atelier' } },
       { id: 'c-map', label: 'Carte des mondes', icon: '🗺️', x: 0.95, y: 0.85, stand: { x: 0.88, y: 0.92 }, act: { type: 'go', scene: 'map' } },

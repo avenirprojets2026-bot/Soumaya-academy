@@ -2841,3 +2841,25 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .mr-msgs p { margin:.2rem 0; }
 .mr-astuce { font-style:italic; text-align:center; color:#ffe9a8; }
 .mr-msgs .muted{color:#8a5a78}
+
+/* ===== Le cœur caché (Sanctuaire du corps humain) ===== */
+.cc2-wrap { display:grid; gap:.8rem; }
+@media (min-aspect-ratio:4/5) { .cc2-wrap { grid-template-columns:minmax(0,52%) 1fr; align-items:center; } }
+.cc2-art { position:relative; aspect-ratio:4/5; background:center/100% 100% no-repeat; border-radius:14px; overflow:hidden; box-shadow:0 0 40px #43357588; max-height:70vh; width:100%; margin:auto; }
+.cc2-art.room { aspect-ratio:1; }
+.cc2-head { position:absolute; top:0; left:0; right:0; padding:.5rem .8rem; background:linear-gradient(#100924ee,transparent); display:flex; flex-direction:column; }
+.cc2-head small { font-size:.65rem; letter-spacing:2px; color:#ffe098; }
+.cc2-head b { font-family:Georgia,serif; font-size:clamp(16px,3vw,22px); }
+.cc2-spot { position:absolute; transform:translate(-50%,-50%); width:18%; height:17%; border:0; background:none; padding:0; display:grid; place-items:center; cursor:pointer; border-radius:50%; }
+.cc2-spot.haut { width:12%; height:22%; }
+.cc2-spot:hover { background:#ffde7922; }
+.cc2-spark { font:32px Georgia; color:#fff; text-shadow:0 0 3px #ffd647,0 0 10px #fa9014,0 0 20px #ffc543; animation:cc2pulse 2s infinite alternate; }
+.cc2-found, .cc2-show { padding:7px; border-radius:50%; background:#193149cc; box-shadow:0 0 22px gold; border:1px solid gold; color:#ffe688; }
+.cc2-show { animation:cc2pulse .5s infinite alternate; }
+@keyframes cc2pulse { from { opacity:.42; scale:.76; } to { opacity:1; scale:1.15; } }
+.cc2-txt { text-align:center; }
+.cc2-titre { letter-spacing:2px; color:#ffe098; font-weight:700; }
+.cc2-txt p { font-size:clamp(15px,2.2vw,19px); }
+.cc2-nav { justify-content:center; }
+.cc2-fb { color:#ffdc94; font-size:.9rem; min-height:1.2em; }
+.cc2-lettre { font-family:Georgia,serif; text-align:left; padding:.8rem 1rem; border-radius:12px; background:#fff8ec; color:#4a2f14; }

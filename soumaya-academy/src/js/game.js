@@ -81,6 +81,7 @@ import * as BB from './bibenchant.js';
 import * as GR from './galroyale.js';
 import * as PP2 from './papeterie2.js';
 import * as MR from './miroirs2.js';
+import * as COEUR from './coeur.js';
 import { SANS_VOIX } from './escales_scenes3.js';
 import { ES as ESC_ST } from './escales_kit.js';
 import * as ORDI from './ordi.js';
@@ -352,6 +353,7 @@ function openPanel(p) {
   else if (p.startsWith('gr-')) GR.open(p.slice(3));
   else if (p.startsWith('pp2-')) PP2.open(p.slice(4));
   else if (p.startsWith('mr-')) MR.open(p.slice(3));
+  else if (p === 'coeur-cache') COEUR.open();
   else if (p === 'ordi') ORDI.open();
   else if (p === 'eau-littoral') EAU.open('littoral');
   else if (p === 'concert') CONC.open(window.__game && window.__game.room);
