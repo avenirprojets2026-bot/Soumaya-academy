@@ -132,7 +132,7 @@ export function open(tab = 'film') {
   Voice.stop();
   const say = h('div', { class: 'be-say cc-say', 'aria-live': 'polite' }); const talk = (t, v = true) => { say.textContent = t; if (v) Voice.speak(t); };
   const body = h('div'), head = h('small', { class: 'muted' });
-  const TABS = [['film', '🎬 Le film', film], ['planche', '🖼️ La planche', planche], ['ordre', '🧩 Dans l’ordre', ordre], ['comp', '📖 Compréhension', comprendre], ['langue', P4 ? '✏️ Conjugaison' : '✏️ Les phrases', langue]];
+  const TABS = [['film', '🎬 Le film', film], ['planche', '🖼️ La planche', planche], ['ordre', '🧩 Dans l’ordre', ordre], ['comp', '📖 Compréhension', comprendre], ['langue', P4 ? '✏️ Conjugaison' : '✏️ Les phrases', langue], ['chant', '🎤 Chanter', () => { UI.closeDialog(); setTimeout(() => window.__game && window.__game.openPanel('chant-mandrin'), 60); }]];
   const tabs = TABS.map(([k, l]) => h('button', { class: 'btn small', type: 'button', 'data-testid': 'md-tab-' + k, onclick: () => go(k) }, l));
   function go(k) { Voice.stop(); body.querySelectorAll('video').forEach((v) => { try { v.pause(); } catch (e) { /* */ } }); head.textContent = `${Object.keys(ST()).length}/3 exercices réussis`; tabs.forEach((t, i) => t.classList.toggle('primary', TABS[i][0] === k)); say.textContent = ''; TABS.find((x) => x[0] === k)[2](body, talk); }
   UI.openDialog(h('div', { class: 'panel be-panel ws-panel md-panel' }, UI.closeButton(), h('h2', null, '🎻 La complainte de Mandrin'), head, h('div', { class: 'actions wrap' }, ...tabs), body, say),

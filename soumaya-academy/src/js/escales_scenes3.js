@@ -85,6 +85,7 @@ export const ESCALES3 = {
     P('sg-jardin', 'Le jardin des bonnes actions', '🌷', 0.88, 0.6, Q('sagesse', 'actions')),
     P('sg-ramadan', 'Le calendrier du Ramadan', '🏮', 0.8, 0.25, Q('sagesse', 'ramadan')),
     P('sg-globe', 'La grande carte des voyages historiques', '🌍', 0.6, 0.55, Q('sagesse', 'globe')),
+    P('sg-chant', 'La scène des chants', '🎤', 0.4, 0.74, 'chant-nasheed'),
     R4] }),
   'es-ville': base('es-ville', 'Soumaya construit sa propre ville', 'ville', '#ffe2ea', { hotspots: [
     P('vi-mairie', 'La mairie de Soumaya', '🏛️', 0.48, 0.4, Q('ville', 'mairie')),

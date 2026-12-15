@@ -2435,3 +2435,34 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .jt-roll { padding: 0 6%; color: #fff; font: 700 clamp(18px,3vw,28px)/1.5 system-ui, sans-serif; text-align: center; will-change: transform; transform: translateY(150px); }
 .jt-roll p { margin: 0 0 .8em; }
 .jt-out audio { width: 100%; margin-top: 6px; }
+
+/* ===== La scène des chants ===== */
+.ch-panel { max-width: 1040px; }
+.ch-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; align-items: stretch; }
+@media (max-width: 720px) { .ch-grid { grid-template-columns: 1fr; } }
+.ch-scene { position: relative; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: #2a1030; box-shadow: 0 8px 24px rgba(60,10,50,.35); }
+.ch-loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ch-scene::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 30% 70% at 50% 30%, rgba(255,240,200,.0), rgba(20,0,30,.0)); transition: background .8s; }
+.ch-scene.on::after { background: radial-gradient(ellipse 26% 80% at 50% 35%, rgba(255,240,200,.18), rgba(20,0,30,.35)); }
+.ch-spark { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .8s; background-image: radial-gradient(2px 2px at 20% 30%, #ffe9a8 60%, transparent), radial-gradient(2px 2px at 70% 20%, #fff 60%, transparent), radial-gradient(3px 3px at 82% 60%, #ffd34f 60%, transparent), radial-gradient(2px 2px at 35% 70%, #fff 60%, transparent), radial-gradient(3px 3px at 55% 45%, #ffe9a8 60%, transparent); animation: chTw 2.4s ease-in-out infinite alternate; }
+.ch-scene.on .ch-spark { opacity: 1; }
+@keyframes chTw { to { transform: translateY(-8px); filter: brightness(1.6); } }
+.ch-now { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 12px; background: linear-gradient(transparent, rgba(30,5,35,.85)); color: #fff; font: 700 clamp(11px,1.5vw,15px)/1.3 system-ui, sans-serif; }
+.ch-yt { position: relative; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: #140818; display: grid; place-items: center; }
+.ch-yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ch-yt-wait { color: #e8c8ef; font: 600 15px/1.3 system-ui, sans-serif; }
+.ch-src { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+
+/* ===== Papa aux urgences ===== */
+.ur-panel { max-width: 980px; }
+.ur-stage { position: relative; border-radius: 14px; overflow: hidden; background: #06170f; }
+.ur-video { display: block; width: 100%; aspect-ratio: 16/9; background: #000; }
+.ur-sub { position: absolute; left: 4%; right: 4%; bottom: 14%; text-align: center; color: #fff; font: 600 clamp(12px,1.9vw,18px)/1.35 system-ui, sans-serif; text-shadow: 0 2px 6px #000, 0 0 2px #000; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.ur-sub.on { opacity: 1; }
+.ur-sub b { color: #9fe8ff; } .ur-sub b.ur-soumaya { color: #ffa6d2; } .ur-sub b.ur-hajar { color: #d6b8ff; }
+.ur-ecg { display: block; width: 100%; max-width: 680px; margin: 8px auto; border-radius: 10px; border: 3px solid #1f5c47; }
+.ur-badge { margin: 18px auto; width: min(320px, 90%); aspect-ratio: 3/4; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; background: linear-gradient(160deg, #e9eef2, #cfd8de); color: #5b6870; filter: grayscale(1); box-shadow: 0 8px 22px rgba(0,0,0,.2); }
+.ur-badge.on { filter: none; background: linear-gradient(160deg, #0f8f8f, #2bb3a3 55%, #c6e86b); color: #fff; }
+.ur-badge-c { font-size: 64px; width: 110px; height: 110px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.25); }
+.ur-badge b { font: 900 20px/1.2 system-ui, sans-serif; letter-spacing: .06em; }
+.ur-badge span { font: 600 15px/1.2 system-ui, sans-serif; }
