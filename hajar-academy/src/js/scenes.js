@@ -280,6 +280,7 @@ export const SCENES = {
       { id: 'ch-studio', label: 'Le studio de dessin', icon: '🎨', x: 0.05, y: 0.35, stand: { x: 0.14, y: 0.86 }, act: { type: 'go', scene: 'studio' } },
       { id: 'ch-dressing', label: 'Mon dressing', icon: '👗', x: 0.38, y: 0.3, stand: { x: 0.38, y: 0.86 }, act: { type: 'panel', panel: 'chambre-dressing' } },
       { id: 'ch-plage', label: 'La plage', icon: '🏖️', x: 0.74, y: 0.12, stand: { x: 0.74, y: 0.86 }, act: { type: 'go', scene: 'plage' } },
+      { id: 'ch-expose', label: 'Mon exposé « La pomme »', icon: '🍎', cls: 'hs-actu', x: 0.3, y: 0.46, stand: { x: 0.3, y: 0.86 }, act: { type: 'panel', panel: 'chambre-expose' } },
       { id: 'ch-diplomes', label: 'Mes diplômes', icon: '🎓', x: 0.17, y: 0.22, stand: { x: 0.2, y: 0.86 }, act: { type: 'panel', panel: 'chambre-diplomes' } },
       { id: 'ch-biscuits', label: 'Le goûter', icon: '🍪', x: 0.79, y: 0.5, stand: { x: 0.8, y: 0.86 }, act: { type: 'panel', panel: 'chambre-biscuits' } },
       { id: 'ch-jardin', label: 'Le jardin des animaux', icon: '🐾', x: 0.94, y: 0.15, stand: { x: 0.86, y: 0.86 }, act: { type: 'go', scene: 'jardinanimaux' } },

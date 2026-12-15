@@ -7,6 +7,7 @@ import * as Sfx from './sfx.js';
 import * as Voice from './voice.js';
 import { burst, shuffle, ri, qcm } from './workshop.js';
 import { pave } from './maths2.js';
+import { asset } from './asset.js';
 
 const pick = (a) => a[ri(0, a.length - 1)];
 const star = (n = 1) => { const b = S.get(); b.bonusStars = (b.bonusStars || 0) + n; b.coins += 2 * n; S.save(); };
@@ -218,7 +219,16 @@ function diplomes() {
   Voice.speak(nb ? `Bravo Hajar ! Tu as déjà ${nb} diplôme${nb > 1 ? 's' : ''}. Tu es une élève studieuse !` : 'Voici ton mur des diplômes. Réussis tous les jeux d’une salle pour gagner son diplôme !');
 }
 
+// Mon premier exposé (vraie vidéo de Hajar, décembre 2024)
+function expose() {
+  const v = h('video', { src: asset('assets/cine/expose_pomme.webm'), controls: '', playsinline: '', preload: 'metadata', class: 'ch-expose', 'data-testid': 'ch-expose' });
+  UI.openDialog(h('div', { class: 'panel be-panel ws-panel ch-panel' }, UI.closeButton(), h('h2', null, '🍎 Mon exposé « La pomme »'), h('p', { class: 'muted' }, 'Décembre 2024 : mon tout premier exposé, devant toute la famille !'), v,
+    h('p', null, 'La fleur du pommier, le pédoncule, la chair, la peau, le cœur, les pépins… et les pommes d’amour de la foire ! 🍏🍎')), { label: 'Mon exposé', onClose: () => { try { v.pause(); } catch (e) { /* */ } Voice.stop(); } });
+  Voice.speak('Tu te souviens de ton exposé sur la pomme ? Tu étais une vraie maîtresse !');
+}
+
 export function open(tab = 'squishies') {
+  if (tab === 'expose') return expose();
   if (tab === 'diplomes') return diplomes();
   const say = h('div', { class: 'be-say cc-say', 'aria-live': 'polite' });
   const talk = (s, v = true) => { say.textContent = s; if (v) Voice.speak(s); };
