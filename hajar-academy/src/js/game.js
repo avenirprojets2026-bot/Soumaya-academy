@@ -43,6 +43,8 @@ import * as HIVER from './hiver.js';
 import * as TRACE from './trace.js';
 import * as MATHS2 from './maths2.js';
 import * as CHAMBRE from './chambre.js';
+import * as ALBUM from './album.js';
+import * as HGYM from './gymacad.js';
 import * as DRESS from './dressing.js';
 import * as DESSIN from './dessin.js';
 import * as PLAGE from './plage.js';
@@ -315,6 +317,8 @@ function openPanel(p) {
   else if (p.startsWith('maths2-')) MATHS2.open(p.slice(7));
   else if (p.startsWith('dressing-')) DRESS.open(p.slice(9));
   else if (p.startsWith('chambre-')) CHAMBRE.open(p.slice(8));
+  else if (p === 'album') ALBUM.open();
+  else if (p.startsWith('gymacad')) HGYM.open(p.split('-')[1]);
   else if (p.startsWith('studio-')) DESSIN.open(p.slice(7));
   else if (p.startsWith('plage-')) PLAGE.open(p.slice(6));
   else if (p.startsWith('foire-')) FOIRE.open(p.slice(6));
