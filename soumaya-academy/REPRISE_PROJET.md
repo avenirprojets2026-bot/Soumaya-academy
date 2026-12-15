@@ -1,13 +1,13 @@
 # REPRISE_PROJET — Soumaya Academy (et Maissa Academy)
 
-Document de reprise rédigé le 9 novembre 2026, mis à jour le 15 décembre 2026. Légende :
+Document de reprise rédigé le 9 novembre 2026, mis à jour le 15 décembre 2026 (soir). Légende :
 - **[V]** fait vérifié par une commande ou un test ;
 - **[C]** information venant de la conversation (décision ou demande de Karim), non revérifiable dans le code ;
 - **[?]** incertitude.
 
 ## 00. Mises à jour du 15 décembre 2026 (les plus récentes)
 
-- **Sources** : branche **`sauvegarde-source-2026-11-18`** du dépôt (toujours elle, mise à jour à chaque étape ; dernier commit `607a6d7`, « Palais des Bureaux ») [V].
+- **Sources** : branche **`sauvegarde-source-2026-11-18`** du dépôt (toujours elle, mise à jour à chaque étape ; dernier commit `89a4b3b`, « Forêt des Mots : Arbre aux Mille Histoires + Fleuve des histoires ») [V].
 - **Hajar Academy** (copie complète pour Hajar, P2) : https://avenirprojets2026-bot.github.io/Soumaya-academy/ha-dnhnflob30x/ ; sources `/home/claude/work/hajar-academy` [V].
 - **Soumaya Academy** a reçu les univers de Hajar adaptés P4 : nouvelle carte principale « Les Escales de Soumaya » (carnet de voyage, 2 pages, scènes `es-*` dans `escales_scenes*.js`) [V].
 - **Voix** (Higgsfield, `elevenlabs_v4_turbo`, voix « element ») [V] :
@@ -20,6 +20,12 @@ Document de reprise rédigé le 9 novembre 2026, mis à jour le 15 décembre 202
   - Scène des chants (`chant.js` : nasheed en vidéo YouTube intégrée ; complainte de Mandrin hébergée, Karim a les droits) ;
   - « Papa aux urgences » épisodes 1 (le cœur) et 2 (l'échographie, robot Simo) (`urgences.js`, hôpital des Escales) ;
   - **Palais des Bureaux de Soumaya** (`palais.js`, scène `es-palais`, porte secrète dans la Papeterie) : 11 espaces (accueil, surprise de Papa, 100 tiroirs, train postal, bureau magique, dressing, bureau voyageur 8 pays, colis, Soumaya Studio, première de classe, 12 cachettes). Publié le 15 déc. (commit `da67980`).
+- **Ajouts publiés le 15 décembre (après le Palais)** [V] :
+  - **Voix flamande** (`nlvoix.js` + `nlvoix_data.js`, 38 phrases enregistrées dans `assets/voice/nl/vl/`) : hôtel de l'île, collection du Palais, quiz NL. Voix choisie par Karim : « Seed femme » (`seed_audio` + référence audio `63a6f736-…`). Commit `48083a4`.
+  - **Grand Hall des Mille Destinées** (`grandhall.js` + `grandhall_data.js`, routes `hall-<onglet>` et `salle-<k>`) : Atlas vivant (10 régions, 10 cristaux), vitrail, missions du jour, album photo, message de Papa (vraie photo au blazer rose), cité céleste `cite` (8 salles), souterrains `sous` (9 salles), décor du hall selon l'heure et la saison. Commit `06b7b36`.
+  - **Forêt des Mots, univers 2** (`foretmots.js`, routes `foretm-<onglet>`) : scènes `arbre` (L'Arbre aux Mille Histoires) et `fleuve` (Le Fleuve des histoires) ; porte de l'arbre et lucioles (nuit) dans la scène `foret`. Onglets : ascenseur 8 étages, bureau de Papa (vraies photos, « PAPA JE T'AIME », mot pour Papa), Livre de ceux qui t'aiment, papeterie des elfes (10 fournitures), plume-cheval (phrases), champignons bavards (être/avoir/aller), veillée (histoires de Papa, Hajar, Soumaya pour Zakaria), arbre qui grandit + carnet imprimable, 20 cachettes (12 lettres « PAPA JE T'AIME »). Fleuve : reflet (homophones), bateau (lecture), rapides (nature des mots), renard (fins d'histoires), boussole. Sauvegarde : `S.get().foretm`. Source `89a4b3b`, publication `5bc311e`. Coût ≈ 530 crédits.
+  - Les cachettes `hs-secret` n'affichent plus d'indicateur au bord de l'écran (`world.js`, `updateEdges`).
+- **Règle Forêt des Mots** [C] : « PAPA JE T'AIME » seulement (pas de Maman) ; photos de Papa et des enfants.
 - **Sommaire v5** (régions → sous-régions → salles, matière/sous-matière, liens interdiocésaines 2025/2026) : https://claude.ai/artifact/YRh7rwWSNifcDFedpmrCka [V].
 - **Règles d'image ajoutées** [C] : Papa avec des proportions adultes réalistes (référence validée : image « urgences » `1bb775a8…` / `papa_robot`) ; pas de mère ni d'autre femme adulte dans les scènes de famille ; Zakaria sans numéro ni logo de maillot ; aucun personnage protégé (Stitch, Sanrio, Disney, Real Madrid…).
 - Commande `rm -rf` de publication : toujours avec le chemin littéral `/home/claude/soumaya-academy/sa-4fw5xaxekogy/*`, jamais avec une variable.
