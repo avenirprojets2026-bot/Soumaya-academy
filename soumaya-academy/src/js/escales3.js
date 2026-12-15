@@ -2,6 +2,7 @@
 // monde animal, grandes civilisations, jardin de la sagesse, la ville de Soumaya, les quatre mondes légendaires
 // + la grande intrigue : les dix fragments de l'atlas de l'exploratrice.
 import * as UI from './ui.js';
+import { dire } from './nlvoix.js';
 import { h, S, Sfx, Voice, burst, shuffle, ri, qcm, pick, eur, num, hm, ES, reussi, panneau, encore, nombres, ordre, symetrie } from './escales_kit.js';
 
 const SV = 'http://www.w3.org/2000/svg';
@@ -58,7 +59,7 @@ function mots(host, talk, items, onEnd) {
       else { Sfx.tap(); fb.textContent = 'Pas encore… Essaie encore une fois !'; inp.select(); } };
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
     zone.replaceChildren(it.pic ? it.pic() : '', P(it.q), h('div', { class: 'es-row' }, inp, h('button', { class: 'btn primary', type: 'button', 'data-testid': 'es-ok', onclick: check }, 'Valider')), fb, h('small', { class: 'be-score' }, `${i + 1}/${items.length}`));
-    Voice.speak(it.q);
+    dire(it.q);
   };
   ask();
 }

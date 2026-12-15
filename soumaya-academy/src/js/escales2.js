@@ -1,6 +1,7 @@
 // Carnet, page 2 : la boutique de Soumaya, Soumaya institutrice, le laboratoire des erreurs, une journée avec Papa aux urgences,
 // l'agence secrète S9, la capsule temporelle et le livre de mes 9 ans (+ chambre panoramique, studio, monde du futur).
 import * as UI from './ui.js';
+import { dire } from './nlvoix.js';
 import { h, S, Sfx, Voice, burst, shuffle, ri, qcm, pick, eur, num, hm, ES, reussi, panneau, encore, nombres, ordre } from './escales_kit.js';
 
 const SV = 'http://www.w3.org/2000/svg';
@@ -82,7 +83,7 @@ function institutrice(body, talk) {
         if (marks.size < el.length) { talk('Corrige chaque élève !', false); return; }
         const g = el.every(([n, , , ok]) => marks.get(n) === ok); if (g) { bon++; Sfx.win(); burst(zone); }
         talk((g ? 'Parfait, maîtresse Soumaya ! ' : 'Attention à la correction. ') + `La bonne réponse : ${rep}. ${why}`, false); setTimeout(q, 3400); } }, '✅ Corriger')));
-      Voice.speak(ques);
+      dire(ques);
     };
     q();
   }

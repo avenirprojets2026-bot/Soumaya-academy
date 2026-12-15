@@ -4,6 +4,7 @@ import { h } from './ui.js';
 import * as S from './save.js';
 import * as Sfx from './sfx.js';
 import * as Voice from './voice.js';
+import { dire } from './nlvoix.js';
 import { burst, shuffle, ri, qcm } from './workshop.js';
 
 export { h, S, Sfx, Voice, burst, shuffle, ri, qcm };
@@ -54,7 +55,7 @@ export function nombres(host, talk, items, onEnd) {
       else { Sfx.tap(); fb.textContent = 'Pas encore… Relis bien et recommence !'; inp.select(); } };
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
     zone.replaceChildren(it.pic ? it.pic() : '', h('p', { class: 'prompt' }, it.q), h('div', { class: 'es-row' }, inp, it.unit ? h('span', { class: 'es-unit' }, it.unit) : '', h('button', { class: 'btn primary', type: 'button', 'data-testid': 'es-ok', onclick: check }, 'Valider')), fb, h('small', { class: 'be-score' }, `${i + 1}/${items.length}`));
-    Voice.speak(it.q); setTimeout(() => { try { inp.focus({ preventScroll: true }); } catch (e) { /* */ } }, 60);
+    dire(it.q); setTimeout(() => { try { inp.focus({ preventScroll: true }); } catch (e) { /* */ } }, 60);
   };
   ask();
 }

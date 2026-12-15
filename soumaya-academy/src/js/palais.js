@@ -3,6 +3,7 @@
 // le bureau qui change de pays, les colis surprises, le Soumaya Studio, le bureau de la première de classe et les 12 cachettes.
 import { asset } from './asset.js';
 import * as UI from './ui.js';
+import { playNL, nlId } from './nlvoix.js';
 import { h, S, Sfx, Voice, burst, qcm, reussi, panneau, nombres, eur, ES } from './escales_kit.js';
 
 const A = (f) => asset('assets/palais/' + f);
@@ -191,7 +192,7 @@ function studio(body, talk) {
     { q: 'Combien de plumiers reste-t-il en stock ?', a: 12, why: '30 − 18 = 12 plumiers.' },
     { q: 'Avec ces 18 ventes, a-t-elle déjà remboursé ses 120 € ? Combien lui reste-t-il après avoir tout payé ?', a: 42, unit: '€', why: '162 € − 120 € = 42 € : elle est déjà gagnante !' },
     { q: 'Et si elle vend les 30 plumiers, quel sera son bénéfice total ?', a: 150, unit: '€', why: '30 × 5 € = 150 € (ou 270 € − 120 €).' }], (ok) => { if (ok >= 4) reussi('pal-studio', z); }); }, 'primary', 'pa-studio'),
-  btn('🇳🇱 Mon catalogue FR / NL', () => { z.replaceChildren(h('div', { class: 'pa-cata' }, ...CATA.map(([f, n]) => h('div', { class: 'pa-cata-it' }, h('b', null, f), h('span', null, n), btn('🔊', () => { Voice.stop(); try { const u = new SpeechSynthesisUtterance(n); u.lang = 'nl-BE'; speechSynthesis.speak(u); } catch (e) { /* */ } }, 'small')))));
+  btn('🇳🇱 Mon catalogue FR / NL', () => { z.replaceChildren(h('div', { class: 'pa-cata' }, ...CATA.map(([f, n]) => h('div', { class: 'pa-cata-it' }, h('b', null, f), h('span', null, n), btn('🔊', () => playNL(nlId(n)), 'small')))));
     const q = h('div'); z.append(q); qcm(q, talk, [{ q: 'Comment dit-on « un plumier » en néerlandais ?', opts: ['een pennenzak', 'een potlood', 'een schrift', 'een schaar'], why: 'Un plumier = een pennenzak.' },
       { q: 'Que veut dire « een potlood » ?', opts: ['un crayon', 'une gomme', 'un cahier', 'un stylo'], why: 'Een potlood = un crayon.' },
       { q: 'Comment écrire le prix sur le catalogue néerlandais : « 9 euros » ?', opts: ['negen euro', 'zes euro', 'tien euro', 'acht euro'], why: 'Negen = neuf.' }], (ok) => ok >= 2 && reussi('pal-catalogue', q)); })), z);

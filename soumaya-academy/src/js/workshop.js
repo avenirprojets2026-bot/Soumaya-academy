@@ -5,6 +5,7 @@ import { h } from './ui.js';
 import * as S from './save.js';
 import * as Sfx from './sfx.js';
 import * as Voice from './voice.js';
+import { dire } from './nlvoix.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const sv = (tag, attrs = {}, ...kids) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); kids.forEach((c) => c != null && e.append(c)); return e; };
@@ -30,7 +31,7 @@ function qcm(host, talk, list, onEnd) {
   host.append(pic, q, ans, sc);
   const ask = () => {
     if (i >= list.length) { pic.replaceChildren(); q.textContent = `${ok} / ${list.length} !`; ans.replaceChildren(); sc.textContent = ''; onEnd && onEnd(ok); return; }
-    const it = list[i]; pic.replaceChildren(...(it.pic ? [it.pic()] : [])); q.textContent = it.q; Voice.speak(it.q); sc.textContent = list.length > 1 ? `${i + 1}/${list.length}` : '';
+    const it = list[i]; pic.replaceChildren(...(it.pic ? [it.pic()] : [])); q.textContent = it.q; dire(it.q); sc.textContent = list.length > 1 ? `${i + 1}/${list.length}` : '';
     ans.replaceChildren(...shuffle(it.opts.map((o, k) => [o, k])).map(([o, k]) => h('button', { class: 'choice', type: 'button', 'data-k': k, onclick: (e) => {
       ans.querySelectorAll('button').forEach((b) => { b.disabled = true; }); e.currentTarget.classList.add(k === 0 ? 'right' : 'wrong');
       if (k === 0) { ok++; star(); Sfx.win(); burst(host); talk('Bravo ! ' + it.why, false); } else { Sfx.tap(); talk('Pas tout à fait. ' + it.why, false); }

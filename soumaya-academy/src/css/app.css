@@ -2526,3 +2526,4 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .pa-card, .pa-ticket, .pa-fiche, .pa-cata-it, .pa-reveal, .pa-pop, .pa-lettre, .pa-desk { color: #3b2340; }
 .pa-card small.muted, .pa-pop .muted { color: #8a6a80; }
 .pa-pop .prompt { color: #3b2340; }
+.es-nl { font-size: clamp(17px, 2.4vw, 22px); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; }

@@ -2,6 +2,7 @@
 // Gym Academy, aéroport (12 destinations), île des vacances. Panneaux « escales-<lieu>[-onglet] ».
 import { asset } from './asset.js';
 import * as UI from './ui.js';
+import { playNL, nlId } from './nlvoix.js';
 import { h, S, Sfx, Voice, burst, shuffle, ri, qcm, pick, eur, num, hm, dur, ES, FOURNITURES, reussi, panneau, encore, nombres, ordre, symetrie } from './escales_kit.js';
 
 const SV = 'http://www.w3.org/2000/svg';
@@ -357,12 +358,29 @@ function souvenirs(body, talk) {
     h('div', { class: 'actions' }, h('button', { class: 'btn small', type: 'button', onclick: () => { pris.length = 0; maj(); } }, '↩️ Vider'), h('button', { class: 'btn primary', type: 'button', onclick: () => { const t = maj(); if (pris.length < 4) talk('Il faut 4 souvenirs.', false); else if (t > 2000) talk(`${eur(t)}, c’est trop ! Change un souvenir.`, false); else { const host = h('div'); body.append(host); nombres(host, talk, [{ q: 'Combien te reste-t-il sur 20 € ?', a: (2000 - t) / 100, unit: '€', why: `20 € − ${eur(t)} = ${eur(2000 - t)}.` }], (o) => { if (o) reussi('ile-souv', body); }); } } }, '💳 Payer')));
 }
 const HOTEL = [['Heeft u een kamer met uitzicht op zee?', 'Avez-vous une chambre avec vue sur la mer ?'], ['Wij zijn met vier personen.', 'Nous sommes quatre personnes.'], ['Hoe laat is het ontbijt?', 'À quelle heure est le petit-déjeuner ?'], ['Waar is het zwembad?', 'Où est la piscine ?'], ['Mag mijn kat mee?', 'Mon chat peut-il venir ?'], ['Ik wil graag een extra handdoek.', 'Je voudrais une serviette en plus.']];
+// Clients flamands : voix flamande enregistrée (nlvoix.js) ; jamais la voix française pour le néerlandais
+const sayH = (i) => playNL(nlId(HOTEL[i][0]));
 function hotel(body, talk) {
   const host = h('div'); const ch = ri(18, 30), fam = ri(4, 9);
-  body.append(h('p', { class: 'prompt' }, '🏨 Soumaya est la directrice de l’hôtel ! Les clients néerlandophones arrivent.'), host);
-  qcm(host, talk, shuffle(HOTEL).slice(0, 4).map(([nl, fr]) => ({ q: `Un client demande : « ${nl} »`, opts: [fr, ...shuffle(HOTEL.filter((x) => x[1] !== fr)).slice(0, 2).map((x) => x[1])], why: `${nl} = ${fr}` })), (o) => {
-    nombres(host, talk, [{ q: `L’hôtel a ${ch} chambres. ${fam} familles arrivent et prennent chacune 2 chambres. Combien de chambres restent libres ?`, a: ch - 2 * fam, why: `${ch} − ${fam} × 2 = ${ch - 2 * fam}.` }], (o2) => { if (o + o2 >= 4) reussi('ile-hotel', body); encore(body, () => { body.replaceChildren(); hotel(body, talk); }); });
-  });
+  body.append(h('p', { class: 'prompt' }, '🏨 Soumaya est la directrice de l’hôtel ! Les clients flamands arrivent : écoute-les et choisis la bonne traduction.'), host);
+  const list = shuffle(HOTEL.map((x, i) => [...x, i])).slice(0, 4); let k = 0, ok = 0;
+  const q = h('div', { class: 'es-client' }), ans = h('div', { class: 'answers' }), sc = h('span', { class: 'be-score' }); host.append(q, ans, sc);
+  const ask = () => {
+    if (k >= list.length) { q.replaceChildren(h('p', { class: 'prompt' }, `${ok} / ${list.length} !`)); ans.replaceChildren(); sc.textContent = '';
+      const z = h('div'); host.append(z);
+      nombres(z, talk, [{ q: `L’hôtel a ${ch} chambres. ${fam} familles arrivent et prennent chacune 2 chambres. Combien de chambres restent libres ?`, a: ch - 2 * fam, why: `${ch} − ${fam} × 2 = ${ch - 2 * fam}.` }], (o2) => { if (ok + o2 >= 4) reussi('ile-hotel', body); encore(body, () => { body.replaceChildren(); hotel(body, talk); }); });
+      return; }
+    const [nl, fr, i] = list[k];
+    q.replaceChildren(h('p', { class: 'prompt' }, '🧳 Une cliente flamande te parle :'), h('p', { class: 'es-nl' }, h('button', { class: 'btn small', type: 'button', 'aria-label': 'Réécouter', 'data-testid': 'hotel-ecoute', onclick: () => sayH(i) }, '🔊'), ' « ', h('b', { lang: 'nl-BE' }, nl), ' »'));
+    say_(i); sc.textContent = `${k + 1}/${list.length}`;
+    const opts = [fr, ...shuffle(HOTEL.filter((x) => x[1] !== fr)).slice(0, 2).map((x) => x[1])];
+    ans.replaceChildren(...shuffle(opts.map((o, j) => [o, j])).map(([o, j]) => h('button', { class: 'choice', type: 'button', onclick: (e) => {
+      ans.querySelectorAll('button').forEach((b) => { b.disabled = true; }); e.currentTarget.classList.add(j === 0 ? 'right' : 'wrong');
+      if (j === 0) { ok++; Sfx.win(); burst(host); talk(`Bravo ! « ${nl} » veut dire : ${fr}`, false); } else { Sfx.tap(); talk(`Pas tout à fait. « ${nl} » veut dire : ${fr}`, false); }
+      k++; setTimeout(ask, 2600); } }, o)));
+  };
+  const say_ = (i) => setTimeout(() => sayH(i), 250);
+  ask();
 }
 function coucher(body, talk) {
   const e = ES(); const fam = [['👨', 'Papa'], ['👧', 'Hajar'], ['👦', 'Zakaria'], ['🐱', 'Muezza']]; const inv = new Set(e.invites || []);
