@@ -117,7 +117,7 @@ function missions(body, talk) {
 }
 
 // ---------- l'album de famille (vraies photos) ----------
-const ALBUM = [['famille_fete_papa.jpg', 'Bonne fête Papa : toute la famille réunie ❤️'], ['papa_hajar_zakaria.jpg', 'Papa, Hajar et Zakaria, tout près les uns des autres'], ['papa_zakaria_medecins.jpg', 'Deux docteurs : Papa et le petit Zakaria 🩺'], ['papa_zakaria_sac.jpg', 'Le sac peint avec Zakaria ⭐❤️']];
+const ALBUM = [['famille_fete_papa.jpg', 'Bonne fête Papa : toute la famille réunie ❤️'], ['papa_hajar_zakaria.jpg', 'Papa, Hajar et Zakaria, tout près les uns des autres'], ['papa_zakaria_medecins.jpg', 'Deux docteurs : Papa et le petit Zakaria 🩺'], ['papa_zakaria_sac.jpg', 'Le sac peint avec Zakaria ⭐❤️'], ['papa_soiree.jpg', 'Papa, tout sourire ☺️']];
 function album(body, talk) {
   const big = h('img', { class: 'gh-photo', alt: '', src: A('photos/' + ALBUM[0][0]) }); const leg = h('p', { class: 'prompt' }, ALBUM[0][1]);
   body.append(h('div', { class: 'gh-album' }, big, leg), h('div', { class: 'gh-mini' }, ...ALBUM.map(([f, t]) => h('button', { class: 'gh-th', type: 'button', onclick: () => { big.src = A('photos/' + f); leg.textContent = t; Sfx.tap(); } }, h('img', { src: A('photos/' + f), alt: t })))),
