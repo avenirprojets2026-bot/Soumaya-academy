@@ -8,6 +8,8 @@ import { mountRoom as mountClock, grimoireAwake } from './horloge.js';
 import { mountValley } from './eau.js';
 import { mountForest } from './soleil.js';
 import { SCENES } from './scenes.js';
+import { MUEZZA } from './muezza_lines.js';
+const MUEZZA_I = {};
 import * as H3 from './hero3d.js';
 import * as S3 from './stage3d.js';
 const INTRO_SEEN = new Set();
@@ -1002,7 +1004,7 @@ export class Room {
   say(text, ms = 1800) {
     if (!this.actor) return;
     this.actor.querySelectorAll('.mimi-say').forEach((n) => n.remove());
-    const b = el('div', 'mimi-say'); b.textContent = text; b.setAttribute('aria-hidden', 'true');
+    const b = el('div', 'mimi-say' + (String(text).length > 40 ? ' long' : '')); b.textContent = text; b.setAttribute('aria-hidden', 'true');
     this.actor.append(b); setTimeout(() => b.remove(), ms);
   }
   hearts(n = 4, glyph = '💗') {
@@ -1036,7 +1038,13 @@ export class Room {
     if (wasAsleep) { this.say(Mimi.line('wake')); this.trick('hop', 700); Mimi.meow(1.15); return; }
     const gained = Mimi.pet();
     this.setPose('joie', 1600); this.trick('wiggle', 1100); this.hearts(gained ? 5 : 3);
-    this.say(Mimi.line('pet')); Mimi.purr(); Mimi.buzz([25, 40, 25, 40, 25]);
+    const ML = MUEZZA[this.def.id];
+    if (ML && !Voice.isTalking() && !Voice.mediaOpen() && !document.querySelector('.dlg-wrap')) {
+      // Muezza parle : une des 3 phrases du décor, à tour de rôle
+      const k = MUEZZA_I[this.def.id] = ((MUEZZA_I[this.def.id] ?? -1) + 1) % ML.length;
+      this.say(ML[k], Math.max(3500, ML[k].length * 70)); try { Voice.playUrl(asset(`assets/voice/muezza/${this.def.id}_${k}.ogg`)); } catch (e) { /* */ }
+    } else { this.say(Mimi.line('pet')); Mimi.purr(); }
+    Mimi.buzz([25, 40, 25, 40, 25]);
     if (gained) this.root.dispatchEvent(new CustomEvent('mimi:petted', { bubbles: true }));
   }
   // kind : 'ok' | 'ko' | 'win'

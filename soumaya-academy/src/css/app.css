@@ -2790,3 +2790,54 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .pp2-tab th { color:#3a2340; }
 .pp2-nl, .pp2-nl b, .pp2-defi, .pp2-defi b, .pp2-defi p, .pp2-defi small { color:#3a2340; }
 .pp2-defi.on, .pp2-defi.on b { color:#1f5a37; }
+.mimi-say.long{white-space:normal;width:min(300px,70vw);text-align:center;font-size:14px;line-height:1.3}
+
+/* ===== Palais des Miroirs : la quête ===== */
+.mr-inscription { font-style:italic; text-align:center; padding:.8rem; border-radius:14px; background:linear-gradient(135deg,#f5e6ff,#ffe6f3); color:#4a2160; margin:.4rem 0 .6rem; }
+.mr-frags { display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:.5rem; margin:.5rem 0; }
+.mr-frag { display:flex; flex-direction:column; align-items:center; gap:.2rem; padding:.5rem; border-radius:12px; background:#ffffff14; border:2px dashed #ffffff40; opacity:.6; text-align:center; }
+.mr-frag span { font-size:1.8rem; }
+.mr-frag.on { opacity:1; border-style:solid; border-color:#ffd86a; background:#ffd86a22; box-shadow:0 0 14px #ffd86a66; }
+.mr-frag-ok { font-weight:700; color:#ffe27a; text-align:center; margin:.6rem 0; }
+.mr-pic { width:100%; max-height:200px; object-fit:cover; border-radius:12px; margin:.3rem 0; }
+.mr-mot { display:flex; align-items:center; justify-content:center; gap:.6rem; font-size:clamp(20px,3.4vw,28px); font-weight:700; margin:.5rem 0; }
+.mr-ic { font-size:2rem; }
+.mr-cheval { display:flex; flex-direction:column; align-items:center; gap:.2rem; padding:.6rem; border-radius:14px; background:linear-gradient(#fff6e8,#ffe2b0); color:#5a3410; margin:.5rem auto; width:min(260px,100%); border-bottom:10px solid var(--selle,#f07aaa); }
+.mr-horse { font-size:3.2rem; filter:drop-shadow(0 0 0 var(--robe,#fff)); }
+.mr-cheval.brosse .mr-horse { animation:mrbrosse .5s ease-in-out 2; }
+@keyframes mrbrosse { 50% { transform:translateX(6px) rotate(3deg); } }
+.mr-mer, .mr-iles, .mr-cite { display:flex; flex-wrap:wrap; gap:.3rem; justify-content:center; min-height:2.6rem; padding:.4rem; border-radius:12px; background:#ffffff12; font-size:2rem; margin:.4rem 0; }
+.mr-crea, .mr-ile { animation:mrnage 3s ease-in-out infinite; }
+@keyframes mrnage { 50% { transform:translateY(-6px); } }
+.mr-baleine { font-size:4rem; text-align:center; animation:mrnage 4s ease-in-out infinite; }
+.mr-pierres { display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center; margin:.4rem 0; }
+.mr-pierre { display:flex; flex-direction:column; align-items:center; padding:.3rem .5rem; border-radius:10px; background:#ffffff10; opacity:.35; font-size:1.6rem; }
+.mr-pierre small { font-size:.7rem; }
+.mr-pierre.on { opacity:1; box-shadow:0 0 12px #9fe8ff88; }
+.mr-bijou { display:flex; flex-direction:column; align-items:center; padding:.6rem; border-radius:14px; background:#fff4fb; color:#5a2346; font-size:1.6rem; margin:.4rem auto; width:min(300px,100%); }
+.mr-bijou b { font-size:1rem; }
+.mr-rebelle { display:flex; align-items:center; justify-content:center; gap:.6rem; font-size:1.6rem; margin:.5rem 0; }
+.mr-monsieur { display:flex; align-items:center; gap:.6rem; }
+.mr-big { font-size:3.4rem; }
+.mr-reflet { min-height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.3rem; padding:.6rem; border-radius:18px; background:linear-gradient(135deg,#ffffff22,#e8f4ff33); border:3px solid #ffffff55; margin:.5rem 0; text-align:center; }
+.mr-double { font-size:4rem; transform:scaleX(-1); display:inline-block; animation:mrnage 2s ease-in-out infinite; }
+.mr-chrono { font-size:2.4rem; color:#ffe27a; }
+.mr-defis { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:.4rem; }
+.mr-defi { display:flex; flex-direction:column; align-items:center; gap:.2rem; padding:.5rem; border-radius:12px; border:2px solid #ffffff40; background:#ffffff10; color:inherit; cursor:pointer; font:inherit; }
+.mr-defi span { font-size:1.8rem; }
+.mr-defi.on { border-color:#7be3a3; background:#7be3a322; }
+.mr-scene, .mr-lettre { padding:.7rem 1rem; border-radius:12px; background:#fff8ec; color:#4a2f14; margin:.5rem 0; }
+.mr-lettre { font-family:Georgia,serif; font-style:italic; }
+.mr-souffle { width:110px; height:110px; margin:1rem auto; border-radius:50%; display:flex; align-items:center; justify-content:center; background:radial-gradient(#e9dcff,#b79cf0); color:#3d2370; font-weight:700; transform:scale(.7); transition:transform 3.8s ease-in-out; }
+.mr-souffle.grand { transform:scale(1.15); }
+.mr-bougies { display:flex; justify-content:center; gap:.6rem; margin:.6rem 0; }
+.mr-bougie { font-size:2.2rem; width:62px; height:72px; border-radius:14px; border:2px solid var(--c); background:#ffffff10; cursor:pointer; transition:box-shadow .2s, background .2s; }
+.mr-bougie.on { background:var(--c); box-shadow:0 0 22px var(--c); }
+.mr-video { width:100%; border-radius:12px; margin:.4rem 0; background:#000; }
+.mr-cles { display:flex; gap:.6rem; justify-content:center; margin:.4rem 0; }
+.mr-cles span { padding:.3rem .6rem; border-radius:10px; background:#ffffff12; opacity:.5; }
+.mr-cles span.on { opacity:1; background:#ffd86a33; box-shadow:0 0 10px #ffd86a77; }
+.mr-msgs { padding:.5rem .8rem; border-radius:12px; background:#fff4fb; color:#5a2346; }
+.mr-msgs p { margin:.2rem 0; }
+.mr-astuce { font-style:italic; text-align:center; color:#ffe9a8; }
+.mr-msgs .muted{color:#8a5a78}
