@@ -1,9 +1,28 @@
 # REPRISE_PROJET — Soumaya Academy (et Maissa Academy)
 
-Document de reprise rédigé le 9 novembre 2026, mis à jour le 18 novembre 2026. Légende :
+Document de reprise rédigé le 9 novembre 2026, mis à jour le 15 décembre 2026. Légende :
 - **[V]** fait vérifié par une commande ou un test ;
 - **[C]** information venant de la conversation (décision ou demande de Karim), non revérifiable dans le code ;
 - **[?]** incertitude.
+
+## 00. Mises à jour du 15 décembre 2026 (les plus récentes)
+
+- **Sources** : branche **`sauvegarde-source-2026-11-18`** du dépôt (toujours elle, mise à jour à chaque étape ; dernier commit `607a6d7`, « Palais des Bureaux ») [V].
+- **Hajar Academy** (copie complète pour Hajar, P2) : https://avenirprojets2026-bot.github.io/Soumaya-academy/ha-dnhnflob30x/ ; sources `/home/claude/work/hajar-academy` [V].
+- **Soumaya Academy** a reçu les univers de Hajar adaptés P4 : nouvelle carte principale « Les Escales de Soumaya » (carnet de voyage, 2 pages, scènes `es-*` dans `escales_scenes*.js`) [V].
+- **Voix** (Higgsfield, `elevenlabs_v4_turbo`, voix « element ») [V] :
+  - Papa : `4d0b45a5-bf38-49bb-8022-28614a16d737` ;
+  - Soumaya : `6c1c6cac-84e0-4204-a8cf-15b69e88c8c9` (« meilleure voix 15-12 », remplace l'ancien clone de l'exposé Zidane, supprimé avec l'accord de Karim) ;
+  - Hajar : `0bd0da44-3cb5-4326-8419-b2219c13145a` ; narratrice de Mandrin : preset Elodie.
+  - Le clone de Soumaya prononce mal « Muezza » (dire « mon petit chat ») et « douze » (éviter le nombre).
+- **Ajouts publiés en décembre** [V] :
+  - JT d'El Hikma (`jt.js`, Cité des créateurs) ; Gym Academy (8 cinématiques + zumba) ;
+  - Scène des chants (`chant.js` : nasheed en vidéo YouTube intégrée ; complainte de Mandrin hébergée, Karim a les droits) ;
+  - « Papa aux urgences » épisodes 1 (le cœur) et 2 (l'échographie, robot Simo) (`urgences.js`, hôpital des Escales) ;
+  - **Palais des Bureaux de Soumaya** (`palais.js`, scène `es-palais`, porte secrète dans la Papeterie) : 11 espaces (accueil, surprise de Papa, 100 tiroirs, train postal, bureau magique, dressing, bureau voyageur 8 pays, colis, Soumaya Studio, première de classe, 12 cachettes). Publié le 15 déc. (commit `da67980`).
+- **Sommaire v5** (régions → sous-régions → salles, matière/sous-matière, liens interdiocésaines 2025/2026) : https://claude.ai/artifact/YRh7rwWSNifcDFedpmrCka [V].
+- **Règles d'image ajoutées** [C] : Papa avec des proportions adultes réalistes (référence validée : image « urgences » `1bb775a8…` / `papa_robot`) ; pas de mère ni d'autre femme adulte dans les scènes de famille ; Zakaria sans numéro ni logo de maillot ; aucun personnage protégé (Stitch, Sanrio, Disney, Real Madrid…).
+- Commande `rm -rf` de publication : toujours avec le chemin littéral `/home/claude/soumaya-academy/sa-4fw5xaxekogy/*`, jamais avec une variable.
 
 ## 0. Mises à jour des 18 et 19 novembre 2026
 
@@ -89,7 +108,7 @@ Table des matières complète (chaque matière, son chemin, sa position) : fiche
 - Tout en **français** ; réponses concises.
 - Soumaya **dessinée** partout (pas de 3D) ; elle saute de joie plutôt que faire coucou ; dit « Waouh, c'est trop beau » en arrivant.
 - Chat **Muezza** (jamais « Mimi ») ; **aucune voix de chat**.
-- Voix de **Papa** clonée (version v5) ; alterner « Soumaya », « ma chérie »… Voix guides : Gommette = preset Zoe, Bellarej = preset Luna (Higgsfield).
+- Voix de **Papa** clonée (version v5, id au §00) ; Soumaya parle avec sa propre voix clonée (§00) ; alterner « Soumaya », « ma chérie »… Voix guides : Gommette = preset Zoe, Bellarej = preset Luna (Higgsfield).
 - Qualité « premium » des décors ; les voix ne se chevauchent pas (attente de la voix d'arrivée).
 - Amis de Soumaya dans la Salle des Examens : Ihsane, Sayaline, Sakaïna, Zayd, Ismaël, Souhaib, Souhayb, Naïla, Kamilia, Assia, Aya, Layan, Bilal, Maïssa.
 - **Droits d'auteur** : on ne publie pas les fiches d'éditeurs (Averbode, Pass-Education, Magnard, ACCÈS, MDI…) ; on recrée les exercices avec de nouveaux nombres ; pas d'extraction de l'audio YouTube (vidéos intégrées). Les documents interdiocésains officiels, eux, sont publiés tels quels.
