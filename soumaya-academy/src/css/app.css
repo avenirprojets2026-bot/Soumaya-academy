@@ -2907,3 +2907,8 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 @keyframes pa-scintille { 0%,100% { transform: translate(-50%,-50%) scale(.9); filter: brightness(1); } 50% { transform: translate(-50%,-50%) scale(1.15); filter: brightness(1.35); } }
 @keyframes pa-onde { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
 .pa-spot.found { width: 40px; height: 40px; box-shadow: 0 0 10px #3bbf7a; animation: none; }
+.jk-carte { border:2px solid transparent; cursor:pointer; font:inherit; transition:transform .2s, border-color .2s; }
+.jk-carte:hover, .jk-carte:focus-visible { transform:translateY(-2px); border-color:#f5c451; }
+.jk-carte .jk-plus { display:none; color:#5a3a00; font-weight:600; }
+.jk-carte.vu { background:#fff4d6; border-color:#f5c451; }
+.jk-carte.vu .jk-plus { display:block; }

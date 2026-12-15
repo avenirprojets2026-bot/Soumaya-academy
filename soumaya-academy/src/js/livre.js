@@ -86,7 +86,7 @@ export function open() {
     const pas = [['💧 Plus d’eau stockée', 82, 'Là, l’eau a augmenté : sols, rivières ou nappes plus pleins.'], ['🏜️ Moins d’eau stockée', 28, 'Là, l’eau a baissé : sols et nappes plus vides.']];
     let k = 0;
     const mes = btn('📡 Mesurer', () => {
-      const [t, v, d] = pas[k++ % 2]; gauge.firstChild.style.width = v + '%'; Sfx.water(); talk(`${t}. ${d}`);
+      const [t, v, d] = pas[k++ % 2]; gauge.firstChild.style.width = v + '%'; Sfx.bloop(); talk(`${t}. ${d}`);
     });
     body.replaceChildren(h('div', { class: 'lv-sky' }, globe, sat), gauge, mes, out, sources(c), h('div', { class: 'lv-q' }));
     const q = body.querySelector('.lv-q');

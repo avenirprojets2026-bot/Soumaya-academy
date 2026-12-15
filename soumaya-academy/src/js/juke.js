@@ -1,6 +1,15 @@
 // Le juke-box de l'époque de Papa (Archives du temps) : une chanson d'autrefois en lecteur YouTube intégré
 // (la chanson n'est jamais copiée dans le jeu) et un petit voyage dans l'hiver d'autrefois.
-import { h, Voice, qcm, reussi, panneau } from './escales_kit.js';
+import { h, Voice, Sfx, qcm, reussi, panneau } from './escales_kit.js';
+
+const CARTES = [
+  ['🧤', 'Les moufles attachées par une ficelle, pour ne jamais les perdre.', 'La ficelle passait dans les manches du manteau, d’une moufle à l’autre.'],
+  ['🛷', 'La luge en bois sur la neige du village.', 'Les luges étaient souvent fabriquées à la main, avec des patins en métal.'],
+  ['🌰', 'Les marrons chauds achetés au marchand dans la rue.', 'On les recevait dans un cornet de papier : ils réchauffaient les mains !'],
+  ['☕', 'Le chocolat chaud, avec une tartine à tremper.', 'Le soir, toute la famille se réchauffait autour du poêle.'],
+  ['🪟', 'Les dessins du bout du doigt sur la vitre pleine de buée.', 'Sans double vitrage, les vitres étaient froides : parfois, du givre y dessinait des fougères.'],
+  ['📻', 'La radio et le tourne-disque pour écouter de la musique.', 'Un disque vinyle tourne : une petite aiguille lit le son gravé dans le sillon.'],
+];
 
 const SONG = { titre: '« Les Feuilles mortes » — Yves Montand', yt: '8Na0VbDT9BI' };
 
@@ -18,7 +27,9 @@ function ecouter(body, talk) {
 }
 function hiver(body, talk) {
   body.append(h('p', null, '❄️ Comment les enfants vivaient-ils l’hiver, il y a plus de cinquante ans ?'),
-    h('div', { class: 'jk-cartes' }, ...[['🧤', 'Les moufles attachées par une ficelle, pour ne jamais les perdre.'], ['🛷', 'La luge en bois sur la neige du village.'], ['🌰', 'Les marrons chauds achetés au marchand dans la rue.'], ['☕', 'Le chocolat chaud, avec une tartine à tremper.'], ['🪟', 'Les dessins du bout du doigt sur la vitre pleine de buée.'], ['📻', 'La radio et le tourne-disque pour écouter de la musique.']].map(([ic, t]) => h('div', { class: 'jk-carte' }, h('span', null, ic), h('p', null, t)))));
+    h('div', { class: 'jk-cartes' }, ...CARTES.map(([ic, t, plus]) => { const c = h('button', { type: 'button', class: 'jk-carte', 'data-testid': 'jk-carte', 'aria-pressed': 'false' }, h('span', null, ic), h('p', null, t), h('p', { class: 'jk-plus' }, '💡 ', plus));
+      c.onclick = () => { const on = !c.classList.contains('vu'); c.classList.toggle('vu', on); c.setAttribute('aria-pressed', String(on)); Sfx.tap(); if (on) talk(plus); }; return c; })),
+    h('p', { class: 'muted' }, '👆 Touche une carte pour découvrir un secret d’autrefois.'));
   const z = h('div'); body.append(z);
   qcm(z, talk, [
     { q: 'En 1970, comment écoutait-on de la musique à la maison ?', opts: ['Avec un tourne-disque ou la radio', 'Avec un smartphone', 'Avec une tablette'], why: 'Les smartphones et les tablettes n’existaient pas encore !' },
