@@ -47,7 +47,7 @@ function ascenseur(body, talk, tab) {
 }
 
 // ---------- le bureau de Papa (vraies photos) ----------
-const PHOTOS = [['papa_hajar_zakaria.jpg', 'Papa, Hajar et Zakaria'], ['papa_zakaria_medecins.jpg', 'Deux docteurs : Papa et Zakaria 🩺'], ['papa_zakaria_sac.jpg', 'Le sac peint avec Zakaria ⭐'], ['papa_soiree.jpg', 'Papa, tout sourire ☺️']];
+const PHOTOS = [['famille_fete_papa.jpg', 'Papa et ses trois enfants ❤️'], ['papa_hajar_zakaria.jpg', 'Papa, Hajar et Zakaria'], ['../../bibe/vie/2020_selfie1.jpg', 'Papa, Soumaya et Hajar'], ['../../bibe/vie/2020_selfie2.jpg', 'Un gros câlin à trois 🤗'], ['../../bibe/vie/papa_soumaya.jpg', 'Papa et Soumaya'], ['../../bibe/vie/p25.jpg', 'Papa avec Soumaya et Hajar'], ['../../bibe/vie/p15.jpg', 'Papa et sa petite Soumaya'], ['papa_zakaria_medecins.jpg', 'Deux docteurs : Papa et Zakaria 🩺'], ['papa_zakaria_sac.jpg', 'Le sac peint avec Zakaria ⭐'], ['../../bibe/vie/n09.jpg', 'Dans la piscine avec Papa 🏊']];
 const MOT_PAPA = 'Ma petite Soumaya, je suis tellement fier de toi. J’aime ta curiosité, ta gentillesse et toutes les questions que tu me poses. Continue à découvrir le monde et à croire en tes rêves. Je t’aime très fort. Papa.';
 function bureau(body, talk) {
   const g = F();
