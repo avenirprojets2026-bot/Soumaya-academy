@@ -78,6 +78,7 @@ export const ESCALES = {
     P('ho-peluches', 'L’hôpital des peluches', '🧸', 0.93, 0.42, 'escales2-urgences-peluches'),
     P('ho-stetho', 'Le stéthoscope de Papa', '🩺', 0.35, 0.42, 'stetho', { cls: 'hs-secret' }),
     P('ho-episode', 'Papa aux urgences : épisode 1', '🚑', 0.5, 0.62, 'urgences-papa'),
+    P('ho-episode2', 'Papa aux urgences : épisode 2', '🤖', 0.6, 0.72, 'urgences-papa-ep2'),
     G('es-ret2', 'Retour au carnet', '📖', 0.5, 0.93, 'carnet2')] }),
   'es-studio': base('es-studio', 'La cité des créateurs', 'studio', '#ffd9ea', { hotspots: [
     P('st-journal', 'Le bureau du JT d’El Hikma', '📺', 0.26, 0.55, 'jt'),

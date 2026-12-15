@@ -20,6 +20,19 @@ const SUBS = [[0.4, 8.6, 'Papa', 'Une ambulance arrive ! Mes internes, on se pr�
   [75.6, 81.1, 'Papa', 'Le tracé redevient normal. Son cœur est protégé. Bravo, mes internes !'], [81.4, 83.7, 'Hajar', 'Youpi ! Bravo Papa !'], [84, 85.8, 'Soumaya', 'On a réussi, Papa !']];
 const CHAP = [[0, '🚑 L’ambulance'], [13, '🏥 Le patient'], [23.1, '🩺 L’auscultation'], [38.1, '📈 L’ECG'], [60.2, '🔢 Les battements'], [75.2, '🎉 Victoire']];
 
+
+const SUBS2 = [[0.4, 8.7, 'Papa', 'Les filles, aujourd’hui, vous faites partie de mon équipe ! Soumaya, prends ton carnet. Hajar, prépare la console de simulation.'], [9, 10.5, 'Soumaya', 'Compris, Papa !'],
+  [11.4, 13.5, 'Hajar', 'Le robot est installé, Papa !'], [13.9, 21.7, 'Papa', 'Merci, Hajar. Je vous présente Simo, notre patient de simulation. Aujourd’hui, Simo a mal au ventre.'],
+  [23.5, 30.8, 'Papa', 'Je pose la sonde d’échographie. Elle envoie des sons très aigus, que nos oreilles n’entendent pas : ce sont les ultrasons.'],
+  [32.5, 37.1, 'Soumaya', 'Papa, comment tu arrives à voir à l’intérieur du corps avec cette machine ?'], [37.5, 44.5, 'Papa', 'Les ultrasons rebondissent sur les organes, comme l’écho dans la montagne. Et l’ordinateur dessine une image !'],
+  [45.6, 47.5, 'Hajar', 'On peut rentrer dans le corps humain ?'], [47.8, 53.1, 'Papa', 'Dans notre laboratoire magique, tout est possible ! Hajar, appuie sur le bouton !'], [53.4, 56.7, 'Hajar', 'Trois, deux, un… c’est parti !'],
+  [57.6, 62.3, 'Soumaya', 'Waouh ! Voilà le foie… et là, la vésicule biliaire !'], [62.6, 66.8, 'Papa', 'Bravo ! Et regarde dedans : un petit caillou est coincé.'], [67, 69.5, 'Hajar', 'C’est pour ça que Simo a mal au ventre !'],
+  [70.6, 76.4, 'Papa', 'Mission accomplie : on a trouvé la cause de la douleur. Le chirurgien va pouvoir le soigner.'], [76.6, 78.7, 'Soumaya', 'Je note tout dans mon carnet !'],
+  [79.7, 84, 'Papa', 'Félicitations, mes assistantes ! Voici vos badges de l’équipe de Papa.'], [84.3, 85.7, 'Soumaya', 'Merci, Papa !'], [85.8, 87.5, 'Hajar', 'On t’aime, Papa !']];
+const CHAP2 = [[0, '🏃 L’équipe'], [11, '🤖 Simo'], [23, '🔊 L’échographie'], [45.1, '🎛️ La console'], [57.2, '🚀 Le voyage'], [70.2, '✅ Mission'], [79.2, '🎖️ Les badges']];
+const EP = { 1: { titre: 'Épisode 1 : le cœur', video: 'assets/cine/urg_papa_ep1.webm', subs: SUBS, chap: CHAP, ok: 'urg-film' },
+  2: { titre: 'Épisode 2 : l’échographie', video: 'assets/cine/urg_papa_ep2.webm', subs: SUBS2, chap: CHAP2, ok: 'urg2-film' } };
+
 /** Bande d'ECG de 15 secondes : n battements, type 'normal' | 'pointu' | 'rapide'. */
 function ecg(n, type = 'normal', w = 640, hh = 130) {
   const base = hh * 0.62, sp = w / n; let d = `M0 ${base}`;
@@ -35,8 +48,9 @@ function ecg(n, type = 'normal', w = 640, hh = 130) {
   return sv('svg', { viewBox: `0 0 ${w} ${hh}`, class: 'ur-ecg', role: 'img', 'aria-label': `Tracé d’ECG de 15 secondes` }, sv('rect', { width: w, height: hh, fill: '#06170f' }), ...grid, sv('path', { d, fill: 'none', stroke: '#3dff8a', 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
 }
 
-function film(body, talk) {
-  const v = h('video', { class: 'ur-video', src: asset('assets/cine/urg_papa_ep1.webm'), controls: '', playsinline: '', preload: 'auto', 'data-testid': 'ur-video' });
+function film(body, talk, n = 1) {
+  const E = EP[n]; const SUBS = E.subs, CHAP = E.chap;
+  const v = h('video', { class: 'ur-video', src: asset(E.video), controls: '', playsinline: '', preload: 'auto', 'data-testid': 'ur-video' });
   const sub = h('div', { class: 'ur-sub' });
   const chap = CHAP.map(([t, l], k) => h('button', { class: 'btn small', type: 'button', 'data-testid': 'ur-ch-' + k, onclick: () => { v.currentTime = t; v.play().catch(() => {}); } }, l));
   body.append(h('div', { class: 'ur-stage' }, v, sub), h('div', { class: 'actions wrap' }, ...chap));
@@ -44,7 +58,7 @@ function film(body, talk) {
   v.addEventListener('timeupdate', () => { const t = v.currentTime; const s = SUBS.find(([a, b]) => t >= a && t < b); const k = s ? s[3] : '';
     if (k !== last) { last = k; sub.replaceChildren(...(s ? [h('b', { class: 'ur-' + s[2].toLowerCase() }, s[2] + ' : '), s[3]] : [])); sub.classList.toggle('on', !!s); }
     chap.forEach((b, i) => b.classList.toggle('primary', t >= CHAP[i][0] && (i === CHAP.length - 1 || t < CHAP[i + 1][0]))); });
-  v.addEventListener('ended', () => { reussi('urg-film', body); talk('Bravo, petite interne ! Maintenant, aide Papa avec les activités.', false); });
+  v.addEventListener('ended', () => { reussi(E.ok, body); talk('Bravo, petite interne ! Maintenant, aide Papa avec les activités.', false); });
   v.play().catch(() => {});
 }
 
@@ -76,21 +90,44 @@ function etapes(body, talk) {
     (err) => { talk(err ? `Terminé avec ${err} erreur${err > 1 ? 's' : ''}. Revois le film si besoin !` : 'Parfait ! Tu connais la mission par cœur.', false); if (err <= 1) reussi('urg-etapes', body); encore(body, () => { body.replaceChildren(); etapes(body, talk); }); });
 }
 
+
+function ultrasons(body, talk) {
+  body.append(h('p', { class: 'prompt' }, '🔊 Le laboratoire des ultrasons : comprends comment Papa voit à l’intérieur du corps.'));
+  qcm(body, talk, shuffle([
+    { q: 'Que sont les ultrasons ?', opts: ['Des sons trop aigus pour nos oreilles', 'Des rayons de lumière', 'Des aimants', 'Des petits robots'], why: 'Ce sont des sons très aigus : nos oreilles ne les entendent pas, mais la machine, oui !' },
+    { q: 'Que font les ultrasons quand ils touchent un organe ?', opts: ['Ils rebondissent, comme un écho', 'Ils disparaissent', 'Ils deviennent froids', 'Ils changent de couleur'], why: 'Ils rebondissent et reviennent vers la sonde, comme l’écho dans la montagne.' },
+    { q: 'Quel animal se sert aussi des ultrasons pour « voir » dans le noir ?', opts: ['La chauve-souris', 'La vache', 'Le poisson rouge', 'Le chat'], why: 'La chauve-souris crie en ultrasons et écoute l’écho pour trouver son chemin.' },
+    { q: 'Dans la montagne, tu cries et l’écho revient après 2 secondes. Le mur de rocher est-il plus près ou plus loin que si l’écho revenait après 1 seconde ?', opts: ['Plus loin', 'Plus près', 'À la même distance', 'On ne peut pas savoir'], why: 'Plus l’écho met de temps à revenir, plus l’obstacle est loin.' },
+    { q: 'Pourquoi met-on du gel sur la sonde d’échographie ?', opts: ['Pour que les ultrasons passent bien dans la peau', 'Pour que ça sente bon', 'Pour réchauffer le patient', 'Pour décorer'], why: 'L’air bloque les ultrasons : le gel les aide à bien passer.' },
+  ]), (o) => { if (o >= 4) reussi('urg2-ultrasons', body); encore(body, () => { body.replaceChildren(); ultrasons(body, talk); }); });
+}
+
+const ORG = [['🫀', 'le cœur', 'Il pompe le sang dans tout le corps.'], ['🫁', 'les poumons', 'Ils font entrer l’oxygène quand on respire.'], ['🟤', 'le foie', 'Il nettoie le sang et fabrique la bile.'], ['🟢', 'la vésicule biliaire', 'Elle garde la bile, qui aide à digérer le gras.'], ['🧠', 'le cerveau', 'Il commande tout le corps.'], ['🦴', 'le squelette', 'Il soutient et protège le corps.']];
+function organes(body, talk) {
+  body.append(h('p', { class: 'prompt' }, '🚀 Le voyage dans le corps : quel organe fait quoi ?'));
+  qcm(body, talk, shuffle(ORG).slice(0, 5).map(([ic, n, r]) => ({ q: `${r} De quel organe s’agit-il ?`, opts: [n, ...shuffle(ORG.filter((o) => o[1] !== n)).slice(0, 3).map((o) => o[1])], why: `${ic} C’est ${n} : ${r.charAt(0).toLowerCase() + r.slice(1)}` })),
+    (o) => { if (o >= 4) reussi('urg2-organes', body); encore(body, () => { body.replaceChildren(); organes(body, talk); }); });
+}
+
 function badge(body) {
-  const b = S.get(); const ok = ['urg-film', 'urg-battements', 'urg-trace', 'urg-etapes'].filter((k) => (b.escales && b.escales.ok && b.escales.ok[k]));
-  const fini = ok.length === 4;
-  body.append(h('div', { class: 'ur-badge' + (fini ? ' on' : '') }, h('div', { class: 'ur-badge-c' }, '🩺'), h('b', null, 'INTERNE DES URGENCES'), h('span', null, 'Équipe du Dr Bochouari'), h('small', null, fini ? 'Badge gagné ! Papa est fier de toi.' : `Missions réussies : ${ok.length} / 4`)));
+  const b = S.get(); const ok = ['urg-film', 'urg-battements', 'urg-trace', 'urg-etapes', 'urg2-film', 'urg2-ultrasons', 'urg2-organes'].filter((k) => (b.escales && b.escales.ok && b.escales.ok[k]));
+  const fini = ok.length === 7;
+  body.append(h('div', { class: 'ur-badge' + (fini ? ' on' : '') }, h('div', { class: 'ur-badge-c' }, '🩺'), h('b', null, 'INTERNE DES URGENCES'), h('span', null, 'Équipe du Dr Bochouari'), h('small', null, fini ? 'Badge gagné ! Papa est fier de toi.' : `Missions réussies : ${ok.length} / 7`)));
   if (fini) burst(body);
 }
 
-export function open(tab = 'film') {
+export function open(arg = 'film') {
   Voice.hush();
+  const n = arg.startsWith('ep2') ? 2 : 1; const tab = arg.replace(/^ep2-?/, '') || 'film';
   const say = h('div', { class: 'be-say cc-say', 'aria-live': 'polite' }); const talk = (t) => { say.textContent = t; };
   const body = h('div', { class: 'es-body' });
-  const TABS = [['film', '🎬 Le film', film], ['battements', '💓 Les battements', battements], ['trace', '📈 Lis le tracé', trace], ['etapes', '🧩 Les étapes', etapes], ['badge', '🎖️ Mon badge', badge]];
+  const TABS = n === 1
+    ? [['film', '🎬 Le film', (b, t) => film(b, t, 1)], ['battements', '💓 Les battements', battements], ['trace', '📈 Lis le tracé', trace], ['etapes', '🧩 Les étapes', etapes], ['badge', '🎖️ Mon badge', badge]]
+    : [['film', '🎬 Le film', (b, t) => film(b, t, 2)], ['ultrasons', '🔊 Les ultrasons', ultrasons], ['organes', '🚀 Les organes', organes], ['badge', '🎖️ Mon badge', badge]];
   const bt = TABS.map(([k, l]) => h('button', { class: 'btn small', type: 'button', 'data-testid': 'ur-tab-' + k, onclick: () => go(k) }, l));
+  const other = h('button', { class: 'btn small ghost', type: 'button', 'data-testid': 'ur-other', onclick: () => { UI.closeDialog(); setTimeout(() => open(n === 1 ? 'ep2' : 'film'), 60); } }, n === 1 ? '➡️ Épisode 2' : '⬅️ Épisode 1');
   function go(k) { body.querySelectorAll('video').forEach((m) => m.pause()); bt.forEach((t, i) => t.classList.toggle('primary', TABS[i][0] === k)); say.textContent = ''; body.replaceChildren(); (TABS.find((x) => x[0] === k) || TABS[0])[2](body, talk); }
-  UI.openDialog(h('div', { class: 'panel be-panel ws-panel es-panel ur-panel' }, UI.closeButton(), h('h2', null, '🚑 Papa aux urgences — Épisode 1 : le cœur'), h('small', { class: 'muted' }, 'Soumaya et Hajar, petites internes dans l’équipe de Papa.'), h('div', { class: 'actions wrap es-tabs' }, ...bt), body, say),
+  UI.openDialog(h('div', { class: 'panel be-panel ws-panel es-panel ur-panel' }, UI.closeButton(), h('h2', null, '🚑 Papa aux urgences — ' + EP[n].titre), h('small', { class: 'muted' }, 'Soumaya et Hajar, petites assistantes dans l’équipe de Papa.'), h('div', { class: 'actions wrap es-tabs' }, ...bt, other), body, say),
     { label: 'Papa aux urgences', onClose: () => { body.querySelectorAll('video').forEach((m) => m.pause()); } });
   go(tab);
 }
