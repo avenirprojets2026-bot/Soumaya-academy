@@ -20,7 +20,7 @@ const eur = (c) => (c / 100).toFixed(2).replace('.', ',') + ' €';
 // voix enregistrées de Gommette
 let gEl = null;
 function gommette(id, txt, talk) {
-  // voix enregistrée de Gommette (voix douce d'enfant) ; la question qui suit attend la fin de sa phrase
+  // voix enregistrée de Gommette (voix clonée de Papa, 15/12) ; la question qui suit attend la fin de sa phrase
   if (talk) talk('🩷 ' + txt, false);
   if (!Sfx.soundOn()) return;
   try { if (gEl) Voice.fadeOutEl(gEl); gEl = Voice.playUrl(`assets/voice/papeterie/${id}.ogg`); } catch (e) { /* sans son */ }
