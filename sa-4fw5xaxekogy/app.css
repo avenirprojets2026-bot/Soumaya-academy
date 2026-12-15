@@ -2901,3 +2901,9 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .iv-diplome h3 { color:#7b2d8e; margin:.3rem 0; }
 .iv-nom { display:block; font-size:2.4rem; color:#c2185b; }
 .iv-devise { font-style:italic; color:#6b4a7a; }
+/* cachettes du palais : étincelles bien visibles (retour de Karim) */
+.pa-spot { width: 54px; height: 54px; font-size: 30px; opacity: 1; background: radial-gradient(circle, #fff6c8 0%, #ffd54acc 35%, #ffb30000 72%); box-shadow: 0 0 18px 6px #ffd54a99; animation: pa-scintille 1.6s ease-in-out infinite; }
+.pa-spot:not(.found)::after { content: ''; position: absolute; inset: -10px; border-radius: 50%; border: 2px solid #ffe58a; animation: pa-onde 1.6s ease-out infinite; }
+@keyframes pa-scintille { 0%,100% { transform: translate(-50%,-50%) scale(.9); filter: brightness(1); } 50% { transform: translate(-50%,-50%) scale(1.15); filter: brightness(1.35); } }
+@keyframes pa-onde { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
+.pa-spot.found { width: 40px; height: 40px; box-shadow: 0 0 10px #3bbf7a; animation: none; }
