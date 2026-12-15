@@ -66,6 +66,7 @@ function bureau(body, talk) {
 // ---------- le Livre de tous les gens qui t'aiment ----------
 const PAGES = [
   ['Papa', 'papa_soiree.jpg', 'Ma Soumaya, tu es ma fierté. Je t’aime plus que toutes les étoiles de la forêt. ✨'],
+  ['Maman', null, 'Ma Soumaya, Maman t’aime de tout son cœur. Elle est si fière de toi ! 🌸', '🌸'],
   ['Hajar', 'papa_hajar_zakaria.jpg', 'Tu es ma best sister ! Merci de jouer avec moi et de me raconter des histoires. 💙'],
   ['Zakaria', 'papa_zakaria_sac.jpg', 'Soumaya, tu viens jouer au ballon avec moi ? Je t’aime ! ⚽'],
   ['Mon petit chat', null, 'Miaou ! (Ça veut dire : tu es la meilleure maîtresse du monde.) 🐾']];
@@ -74,8 +75,8 @@ function livre(body, talk) {
   film(body, 'fm_livre.webm', { auto: true });
   const page = h('div', { class: 'fm-page' });
   const show = () => {
-    if (i < PAGES.length) { const [qui, ph, txt] = PAGES[i];
-      page.replaceChildren(h('h3', null, '📖 Page de ' + qui), ph ? h('img', { class: 'fm-pphoto', src: P(ph), alt: qui }) : h('div', { class: 'fm-pchat' }, '🐱'), h('p', { class: 'pa-lettre' }, txt)); }
+    if (i < PAGES.length) { const [qui, ph, txt, ic] = PAGES[i];
+      page.replaceChildren(h('h3', null, '📖 Page de ' + qui), ph ? h('img', { class: 'fm-pphoto', src: P(ph), alt: qui }) : h('div', { class: 'fm-pchat' }, ic || '🐱'), h('p', { class: 'pa-lettre' }, txt)); }
     else if (i === PAGES.length) {
       const ta = h('textarea', { class: 'fm-ta', rows: 3, maxlength: 300, placeholder: 'À qui veux-tu dire « je t’aime » ? Écris-le ici…', 'data-testid': 'fm-livre-ta' }); ta.value = g.livre || '';
       page.replaceChildren(h('h3', null, '✍️ Ta page à toi'), ta, row(btn('✅ Écrire dans le livre', () => { g.livre = ta.value.trim(); save(); talk('C’est écrit pour toujours dans le livre !', false); i++; show(); }, 'primary', 'fm-livre-ok')));
