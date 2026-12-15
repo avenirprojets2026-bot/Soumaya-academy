@@ -257,7 +257,7 @@ export class Room {
       const x = hs.def.x * this.iw + ox, y = hs.def.y * this.ih + oy;
       const out = x < 44 || x > this.W - 44 || y < 62 || y > this.H - m;
       const b = this.edges[i];
-      b.hidden = !out;
+      b.hidden = !out || hs.def.cls === 'hs-secret'; // les cachettes secrètes ne se trahissent pas au bord de l'écran
       hs.el.style.visibility = out ? 'hidden' : '';
       // l'étiquette ne doit jamais sortir de l'écran quand la caméra glisse : on la décale horizontalement
       if (!out && hs.lw) { const sd = hs.side || 'b', lw = hs.lw; const l = sd === 'r' ? x + 28 : sd === 'l' ? x - 28 - lw : x - lw / 2;
