@@ -2790,3 +2790,114 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .pp2-tab th { color:#3a2340; }
 .pp2-nl, .pp2-nl b, .pp2-defi, .pp2-defi b, .pp2-defi p, .pp2-defi small { color:#3a2340; }
 .pp2-defi.on, .pp2-defi.on b { color:#1f5a37; }
+.mimi-say.long{white-space:normal;width:min(300px,70vw);text-align:center;font-size:14px;line-height:1.3}
+
+/* ===== Palais des Miroirs : la quête ===== */
+.mr-inscription { font-style:italic; text-align:center; padding:.8rem; border-radius:14px; background:linear-gradient(135deg,#f5e6ff,#ffe6f3); color:#4a2160; margin:.4rem 0 .6rem; }
+.mr-frags { display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:.5rem; margin:.5rem 0; }
+.mr-frag { display:flex; flex-direction:column; align-items:center; gap:.2rem; padding:.5rem; border-radius:12px; background:#ffffff14; border:2px dashed #ffffff40; opacity:.6; text-align:center; }
+.mr-frag span { font-size:1.8rem; }
+.mr-frag.on { opacity:1; border-style:solid; border-color:#ffd86a; background:#ffd86a22; box-shadow:0 0 14px #ffd86a66; }
+.mr-frag-ok { font-weight:700; color:#ffe27a; text-align:center; margin:.6rem 0; }
+.mr-pic { width:100%; max-height:200px; object-fit:cover; border-radius:12px; margin:.3rem 0; }
+.mr-mot { display:flex; align-items:center; justify-content:center; gap:.6rem; font-size:clamp(20px,3.4vw,28px); font-weight:700; margin:.5rem 0; }
+.mr-ic { font-size:2rem; }
+.mr-cheval { display:flex; flex-direction:column; align-items:center; gap:.2rem; padding:.6rem; border-radius:14px; background:linear-gradient(#fff6e8,#ffe2b0); color:#5a3410; margin:.5rem auto; width:min(260px,100%); border-bottom:10px solid var(--selle,#f07aaa); }
+.mr-horse { font-size:3.2rem; filter:drop-shadow(0 0 0 var(--robe,#fff)); }
+.mr-cheval.brosse .mr-horse { animation:mrbrosse .5s ease-in-out 2; }
+@keyframes mrbrosse { 50% { transform:translateX(6px) rotate(3deg); } }
+.mr-mer, .mr-iles, .mr-cite { display:flex; flex-wrap:wrap; gap:.3rem; justify-content:center; min-height:2.6rem; padding:.4rem; border-radius:12px; background:#ffffff12; font-size:2rem; margin:.4rem 0; }
+.mr-crea, .mr-ile { animation:mrnage 3s ease-in-out infinite; }
+@keyframes mrnage { 50% { transform:translateY(-6px); } }
+.mr-baleine { font-size:4rem; text-align:center; animation:mrnage 4s ease-in-out infinite; }
+.mr-pierres { display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center; margin:.4rem 0; }
+.mr-pierre { display:flex; flex-direction:column; align-items:center; padding:.3rem .5rem; border-radius:10px; background:#ffffff10; opacity:.35; font-size:1.6rem; }
+.mr-pierre small { font-size:.7rem; }
+.mr-pierre.on { opacity:1; box-shadow:0 0 12px #9fe8ff88; }
+.mr-bijou { display:flex; flex-direction:column; align-items:center; padding:.6rem; border-radius:14px; background:#fff4fb; color:#5a2346; font-size:1.6rem; margin:.4rem auto; width:min(300px,100%); }
+.mr-bijou b { font-size:1rem; }
+.mr-rebelle { display:flex; align-items:center; justify-content:center; gap:.6rem; font-size:1.6rem; margin:.5rem 0; }
+.mr-monsieur { display:flex; align-items:center; gap:.6rem; }
+.mr-big { font-size:3.4rem; }
+.mr-reflet { min-height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.3rem; padding:.6rem; border-radius:18px; background:linear-gradient(135deg,#ffffff22,#e8f4ff33); border:3px solid #ffffff55; margin:.5rem 0; text-align:center; }
+.mr-double { font-size:4rem; transform:scaleX(-1); display:inline-block; animation:mrnage 2s ease-in-out infinite; }
+.mr-chrono { font-size:2.4rem; color:#ffe27a; }
+.mr-defis { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:.4rem; }
+.mr-defi { display:flex; flex-direction:column; align-items:center; gap:.2rem; padding:.5rem; border-radius:12px; border:2px solid #ffffff40; background:#ffffff10; color:inherit; cursor:pointer; font:inherit; }
+.mr-defi span { font-size:1.8rem; }
+.mr-defi.on { border-color:#7be3a3; background:#7be3a322; }
+.mr-scene, .mr-lettre { padding:.7rem 1rem; border-radius:12px; background:#fff8ec; color:#4a2f14; margin:.5rem 0; }
+.mr-lettre { font-family:Georgia,serif; font-style:italic; }
+.mr-souffle { width:110px; height:110px; margin:1rem auto; border-radius:50%; display:flex; align-items:center; justify-content:center; background:radial-gradient(#e9dcff,#b79cf0); color:#3d2370; font-weight:700; transform:scale(.7); transition:transform 3.8s ease-in-out; }
+.mr-souffle.grand { transform:scale(1.15); }
+.mr-bougies { display:flex; justify-content:center; gap:.6rem; margin:.6rem 0; }
+.mr-bougie { font-size:2.2rem; width:62px; height:72px; border-radius:14px; border:2px solid var(--c); background:#ffffff10; cursor:pointer; transition:box-shadow .2s, background .2s; }
+.mr-bougie.on { background:var(--c); box-shadow:0 0 22px var(--c); }
+.mr-video { width:100%; border-radius:12px; margin:.4rem 0; background:#000; }
+.mr-cles { display:flex; gap:.6rem; justify-content:center; margin:.4rem 0; }
+.mr-cles span { padding:.3rem .6rem; border-radius:10px; background:#ffffff12; opacity:.5; }
+.mr-cles span.on { opacity:1; background:#ffd86a33; box-shadow:0 0 10px #ffd86a77; }
+.mr-msgs { padding:.5rem .8rem; border-radius:12px; background:#fff4fb; color:#5a2346; }
+.mr-msgs p { margin:.2rem 0; }
+.mr-astuce { font-style:italic; text-align:center; color:#ffe9a8; }
+.mr-msgs .muted{color:#8a5a78}
+
+/* ===== Le cœur caché (Sanctuaire du corps humain) ===== */
+.cc2-wrap { display:grid; gap:.8rem; }
+@media (min-aspect-ratio:4/5) { .cc2-wrap { grid-template-columns:minmax(0,52%) 1fr; align-items:center; } }
+.cc2-art { position:relative; aspect-ratio:4/5; background:center/100% 100% no-repeat; border-radius:14px; overflow:hidden; box-shadow:0 0 40px #43357588; max-height:70vh; width:100%; margin:auto; }
+.cc2-art.room { aspect-ratio:1; }
+.cc2-head { position:absolute; top:0; left:0; right:0; padding:.5rem .8rem; background:linear-gradient(#100924ee,transparent); display:flex; flex-direction:column; }
+.cc2-head small { font-size:.65rem; letter-spacing:2px; color:#ffe098; }
+.cc2-head b { font-family:Georgia,serif; font-size:clamp(16px,3vw,22px); }
+.cc2-spot { position:absolute; transform:translate(-50%,-50%); width:18%; height:17%; border:0; background:none; padding:0; display:grid; place-items:center; cursor:pointer; border-radius:50%; }
+.cc2-spot.haut { width:12%; height:22%; }
+.cc2-spot:hover { background:#ffde7922; }
+.cc2-spark { font:32px Georgia; color:#fff; text-shadow:0 0 3px #ffd647,0 0 10px #fa9014,0 0 20px #ffc543; animation:cc2pulse 2s infinite alternate; }
+.cc2-found, .cc2-show { padding:7px; border-radius:50%; background:#193149cc; box-shadow:0 0 22px gold; border:1px solid gold; color:#ffe688; }
+.cc2-show { animation:cc2pulse .5s infinite alternate; }
+@keyframes cc2pulse { from { opacity:.42; scale:.76; } to { opacity:1; scale:1.15; } }
+.cc2-txt { text-align:center; }
+.cc2-titre { letter-spacing:2px; color:#ffe098; font-weight:700; }
+.cc2-txt p { font-size:clamp(15px,2.2vw,19px); }
+.cc2-nav { justify-content:center; }
+.cc2-fb { color:#ffdc94; font-size:.9rem; min-height:1.2em; }
+.cc2-lettre { font-family:Georgia,serif; text-align:left; padding:.8rem 1rem; border-radius:12px; background:#fff8ec; color:#4a2f14; }
+.jk-yt { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; }
+.jk-yt iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.jk-cartes { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:.5rem; margin:.5rem 0; }
+.jk-carte { padding:.6rem; border-radius:12px; background:#f3f7ff; color:#203050; text-align:center; }
+.jk-carte span { font-size:2rem; }
+.jk-carte p { margin:.3rem 0 0; font-size:.9rem; }
+.cc2-p { font-size:clamp(15px,2.2vw,19px); margin:.6rem 0; }
+.nj-temp { width:min(320px,90%); }
+.nj-deg { font-weight:700; font-size:1.3rem; color:#9fe3ff; }
+.nj-flocons { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.nj-flocons b { position:absolute; top:-5%; color:#fff; text-shadow:0 0 6px #bfe6ff; animation:njneige 5s linear infinite; }
+@keyframes njneige { to { transform:translateY(110vh) rotate(180deg); } }
+
+/* ===== Atelier : la jeune inventrice ===== */
+.iv-aurore { position:relative; height:90px; border-radius:14px; background:linear-gradient(#0b1030,#251a55); overflow:hidden; margin:.5rem 0; display:flex; align-items:center; justify-content:space-around; }
+.iv-ruban { width:22%; height:60%; border-radius:50%; filter:blur(8px); opacity:.15; transition:opacity 1s; }
+.iv-ruban.on { opacity:.9; animation:ivruban 4s ease-in-out infinite alternate; }
+.iv-jaune { background:#ffe36a; } .iv-vert { background:#5cf0a0; } .iv-bleu { background:#6ac8ff; } .iv-rose { background:#ff7ad0; }
+@keyframes ivruban { to { transform:translateY(-10px) scaleX(1.3); } }
+.iv-prisme { display:flex; align-items:center; justify-content:center; gap:.4rem; font-size:1.4rem; margin:.5rem 0; }
+.iv-arc { width:120px; height:24px; border-radius:6px; background:linear-gradient(90deg,red,orange,yellow,green,blue,indigo,violet); }
+.iv-ampoule { font-size:3rem; text-align:center; filter:grayscale(1) brightness(.6); transition:filter .4s; }
+.iv-ampoule.on { filter:none; text-shadow:0 0 24px #ffe36a; }
+.iv-machine { display:flex; flex-wrap:wrap; gap:.4rem; min-height:2.4rem; margin:.5rem 0; }
+.iv-etape { padding:.3rem .6rem; border-radius:10px; background:#7be3a333; border:1px solid #7be3a3; }
+.iv-etape.ko { background:#ff7a7a33; border-color:#ff7a7a; }
+.iv-dest { display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center; margin:.5rem 0; }
+.iv-dest span { padding:.3rem .6rem; border-radius:12px; background:#ffffff14; }
+.iv-mot.on { background:#ffe27a; color:#3a2340; border-radius:4px; }
+.pp2-nl.iv-ok { box-shadow:0 0 0 2px #5cc48a inset; }
+.iv-ta { width:100%; min-height:90px; resize:vertical; }
+.iv-pages { display:grid; gap:.4rem; margin-top:.5rem; }
+.iv-page { padding:.5rem .8rem; border-radius:10px; background:#fffaf0; color:#4a3320; }
+.iv-page p { margin:.2rem 0 0; white-space:pre-wrap; }
+.iv-diplome { text-align:center; padding:1.2rem; border:6px double #c9a13b; border-radius:18px; background:linear-gradient(#fffaf0,#fff2f8); color:#3a2346; font-family:Georgia,serif; margin:.6rem 0; }
+.iv-diplome h3 { color:#7b2d8e; margin:.3rem 0; }
+.iv-nom { display:block; font-size:2.4rem; color:#c2185b; }
+.iv-devise { font-style:italic; color:#6b4a7a; }
