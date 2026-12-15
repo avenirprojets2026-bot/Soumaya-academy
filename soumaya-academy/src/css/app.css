@@ -2875,3 +2875,29 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .nj-flocons { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
 .nj-flocons b { position:absolute; top:-5%; color:#fff; text-shadow:0 0 6px #bfe6ff; animation:njneige 5s linear infinite; }
 @keyframes njneige { to { transform:translateY(110vh) rotate(180deg); } }
+
+/* ===== Atelier : la jeune inventrice ===== */
+.iv-aurore { position:relative; height:90px; border-radius:14px; background:linear-gradient(#0b1030,#251a55); overflow:hidden; margin:.5rem 0; display:flex; align-items:center; justify-content:space-around; }
+.iv-ruban { width:22%; height:60%; border-radius:50%; filter:blur(8px); opacity:.15; transition:opacity 1s; }
+.iv-ruban.on { opacity:.9; animation:ivruban 4s ease-in-out infinite alternate; }
+.iv-jaune { background:#ffe36a; } .iv-vert { background:#5cf0a0; } .iv-bleu { background:#6ac8ff; } .iv-rose { background:#ff7ad0; }
+@keyframes ivruban { to { transform:translateY(-10px) scaleX(1.3); } }
+.iv-prisme { display:flex; align-items:center; justify-content:center; gap:.4rem; font-size:1.4rem; margin:.5rem 0; }
+.iv-arc { width:120px; height:24px; border-radius:6px; background:linear-gradient(90deg,red,orange,yellow,green,blue,indigo,violet); }
+.iv-ampoule { font-size:3rem; text-align:center; filter:grayscale(1) brightness(.6); transition:filter .4s; }
+.iv-ampoule.on { filter:none; text-shadow:0 0 24px #ffe36a; }
+.iv-machine { display:flex; flex-wrap:wrap; gap:.4rem; min-height:2.4rem; margin:.5rem 0; }
+.iv-etape { padding:.3rem .6rem; border-radius:10px; background:#7be3a333; border:1px solid #7be3a3; }
+.iv-etape.ko { background:#ff7a7a33; border-color:#ff7a7a; }
+.iv-dest { display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center; margin:.5rem 0; }
+.iv-dest span { padding:.3rem .6rem; border-radius:12px; background:#ffffff14; }
+.iv-mot.on { background:#ffe27a; color:#3a2340; border-radius:4px; }
+.pp2-nl.iv-ok { box-shadow:0 0 0 2px #5cc48a inset; }
+.iv-ta { width:100%; min-height:90px; resize:vertical; }
+.iv-pages { display:grid; gap:.4rem; margin-top:.5rem; }
+.iv-page { padding:.5rem .8rem; border-radius:10px; background:#fffaf0; color:#4a3320; }
+.iv-page p { margin:.2rem 0 0; white-space:pre-wrap; }
+.iv-diplome { text-align:center; padding:1.2rem; border:6px double #c9a13b; border-radius:18px; background:linear-gradient(#fffaf0,#fff2f8); color:#3a2346; font-family:Georgia,serif; margin:.6rem 0; }
+.iv-diplome h3 { color:#7b2d8e; margin:.3rem 0; }
+.iv-nom { display:block; font-size:2.4rem; color:#c2185b; }
+.iv-devise { font-style:italic; color:#6b4a7a; }

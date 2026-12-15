@@ -95,6 +95,7 @@ function jeu(body, talk) {
   }
   function bonus(i) {
     if (i === 0) { const l = art.querySelector('.nj-flocons'); l.replaceChildren(...Array.from({ length: 52 }, () => h('b', { style: `left:${Math.random() * 100}%;animation-delay:-${Math.random() * 5}s;font-size:${9 + Math.random() * 14}px` }, '❄'))); }
+    if (i === 1) { try { Voice.playUrl(asset('assets/voice/etats/papa_neige.mp3')); } catch (e) { /* */ } }
     const T = ['LA BOULE À NEIGE', 'UN MOT DE PAPA', 'LE TÉLESCOPE'][i];
     const X = ['Il neige dans le refuge ! Les flocons sont des cristaux de glace. À quel état de l’eau correspondent-ils ?', 'Ma Soumaya, si on pouvait mettre un souvenir de nos vacances dans cette boule à neige, lequel choisirais-tu ? Raconte-le-moi ce soir. Je t’aime, Papa.', 'Au sommet, il fait −6 °C. Dans la vallée, il fait 4 °C. De combien de degrés la température a-t-elle augmenté ?'][i];
     box(T, X, i === 1 ? [back()] : [b('Voir la réponse', () => note(i ? '10 °C ! Six degrés pour arriver à zéro, puis quatre de plus.' : 'À l’état solide !'), true), back()]);
