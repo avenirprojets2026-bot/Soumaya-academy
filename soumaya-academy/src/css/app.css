@@ -2643,3 +2643,57 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .md-page img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px}
 .md-q{aspect-ratio:16/10;display:grid;place-items:center;font-size:34px;background:#eee4d0;border-radius:6px}
 .md-page:not(.on){opacity:.6}
+/* ---- Bibliothèque enchantée, univers 2 ---- */
+.bb-panel .pa-lettre{white-space:normal}
+.bb-fin{margin-top:10px}
+.bb-lab{display:block;margin:6px 0;font-weight:700;color:#ffe9a8}
+.bb-ajouts .muted{color:#6b4a1a}
+.bb-lab select,.bb-lab input{margin-left:6px;max-width:100%}
+.bb-livre h3{margin:0 0 6px;font-family:Georgia,serif;color:#6a2b7a}
+.bb-magie{text-align:center;margin-top:10px}
+.bb-effet{font-size:clamp(40px,8vw,72px);margin:6px 0;animation:bb-pop .7s ease-out}
+@keyframes bb-pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.bb-plume{display:flex;gap:12px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.bb-plume img{width:min(160px,40vw);border-radius:16px;box-shadow:0 6px 18px #0004}
+.bb-plume>div{flex:1;min-width:200px}
+.bb-encre{font:600 clamp(18px,2.6vw,24px)/1.6 Georgia,serif;text-align:center;background:#fdf6e3;border-radius:12px;padding:10px}
+.bb-inv{color:transparent;text-shadow:0 0 9px #b49b6e;cursor:pointer;transition:all .5s}
+.bb-inv.vu{color:#3a2a10;text-shadow:none}
+.bb-couv-wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin:8px 0}
+.bb-couv{width:min(220px,60vw);aspect-ratio:3/4;border-radius:8px 16px 16px 8px;box-shadow:inset 10px 0 0 #0003,0 8px 22px #0006;color:#ffe9a8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;border:3px solid #d9b46a}
+.bb-couv.petit{width:min(160px,45vw);margin:0 auto 10px}
+.bb-couv-e{font-size:52px;margin-bottom:8px}
+.bb-couv-t{font:700 clamp(17px,2.4vw,22px)/1.25 Georgia,serif;text-shadow:0 2px 0 #0006}
+.bb-couv-a{margin-top:10px;font:italic 14px Georgia,serif;opacity:.9}
+.bb-couv-ctl{flex:1;min-width:220px}
+.bb-pastille{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #c9a35a;cursor:pointer}
+.bb-relie{display:flex;flex-direction:column;gap:6px}
+.bb-cadres{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.bb-cadre{margin:0;padding:10px;background:linear-gradient(135deg,#f7d77c,#b8862b);border-radius:10px;box-shadow:0 6px 16px #0005;text-align:center}
+.bb-cadre img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;border:4px solid #fff7e0}
+.bb-cadre figcaption{font:600 14px Georgia,serif;color:#3b2410;margin-top:6px}
+.bb-perso{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.bb-perso img{width:min(130px,32vw);border-radius:50%;border:5px solid #c8e6a0;box-shadow:0 4px 14px #0004}
+.bb-perso>div{flex:1;min-width:200px}
+.bb-cle{background:#fff4cf;border-radius:10px;padding:8px}
+.bb-bougie{position:relative;width:46px;height:calc(var(--h) + 30px);border:0;background:none;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.bb-bougie i{display:block;width:26px;height:var(--h);background:linear-gradient(90deg,#fff8e8,#f1dfb8);border-radius:5px 5px 3px 3px;position:relative}
+.bb-bougie i::before{content:'';position:absolute;left:50%;top:-22px;width:12px;height:20px;margin-left:-6px;border-radius:50% 50% 45% 45%;background:radial-gradient(#fff6b0,#ffb300 60%,#ff6a00);box-shadow:0 0 14px #ffb300;animation:bb-flamme .5s ease-in-out infinite alternate}
+.bb-bougie.off i::before{background:none;box-shadow:none;animation:none}
+.bb-bougie b{font-size:13px;color:#6b4a1a}
+@keyframes bb-flamme{to{transform:scale(1.12) translateY(-2px)}}
+.bb-vie-couv{display:block;width:min(240px,55vw);margin:0 auto 8px;border-radius:12px;box-shadow:0 8px 22px #0006}
+.bb-vie-page{background:#fffdf6;border-radius:14px;padding:14px;border:1px solid #ecd9b0;min-height:240px;color:#3b2a12}
+.bb-vie-page h3{margin:0 0 8px;font-family:Georgia,serif;color:#7b2d8e}
+.bb-vie-txt{font:italic 500 17px/1.5 Georgia,serif}
+.bb-vie-fig{margin:10px 0;text-align:center}
+.bb-vie-fig img{max-width:100%;max-height:46vh;border-radius:12px;border:6px solid #f5dc95;box-shadow:0 6px 18px #0004}
+.bb-vie-fig figcaption{font:600 14px Georgia,serif;color:#6b4a1a;margin-top:4px}
+.bb-vie-nav{justify-content:center;align-items:center;gap:12px}
+.bb-cadenas-vie{text-align:center}
+.bb-gros{font-size:42px;display:block}
+.bb-file{display:none}
+.bb-ajouts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.bb-ajouts img{max-height:180px}
+.bb-soir{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.bb-soir-h{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px;border-radius:14px;border:2px solid #7b6bd6;background:linear-gradient(#2a2160,#1a1540);color:#ffe9a8;cursor:pointer;font:600 15px Georgia,serif}

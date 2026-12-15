@@ -277,7 +277,7 @@ export const SCENES = {
     ],
   },
   biblio: {
-    id: 'biblio', title: 'Bibliothèque enchantée', img: 'assets/scenes/biblio_nouvelle.webp', ar: 2688 / 1520, tint: '#ffe39a',
+    id: 'biblio', title: 'Bibliothèque enchantée', get img() { const hh = new Date().getHours(); return hh >= 20 || hh < 7 ? 'assets/scenes/biblio_nuit.webp' : 'assets/scenes/biblio_nouvelle.webp'; }, ar: 2688 / 1520, tint: '#ffe39a',
     walk: { x0: 0.08, x1: 0.92, y0: 0.7, y1: 0.97 , yh: 0.49, fx0: 0.15, fx1: 0.85 }, start: { x: 0.2, y: 0.88 }, mimiBase: 0.12, heroH: 0.38,
     critter: { kid: 0.93, walk: ['assets/sprites/hajar/marche_1.webp', 'assets/sprites/hajar/marche_2.webp', 'assets/sprites/hajar/marche_3.webp', 'assets/sprites/hajar/marche_4.webp'], stepDur: 0.14, img: { run: 'assets/sprites/hajar/marche.webp', jump: 'assets/sprites/hajar/marche.webp', sit: 'assets/sprites/hajar/salut.webp' }, from: { x: -0.08, y: 0.9 }, land: { x: 0.1, y: 0.9 }, leapH: 0, leapDur: 1.1, hopDur: 0.42, hopH: 0.008, hold: 3.6, delay: 6000, every: 75, puff: '📖', voice: 'assets/voice/coucou_hajar.mp3', say: 'Coucou Hajar ! Tu viens lire avec moi ?' },
     hotspots: [
@@ -294,6 +294,24 @@ export const SCENES = {
       { id: 'b-fluence', label: 'Vlot lezen — Fluence', icon: '⏱️', cls: 'hs-actu', x: 0.2, y: 0.78, stand: { x: 0.24, y: 0.88 }, act: { type: 'panel', panel: 'vlot-lezen' } },
       { id: 'b-leesbos', label: 'Het Leesbos van meester Bart', icon: '🌳', cls: 'hs-actu', x: 0.3, y: 0.66, stand: { x: 0.32, y: 0.86 }, act: { type: 'panel', panel: 'leesbos' } },
       { id: 'b-plumier', label: 'Le plumier doré', icon: '✏️', cls: 'hs-actu', x: 0.9, y: 0.74, stand: { x: 0.86, y: 0.88 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/papeterie_porte.webm', path: [{ x: 0.86, y: 0.88 }], say: 'Oh ! Un plumier doré… je l’ouvre ?', goAfter: 'papeterie', cineSub: [{ t: 0.4, d: 3, txt: 'J’ouvre la fermeture éclair du plumier doré… ✨' }, { t: 4, d: 3, txt: 'Waouh ! Des crayons qui volent partout ! ✏️🖍️' }, { t: 7.2, d: 2.8, txt: 'Direction : la Papeterie Enchantée !' }] } },
+      { id: 'b-livredore', label: 'Le livre doré et le bouton caché', icon: '✨', cls: 'hs-actu', x: 0.22, y: 0.34, stand: { x: 0.22, y: 0.86 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/bib_portail.webm', path: [{ x: 0.22, y: 0.86 }], say: 'Un livre doré… il y a quelque chose derrière !', goAfter: 'chateau', cineSub: Object.assign([{ t: 1, d: 3.5, txt: 'Soumaya : « Un bouton caché derrière le livre doré… J’appuie ! »' }, { t: 13.2, d: 3.4, txt: 'Hajar : « Soumaya ! Regarde ! Le château du livre existe vraiment ! »' }, { t: 17, d: 2.4, txt: 'Soumaya : « Attends… il lui manque une tour ! »' }, { t: 19.6, d: 4.4, txt: 'Une voix mystérieuse : « Seule celle qui terminera l’histoire pourra reconstruire le royaume. »' }], { always: true }) } },
+      { id: 'b-vie', label: 'Un livre tout blanc…', icon: '📖', cls: 'hs-actu', x: 0.27, y: 0.27, stand: { x: 0.27, y: 0.86 }, act: { type: 'panel', panel: 'bibe-vie' } },
+      { id: 'b-soir', label: 'L’histoire du soir (après 20 h)', icon: '🌙', cls: 'hs-actu', x: 0.93, y: 0.44, stand: { x: 0.86, y: 0.86 }, act: { type: 'panel', panel: 'bibe-soir' } },
+      { id: 'b-foret', label: 'Ouvrir mon livre de néerlandais', icon: '🌳', cls: 'hs-actu', x: 0.4, y: 0.72, stand: { x: 0.4, y: 0.88 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/bib_foret.webm', path: [{ x: 0.4, y: 0.88 }], say: 'J’ouvre mon livre de néerlandais…', goAfter: 'bos', cineSub: Object.assign([{ t: 1, d: 5, txt: 'Soumaya : « La bibliothèque se transforme en forêt… On dirait la Flandre ! »' }], { always: true }) } },
+      { id: 'bc-echelle', label: 'Une cachette', icon: '🪜', cls: 'hs-secret', x: 0.15, y: 0.17, stand: { x: 0.18, y: 0.86 }, act: { type: 'panel', panel: 'bibe-c-echelle' } },
+      { id: 'bc-rouge', label: 'Une cachette', icon: '📕', cls: 'hs-secret', x: 0.4, y: 0.13, stand: { x: 0.42, y: 0.86 }, act: { type: 'panel', panel: 'bibe-c-rouge' } },
+      { id: 'bc-lys', label: 'Une cachette', icon: '⚜️', cls: 'hs-secret', x: 0.305, y: 0.585, stand: { x: 0.3, y: 0.86 }, act: { type: 'panel', panel: 'bibe-c-lys' } },
+      { id: 'bc-pl1', label: 'Une plume', icon: '🪶', cls: 'hs-secret', x: 0.1, y: 0.14, stand: { x: 0.14, y: 0.86 }, act: { type: 'panel', panel: 'bibe-plume1' } },
+      { id: 'bc-pl2', label: 'Une plume', icon: '🪶', cls: 'hs-secret', x: 0.52, y: 0.2, stand: { x: 0.52, y: 0.86 }, act: { type: 'panel', panel: 'bibe-plume2' } },
+      { id: 'bc-pl3', label: 'Une plume', icon: '🪶', cls: 'hs-secret', x: 0.955, y: 0.3, stand: { x: 0.88, y: 0.86 }, act: { type: 'panel', panel: 'bibe-plume3' } },
+      { id: 'bc-coussin', label: 'Une cachette', icon: '🛋️', cls: 'hs-secret', x: 0.74, y: 0.56, stand: { x: 0.74, y: 0.84 }, act: { type: 'panel', panel: 'bibe-c-coussin' } },
+      { id: 'bc-globe', label: 'Une cachette', icon: '🌍', cls: 'hs-secret', x: 0.065, y: 0.36, stand: { x: 0.12, y: 0.86 }, act: { type: 'panel', panel: 'bibe-c-globe' } },
+      { id: 'bc-bougies', label: 'Une cachette', icon: '🕯️', cls: 'hs-secret', x: 0.19, y: 0.06, stand: { x: 0.2, y: 0.86 }, act: { type: 'panel', panel: 'bibe-c-bougies' } },
+      { id: 'bc-rampe', label: 'Une cachette', icon: '🌀', cls: 'hs-secret', x: 0.52, y: 0.64, stand: { x: 0.52, y: 0.84 }, act: { type: 'panel', panel: 'bibe-c-rampe' } },
+      { id: 'bc-vitrail', label: 'Une cachette', icon: '🪟', cls: 'hs-secret', x: 0.84, y: 0.2, stand: { x: 0.82, y: 0.86 }, act: { type: 'panel', panel: 'bibe-c-vitrail' } },
+      { id: 'bc-coffre', label: 'Une cachette', icon: '🧳', cls: 'hs-secret', x: 0.055, y: 0.67, stand: { x: 0.12, y: 0.88 }, act: { type: 'panel', panel: 'bibe-c-coffre' } },
+      { id: 'bc-lierre', label: 'Une cachette', icon: '🌿', cls: 'hs-secret', x: 0.41, y: 0.05, stand: { x: 0.42, y: 0.86 }, act: { type: 'panel', panel: 'bibe-c-lierre' } },
+      { id: 'bc-rayon', label: 'Une cachette', icon: '📚', cls: 'hs-secret', x: 0.62, y: 0.06, stand: { x: 0.62, y: 0.86 }, act: { type: 'panel', panel: 'bibe-c-rayon' } },
       { id: 'b-door', label: 'Carte des mondes', icon: '🗺️', x: 0.06, y: 0.62, stand: { x: 0.1, y: 0.86 }, act: { type: 'go', scene: 'map' } },
     ],
   },
@@ -625,9 +643,48 @@ export const SCENES = {
       { id: 'vg-back', label: 'Carte des mondes', icon: '🗺️', x: 0.96, y: 0.55, stand: { x: 0.85, y: 0.9 }, act: { type: 'go', scene: 'map' } },
     ],
   },
+  chateau: {
+    id: 'chateau', title: 'Le château des histoires inachevées', img: 'assets/scenes/chateau.webp', ar: 2688 / 1520, tint: '#ffd6f0',
+    walk: { x0: 0.12, x1: 0.88, y0: 0.74, y1: 0.97, yh: 0.6, fx0: 0.3, fx1: 0.7 }, start: { x: 0.2, y: 0.88 }, mimiBase: 0.12, heroH: 0.36,
+    critter: { kid: 0.93, walk: ['assets/sprites/hajar/marche_1.webp', 'assets/sprites/hajar/marche_2.webp', 'assets/sprites/hajar/marche_3.webp', 'assets/sprites/hajar/marche_4.webp'], stepDur: 0.14, img: { run: 'assets/sprites/hajar/marche.webp', jump: 'assets/sprites/hajar/marche.webp', sit: 'assets/sprites/hajar/salut.webp' }, from: { x: -0.08, y: 0.9 }, land: { x: 0.12, y: 0.9 }, leapH: 0, leapDur: 1.1, hopDur: 0.42, hopH: 0.008, hold: 3.6, delay: 9000, every: 90, puff: '🏰', voice: 'assets/voice/bibe/hajar_chateau.mp3', say: 'Soumaya ! Regarde ! Le château du livre existe vraiment !' },
+    hotspots: [
+      { id: 'ch-tour', label: 'La tour disparue', icon: '🏰', x: 0.12, y: 0.3, stand: { x: 0.16, y: 0.86 }, act: { type: 'panel', panel: 'bibe-tour' } },
+      { id: 'ch-dragon', label: 'Le donjon du dragon', icon: '🐉', x: 0.32, y: 0.36, stand: { x: 0.32, y: 0.86 }, act: { type: 'panel', panel: 'bibe-dragon' } },
+      { id: 'ch-theatre', label: 'Le théâtre vivant', icon: '🎭', x: 0.31, y: 0.58, stand: { x: 0.3, y: 0.84 }, act: { type: 'panel', panel: 'bibe-theatre' } },
+      { id: 'ch-temps', label: 'La chambre du temps', icon: '🕰️', x: 0.7, y: 0.26, stand: { x: 0.7, y: 0.86 }, act: { type: 'panel', panel: 'bibe-temps' } },
+      { id: 'ch-jardin', label: 'Le jardin des synonymes', icon: '🌳', x: 0.89, y: 0.55, stand: { x: 0.84, y: 0.86 }, act: { type: 'panel', panel: 'bibe-jardin' } },
+      { id: 'ch-trone', label: 'La salle du trône', icon: '👑', x: 0.51, y: 0.4, stand: { x: 0.51, y: 0.84 }, act: { type: 'panel', panel: 'bibe-trone' } },
+      { id: 'ch-magie', label: 'Écrire une phrase magique', icon: '🪄', cls: 'hs-actu', x: 0.51, y: 0.77, stand: { x: 0.45, y: 0.9 }, act: { type: 'panel', panel: 'bibe-magie' } },
+      { id: 'ch-back', label: 'Retour par le pont des pages', icon: '📚', x: 0.07, y: 0.74, stand: { x: 0.12, y: 0.9 }, act: { type: 'go', scene: 'biblio' } },
+    ],
+  },
+  atelier2: {
+    id: 'atelier2', title: 'L’atelier secret des deux sœurs', img: 'assets/scenes/atelier2.webp', ar: 2688 / 1520, tint: '#ffe0b8',
+    walk: { x0: 0.1, x1: 0.9, y0: 0.9, y1: 0.98, yh: 0.6, fx0: 0.3, fx1: 0.7 }, start: { x: 0.5, y: 0.94 }, mimiBase: 0.1, heroH: 0.34,
+    intro: { kind: 'cross', delay: 1500, hold: 60, cine: 'assets/cine/bib_horloge.webm', path: [{ x: 0.5, y: 0.94 }], say: 'Notre atelier secret, rien qu’à nous deux !', cineSub: Object.assign([{ t: 7, d: 3, txt: 'Soumaya : « Notre atelier secret, rien qu’à nous deux ! »' }], { always: true }) },
+    hotspots: [
+      { id: 'at-plume', label: 'Dessiner un petit dragon', icon: '🐉', cls: 'hs-actu', x: 0.38, y: 0.6, stand: { x: 0.38, y: 0.94 }, act: { type: 'panel', panel: 'bibe-plume' } },
+      { id: 'at-ecrire', label: 'Mon bureau : la phrase magique', icon: '🪶', x: 0.13, y: 0.55, stand: { x: 0.2, y: 0.94 }, act: { type: 'panel', panel: 'bibe-magie' } },
+      { id: 'at-presse', label: 'La presse à reliure', icon: '📚', x: 0.49, y: 0.5, stand: { x: 0.5, y: 0.94 }, act: { type: 'panel', panel: 'bibe-presse' } },
+      { id: 'at-machine', label: 'La machine à couvertures', icon: '🖨️', x: 0.92, y: 0.5, stand: { x: 0.86, y: 0.94 }, act: { type: 'panel', panel: 'bibe-machine' } },
+      { id: 'at-cadres', label: 'Les cadres de famille', icon: '🖼️', x: 0.88, y: 0.24, stand: { x: 0.84, y: 0.94 }, act: { type: 'panel', panel: 'bibe-cadres' } },
+      { id: 'at-cadran', label: 'Regarder le château par le cadran', icon: '🕰️', x: 0.5, y: 0.22, stand: { x: 0.5, y: 0.94 }, act: { type: 'go', scene: 'chateau' } },
+      { id: 'at-back', label: 'Redescendre à la bibliothèque', icon: '📚', x: 0.04, y: 0.86, stand: { x: 0.1, y: 0.94 }, act: { type: 'go', scene: 'biblio' } },
+    ],
+  },
+  bos: {
+    id: 'bos', title: 'Het Woordenwoud — la forêt flamande', img: 'assets/scenes/bos.webp', ar: 2688 / 1520, tint: '#d8ffb8',
+    walk: { x0: 0.12, x1: 0.88, y0: 0.74, y1: 0.97, yh: 0.6, fx0: 0.3, fx1: 0.7 }, start: { x: 0.3, y: 0.88 }, mimiBase: 0.12, heroH: 0.36,
+    hotspots: [
+      { id: 'bo-odiel', label: 'Odiel, de uil — begrijpend lezen', icon: '🦉', cls: 'hs-actu', x: 0.2, y: 0.42, stand: { x: 0.22, y: 0.86 }, act: { type: 'panel', panel: 'bibe-odiel' } },
+      { id: 'bo-eppo', label: 'Eppo, de egel — moeilijke woorden', icon: '🦔', x: 0.57, y: 0.62, stand: { x: 0.56, y: 0.86 }, act: { type: 'panel', panel: 'bibe-eppo' } },
+      { id: 'bo-kato', label: 'Kato, het konijn — de volgorde', icon: '🐰', x: 0.82, y: 0.62, stand: { x: 0.8, y: 0.86 }, act: { type: 'panel', panel: 'bibe-kato' } },
+      { id: 'bo-back', label: 'Refermer le livre', icon: '📕', x: 0.06, y: 0.8, stand: { x: 0.12, y: 0.9 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/bib_retour.webm', path: [{ x: 0.12, y: 0.9 }], say: 'Tot ziens, het Woordenwoud !', goAfter: 'biblio', cineSub: Object.assign([{ t: 3, d: 4, txt: 'Soumaya : « Me revoilà sur mon canapé, mon livre sur les genoux. »' }], { always: true }) } },
+    ],
+  },
 };
 
 export const ROOM_SUBJECT = {
-  biblio: 'francais', foret: 'francais', arbre: 'francais', fleuve: 'francais', statistica: 'maths', paperia: 'maths', theatre: 'eveil', atelier: 'maths', nombres: 'maths', archives: 'eveil', observatoire: 'eveil',
+  biblio: 'francais', chateau: 'francais', atelier2: 'francais', bos: 'francais', foret: 'francais', arbre: 'francais', fleuve: 'francais', statistica: 'maths', paperia: 'maths', theatre: 'eveil', atelier: 'maths', nombres: 'maths', archives: 'eveil', observatoire: 'eveil',
 };
 Object.assign(SCENES, ESCALES, ESCALES3);
