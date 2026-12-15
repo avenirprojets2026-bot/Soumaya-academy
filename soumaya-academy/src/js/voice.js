@@ -178,6 +178,12 @@ export function isTalking() {
   return !!(clipEl && !clipEl.paused && !clipEl.ended);
 }
 
+// une vidéo avec du son est ouverte (même en pause) ou un plein écran : ne pas interrompre
+export function mediaOpen() {
+  try { if (document.fullscreenElement) return true; for (const vd of document.querySelectorAll('video')) { if (vd.isConnected && !vd.muted && !vd.ended) return true; } } catch (e) { /* */ }
+  return false;
+}
+
 function videoTalking() {
   try { for (const vd of document.querySelectorAll('video')) { if (!vd.paused && !vd.ended && !vd.muted && vd.volume > 0.05 && vd.isConnected) return true; } } catch (e) { /* */ }
   return false;

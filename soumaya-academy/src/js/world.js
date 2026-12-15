@@ -1394,7 +1394,7 @@ export class Room {
     if (this.destroyed || this.cr) return;
     // pas de « Coucou » par-dessus une scène d'arrivée ou une cinématique
     // ni pendant une activité, un panneau ouvert, un déplacement ou une voix en cours
-    if (this.introPending || this.anim || this.target || document.querySelector('.dlg-wrap') || Voice.isTalking()) { this.critterT = setTimeout(() => this.critterGo(), 4000); return; }
+    if (this.introPending || this.anim || this.target || document.querySelector('.dlg-wrap') || Voice.isTalking() || Voice.mediaOpen()) { this.critterT = setTimeout(() => this.critterGo(), 4000); return; }
     const C = this.def.critter, e = el('div', 'critter'), im = el('img', 'cr-img');
     im.alt = ''; im.draggable = false; im.src = asset(C.img.run); e.setAttribute('aria-hidden', 'true'); e.append(el('i', 'cr-shadow'), im); this.world.append(e);
     [...Object.values(C.img), ...(C.walk || [])].forEach((u) => { const i = new Image(); i.src = asset(u); });
@@ -1410,7 +1410,7 @@ export class Room {
     else if (R.ph === 'leap') { pose = 'jump'; leg(C.from, C.land, C.leapDur || 0.75, C.leapH != null ? C.leapH : 0.07, 'hops'); if (R.ph === 'hops') { R.a = { ...C.land }; R.b = R.near(); R.hopN = 0; } }
     else if (R.ph === 'hops') {
       const dur = C.hopDur || 0.36, k = Math.floor(R.t / dur), u = (R.t % dur) / dur, n = Math.max(2, Math.round(Math.hypot((R.b.x - R.a.x) * this.iw, (R.b.y - R.a.y) * this.ih) / (this.iw * 0.045)));
-      if (k >= n) { R.p = { ...R.b }; R.ph = 'hello'; R.t = 0; this.hfacing = R.p.x >= this.pos.x ? 1 : -1; this.heroPose('joie', 2400); if (!(C.voice && Sfx.soundOn())) this.hsay(C.say || 'Oh ! Bonjour, petit écureuil !', 2600); Sfx.coin(); this.puff(R.p.x, R.p.y - (C.kid ? 0.3 : 0.12), C.puff || '🌰', 2); if (C.voice && Sfx.soundOn() && !document.querySelector('.dlg-wrap')) Voice.playUrl(C.voice); }
+      if (k >= n) { R.p = { ...R.b }; R.ph = 'hello'; R.t = 0; this.hfacing = R.p.x >= this.pos.x ? 1 : -1; this.heroPose('joie', 2400); if (!(C.voice && Sfx.soundOn())) this.hsay(C.say || 'Oh ! Bonjour, petit écureuil !', 2600); Sfx.coin(); this.puff(R.p.x, R.p.y - (C.kid ? 0.3 : 0.12), C.puff || '🌰', 2); if (C.voice && Sfx.soundOn() && !document.querySelector('.dlg-wrap') && !Voice.mediaOpen()) Voice.playUrl(C.voice); }
       else { const f = (k + u) / n; R.p = { x: R.a.x + (R.b.x - R.a.x) * f, y: R.a.y + (R.b.y - R.a.y) * f }; hop = Math.sin(Math.PI * u) * (C.hopH != null ? C.hopH : 0.025); pose = u < 0.5 ? 'jump' : 'run'; R.face = R.b.x >= R.a.x ? 1 : -1; if (k !== R.hopN) { R.hopN = k; Sfx.step(); } }
     } else if (R.ph === 'hello') { pose = 'sit'; R.face = this.pos.x >= R.p.x ? 1 : -1; hop = Math.max(0, Math.sin(R.t * 9)) * (R.t < 1.2 ? 0.008 : 0); if (R.t > (C.hold || 3.4)) { R.ph = 'back'; R.t = 0; R.a = { ...R.p };
       // ex. dans la grande salle : dès qu'elle a fini de dire coucou à Zakaria, Soumaya monte l'escalier
