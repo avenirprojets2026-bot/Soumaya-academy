@@ -2772,3 +2772,15 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .md-posee b { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; border-radius: 50%; background: #7a3fb0; color: #fff; font-size: 12px; }
 @media (max-height: 520px) { .df-bulle { font-size: 12.5px; top: 2%; left: 2%; transform: none; max-width: 46%; text-align: left; padding: 5px 9px; } .df-btns .btn { padding: 5px 9px; } }
 .ch-expose{display:block;width:100%;max-height:56vh;border-radius:14px;background:#000;margin:8px 0}
+/* album photo de Hajar */
+.al-panel { max-width: 980px; }
+.al-som { display:flex; flex-wrap:wrap; gap:.3rem; margin:.4rem 0; }
+.al-txt { font-style: italic; }
+.al-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:.6rem; }
+.al-fig { margin:0; background:#fff; border-radius:12px; padding:.4rem; box-shadow:0 2px 8px rgba(80,40,120,.15); color:#3a2350; }
+.al-fig img, .al-fig video { width:100%; border-radius:8px; display:block; max-height:340px; object-fit:cover; background:#000; }
+.al-fig.al-vid video { object-fit:contain; }
+.al-fig figcaption { font-size:.85rem; margin-top:.3rem; text-align:center; }
+/* Gym Academy de Hajar */
+.hg-panel { background-image: linear-gradient(rgba(35,12,60,.82),rgba(35,12,60,.9)), var(--hg-bg); background-size: cover; background-position: center; }
+.hg-vid { width:100%; max-height:52vh; border-radius:12px; background:#000; margin:.4rem 0; }
