@@ -141,3 +141,8 @@ Après chaque modification, vérifier : build, `content.test`, ouverture du pann
 - **Livre « Soumaya, l'histoire de ma vie »** (`bibe-vie`) : 30 photos validées par Karim (assets/bibe/vie/pNN.jpg, métadonnées retirées, logos/personnages recadrés), vidéos vie_tapis/vie_puzzle (muettes), exposé vie_pomme (avec son). Page des 10 ans verrouillée jusqu'au 08/09/2027 : message validé + du'a enregistrée par Papa (voice/bibe/papa_doua.mp3). Ajouts de Soumaya (dessins, voix) en IndexedDB sur l'appareil.
 - **Hajar Academy** : exposé « La pomme » (cine/expose_pomme.webm) dans sa chambre, hotspot `ch-expose`.
 - À faire : photos de bébé de Soumaya (Karim les cherche) ; retouche Minnie des 2 photos cuisine (non faite).
+
+## Mise à jour du 16 décembre 2026
+- **Bouclier numérique 2** (`src/js/bouclier2.js`, panneaux `bn-…`) : scènes `bn-gare` (Gare des données : voyage d’un message, données personnelles, clochette « Papa ou Maman »), `bn-ville` (Ville d’Internet : chemin sûr, pièges/publicités, empreinte numérique, temps d’écran), `bn-pixels` (Salle des pixels : boucles, pixel art par coordonnées, code secret, charte, médaille + lettre de Papa en voix clonée). Accès : zone 🚆 du Bouclier. 8 vidéos `bn_*.webm`.
+- **Vallée 2** (`src/js/vallee2.js`, panneaux `vb-…`) : scènes `vb-balcon` (montgolfière : Ardenne, plaines/Campine, polders/côte ; régions naturelles ; points cardinaux ; coucher de soleil + diplôme), `vb-saisons` (4 portes-saisons, station météo, calendrier), `vb-relief` (bloc-diagramme, carte/échelle, fleuves, altitudes). Accès : zone 🎈 de la Vallée. 11 vidéos `vl_*.webm`.
+- Publié le 16/12 (commit `234e526`, « success ») ; sources `5570122`.
