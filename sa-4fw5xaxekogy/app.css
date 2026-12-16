@@ -3058,3 +3058,4 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .ph-choices{display:grid;gap:7px}.ph-choices .btn{text-align:left;color:#123e43;background:#fff;border:1px solid #ced8ca}.ph-choices .btn.primary{text-align:center;background:#115656;color:#fff;border:none}
 .ph-fb{color:#95511a;font-weight:700;margin-top:8px}
 @media(max-width:760px){.ph-wrap{grid-template-columns:1fr}.ph-map{width:min(100%,52svh);margin:auto}}
+.panel.pg-panel{width:auto!important}.pg-frame{width:100%;height:78vh;border:0;border-radius:14px;background:#fff9e7}

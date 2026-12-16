@@ -1,0 +1,99 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soumaya • Het geheim van de molen</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163943;background:radial-gradient(ellipse at 30% 0,#fff9e7,#eee3cc);min-height:100vh;font:16px/1.45 system-ui}header,main,nav{max-width:1320px;margin:auto;padding:16px 3%}header,nav,.row{display:flex;align-items:center;gap:8px;justify-content:space-between}header b{font: bold 22px Georgia}button{background:#fffcf4;border:1px solid #d5c9b3;border-radius:14px;color:inherit;padding:12px 15px;font:inherit;font-weight:650;cursor:pointer;touch-action:manipulation}button:hover{background:#ffebb9}button:focus-visible{outline:3px solid #de6d28}nav{padding-top:0}nav button{flex:1;font-size:15px}nav button.active,.go{background:#104d50;color:white;border-color:#104d50}.go:hover{background:#23686b}main{display:grid;grid-template-columns:1.75fr 1fr;gap:24px;align-items:center;padding-top:0}#scene{position:relative;overflow:hidden;border-radius:24px;box-shadow:0 12px 26px #50300730;isolation:isolate}img{width:100%;display:block}#scene.search{cursor:crosshair;outline:3px solid #dd9d32}#scene button{position:absolute;background:transparent;border:none;transform:translate(-50%,-50%);min-width:36px;min-height:36px;padding:0}#scene button:focus-visible{outline:3px dashed white}#scene button.hit{box-shadow:0 0 0 4px #fffaba,0 0 30px 12px gold;border-radius:50%;animation:pulse 1s alternate infinite}#magic{pointer-events:none;position:absolute;inset:0}#magic span{position:absolute;color:#fff4a8;text-shadow:0 0 7px orange;font-size:28px;animation:float 2s both}#door{position:absolute;inset:0;pointer-events:none;transform-origin:63% 45%;clip-path:polygon(63% 0,82% 0,82% 77%,63% 73%);transition:transform 1.6s}#scene.open{background:radial-gradient(circle at 75% 47%,white,#ffda62,#8a3909)}.open #photo{clip-path:polygon(0 0,63% 0,63% 73%,82% 77%,82% 0,100% 0,100% 100%,0 100%)}.open #door{transform:perspective(700px) rotateY(-100deg)}
+@keyframes pulse{to{opacity:.55}}@keyframes float{from{transform:translateY(25px) scale(.3)}to{opacity:0;transform:translateY(-100px) rotate(140deg)}}aside,dialog{background:#fffaf0;border-radius:24px;padding:22px;border:1px solid #dacbab;box-shadow:0 8px 26px #6c461215;color:inherit}small{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:#995227}h1,h2{font:bold 30px/1.1 Georgia;margin:12px 0}h2{font-size:24px}p{margin:10px 0}#nl{font-size:21px;font-weight:750;color:#074f53}#buttons{display:grid;gap:7px;margin-top:12px}#tools{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}#tools button,header button{font-size:14px;padding:10px}#help{color:#8b451c}#track{display:flex;gap:5px;margin:12px 0}i{height:6px;background:#e4d9c5;flex:1;border-radius:6px}i.on{background:#da8434}#caption{text-align:center;font:italic 18px Georgia;margin-top:16px}dialog{max-width:min(460px,94%);max-height:85dvh}dialog::backdrop{background:#062930b5}dialog button{margin:4px}#badge{color:#a95317;font-weight:bold}#status{font-size:13px}#reset{font-size:13px;padding:7px}footer{font-size:13px;text-align:center;padding:12px}footer button{margin-left:10px}#medal{font-size:54px;color:#ba7412;text-align:center}
+@media(max-width:850px){main{grid-template-columns:1fr;gap:12px;max-width:640px}header b{font-size:17px}header{padding-block:9px}nav button{padding:9px 2px;font-size:13px}nav{padding-bottom:10px}aside{padding:15px}h1{font-size:24px}#caption{display:none}#nl{font-size:19px}#scene{max-width:60vh;margin:auto}#track{margin:6px 0}#buttons button{padding:10px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<header><b>✧ Soumaya Academy</b><span id=badge></span><button onclick="journal()">Carnet</button></header>
+<nav id=nav></nav>
+<main><section><div id=scene><img id=photo alt=""><img id=door alt="" hidden style="display:none"><div id=spots></div><div id=magic></div></div><div id=caption>La Maison du Néerlandais · Le secret du moulin enchanté</div></section>
+<aside aria-live=polite><small id=level></small><div id=track></div><h1 id=title></h1><p id=story></p><div id=nl lang=nl-BE></div><div id=tools></div><div id=status></div><div id=buttons></div><p id=help></p></aside></main>
+<footer>Immersion P4 · Nederlands <button id=reset onclick="resetGame()">Recommencer</button></footer>
+<dialog id=modal><div id=content></div><button class=go onclick="$('modal').close()">Fermer</button></dialog>
+<script>
+const pics=['molen0.webp','molen1.webp','molen2.webp'],names=['La lettre secrète','À vélo','Le moulin'],$=id=>document.getElementById(id)
+const objects=[
+[['Boîte aux lettres',52,34,13,22],['Tulipes jaunes',5,29,11,15],['Muezza',74,24,11,16],['Bibliothèque',74,53,21,40],['Fenêtre',15,12,16,19],['Passage',93,41,12,52]],
+[['Pont',64,39,29,12],['Moulin',91,16,17,27],['Muezza',48,55,12,16],['Casque',32,12,22,18],['Canal',80,52,30,10]],
+[['Horloge',16,21,27,41],['Muezza',20,76,11,19],['Coffre',39,75,29,25],['Fenêtre',58,25,30,38],['Sablier',94,70,10,16]]]
+const q=[
+['Une lettre pour toi','Une lettre vient d’arriver. Touche dans le décor ce que demande la voix.','Tik op de rode brievenbus.',0,'De brievenbus, c’est la boîte aux lettres rouge.'],
+['Une drôle de signature','Le mystérieux expéditeur te demande de te présenter.','Hoe heet jij?',['Ik ben negen jaar.','Ik heet Soumaya.','Ik woon in België.'],'Comment t’appelles-tu ? Je m’appelle Soumaya.',1],
+['Le bouquet magique','Dis la couleur en néerlandais, puis touche le bouquet demandé.','Waar zijn de gele tulpen?',1,'Geel signifie jaune. Cherche les tulipes jaunes près de la fenêtre.'],
+['La cachette de Muezza','Un petit miaulement vient d’en haut. Retrouve Muezza dans le décor.','De kat zit tussen de boeken.',2,'Le chat est entre les livres.'],
+['Le rendez-vous','Sur le dos de la lettre, un rendez-vous est fixé pour demain.','Vandaag is het woensdag. Welke dag is het morgen?',['Dinsdag','Vrijdag','Donderdag'],'Aujourd’hui, c’est mercredi. Demain, c’est jeudi.',2],
+['La porte invisible','La patte de Muezza a laissé une trace. Touche le meuble qui dissimule le passage.','Duw tegen de boekenkast.',3,'Pousse la bibliothèque, sous Muezza.'],
+['Sur deux roues','Une voix te salue à la sortie du passage. Réponds en regardant le décor.','Hoe ga je naar de molen?',['Met de fiets.','Met de trein.','Te voet.'],'Comment vas-tu au moulin ? À vélo.',0],
+['Le passager clandestin','Muezza a sauté dans le panier. Touche le chat pour vérifier que tout va bien.','Zoek Muezza in de fietsmand.',2,'Cherche Muezza dans le panier du vélo.'],
+['Les messagères','Observe le ciel. Combien d’oiseaux accompagnent Soumaya ?','Hoeveel vogels zie je?',['Vier','Drie','Twee'],'Trois oiseaux volent dans le ciel.',1],
+['Le chemin du moulin','Le meunier a envoyé une consigne. Touche le passage à emprunter.','Fiets over de brug.',0,'Traverse le pont à vélo.'],
+['Une petite pause','La boulangère t’offre un goûter. Demande poliment de l’eau.','Wat wil je drinken?',['Ik wil graag brood.','Ik wil graag melk.','Water, alsjeblieft.'],'Que veux-tu boire ? De l’eau, s’il te plaît.',2],
+['Là-haut sur la colline','Repère la destination et touche-la pour entrer.','Tik op de molen achter de tulpen.',1,'Touche le moulin derrière les tulipes.'],
+['Le gardien du temps','Tout en haut, un tic-tac résonne. Touche ce qui fait ce bruit.','Waar hangt de grote klok?',0,'Où est suspendue la grande horloge ?'],
+['Le code des heures','Déchiffre l’heure du rendez-vous inscrite sur la lettre.','We spreken om half negen af.',['9 h 30','8 h 30','8 h 15'],'Half negen signifie huit heures et demie, une demi-heure avant neuf heures.',1],
+['Le ruban du coffre','Le couvercle est un rectangle de 6 dm sur 4 dm. Quelle longueur de ruban pour en faire le tour ?','De kist is zes decimeter lang en vier decimeter breed. Wat is de omtrek?',['20 dm','24 dm','10 dm'],'Le périmètre vaut 6 + 4 + 6 + 4, soit 20 dm.',0],
+['Un bruit derrière la roue','Muezza a encore disparu ! Écoute et touche sa cachette.','Muezza zit achter het grote tandwiel.',1,'Muezza se cache derrière le grand engrenage.'],
+['Le mot de passe','La clé porte une phrase. Remets les mots dans l’ordre en les touchant.','Je cherche la clé du moulin.',['de sleutel','van de molen.','Ik','zoek'],'Ik zoek de sleutel van de molen.',-1],
+['Le dernier secret','La clé tourne toute seule dans ta main. Touche le trésor !','Open de blauwe kist met de gouden ster.',2,'Ouvre le coffre bleu avec l’étoile dorée.']]
+let n=0,won=false,seen=new Set(),words=[],speech=window.speechSynthesis
+try{let old=JSON.parse(localStorage.getItem('molenP4'));if(old){seen=new Set(old.seen);n=old.n}}catch{}
+function save(){try{localStorage.setItem('molenP4',JSON.stringify({seen:[...seen],n}))}catch{}}
+function button(id,text,action,cl=''){let b=document.createElement('button');b.textContent=text;b.onclick=action;b.className=cl;$(id).append(b);return b}
+function say(rate){if(!speech)return $('status').textContent='Audio indisponible sur cet appareil.'
+speech.cancel();let u=new SpeechSynthesisUtterance($('nl').textContent),v=speech.getVoices().filter(v=>/^nl/i.test(v.lang));u.lang='nl-BE';u.voice=v.find(v=>/nl[-_]BE/i.test(v.lang))||v[0]||null;u.rate=rate;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))$('status').textContent='Voix néerlandaise indisponible. Lis la phrase à voix haute.'};speech.speak(u)}
+function progress(){
+$('badge').textContent='★ '+seen.size+'/18'
+$('track').innerHTML=Array.from({length:6},(_,j)=>'<i class="'+(seen.has(n-n%6+j)?'on':'')+'"></i>').join('')
+$('nav').replaceChildren();names.forEach((s,j)=>button('nav',(q.slice(j*6,j*6+6).every((_,k)=>seen.has(j*6+k))?'✓ ':j+1+' · ')+s,()=>{let a=Array.from({length:6},(_,k)=>6*j+k);start(a.find(k=>!seen.has(k))??a[0])},j==Math.floor(n/6)?'active':''))}
+function start(i){
+speech?.cancel();n=i;won=false;words=[];save();progress()
+let c=Math.floor(n/6),[title,story,nl,opts,hint,k]=q[n],map=typeof opts=='number'
+for(let x of ['help','buttons','spots','tools','magic','status'])$(x).replaceChildren()
+$('scene').className=map?'search':'';$('photo').src=pics[c];$('door').style.display=c?'none':'block';if(!c)$('door').src=pics[0]
+$('level').textContent='Aventure '+(c+1)+'   /   Défi '+(n%6+1)+' sur 6';$('title').textContent=title;$('story').textContent=story;$('nl').textContent=nl;$('nl').lang=k===-1?'fr':'nl-BE'
+if(k!==-1){button('tools','▶ Écouter',()=>say(.92));button('tools','Lentement',()=>say(.65))}
+button('tools','Indice',()=>$('help').textContent=hint)
+if(map){$('status').textContent='✧ Touche ta réponse sur l’image.';objects[c].forEach(([name,x,y,w,h],j)=>{let b=button('spots','',e=>{e.stopPropagation();answer(j,b)});b.setAttribute('aria-label',name);Object.assign(b.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'})})}
+else opts.forEach((s,j)=>{let b=button('buttons',s,()=>{if(k!==-1)return answer(j,b);if([2,3,0,1][words.length]!==j)return wrong();words.push(s);b.disabled=true;$('nl').textContent=words.join(' ');if(words.length===4)answer(-1,b)})})
+if(n===2&&(window.SpeechRecognition||window.webkitSpeechRecognition))button('buttons','Micro facultatif · dire « geel »',listen)
+if(n===2)button('buttons','Faire éclore les tulipes 🌷',()=>{bloom();$('help').textContent='Dis « geel », puis touche les fleurs jaunes dans le décor.'})
+if(n===16)button('buttons','Effacer ma phrase',()=>start(n))
+}
+function listen(){
+popup('<h2>Dire « geel »</h2><p>Avec l’accord d’un adulte, tu peux utiliser le micro. Le navigateur peut envoyer ta voix à son service de reconnaissance. Tu peux aussi fermer cette fenêtre et toucher les tulipes.</p>')
+button('content','Activer le micro pour ce mot',()=>{
+$('modal').close();speech?.cancel()
+let fallback=()=>{if(n===2&&!won)$('status').textContent='Micro indisponible ou mot non reconnu. Touche les tulipes jaunes.'}
+try{
+let r=new (window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang='nl-BE';r.onerror=fallback;r.onresult=e=>{
+if(n!==2||won)return
+if(/\bgeel\b/i.test(e.results[0][0].transcript))answer(1,$('spots').children[1]);else fallback()}
+r.start();$('status').textContent='Je t’écoute…'}
+catch{fallback()}
+})
+}
+function bloom(){for(let i=0;i<5;i++){let f=document.createElement('span');f.textContent='🌷';f.style.left=i*4+'%';f.style.top='37%';$('magic').append(f)}}
+$('scene').onclick=()=>{if(!won&&typeof q[n][3]==='number')wrong()}
+function wrong(){$('help').textContent='Essaie encore ! '+q[n][4]}
+function answer(j,b){
+if(won)return;let [,,nl,opts,hint,k]=q[n],map=typeof opts=='number'
+if(j!==(map?opts:k))return wrong()
+won=true;seen.add(n);save();progress();if(map)b.className='hit'
+for(let x of ['tools','buttons','status','help'])$(x).replaceChildren()
+$('story').textContent='Goed gedaan, Soumaya !';$('nl').lang='nl-BE'
+if(!map)$('nl').textContent=k===-1?hint:nl+' '+opts[k]
+if(k!==-1)$('help').textContent=hint
+button('tools','▶ Réécouter',()=>say(.85))
+if(n===5){$('scene').className='open';$('story').textContent='La bibliothèque pivote… Ton vélo t’attend derrière la porte !'}
+if(n===2)bloom()
+for(let i=0;i<16;i++){let f=document.createElement('span');f.textContent='✦';f.style.left=Math.random()*96+'%';f.style.top=25+Math.random()*70+'%';f.style.animationDelay=Math.random()*.7+'s';$('magic').append(f)}
+if(n===17&&seen.size<18)$('story').textContent='La serrure brille ! Rassemble les étoiles qui manquent pour ouvrir le coffre.'
+if(seen.size===18){button('buttons','✦ Ouvrir le coffre',prize,'go');if(n===17)prize()}
+else button('buttons',n===5?'Prendre le vélo →':n===11?'Monter au grenier →':n===17?'Chercher les étoiles manquantes →':'Continuer →',()=>start(n===17?q.findIndex((_,k)=>!seen.has(k)):n+1),'go')
+}
+function popup(html){$('content').innerHTML=html;if(!$('modal').open)$('modal').showModal()}
+function prize(){popup('<div id=medal>🏅</div><h2>Soumaya, gardienne du moulin</h2><p>18 étoiles sur 18 · Nederlands</p><p>Dans le coffre, Muezza découvre une plume dorée et une lettre signée de sa patte.</p><p lang="nl-BE"><b>Lieve Soumaya, ik ben trots op jou. Samen kunnen we alles!</b></p><p>Chère Soumaya, je suis fier de toi. Ensemble, on peut tout faire !</p>');button('content','Imprimer mon diplôme',()=>window.print())}
+function journal(){popup('<h2>Mon carnet · '+seen.size+'/18</h2><p>Choisis un défi pour le revoir.</p>');if(seen.size===18)button('content','Mon diplôme',prize);q.forEach(([t,,nl,opts,h,k],i)=>{button('content',(seen.has(i)?'★ ':'○ ')+(i+1)+' · '+t,()=>{$('modal').close();start(i)});if(seen.has(i)){let p=document.createElement('p');p.textContent=nl+' — '+h;$('content').append(p)}})}
+function resetGame(){popup('<h2>Repartir à zéro ?</h2><p>Tes étoiles seront effacées sur cet appareil.</p>');button('content','Oui, recommencer',()=>{seen.clear();$('modal').close();start(0)})}
+start(n)
+</script><style>@media print{body>*:not(dialog),dialog button{display:none!important}dialog[open]{position:static;max-width:100%;text-align:center;max-height:none;box-shadow:none;padding:50px;border:6px double #b68127}}</style></html>
