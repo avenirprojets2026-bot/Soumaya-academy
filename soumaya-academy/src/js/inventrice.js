@@ -101,7 +101,7 @@ function miroirs(b, t) {
 function machine(body, talk) {
   let pente = 20, dist = 6, masse = 1; const res = h('p', { class: 'prompt' }), piste = h('div', { class: 'iv-machine' });
   const sl = (lab, min, max, val, set, unit) => h('label', { class: 'pp2-lab' }, lab + ' ', h('input', { type: 'range', min, max, value: val, oninput: (e) => { set(+e.target.value); e.target.nextSibling.textContent = e.target.value + unit; } }), h('b', null, val + unit));
-  body.append(h('p', null, 'Une bille descend une rampe, pousse des dominos, fait tourner une roue, libère un ballon… et ouvre le coffre ! Règle la machine, puis lance-la.'),
+  body.append(h('p', null, 'Une bille descend une rampe, pousse des dominos, fait tourner une roue, libère un ballon… et ouvre le coffre ! Règle la machine, puis lance-la.'), h('div', { class: 'ea-step' }, h('b', null, '🎯 Ton but : '), 'que toute la chaîne fonctionne jusqu’au coffre. 1) Déplace les 3 curseurs. 2) Touche « Lancer la machine ». 3) Si une étape devient rouge ❌, elle t’indique le réglage à changer : modifie-le et relance. Comme une vraie scientifique, tu essaies, tu observes et tu corriges !'),
     sl('📐 Pente de la rampe', 5, 45, pente, (x) => { pente = x; }, '°'), sl('🁢 Écart entre les dominos', 2, 12, dist, (x) => { dist = x; }, ' cm'), sl('⚪ Masse de la bille', 1, 5, masse, (x) => { masse = x; }, ' (×10 g)'), piste,
     row(btn('▶️ Lancer la machine', () => {
       const etapes = ['⚪ La bille roule', '🁢 Les dominos tombent', '🎡 La roue tourne', '🎈 Le ballon s’envole', '🔓 Le coffre s’ouvre !'];
@@ -110,7 +110,7 @@ function machine(body, talk) {
       else if (dist > 8) { fail = 1; why = 'Les dominos sont trop éloignés : le premier ne touche pas le suivant.'; }
       else if (masse < 2) { fail = 2; why = 'La bille est trop légère pour faire tourner la roue.'; }
       piste.replaceChildren(); etapes.forEach((e, i) => setTimeout(() => { if (fail >= 0 && i > fail) return; piste.append(h('span', { class: 'iv-etape' + (i === fail ? ' ko' : '') }, i === fail ? '❌ ' + e : e)); Sfx.tap(); if (i === etapes.length - 1 && fail < 0) { Sfx.win(); burst(body); res.textContent = '🎉 Ta machine fonctionne parfaitement !'; marqueLabo('machine', body); reussi('inv-machine', body); } }, i * 700));
-      if (fail >= 0) setTimeout(() => { res.textContent = '🔍 La machine s’arrête. Cherche pourquoi…'; res.append(h('br'), btn('💡 Un indice', () => talk(why, false), 'small')); }, (fail + 1) * 700);
+      if (fail >= 0) setTimeout(() => { res.textContent = `🔍 La machine s’arrête à l’étape « ${etapes[fail].slice(2)} ». Quel réglage faut-il changer ?`; const ind = h('p', { class: 'muted' }); res.append(h('br'), btn('💡 Un indice', () => { ind.textContent = '💡 ' + why + ' Change ce curseur, puis relance.'; talk(why, false); }, 'small'), ind); }, (fail + 1) * 700);
     }, 'primary', 'iv-lancer')), res);
 }
 function labo(body, talk, k) {

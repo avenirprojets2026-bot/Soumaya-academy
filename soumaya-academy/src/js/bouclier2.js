@@ -202,15 +202,15 @@ function pixel(body, talk) {
 // ---------- Pixels : le code secret de Muezza ----------
 const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const decale = (s, d) => s.toUpperCase().replace(/[A-Z]/g, (c) => ALPHA[(ALPHA.indexOf(c) + d + 26) % 26]);
-const SECRETS = [['PAPA', 'Le premier mot est facile…'], ['BRAVO', 'Un mot qu’on dit quand on réussit.'], ['JE T AIME', 'Le message préféré de Papa.']];
+const SECRETS = [['ETOILE', 'Elle brille dans le ciel la nuit.'], ['BRAVO', 'Un mot qu’on dit quand on réussit.'], ['JE T AIME', 'Le message préféré de Papa.']];
 function code(body, talk) {
-  body.append(h('div', { class: 'mr-inscription' }, '🔐 Muezza a codé ses messages : chaque lettre a été remplacée par la lettre qui la suit dans l’alphabet (A → B, B → C… Z → A). À toi de les décoder !'),
-    h('p', { class: 'bn-alpha' }, ALPHA.split('').map((c) => `${c}→${decale(c, 1)}`).join('  ')));
+  body.append(h('div', { class: 'mr-inscription' }, '🔐 Muezza a codé ses messages : il a remplacé chaque lettre par la lettre suivante de l’alphabet (A devient B, B devient C…). À toi de faire le chemin inverse !'),
+    h('p', { class: 'prompt' }, '🔑 Pour décoder, chaque lettre recule d’une place dans l’alphabet. Exemple : « QBQB » → Q devient P, B devient A → « PAPA ».'), h('p', { class: 'bn-alpha' }, ALPHA.split('').map((c) => `${c}→${decale(c, -1)}`).join('  ')));
   let i = 0; const z = h('div'); body.append(z);
   const suite = () => {
     if (i >= SECRETS.length) { z.replaceChildren(h('p', { class: 'mr-frag-ok' }, '🕵️ Tous les messages sont décodés ! Les espions utilisent ce genre de code depuis plus de 2 000 ans.')); fini('code', body); return; }
     const [mot, aide] = SECRETS[i]; const inp = h('input', { class: 'es-in', type: 'text', 'data-testid': 'bn-code', autocomplete: 'off' }); const fb = h('p', { class: 'muted' }, '💡 ' + aide);
-    const ok = () => { if (inp.value.trim().toUpperCase().replace(/\s+/g, ' ') === mot) { Sfx.win(); burst(z); i++; setTimeout(suite, 1200); } else { Sfx.tap(); fb.textContent = 'Pas encore… Pour décoder, recule d’une lettre : B → A.'; } };
+    const ok = () => { if (inp.value.trim().toUpperCase().replace(/\s+/g, ' ') === mot) { Sfx.win(); burst(z); i++; setTimeout(suite, 1200); } else { Sfx.tap(); fb.textContent = 'Pas encore… Regarde le tableau : cherche chaque lettre du code à gauche de la flèche, et écris la lettre à droite.'; } };
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') ok(); });
     z.replaceChildren(h('p', { class: 'bn-secret' }, decale(mot, 1)), h('div', { class: 'es-row' }, inp, btn('Décoder', ok, 'primary', 'bn-decode')), fb);
   };

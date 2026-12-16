@@ -80,9 +80,12 @@ function vitrail(body, talk) {
   const et = h('div', { class: 'gh-etoiles' }, ...[0, 1, 2].map((i) => h('button', { class: 'gh-et', type: 'button', 'data-testid': 'gh-et-' + i, onclick: (e) => {
     if (i === ordre[pos]) { pos++; e.currentTarget.classList.add('on'); Sfx.tap(); if (pos === 3) { reussi('gh-etoiles', body); talk('Le vitrail devient transparent… un escalier d’étoiles apparaît !', false); const z = h('div'); et.after(z); film(z, 'gh_cite.webm', { auto: true, subs: [[10.5, 14, 'Soumaya', 'Waouh ! Une ville dans les étoiles !']], onEnd: () => go('cite') }); z.append(row(btn('Monter ➜', () => go('cite'), 'primary', 'gh-monter'))); } }
     else { pos = 0; et.querySelectorAll('.gh-et').forEach((b) => b.classList.remove('on')); talk('Ce n’est pas le bon ordre… Regarde bien les étoiles scintiller.', false); } } }, '⭐')));
-  const montre = () => { ordre.forEach((i, k) => setTimeout(() => { const b = et.children[i]; if (!b) return; b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 600); }, 700 * k + 300)); };
+  const montre = () => { ordre.forEach((i, k) => setTimeout(() => { const b = et.children[i]; if (!b) return; b.classList.add('flash'); try { Sfx.coin(); } catch (er) { /* */ } setTimeout(() => b.classList.remove('flash'), 1000); }, 1300 * k + 400)); };
   body.append(h('h3', null, '✨ Les trois étoiles du vitrail'), h('p', { class: 'muted' }, 'Trois petites étoiles scintillent l’une après l’autre. Touche-les dans le même ordre pour ouvrir le passage.'), et, row(btn('👀 Revoir la séquence', montre, 'small')));
-  setTimeout(montre, 600);
+  // la séquence se joue quand les étoiles deviennent visibles à l'écran (elles sont sous le grand vitrail)
+  let vu = false;
+  try { const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting) && !vu) { vu = true; io.disconnect(); setTimeout(montre, 300); } }, { threshold: 0.6 }); io.observe(et); } catch (er) { setTimeout(montre, 600); }
+  setTimeout(() => { if (!vu) et.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 1800);
 }
 
 // ---------- le Royaume de Soumaya (après les 10 cristaux) ----------
@@ -117,7 +120,7 @@ function missions(body, talk) {
 }
 
 // ---------- l'album de famille (vraies photos) ----------
-const ALBUM = [['famille_fete_papa.jpg', 'Bonne fête Papa : toute la famille réunie ❤️'], ['papa_hajar_zakaria.jpg', 'Papa, Hajar et Zakaria, tout près les uns des autres'], ['papa_zakaria_medecins.jpg', 'Deux docteurs : Papa et le petit Zakaria 🩺'], ['papa_zakaria_sac.jpg', 'Le sac peint avec Zakaria ⭐❤️'], ['papa_soiree.jpg', 'Papa, tout sourire ☺️']];
+const ALBUM = [['papa_marrakech2.jpg', 'Un grand sourire avec Papa à Marrakech ❤️'], ['h26_papa_hiver.jpg', 'Papa et nous trois en hiver (janvier 2026) ❄️'], ['papa_jemaa.jpg', 'Sur la place Jemaa el-Fna avec Papa 🌙'], ['h24_papa_caftans.jpg', 'En caftan avec Papa et Hajar (août 2024) ✨'], ['papa_vent_2024.jpg', 'Du vent plein les cheveux avec Papa (août 2024) 🌬️'], ['ski_papa_2025.jpg', 'Au ski avec Papa et Hajar (février 2025) ⛷️'], ['papa_soumaya.jpg', 'Papa et moi, en jaune 💛'], ['papa_docteur.jpg', 'Avec Papa le docteur 🩺']];
 function album(body, talk) {
   const big = h('img', { class: 'gh-photo', alt: '', src: A('photos/' + ALBUM[0][0]) }); const leg = h('p', { class: 'prompt' }, ALBUM[0][1]);
   body.append(h('div', { class: 'gh-album' }, big, leg), h('div', { class: 'gh-mini' }, ...ALBUM.map(([f, t]) => h('button', { class: 'gh-th', type: 'button', onclick: () => { big.src = A('photos/' + f); leg.textContent = t; Sfx.tap(); } }, h('img', { src: A('photos/' + f), alt: t })))),
