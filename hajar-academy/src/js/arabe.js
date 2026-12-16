@@ -53,7 +53,7 @@ function tracer(body, talk, idx) {
   const grille = h('div', { class: 'ar-grille' }, ...LETTRES.map(([g], i) => h('button', { class: 'ar-mini' + (st.lettres[g] ? ' ok' : '') + (i === idx ? ' on' : ''), type: 'button', onclick: () => tracer(body, talk, i) }, g)));
   body.replaceChildren(consigne('اُكْتُبِ الْحَرْفَ بِإِصْبَعِكَ', `✍️ Trace la lettre « ${nom} » avec ton doigt, sans sortir de la forme.`),
     h('div', { class: 'ar-wrap' }, h('div', { class: 'ar-nom' }, h('b', { class: 'ar-big', lang: 'ar' }, l), h('span', { dir: 'rtl', lang: 'ar', class: 'ar-txt' }, nomAr), h('small', null, nom)), cv),
-    h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', onclick: effacer }, '🧽 Effacer'), h('button', { class: 'btn', type: 'button', onclick: () => papaLettre(l) }, '🔊 Papa dit la lettre'), suite), grille);
+    h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', onclick: effacer }, '🧽 Effacer'), h('button', { class: 'btn', type: 'button', onclick: () => papaLettre(l) }, '🔊 Écoute la lettre'), suite), grille);
   fontReady().then(() => { glyph(mask.getContext('2d'), '#000'); glyph(wide.getContext('2d'), '#000', 34); draw(); });
   draw(); talk(`Trace la lettre ${nom} avec ton doigt.`, false); papaLettre(l); setTimeout(() => cv.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300);
 }
