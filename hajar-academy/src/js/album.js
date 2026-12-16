@@ -9,14 +9,14 @@ const P = (f, c) => ['p', f, c], V = (f, c) => ['v', f, c];
 const CHAPITRES = [
   ['👶', 'Bébé Hajar', 'Je suis née en 2019. Toute petite, je souriais déjà à tout le monde !', [
     P('s_p25', 'Avec Papa et Soumaya (octobre 2019)'), P('h19_caftans', 'En caftan avec Soumaya (août 2019)'), P('h19_doudou', 'Mon doudou tout doux (août 2019)'),
-    P('h19_papa_porte', 'Dans les bras de Papa (août 2019)'), P('h19_pull_jaune', 'Mon pull jaune (août 2019)'), P('h19_pull_jaune2', 'Je tire la langue !'),
+    P('h19_pull_jaune', 'Mon pull jaune (août 2019)'), P('h19_pull_jaune2', 'Je tire la langue !'),
     P('h19_rayee', 'Ma robe rayée (juillet 2019)'), P('h19_baleine', 'Mon bavoir baleine (octobre 2019)'), P('h19_chaisehaute', 'Dans ma chaise haute (octobre 2019)'),
     P('h19_bandeau', 'Mon bandeau à fleur (octobre 2019)'), P('s_hajar_automne', 'Promenade d’automne (novembre 2019)'), P('h19_carton', 'Le chariot avec Soumaya (novembre 2019)'),
     P('h19_stickers', 'Les autocollants (novembre 2019)'), P('h19_tapis', 'Sur mon tapis (décembre 2019)'),
     V('v_siege', 'Dans mon siège, toute petite (juillet 2019)'), V('v_papa_canape', 'Sur le canapé avec Papa et Soumaya (août 2019)'), V('v_papa_port', 'Au port avec Papa (septembre 2019)')]],
   ['👴', 'Avec Grand-père', 'Grand-père me prend dans ses bras et me fait rire.', [
     P('h19_grandpere_djellaba', 'Dans les bras de Grand-père'), P('h19_grandpere', 'Grand-père et moi (août 2019)'), P('h19_papa_grandpere', 'Avec Papa et Grand-père (août 2019)'),
-    P('h19_grandpere_sept', 'Avec Grand-père et Soumaya (septembre 2019)'), P('s_grandpere_hajar', 'Grand-père et bébé Hajar'), P('s_grandpere_2', 'Avec Grand-père et Soumaya'),
+    P('s_grandpere_hajar', 'Grand-père et bébé Hajar'), P('s_grandpere_2', 'Avec Grand-père et Soumaya'), P('h19_papa_porte', 'Grand-père avec Soumaya et sa cousine (août 2019)'),
     P('h25_grandpere', 'Chez Grand-père avec Soumaya et Zakaria (décembre 2025)')]],
   ['🧸', 'Mes premiers pas', '2020 : je grandis, je découvre, je fais des grimaces…', [
     P('h20_selfie_papa', 'Un gros câlin avec Papa et Soumaya (janvier 2020)'), P('s_2020_selfie1', 'Avec Papa et Soumaya'), P('s_2020_selfie2', 'Un câlin à trois'),

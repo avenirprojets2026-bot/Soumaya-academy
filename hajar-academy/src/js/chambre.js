@@ -141,6 +141,56 @@ function sac(body, talk) {
 // ---------- 7. le dressing : la coquette Hajar ----------
 const TENUE = { haut: [['✨', 'la veste à paillettes'], ['👚', 'le t-shirt rose'], ['🧥', 'la veste en fourrure blanche'], ['🧶', 'le gilet gris']], bas: [['💜', 'la robe violette'], ['👗', 'la robe rayée'], ['👖', 'le jean large'], ['🩰', 'la jupe de danse']],
   pieds: [['🌟', 'les baskets lumineuses'], ['👡', 'les sandales'], ['🥾', 'les bottes'], ['👟', 'les baskets']], sac: [['👜', 'le sac bordeaux'], ['👛', 'le petit porte-monnaie'], ['🎒', 'le sac à dos']] };
+// ---------- 7 bis. la météo du dressing : la bonne tenue → Hajar s'habille (film) ----------
+export const METEO = [
+  { k: 'soleil', emo: '☀️', ciel: 'Le soleil brille très fort, il fait chaud.', nom: 'Il fait soleil et chaud', faux: ['Il neige', 'Il pleut'],
+    ok: '👒 une robe d’été, un chapeau de soleil et des sandales', bad: ['🧥 un gros manteau et des bottes de neige', '☂️ un imperméable et des bottes de pluie'],
+    why: 'Quand il fait chaud, on met des vêtements légers et on protège sa tête du soleil.', fin: 'Hajar est prête pour le soleil !' },
+  { k: 'pluie', emo: '🌧️', ciel: 'De grosses gouttes tombent du ciel, tout est mouillé.', nom: 'Il pleut', faux: ['Il fait soleil', 'Il neige'],
+    ok: '☂️ un imperméable, des bottes de pluie et un parapluie', bad: ['👡 une robe d’été et des sandales', '🩱 un maillot de bain'],
+    why: 'Sous la pluie, l’imperméable, les bottes et le parapluie gardent Hajar bien au sec.', fin: 'Hajar peut sauter dans les flaques !' },
+  { k: 'neige', emo: '❄️', ciel: 'Des flocons blancs tombent, il fait très froid.', nom: 'Il neige et il fait froid', faux: ['Il fait chaud', 'Il y a du vent chaud'],
+    ok: '🧣 un manteau chaud, un bonnet, une écharpe, des moufles et des bottes', bad: ['👒 un chapeau de soleil et des sandales', '🩳 un short et un t-shirt'],
+    why: 'Quand il neige, on se couvre bien : manteau, bonnet, écharpe, moufles et bottes chaudes.', fin: 'Hajar n’aura pas froid dans la neige !' },
+  { k: 'vent', emo: '🍂', ciel: 'Le vent souffle fort, les feuilles orange s’envolent, il fait frais.', nom: 'Il y a du vent, c’est l’automne', faux: ['Il fait très chaud', 'Il neige'],
+    ok: '🧥 une veste à capuche, un pull, un jean, une écharpe et des bottines', bad: ['👙 un maillot et des tongs', '👗 une robe légère sans manches'],
+    why: 'En automne, il fait frais et venteux : une veste, un pull et une écharpe, c’est parfait.', fin: 'Hajar est prête pour le vent d’automne !' },
+];
+export function meteoFilm(m, after) {
+  const v = h('video', { src: asset(`assets/cine/hdress_${m.k}.webm`), playsinline: '', autoplay: '', 'data-testid': 'hm-film-vid' });
+  const fin = () => { try { v.pause(); } catch (e) { /* ignoré */ } if (!wrap.isConnected) return; wrap.remove(); if (after) after(); };
+  const wrap = h('div', { class: 'hm-film', role: 'dialog', 'aria-label': 'Hajar s’habille' }, h('p', null, `${m.emo} ${m.fin}`), v,
+    h('button', { class: 'btn primary', type: 'button', onclick: fin, 'data-testid': 'hm-film-fin' }, 'Continuer ▶'));
+  v.addEventListener('ended', () => setTimeout(fin, 800));
+  document.body.append(wrap); v.play().catch(() => {});
+}
+function meteo(body, talk) {
+  const st = ST(); st.meteo = st.meteo || {}; const vus = () => Object.keys(st.meteo).length;
+  const restants = METEO.filter((m) => !st.meteo[m.k]); const m = pick(restants.length ? restants : METEO);
+  const zone = h('div', { class: 'hm-zone' });
+  const carte = h('div', { class: 'hm-ciel hm-' + m.k }, h('span', { class: 'hm-emo' }, m.emo), h('p', null, m.ciel));
+  const etape2 = () => {
+    zone.append(h('p', { class: 'prompt' }, '👗 Alors, que met Hajar pour sortir ?'));
+    const opts = shuffle([m.ok, ...m.bad]);
+    const box = h('div', { class: 'hm-opts' }, ...opts.map((o) => h('button', { class: 'btn hm-opt', type: 'button', 'data-ok': o === m.ok ? '1' : '0', onclick: (e) => {
+      if (o !== m.ok) { e.currentTarget.classList.add('ko'); Sfx.ko && Sfx.ko(); talk('Hmm… regarde bien le temps qu’il fait dehors et essaie encore !', false); return; }
+      box.querySelectorAll('button').forEach((b) => { b.disabled = true; }); e.currentTarget.classList.add('primary');
+      Sfx.win(); burst(body); talk(`Bravo ! ${m.why} Hajar file dans son dressing…`, false);
+      const neuf = !st.meteo[m.k]; st.meteo[m.k] = true; S.save(); if (neuf) star(1); if (vus() >= METEO.length) done('meteo');
+      setTimeout(() => meteoFilm(m), 1300);
+      zone.append(h('p', { class: 'muted' }, `🎬 Tenues découvertes : ${vus()} / ${METEO.length}`), h('div', { class: 'actions' }, h('button', { class: 'btn primary', type: 'button', 'data-testid': 'hm-encore', onclick: () => meteo(body, talk) }, '🌦️ Une autre météo')));
+    } }, o)));
+    zone.append(box);
+  };
+  const q1 = shuffle([m.nom, ...m.faux]);
+  const box1 = h('div', { class: 'hm-opts' }, ...q1.map((o) => h('button', { class: 'btn hm-opt', type: 'button', 'data-ok': o === m.nom ? '1' : '0', onclick: (e) => {
+    if (o !== m.nom) { e.currentTarget.classList.add('ko'); talk('Pas tout à fait… regarde le ciel par la fenêtre !', false); return; }
+    box1.querySelectorAll('button').forEach((b) => { b.disabled = true; }); e.currentTarget.classList.add('primary'); Sfx.coin(); etape2();
+  } }, o)));
+  zone.append(h('p', { class: 'prompt' }, '🌦️ La météo du dressing : Hajar regarde par la fenêtre. Quel temps fait-il ?'), carte, box1);
+  body.replaceChildren(zone); talk('Hajar regarde par la fenêtre. Quel temps fait-il ? Choisis, puis aide-la à bien s’habiller !');
+}
+
 function dressing(body, talk) {
   const choix = {}; const zone = h('div'); const host = h('div');
   const look = h('div', { class: 'ch-look' }); const model = h('img', { class: 'ch-model', src: 'assets/sprites/soumaya/face.webp', alt: 'Hajar' });
@@ -233,7 +283,7 @@ export function open(tab = 'squishies') {
   const say = h('div', { class: 'be-say cc-say', 'aria-live': 'polite' });
   const talk = (s, v = true) => { say.textContent = s; if (v) Voice.speak(s); };
   const body = h('div'), head = h('div');
-  const TABS = [['squishies', '🍩 Les squishies', squishies], ['doudous', '🧸 Les doudous', doudous], ['coiffeuse', '💄 La coiffeuse', coiffeuse], ['cuisine', '🧁 La cuisine', cuisine], ['gym', '🤸 La gym', gym], ['sac', '👜 Mon petit sac', sac], ['dressing', '👗 Mon dressing', dressing], ['biscuits', '🍪 Biscuits lettres', biscuits]];
+  const TABS = [['squishies', '🍩 Les squishies', squishies], ['doudous', '🧸 Les doudous', doudous], ['coiffeuse', '💄 La coiffeuse', coiffeuse], ['cuisine', '🧁 La cuisine', cuisine], ['gym', '🤸 La gym', gym], ['sac', '👜 Mon petit sac', sac], ['dressing', '👗 Mon dressing', dressing], ['meteo', '🌦️ La météo du dressing', meteo], ['biscuits', '🍪 Biscuits lettres', biscuits]];
   const tabs = TABS.map(([k, l]) => h('button', { class: 'btn small', type: 'button', 'data-testid': 'ch-tab-' + k, onclick: () => go(k) }, l));
   UI.openDialog(h('div', { class: 'panel be-panel ws-panel ch-panel' }, UI.closeButton(), h('h2', null, '🎀 La chambre de Hajar'), head, h('div', { class: 'actions wrap' }, ...tabs), body, say), { label: 'La chambre de Hajar', onClose: () => Voice.stop() });
   function go(k) { Voice.stop(); const n = Object.keys(ST().ok).length; head.replaceChildren(n >= TABS.length ? h('b', { class: 'tb-badge' }, '🎀 Chambre parfaite !') : h('small', { class: 'muted' }, `${n}/${TABS.length} coins de la chambre réussis`));

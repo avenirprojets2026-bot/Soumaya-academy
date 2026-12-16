@@ -246,7 +246,11 @@ export function passport() {
     h('div', { class: 'actions' },
       h('button', { class: 'btn', type: 'button', 'data-testid': 'open-mimi', onclick: mimiPanel }, '🐾 Muezza'),
       h('button', { class: 'btn primary', type: 'button', 'data-testid': 'open-english', onclick: () => English.open() }, '🇬🇧 English Academy'),
-      h('button', { class: 'btn', type: 'button', onclick: settings }, '⚙️ Réglages et sauvegarde'))), { label: 'Passeport' });
+      h('button', { class: 'btn', type: 'button', onclick: settings }, '⚙️ Réglages et sauvegarde')),
+    h('h3', { class: 'pp-exam-t' }, '🎓 Se préparer aux évaluations'),
+    h('div', { class: 'actions' },
+      h('button', { class: 'btn primary', type: 'button', 'data-testid': 'menu-examblanc', onclick: () => document.dispatchEvent(new CustomEvent('menu:open', { detail: 'examblanc' })) }, '📝 Examens blancs'),
+      h('button', { class: 'btn primary', type: 'button', 'data-testid': 'menu-interdio', onclick: () => document.dispatchEvent(new CustomEvent('menu:open', { detail: 'interdio' })) }, '🎓 Examens interdiocésains'))), { label: 'Passeport' });
 }
 
 // ---------- Fiche de Muezza ----------

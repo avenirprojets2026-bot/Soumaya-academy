@@ -12,6 +12,7 @@ import { billet, piece } from './europe.js';
 import { SCENES } from './scenes.js';
 import { asset } from './asset.js';
 import * as DEFILE from './defile.js';
+import { meteoFilm, METEO } from './chambre.js';
 
 const pick = (a) => a[ri(0, a.length - 1)];
 const star = (n = 1) => { const b = S.get(); b.bonusStars = (b.bonusStars || 0) + n; b.coins += 2 * n; S.save(); };
@@ -258,17 +259,18 @@ function neerlandais(body, talk) {
 }
 
 // ---------- 11. comment m'habiller aujourd'hui ? ----------
-const HAB = { impermeable: '🧥 l’imperméable', bottes: '👢 les bottes', parapluie: '☂️ le parapluie', bonnet: '🧢 le bonnet', gants: '🧤 les gants', echarpe: '🧣 l’écharpe', chapeau: '👒 le chapeau de soleil', short: '🩳 le short', lunettes: '🕶️ les lunettes de soleil', maillot: '🩱 le maillot', sandales: '🩴 les sandales', pyjama: '🛌 le pyjama', doudou: '🧸 le doudou', robefete: '👗 la robe de fête', jogging: '🏃 le jogging', baskets: '👟 les baskets', cartable: '🎒 le cartable', palmes: '🤿 les palmes' };
-const SIT = [['🌧️', 'Il pleut !', ['impermeable', 'bottes', 'parapluie']], ['❄️', 'Il neige !', ['bonnet', 'gants', 'echarpe', 'bottes']], ['☀️', 'Grand soleil !', ['chapeau', 'short', 'lunettes']], ['🏫', 'C’est l’école !', ['cartable', 'baskets']],
+const HAB = { veste: '🧥 la veste à capuche', pull: '🧶 le pull chaud', impermeable: '🧥 l’imperméable', bottes: '👢 les bottes', parapluie: '☂️ le parapluie', bonnet: '🧢 le bonnet', gants: '🧤 les gants', echarpe: '🧣 l’écharpe', chapeau: '👒 le chapeau de soleil', short: '🩳 le short', lunettes: '🕶️ les lunettes de soleil', maillot: '🩱 le maillot', sandales: '🩴 les sandales', pyjama: '🛌 le pyjama', doudou: '🧸 le doudou', robefete: '👗 la robe de fête', jogging: '🏃 le jogging', baskets: '👟 les baskets', cartable: '🎒 le cartable', palmes: '🤿 les palmes' };
+const SIT = [['🍂', 'Il y a du vent, c’est l’automne !', ['veste', 'pull', 'echarpe']], ['🌧️', 'Il pleut !', ['impermeable', 'bottes', 'parapluie']], ['❄️', 'Il neige !', ['bonnet', 'gants', 'echarpe', 'bottes']], ['☀️', 'Grand soleil !', ['chapeau', 'short', 'lunettes']], ['🏫', 'C’est l’école !', ['cartable', 'baskets']],
   ['🏖️', 'Direction la plage !', ['maillot', 'sandales', 'chapeau']], ['🎂', 'C’est un anniversaire !', ['robefete']], ['🏃', 'C’est le sport !', ['jogging', 'baskets']], ['🌙', 'C’est l’heure du coucher !', ['pyjama', 'doudou']]];
+const FILM = { '☀️': 'soleil', '🌧️': 'pluie', '❄️': 'neige', '🍂': 'vent' };
 function meteo(body, talk) {
-  let n = 0, ok = 0; const zone = h('div'); body.replaceChildren(zone); const L = shuffle(SIT).slice(0, 4);
+  let n = 0, ok = 0; const zone = h('div'); body.replaceChildren(zone); const MET = SIT.filter((x) => FILM[x[0]]), AUT = SIT.filter((x) => !FILM[x[0]]); const L = shuffle([...shuffle(MET).slice(0, 3), ...shuffle(AUT).slice(0, 1)]);
   const ask = () => { if (n >= L.length) { zone.replaceChildren(h('p', { class: 'prompt' }, `🌦️ ${ok} / ${L.length} !`)); if (ok >= 3) { done('meteo'); burst(body); } encore(zone, () => meteo(body, talk)); return; }
     const [e, t, need] = L[n++]; const choix = shuffle([...need, ...shuffle(Object.keys(HAB).filter((k) => !need.includes(k))).slice(0, 6 - need.length + 2)]); const pris = new Set();
     zone.replaceChildren(h('div', { class: 'dr-fen' }, h('span', null, e), h('b', null, t)), h('p', { class: 'prompt' }, `Choisis tout ce qu’il faut (${need.length} choses).`),
       h('div', { class: 'dr-etal' }, ...choix.map((k) => { const b = card(HAB[k].split(' ')[0], HAB[k].split(' ').slice(1).join(' ')); b.onclick = () => { pris.has(k) ? pris.delete(k) : pris.add(k); b.classList.toggle('on'); Sfx.tap(); }; return b; })),
       h('div', { class: 'actions' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { const g = need.length === pris.size && need.every((k) => pris.has(k));
-        if (g) { ok++; Sfx.win(); burst(zone); talk('Parfait, Hajar est prête !', false); }
+        if (g) { ok++; Sfx.win(); burst(zone); talk('Parfait, Hajar est prête !', false); const fm = FILM[e] && METEO.find((m) => m.k === FILM[e]); if (fm) { setTimeout(() => meteoFilm(fm, ask), 1200); return; } }
         else if (e === '❄️' && (pris.has('lunettes') || pris.has('palmes'))) talk('Ha ha ! On dirait Muezza : des lunettes de soleil et des palmes dans la neige ! Il fallait ' + need.map((k) => HAB[k].split(' ').slice(1).join(' ')).join(', ') + '.', false);
         else talk('Il fallait : ' + need.map((k) => HAB[k].split(' ').slice(1).join(' ')).join(', ') + '.', false); setTimeout(ask, 3000); } }, '✅ Je m’habille')));
     talk(t + ' Que met Hajar ?'); };
