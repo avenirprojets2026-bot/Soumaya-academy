@@ -353,7 +353,7 @@ function openPanel(p) {
   else if (p === 'labo') LB.open();
   else if (p === 'stetho') LB.stetho();
   else if (p === 'tables') TBL.open();
-  else if (p === 'eau-riviere') EAU.open('riviere');
+  else if (p === 'eau-riviere') EAU.open('phare');
   else if (p === 'soleil') SOLEIL.open();
   else if (p.startsWith('pluriels-')) PLUR.open(p.slice(9));
   else if (p.startsWith('etats-')) ETATS.open(p.slice(6));
