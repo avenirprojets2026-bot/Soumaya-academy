@@ -122,9 +122,12 @@ export function open() {
     const souv = D.map((d) => d[0][8]).concat(SOUV).join(' • ');
     const imprimer = () => { const w = window.open('', '_blank'); if (!w) return; w.document.write(`<!doctype html><meta charset="utf-8"><title>Diplôme</title><body style="font-family:Georgia;text-align:center;padding:40px;border:12px double #c9a24a"><p>✦ SOUMAYA ACADEMY ✦</p><h1 style="font-size:54px">Soumaya</h1><p>Exploratrice des treize mondes</p><p>${souv}</p><br><p>Mon prochain voyage avec Papa</p><p>_______________________________</p></body>`); w.document.close(); w.print(); };
     show('13 étoiles · La lettre de Papa', 'Ma Soumaya', [h('blockquote', null, 'Tu as retrouvé une heure, ouvert un cœur et fait pousser des ailes à une graine. Maintenant, ferme les yeux et invente un quatorzième monde. Je veux le découvrir avec toi.', h('br'), h('br'), 'Papa')],
-      [B('🖨️ Imprimer mon diplôme', imprimer, 'primary'), B('🗺️ Carte', carte)]);
+      [B('🔊 Écouter Papa', ecoute), B('🖨️ Imprimer mon diplôme', imprimer, 'primary'), B('🗺️ Carte', carte)]);
+    ecoute();
   }
+  let lettre = null;
+  function ecoute() { Voice.stop(); try { if (lettre) lettre.pause(); lettre = new Audio(asset('assets/voice/passages/papa_lettre.mp3')); lettre.play().catch(() => {}); } catch (e) { /* ignoré */ } }
 
-  UI.openDialog(h('div', { class: 'panel ps-panel' }, UI.closeButton(), h('h2', null, '🗺️ Les treize passages'), h('div', { class: 'ps-wrap' }, art, sheet)), { label: 'Les treize passages', onClose: () => Voice.stop() });
+  UI.openDialog(h('div', { class: 'panel ps-panel' }, UI.closeButton(), h('h2', null, '🗺️ Les treize passages'), h('div', { class: 'ps-wrap' }, art, sheet)), { label: 'Les treize passages', onClose: () => { Voice.stop(); try { if (lettre) lettre.pause(); } catch (e) { /* ignoré */ } } });
   carte();
 }
