@@ -33,7 +33,7 @@ function qcm(host, talk, list, onEnd) {
     if (i >= list.length) { pic.replaceChildren(); q.textContent = `${ok} / ${list.length} !`; ans.replaceChildren(); sc.textContent = ''; onEnd && onEnd(ok); return; }
     const it = list[i]; pic.replaceChildren(...(it.pic ? [it.pic()] : [])); q.textContent = it.q; dire(it.q); sc.textContent = list.length > 1 ? `${i + 1}/${list.length}` : '';
     ans.replaceChildren(...shuffle(it.opts.map((o, k) => [o, k])).map(([o, k]) => h('button', { class: 'choice', type: 'button', 'data-k': k, onclick: (e) => {
-      ans.querySelectorAll('button').forEach((b) => { b.disabled = true; }); e.currentTarget.classList.add(k === 0 ? 'right' : 'wrong');
+      ans.querySelectorAll('button').forEach((b) => { b.disabled = true; }); e.currentTarget.classList.add(k === 0 ? 'right' : 'wrong'); try { window.dispatchEvent(new CustomEvent('es:reponse', { detail: { ok: k === 0 } })); } catch (er) { /* */ }
       if (k === 0) { ok++; star(); Sfx.win(); burst(host); talk('Bravo ! ' + it.why, false); } else { Sfx.tap(); talk('Pas tout à fait. ' + it.why, false); }
       i++; setTimeout(ask, 2600);
     } }, String(o))));

@@ -188,9 +188,14 @@ function avenue(tab) {
 }
 
 // =================== Les Alpes de Cristal ===================
-function thermo(t) { const s = sv('svg', { viewBox: '0 0 80 220', width: 70, class: 'es-thermo' }); s.append(sv('rect', { x: 32, y: 10, width: 16, height: 180, rx: 8, fill: '#fff', stroke: '#555' }), sv('circle', { cx: 40, cy: 196, r: 16, fill: '#e23b3b' }));
-  for (let v = -10; v <= 10; v += 2) { const y = 100 - v * 8; s.append(sv('line', { x1: 48, y1: y, x2: v % 10 === 0 ? 60 : 55, y2: y, stroke: '#333' }), v % 5 === 0 ? sv('text', { x: 62, y: y + 4, 'font-size': 10 }, String(v)) : ''); }
-  s.append(sv('rect', { x: 36, y: 100 - t * 8, width: 8, height: 96 + t * 8, fill: '#e23b3b' })); return s; }
+function thermo(t) { const s = sv('svg', { viewBox: '0 0 130 250', width: 130, class: 'es-thermo', role: 'img', 'aria-label': 'Thermomètre gradué de −10 °C à 10 °C' });
+  const Y = (v) => 118 - v * 9; // 1 degré = 9 unités
+  s.append(sv('rect', { x: 2, y: 2, width: 126, height: 246, rx: 14, fill: '#fffdf6', stroke: '#c9a13b', 'stroke-width': 2 }), sv('text', { x: 92, y: 18, 'font-size': 13, 'font-weight': 700, fill: '#7a2a2a', 'text-anchor': 'middle' }, '°C'),
+    sv('rect', { x: 36, y: 22, width: 18, height: 196, rx: 9, fill: '#fff', stroke: '#555', 'stroke-width': 1.5 }), sv('circle', { cx: 45, cy: 226, r: 17, fill: '#e23b3b', stroke: '#a11', 'stroke-width': 1.5 }));
+  for (let v = -10; v <= 10; v++) { const y = Y(v), big = v % 2 === 0;
+    s.append(sv('line', { x1: 54, y1: y, x2: v === 0 ? 76 : big ? 70 : 62, y2: y, stroke: v === 0 ? '#1d4fa0' : '#333', 'stroke-width': v === 0 ? 2.5 : big ? 1.6 : 1 }));
+    if (big) s.append(sv('text', { x: 80, y: y + 5, 'font-size': v === 0 ? 15 : 13, 'font-weight': v === 0 ? 800 : 600, fill: v < 0 ? '#1d4fa0' : v > 0 ? '#b42318' : '#111' }, (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v))); }
+  s.append(sv('rect', { x: 40, y: Y(t), width: 10, height: 226 - Y(t), fill: '#e23b3b' }), sv('line', { x1: 30, y1: Y(t), x2: 54, y2: Y(t), stroke: '#e23b3b', 'stroke-width': 2 })); return s; }
 function telecabine(body, talk) {
   const b0 = ri(9, 14) * 100 + pick([0, 50]), b1 = b0 + ri(6, 12) * 100, d0 = ri(8 * 12, 10 * 12) * 5, d = pick([15, 20, 25, 35, 40]);
   body.append(h('p', { class: 'prompt' }, `🚡 Soumaya ouvre ses rideaux : il a neigé ! Elle rejoint Papa et prend la télécabine. Station : ${b0} m. Sommet : ${b1} m.`));
@@ -200,8 +205,8 @@ function telecabine(body, talk) {
 }
 function meteo(body, talk) {
   const t1 = ri(-8, -1), t2 = ri(1, 6); const box = h('div', { class: 'es-row center' }, h('figure', null, thermo(t1), h('figcaption', null, 'Le matin')), h('figure', null, thermo(t2), h('figcaption', null, 'L’après-midi')));
-  body.append(h('p', { class: 'prompt' }, '🌡️ Lis les thermomètres de la station.'), box);
-  nombres(body, talk, [{ q: 'Quelle température indique le thermomètre du matin ?', a: t1, unit: '°C', why: `Le liquide s’arrête à ${t1} °C (sous zéro).` }, { q: 'Et l’après-midi ?', a: t2, unit: '°C', why: `${t2} °C.` },
+  body.append(h('p', { class: 'prompt' }, '🌡️ Lis les thermomètres de la station. Chaque petit trait vaut 1 degré ; les nombres bleus sont sous zéro (−), les rouges au-dessus de zéro (+).'), box);
+  nombres(body, talk, [{ q: 'Quelle température indique le thermomètre du matin ? (Sous zéro, écris le signe moins : par exemple −3.)', a: t1, unit: '°C', why: `Le liquide s’arrête à ${t1} °C (sous zéro).` }, { q: 'Et l’après-midi ?', a: t2, unit: '°C', why: `${t2} °C.` },
     { q: 'De combien de degrés la température a-t-elle monté ?', a: t2 - t1, unit: '°C', why: `De ${t1} à 0 : ${-t1} degrés, puis de 0 à ${t2} : ${t2} degrés. Total ${t2 - t1}.` }], (o) => { if (o >= 2) reussi('alp-thermo', body); encore(body, () => { body.replaceChildren(); meteo(body, talk); }); });
 }
 function plan(body, talk) {
@@ -235,9 +240,27 @@ const GLACE = [{ q: 'Énigme 1 : Je suis de l’eau, mais tu peux marcher sur mo
   { q: 'Énigme 3 : un glacier avance de 50 cm par jour. En 10 jours ?', opts: ['5 m', '50 m', '500 cm… non, 5 cm'], why: '10 × 50 cm = 500 cm = 5 m.' }, { q: 'Énigme 4 : quel animal change de pelage et devient blanc l’hiver ?', opts: ['le lièvre variable', 'le sanglier', 'le renard roux'], why: 'Le lièvre variable (et l’hermine) blanchissent l’hiver.' },
   { q: 'Énigme 5 : pourquoi met-on du sel sur les routes ?', opts: ['pour faire fondre la glace', 'pour qu’elle brille', 'pour nourrir les animaux'], why: 'L’eau salée gèle à une température plus basse.' }, { q: 'Énigme 6 : la lumière du soleil sur la neige est très forte. Il faut…', opts: ['des lunettes de soleil', 'une lampe', 'un parapluie'], why: 'La neige renvoie la lumière : on protège ses yeux.' }];
 function palaisGlace(body, talk) { const host = h('div'); body.append(h('p', { class: 'prompt' }, '💎 La piste secrète mène au Palais de Glace. Résous les énigmes scientifiques pour ouvrir la porte de cristal.'), host); qcm(host, talk, shuffle(GLACE).slice(0, 5), (o) => { talk(o >= 4 ? 'La porte de cristal s’ouvre… Bravo, Soumaya !' : 'La porte reste fermée. Réessaie !', false); if (o >= 4) reussi('alp-glace', body); encore(body, () => { body.replaceChildren(); palaisGlace(body, talk); }); }); }
+// Dès la première réponse dans les Alpes (une fois par visite) : la fenêtre se ferme, Soumaya patine sur la patinoire, puis la fenêtre revient.
+let patineVu = null;
+function patiner(onglet) {
+  const g = window.__game, room = g && g.room;
+  if (!room || !room.def || room.def.id !== 'es-alpes' || patineVu === room) return;
+  patineVu = room;
+  setTimeout(() => {
+    if (!UI.isOpen() || g.room !== room) return;
+    UI.toast('⛸️ Bravo ! Soumaya part patiner !'); UI.closeDialog();
+    setTimeout(() => room.doAction && room.doAction({ kind: 'skate', stay: false, rink: { cx: 0.25, cy: 0.748, rx: 0.165, ry: 0.032 }, laps: 2, say: 'Bravo ! Maintenant, je vais patiner !', endSay: 'Waouh, j’adore patiner ! ⛸️' },
+      () => { if (g.room === room && !UI.isOpen()) alpes(onglet); }), 350);
+  }, 2600);
+}
 function alpes(tab) {
+  let onglet = tab || 'cabine';
+  const ecoute = () => patiner(onglet);
+  window.addEventListener('es:reponse', ecoute);
+  const surOnglet = (e) => { const b = e.target.closest && e.target.closest('[data-testid^=es-tab-]'); if (b) onglet = b.dataset.testid.slice(7); };
+  document.addEventListener('click', surOnglet, true);
   panneau('⛷️ Les Alpes de Cristal', [['cabine', '🚡 Télécabine', telecabine], ['thermo', '🌡️ Météo', meteo], ['plan', '🗺️ Plan des pistes', plan], ['forfait', '🎟️ Forfaits', forfaits], ['eau', '❄️ La neige', etats], ['resto', '🍽️ Restaurant', restaurant], ['glace', '💎 Palais de Glace', palaisGlace]],
-    { first: tab, sous: 'Dénivelés, durées, thermomètre, orientation, problèmes et sciences.' });
+    { first: tab, sous: 'Dénivelés, durées, thermomètre, orientation, problèmes et sciences.', onClose: () => { window.removeEventListener('es:reponse', ecoute); document.removeEventListener('click', surOnglet, true); } });
 }
 
 // =================== La Gym Academy ===================

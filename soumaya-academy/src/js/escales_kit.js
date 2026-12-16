@@ -42,13 +42,13 @@ export const encore = (host, fn, txt = '🔁 Encore') => host.append(h('div', { 
 /** Questions à réponse numérique. items = [{ q, a, unit, why, pic }] ; a peut être un nombre ou une chaîne (« 10 h 10 »). */
 export function nombres(host, talk, items, onEnd) {
   let i = 0, ok = 0; const zone = h('div', { class: 'es-num' }); host.append(zone);
-  const norm = (s) => String(s).toLowerCase().replace(/\s+/g, '').replace(',', '.').replace(/€|euros?|kg|cm|mm|m|min|°c|l|ml|°/g, '').replace(/h/g, ':');
+  const norm = (s) => String(s).toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(',', '.').replace(/€|euros?|kg|cm|mm|m|min|°c|l|ml|°/g, '').replace(/h/g, ':');
   const ask = () => {
     if (i >= items.length) { zone.replaceChildren(h('p', { class: 'prompt' }, `${ok} / ${items.length} !`)); onEnd && onEnd(ok); return; }
     const it = items[i]; let essais = 0;
     const inp = h('input', { type: 'text', inputmode: typeof it.a === 'number' ? 'decimal' : 'text', class: 'es-in', 'aria-label': 'Ta réponse', 'data-testid': 'es-in', autocomplete: 'off' });
     const fb = h('p', { class: 'muted' });
-    const check = () => { const v = inp.value.trim(); if (!v) return; essais++;
+    const check = () => { const v = inp.value.trim(); if (!v) return; essais++; try { window.dispatchEvent(new CustomEvent('es:reponse')); } catch (er) { /* */ }
       const good = typeof it.a === 'number' ? Math.abs(parseFloat(norm(v)) - it.a) < 0.001 : norm(v) === norm(it.a);
       if (good) { if (essais === 1) ok++; Sfx.ok(); burst(zone); talk('Bravo ! ' + (it.why || ''), false); fb.textContent = '✔️ ' + (it.why || ''); i++; setTimeout(ask, 2200); }
       else if (essais >= 2) { Sfx.tap(); talk('La bonne réponse : ' + (typeof it.a === 'number' ? num(it.a) : it.a) + (it.unit ? ' ' + it.unit : '') + '. ' + (it.why || ''), false); fb.textContent = '➡️ ' + (it.why || ''); i++; setTimeout(ask, 3600); }

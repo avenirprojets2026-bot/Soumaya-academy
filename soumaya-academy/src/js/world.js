@@ -607,6 +607,11 @@ export class Room {
       let L = 0; pts.forEach((q, i) => { q.l = i ? L += Math.hypot((q.x - pts[i - 1].x) * this.iw, (q.y - pts[i - 1].y) * this.ih) : 0; });
       Object.assign(A, { pts, L, phase: 'walk', dur: Math.max(1.8, Math.min(4.5, L / (this.iw * (a.run ? 0.45 : 0.3)))) });
       this.hsay(a.say || 'J’y vais !', 1800);
+    } else if (a.kind === 'skate') {
+      // patinage : Soumaya glisse jusqu'à la patinoire, fait des tours en glissant (sans pas de marche), une pirouette, puis revient
+      const R = a.rink, ent = { x: R.cx, y: R.cy + R.ry };
+      Object.assign(A, { phase: 'walk', from: { ...start }, ent, wdur: Math.max(0.9, Math.min(2.2, Math.hypot((ent.x - start.x) * this.iw, (ent.y - start.y) * this.ih) / (this.iw * 0.3))), sdur: 5.2 * (a.laps || 2), spin: 1.6, tr: 0 });
+      this.hsay(a.say || 'Je vais patiner !', 2000);
     } else if (a.kind === 'sit') {
       // le « sol » sous le tabouret : le modèle 3D s'assoit sur place (hanches au niveau de l'assise)
       const fl = a.floor || { x: a.seat.x, y: a.seat.y + 0.11 };
@@ -946,6 +951,23 @@ export class Room {
         if (u >= 1) { A.phase = 'end'; A.t = 0; this.showPose('joie'); this.heroJump(); Sfx.coin(); if (A.a.icon) this.puff(this.pos.x, this.pos.y - 0.25, A.a.icon, 3); if (A.a.lookBack) { this.showPose('dos'); A.turned = 1; } else { if (A.a.endSay && !(A.a.voice && Sfx.soundOn())) this.hsay(A.a.endSay, 1600); if (A.a.voice && !A.cineOn && Sfx.soundOn()) Voice.playUrl(A.a.voice); } }
       } else { if (A.a.turn && A.t > 0.7 && !A.turned) { A.turned = 1; this.showPose(A.a.endPose || 'face'); }
         if (A.a.lookBack && A.t > A.a.lookBack && A.turned === 1) { A.turned = 2; this.showPose(A.a.endPose || 'face'); this.hfacing = 1; this.layoutHero(); this.heroJump(); if (A.a.endSay && !(A.a.voice && Sfx.soundOn())) this.hsay(A.a.endSay, 2600); if (A.a.voice && Sfx.soundOn()) Voice.playUrl(A.a.voice); } if (A.t > (A.a.hold || 1.4) && !A.cineOn) this.endAction(); }
+    } else if (A.kind === 'skate') {
+      const R = A.a.rink;
+      if (A.phase === 'walk') {
+        const u = Math.min(1, A.t / A.wdur); this.pos = { x: A.from.x + (A.ent.x - A.from.x) * u, y: A.from.y + (A.ent.y - A.from.y) * u };
+        this.hfacing = A.ent.x >= A.from.x ? 1 : -1; this.showPose(['marche_1', 'marche_2', 'marche_3', 'marche_4'][Math.floor(A.t / 0.13) % 4]);
+        if (u >= 1) { A.phase = 'skate'; A.t = 0; Sfx.coin(); }
+      } else if (A.phase === 'skate') {
+        // un tour d'ellipse dans le sens des aiguilles d'une montre vu de dessus, départ en bas ; glisse = poses de profil, pas de cycle de marche
+        const u = A.t / A.sdur, th = Math.PI / 2 + u * (A.a.laps || 2) * Math.PI * 2, x = R.cx + R.rx * Math.cos(th), y = R.cy + R.ry * Math.sin(th);
+        const dx = -Math.sin(th); this.hfacing = dx >= 0 ? 1 : -1; this.pos = { x, y };
+        const k = Math.floor(A.t / 0.55) % 2; this.showPose(k ? 'profil_droite' : 'marche_2');
+        if (Math.floor(A.t / 0.55) !== A.tr) { A.tr = Math.floor(A.t / 0.55); if (A.tr % 2 === 0) Sfx.tap(); if (A.tr % 3 === 0) this.puff(x, y - 0.02, '❄️', 2); }
+        if (u >= 1) { A.phase = 'spin'; A.t = 0; this.hsay('Une pirouette ! ✨', 1400); }
+      } else if (A.phase === 'spin') {
+        const f = Math.floor(A.t / 0.12) % 4; this.hfacing = f < 2 ? 1 : -1; this.showPose(['face', 'profil_droite', 'dos', 'profil_droite'][f]);
+        if (A.t > A.spin) { A.phase = 'end'; A.t = 0; this.showPose('bravo'); this.heroJump(); Sfx.win(); this.puff(this.pos.x, this.pos.y - 0.25, '⭐', 5); this.hsay(A.a.endSay || 'J’adore patiner !', 2200); }
+      } else if (A.t > 2.2) this.endAction();
     } else if (A.kind === 'flip') {
       if (!A.flipped && A.t > 0.5) { A.flipped = true; this.mkFlip(A.a.glass); Sfx.tap(); this.showPose('geste_1'); }
       if (A.flipped && !A.sand && A.t > 1.8) { A.sand = true; this.puff(A.a.glass.x + A.a.glass.w / 2, A.a.glass.y + A.a.glass.h * 0.6, '✨', 4); this.hsay(A.a.endSay || 'Le sable du temps s’écoule…', 1800); Sfx.bloop(); this.showPose('joie'); }
