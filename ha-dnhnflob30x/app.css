@@ -2795,3 +2795,20 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .hm-film { position:fixed; inset:0; z-index:9999; background:rgba(10,4,30,.92); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:12px; }
 .hm-film p { color:#ffe08a; font-weight:800; font-size:1.1rem; margin:0; text-align:center; }
 .hm-film video { width:min(96vw,960px); max-height:78vh; border-radius:14px; background:#000; object-fit:contain; }
+/* 🗺️ Le secret du phare */
+.ph-wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}
+.ph-map{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1;background-size:cover;background-position:center;box-shadow:0 8px 22px #0006}
+.ph-map svg{width:100%;height:100%;display:block}
+.ph-beam{transform-origin:925px 570px;animation:phSweep 3s alternate infinite}@keyframes phSweep{to{transform:rotate(32deg)}}
+.ph-pins{position:absolute;inset:0;pointer-events:none}
+.ph-spot{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:#063947ed;color:#fff;border:2px solid #fff;width:46px;height:46px;font-weight:800;font-size:18px;box-shadow:0 0 0 6px #fff5;cursor:pointer}
+.ph-spot:hover{background:#a75918}.ph-lanterne{background:#ffcb54;color:#123e43;animation:phPulse 1.4s infinite}@keyframes phPulse{50%{box-shadow:0 0 0 14px #fff7}}
+.ph-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ph-bar{display:flex;gap:5px;margin:8px 0 12px}.ph-bar i{height:6px;flex:1;background:#ffffff33;border-radius:10px}.ph-bar i.on{background:#3fd6c4}
+.ph-card{background:#fffdf6;color:#123e43;border-radius:18px;padding:14px 16px}
+.ph-card h3{font:bold 22px Georgia,serif;margin:4px 0 6px;color:#123e43!important}.ph-card p{line-height:1.45;margin:6px 0 12px}
+.ph-phase{font-size:11px;letter-spacing:1.5px;font-weight:800;text-transform:uppercase;color:#876128}
+.ph-choices{display:grid;gap:7px}.ph-choices .btn{text-align:left;color:#123e43;background:#fff;border:1px solid #ced8ca}.ph-choices .btn.primary{text-align:center;background:#115656;color:#fff;border:none}
+.ph-fb{color:#95511a;font-weight:700;margin-top:8px}
+@media(max-width:760px){.ph-wrap{grid-template-columns:1fr}.ph-map{width:min(100%,52svh);margin:auto}}
+.hph .ph-choices .btn{font-size:19px;padding:12px 14px}.hph .ph-card p{font-size:18px;line-height:1.45}.hph .ph-spot{width:54px;height:54px;font-size:22px}
