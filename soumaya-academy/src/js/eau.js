@@ -6,6 +6,7 @@ import * as S from './save.js';
 import * as Sfx from './sfx.js';
 import * as Voice from './voice.js';
 import { burst, shuffle, qcm } from './workshop.js';
+import { phare } from './phare.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const sv = (tag, attrs = {}, ...kids) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v); kids.forEach((c) => c != null && e.append(typeof c === 'string' ? document.createTextNode(c) : c)); return e; };
@@ -139,7 +140,7 @@ export function open(tab = 'riviere') {
   const say = h('div', { class: 'be-say cc-say', 'aria-live': 'polite' });
   const talk = (s, v = true) => { say.textContent = s; if (v) Voice.speak(s); };
   const body = h('div'); let stop = null;
-  const T = [['riviere', '🚣 Le voyage de la rivière', riviere], ['littoral', '🗼 Le littoral et le phare', littoral]];
+  const T = [['riviere', '🗺️ Le secret du phare', phare], ['barque', '🚣 La petite barque', riviere], ['littoral', '🗼 Le littoral et le phare', littoral]];
   const tabs = T.map(([k, l]) => h('button', { class: 'btn small', type: 'button', 'data-testid': 'ea-tab-' + k, onclick: () => go(k) }, l));
   UI.openDialog(h('div', { class: 'panel be-panel ws-panel ea-panel' }, UI.closeButton(), h('h2', null, tab === 'littoral' ? '🗼 Au bord de la mer' : '🚣 De la source à la mer'), h('div', { class: 'actions wrap' }, ...tabs), body, say),
     { label: 'La rivière et la mer', onClose: () => { Voice.stop(); if (stop) stop(); } });
