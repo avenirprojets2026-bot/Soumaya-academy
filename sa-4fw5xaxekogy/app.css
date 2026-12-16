@@ -2912,3 +2912,31 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .jk-carte .jk-plus { display:none; color:#5a3a00; font-weight:600; }
 .jk-carte.vu { background:#fff4d6; border-color:#f5c451; }
 .jk-carte.vu .jk-plus { display:block; }
+/* Les treize passages */
+.ps-panel { max-width: 1120px; }
+.ps-wrap { display:grid; grid-template-columns: minmax(0,58%) minmax(0,42%); gap:.8rem; align-items:start; }
+@media (max-width: 760px) { .ps-wrap { grid-template-columns: 1fr; } }
+.ps-art { position:relative; aspect-ratio:4/5; background:#18132c center/100% 100% no-repeat; border-radius:14px; overflow:hidden; }
+.ps-art.dim:after { content:''; position:absolute; inset:0; background:linear-gradient(#100924aa,transparent 30%,transparent 70%,#18132caa); pointer-events:none; }
+.ps-art.ps-iframe { aspect-ratio:auto; height:72vh; }
+.ps-frame { width:100%; height:100%; border:0; display:block; }
+.ps-art i { position:absolute; pointer-events:none; background:#fff2b1; box-shadow:0 0 7px 2px gold; width:3px; height:3px; border-radius:50%; animation:ps-float 6s infinite linear; }
+@keyframes ps-float { from { transform:translateY(45px); opacity:0 } 50% { opacity:1 } to { transform:translateY(-65px); opacity:0 } }
+.ps-pin { position:absolute; transform:translate(-50%,-50%); background:#30224ee6; color:#fff4db; border:1px solid #ffd66f; border-radius:16px; padding:4px 8px; font-weight:700; cursor:pointer; display:flex; flex-direction:column; align-items:center; font-size:.78rem; line-height:1.1; z-index:2; }
+.ps-pin strong { font-size:1rem; }
+.ps-pin.ok { background:#1f6b3ee6; }
+.ps-pin.compass { font-size:1.6rem; background:transparent; border:0; }
+.ps-pin.target { width:18%; height:17%; background:none; border:0; border-radius:50%; }
+.ps-pin.target:hover { background:#ffde7922; }
+.ps-pin.target strong { font:32px Georgia; color:#fff; text-shadow:0 0 3px #ffd647,0 0 10px #fa9014,0 0 20px #ffc543; animation:ps-pulse .5s infinite alternate; }
+@keyframes ps-pulse { from { opacity:.42; transform:scale(.8) } to { opacity:1; transform:scale(1.15) } }
+.ps-sheet small { letter-spacing:2px; color:#ffe098; font-weight:700; }
+.ps-sheet blockquote { margin:.5rem 0; padding:.6rem .9rem; border-left:4px solid #ffd66f; background:#ffffff14; border-radius:8px; }
+.ps-step { color:#ffdc94; font-weight:600; }
+.ps-feed { color:#ffdc94; min-height:1.2em; }
+.ps-list, .ps-choix { display:flex; flex-direction:column; gap:.35rem; }
+.ps-list .ok { background:#1f6b3e; color:#fff; }
+.ps-strip { display:flex; gap:6px; margin:.3rem 0; }
+.ps-strip b { flex:1; height:6px; border-radius:3px; background:#ffffff30; }
+.ps-strip b.lit { background:#ffd66f; }
+.ps-num { font-size:1.2rem; width:8rem; padding:.4rem; border-radius:10px; }
