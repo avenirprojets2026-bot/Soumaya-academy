@@ -86,6 +86,8 @@ import * as JUKE from './juke.js';
 import * as NEIGE from './neige.js';
 import * as INV from './inventrice.js';
 import * as PASSAGES from './passages.js';
+import * as BN2 from './bouclier2.js';
+import * as VB2 from './vallee2.js';
 import { SANS_VOIX } from './escales_scenes3.js';
 import { ES as ESC_ST } from './escales_kit.js';
 import * as ORDI from './ordi.js';
@@ -362,6 +364,8 @@ function openPanel(p) {
   else if (p === 'cle-neiges') NEIGE.open();
   else if (p.startsWith('iv-')) INV.open(p.slice(3));
   else if (p === 'passages') PASSAGES.open();
+  else if (p.startsWith('bn-')) BN2.open(p.slice(3));
+  else if (p.startsWith('vb-')) VB2.open(p.slice(3));
   else if (p === 'ordi') ORDI.open();
   else if (p === 'eau-littoral') EAU.open('littoral');
   else if (p === 'concert') CONC.open(window.__game && window.__game.room);

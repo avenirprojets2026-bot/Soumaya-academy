@@ -28,13 +28,13 @@ export function reussi(k, host) {
 }
 
 /** Panneau à onglets. tabs = [[clé, libellé, fn(body, talk)]] */
-export function panneau(titre, tabs, { first, sous, cls = '' } = {}) {
+export function panneau(titre, tabs, { first, sous, cls = '', onClose } = {}) {
   Voice.stop();
   const say = h('div', { class: 'be-say cc-say', 'aria-live': 'polite' }); const talk = (t, v = true) => { say.textContent = t; if (v) Voice.speak(t); };
   const body = h('div', { class: 'es-body' }), head = h('small', { class: 'muted' }, sous || '');
   const bt = tabs.map(([k, l]) => h('button', { class: 'btn small', type: 'button', 'data-testid': 'es-tab-' + k, onclick: () => go(k) }, l));
   function go(k) { Voice.stop(); bt.forEach((t, i) => t.classList.toggle('primary', tabs[i][0] === k)); say.textContent = ''; body.replaceChildren(); (tabs.find((x) => x[0] === k) || tabs[0])[2](body, talk); }
-  UI.openDialog(h('div', { class: 'panel be-panel ws-panel es-panel ' + cls }, UI.closeButton(), h('h2', null, titre), head, tabs.length > 1 ? h('div', { class: 'actions wrap es-tabs' }, ...bt) : '', body, say), { label: titre, onClose: () => Voice.stop() });
+  UI.openDialog(h('div', { class: 'panel be-panel ws-panel es-panel ' + cls }, UI.closeButton(), h('h2', null, titre), head, tabs.length > 1 ? h('div', { class: 'actions wrap es-tabs' }, ...bt) : '', body, say), { label: titre, onClose: () => { Voice.stop(); if (onClose) try { onClose(); } catch (e) { /* */ } } });
   go(first && tabs.some((t) => t[0] === first) ? first : tabs[0][0]);
 }
 export const encore = (host, fn, txt = '🔁 Encore') => host.append(h('div', { class: 'actions' }, h('button', { class: 'btn primary', type: 'button', 'data-testid': 'es-encore', onclick: fn }, txt)));
