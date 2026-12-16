@@ -249,7 +249,7 @@ function patiner(onglet) {
   setTimeout(() => {
     if (!UI.isOpen() || g.room !== room) return;
     UI.toast('⛸️ Bravo ! Soumaya part patiner !'); UI.closeDialog();
-    setTimeout(() => room.doAction && room.doAction({ kind: 'skate', stay: false, rink: { cx: 0.25, cy: 0.748, rx: 0.165, ry: 0.032 }, laps: 2, say: 'Bravo ! Maintenant, je vais patiner !', endSay: 'Waouh, j’adore patiner ! ⛸️' },
+    setTimeout(() => room.doAction && room.doAction({ kind: 'cross', hold: 60, cine: 'assets/cine/alpes_patin.webm', path: [{ x: 0.27, y: 0.86 }], say: 'Bravo ! Maintenant, je vais patiner !', endSay: 'Waouh, j’adore patiner ! ⛸️', cineSub: Object.assign([{ t: 0.5, d: 4, txt: 'Soumaya enfile ses patins… ⛸️' }, { t: 9, d: 4, txt: 'Une pirouette sur la glace ! ✨' }], { always: true }) },
       () => { if (g.room === room && !UI.isOpen()) alpes(onglet); }), 350);
   }, 2600);
 }
