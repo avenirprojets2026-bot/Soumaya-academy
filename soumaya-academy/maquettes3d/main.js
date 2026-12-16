@@ -226,6 +226,7 @@ function poseReal(ph) {
   }
   rotW(B.Head, X, PO.hd);
 }
+const _cib = window.createImageBitmap; window.createImageBitmap = undefined;
 new GLTFLoader().parse(GLB.buffer, '', (g) => {
   const m = g.scene; m.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } if (o.isBone) { real.B[o.name] = o; real.rest.set(o, o.quaternion.clone()); } });
   real.root = m; rider.add(m); m.rotation.y = 0; real.ok = true; body.visible = false;
@@ -234,6 +235,7 @@ new GLTFLoader().parse(GLB.buffer, '', (g) => {
   m.position.set(-hp.x, 0.74 - hp.y, -0.15 - hp.z);
 }, (e) => console.error('glb', e));
 
+window.createImageBitmap = undefined;
 // Muezza 3D dans le panier
 new GLTFLoader().parse(CATGLB.buffer, '', (g) => {
   const m = g.scene; m.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
@@ -241,6 +243,7 @@ new GLTFLoader().parse(CATGLB.buffer, '', (g) => {
   const k = 0.42 / sz.y; m.scale.setScalar(k); m.position.set(-ctr.x * k, -box.min.y * k, -ctr.z * k);
   cat.clear(); cat.add(m); cat.position.set(0, 0.96, 0.76);
 }, (e) => console.error('cat', e));
+window.createImageBitmap = _cib;
 // ---------- consignes / pistes ----------
 const LANE = 1.15;
 const PATCH = { r: '#f2304f', w: '#ffffff', y: '#ffd21f', p: '#ff86a0' };
