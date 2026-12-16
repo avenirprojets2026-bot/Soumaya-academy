@@ -5,7 +5,8 @@ const P = (id, label, icon, x, y, panel, o = {}) => ({ id, label, icon, x, y, st
 const G = (id, label, icon, x, y, scene, o = {}) => ({ id, label, icon, x, y, stand: { x: Math.min(0.9, Math.max(0.1, x)), y: 0.86 }, act: { type: 'go', scene }, ...o });
 const SEC = (id, label, icon, x, y, k) => P(id, label, icon, x, y, 'ldn-secret-' + k, { cls: 'hs-secret' });
 const RET = G('ldn-ret', 'Retour au salon londonien', '🛋️', 0.5, 0.94, 'ldn-salon');
-const salle = (r, pos) => [P(`ldn-${r}-mots`, 'Les mots', '🗣️', ...pos[0], `ldn-${r}-mots`), P(`ldn-${r}-ecoute`, 'Écoute et trouve', '🎧', ...pos[1], `ldn-${r}-ecoute`),
+const FILM = (r) => P(`ldn-${r}-film`, 'Le film de la salle', '🎬', 0.25, 0.08, `ldn-${r}-film`);
+const salle = (r, pos) => [FILM(r), P(`ldn-${r}-mots`, 'Les mots', '🗣️', ...pos[0], `ldn-${r}-mots`), P(`ldn-${r}-ecoute`, 'Écoute et trouve', '🎧', ...pos[1], `ldn-${r}-ecoute`),
   P(`ldn-${r}-dial`, 'Dialogue', '💬', ...pos[2], `ldn-${r}-dialogue`), P(`ldn-${r}-cle`, 'Mission : la clé d’or', '🗝️', ...pos[3], `ldn-${r}-mission`, { cls: 'hs-actu' })];
 const nuit = () => { const hr = new Date().getHours(); return hr >= 18 || hr < 7; };
 
@@ -57,7 +58,7 @@ export const LONDRES = {
   'ldn-dressing': base('ldn-dressing', 'Le dressing londonien', 'dressing', '#ffe7f3', { hotspots: [...salle('dressing', [[0.12, 0.55], [0.43, 0.55], [0.5, 0.2], [0.94, 0.5]]), P('ldn-miroir', 'Le miroir magique : habille-moi !', '🪞', 0.8, 0.45, 'ldn-dressing-habille', { cls: 'hs-actu' }), RET] }),
   'ldn-jardin': base('ldn-jardin', 'Le jardin secret du palais', 'jardin', '#d8ffd0', { hotspots: [...salle('jardin', [[0.6, 0.62], [0.17, 0.62], [0.37, 0.3], [0.8, 0.45]]), RET] }),
   'ldn-ecole': base('ldn-ecole', 'L’école britannique', 'ecole', '#e2f0ff', { hotspots: [...salle('ecole', [[0.07, 0.33], [0.3, 0.22], [0.62, 0.17], [0.45, 0.36]]), RET] }),
-  'ldn-gym': base('ldn-gym', 'La salle de gymnastique anglaise', 'gym', '#d9ecff', { hotspots: [P('ldn-simon', 'Simon says', '🎯', 0.42, 0.47, 'ldn-gym-simon', { cls: 'hs-actu' }), P('ldn-consignes', 'Les consignes', '💪', 0.22, 0.27, 'ldn-gym-consignes'), RET] }),
-  'ldn-labo': base('ldn-labo', 'Le laboratoire de prononciation', 'labo', '#ffe9c7', { hotspots: [P('ldn-casque', 'Le casque doré : prononcer', '🎧', 0.36, 0.42, 'ldn-labo-labo', { cls: 'hs-actu' }), P('ldn-dico', 'Mon dictionnaire illustré', '📖', 0.9, 0.3, 'ldn-labo-dico'), RET] }),
+  'ldn-gym': base('ldn-gym', 'La salle de gymnastique anglaise', 'gym', '#d9ecff', { hotspots: [FILM('gym'), P('ldn-simon', 'Simon says', '🎯', 0.42, 0.47, 'ldn-gym-simon', { cls: 'hs-actu' }), P('ldn-consignes', 'Les consignes', '💪', 0.22, 0.27, 'ldn-gym-consignes'), RET] }),
+  'ldn-labo': base('ldn-labo', 'Le laboratoire de prononciation', 'labo', '#ffe9c7', { hotspots: [FILM('labo'), P('ldn-casque', 'Le casque doré : prononcer', '🎧', 0.36, 0.42, 'ldn-labo-labo', { cls: 'hs-actu' }), P('ldn-dico', 'Mon dictionnaire illustré', '📖', 0.9, 0.3, 'ldn-labo-dico'), RET] }),
   'ldn-palais': base('ldn-palais', 'The Royal Sky Palace', 'palais', '#e6e0ff', { hotspots: [P('ldn-diplome', 'Le palais : diplôme et lettre de Papa', '👑', 0.5, 0.35, 'ldn-palais', { cls: 'hs-actu' }), P('ldn-pass2', 'Mon passeport', '🛂', 0.85, 0.65, 'ldn-pass'), RET] }),
 };

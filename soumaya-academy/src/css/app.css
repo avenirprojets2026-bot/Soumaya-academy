@@ -3040,3 +3040,4 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .ldn-lettre h3{margin-top:0;color:#8a2b5c}
 .ldn-diplome{background:linear-gradient(160deg,#fff6d6,#f3d27a);color:#3a2300;border:4px double #b8860b;border-radius:14px;padding:16px;text-align:center;font-family:Georgia,serif}
 .ldn-diplome h3{margin:4px 0;font-size:26px}.ldn-diplome b{font-size:20px}
+.ldn-film{width:100%;max-height:56vh;border-radius:14px;background:#000;object-fit:contain;margin:6px 0}

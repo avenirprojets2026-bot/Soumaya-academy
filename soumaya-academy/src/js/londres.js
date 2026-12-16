@@ -133,6 +133,15 @@ export const ROOMS = {
 };
 const KEYS = Object.keys(ROOMS);
 
+
+// ---------- les films (15 s) ----------
+const FILMS = { intro: 'ldn_intro', bus: 'ldn_bus', bigben: 'ldn_bigben', the: 'ldn_the', dressing: 'ldn_dressing', jardin: 'ldn_jardin', ecole: 'ldn_ecole', gym: 'ldn_gym', labo: 'ldn_labo', palais: 'ldn_palais', lettre: 'ldn_lettre', tableau: 'ldn_tableau' };
+function film(host, k, onEnd) {
+  const v = h('video', { class: 'ldn-film', src: 'assets/londres/' + FILMS[k] + '.webm', controls: '', playsinline: '', autoplay: '', 'data-testid': 'ldn-film' });
+  if (onEnd) v.addEventListener('ended', onEnd);
+  host.append(v); v.play().catch(() => {}); return v;
+}
+
 // ---------- 1. les mots (cartes qui parlent) ----------
 function mots(r, body, talk) {
   const R = ROOMS[r], st = L();
@@ -299,11 +308,11 @@ function palais(body, talk) {
     body.append(h('p', { class: 'prompt' }, `👑 Le Royal Sky Palace s’ouvrira quand tu auras les 7 clés d’or. Tu en as ${nbKeys()} / 7.`)); passeport(body); return;
   }
   const b = S.get(); const prenom = b.name || 'Soumaya';
-  body.append(h('div', { class: 'ldn-feu' }, h('span', null, `✨ ${prenom.toUpperCase()} ✨`)),
+  film(body, 'palais'); body.append(h('div', { class: 'ldn-feu' }, h('span', null, `✨ ${prenom.toUpperCase()} ✨`)),
     h('div', { class: 'ldn-lettre' }, h('h3', null, '💌 Une lettre de Papa'),
       h('p', null, h('i', null, 'My dear Soumaya,')), h('p', null, 'Every new word you learn opens a new door to the world. Never be afraid to make mistakes. I am so proud of you.'), h('p', null, 'I love you. Dad. ❤️'),
       h('hr'), h('p', null, h('i', null, 'Ma chère Soumaya,')), h('p', null, 'Chaque nouveau mot que tu apprends ouvre une nouvelle porte sur le monde. N’aie jamais peur de faire des erreurs. Je suis tellement fier de toi.'), h('p', null, 'Je t’aime. Papa. ❤️'),
-      h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', onclick: () => speakEN(LETTRE_EN, 0.8) }, '🔊 Écouter la lettre en anglais'))),
+      h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', onclick: () => speakEN(LETTRE_EN, 0.8) }, '🔊 Écouter la lettre en anglais'), h('button', { class: 'btn', type: 'button', onclick: (e) => { const z = h('div'); e.currentTarget.closest('.ldn-lettre').append(z); film(z, 'lettre'); } }, '🎬 Le film de la lettre'))),
     h('div', { class: 'ldn-diplome' }, h('small', null, 'Royal Sky Palace · London'), h('h3', null, '🎓 Diploma'), h('b', null, `${prenom} — Young Ambassador of English`), h('p', null, 'For finding the seven golden keys of the Invisible London.'), h('p', null, `📅 ${new Date().toLocaleDateString('fr-BE')}`),
       h('div', { class: 'actions' }, h('button', { class: 'btn primary', type: 'button', onclick: () => window.print() }, '🖨️ Imprimer mon diplôme'))));
   if (window.__game && window.__game.scene !== 'ldn-palais') body.prepend(h('div', { class: 'actions' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { UI.closeDialog(); window.__game.goScene('ldn-palais'); } }, '✨ Monter l’escalier de cristal vers le palais')));
@@ -332,7 +341,7 @@ function secret(k, body, talk) {
       body.append(h('p', { class: 'prompt' }, '🕰️ Règle l’horloge : à quelle heure est le « tea time » ?'), sel, h('div', { class: 'actions' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { if (+sel.value === 17) { Sfx.win(); burst(body); speakEN('It’s five o’clock! It’s tea time!'); talk('17 h : c’est l’heure du thé ! Un passage secret s’ouvre vers le salon de thé…', false); setTimeout(() => { UI.closeDialog(); window.__game && window.__game.goScene('ldn-the'); }, 2200); } else talk('Non… Le thé anglais se prend à « five o’clock ».', false); } }, '✅ Régler'))); },
     vase: () => { body.append(h('p', { class: 'prompt' }, '🌹 Tu déplaces le vase de roses… une petite clé de cuivre brille dessous ! Elle ouvre le dernier tiroir de la commode.'), h('div', { class: 'ldn-cle' }, '🔑')); speakEN('A little key under the roses!'); },
     tiroir: () => { if (!st.secrets.vase) { body.append(h('p', { class: 'prompt' }, '🗄️ Le dernier tiroir est fermé à clé… Cherche la petite clé (sous quelque chose de fleuri ?).')); return; } body.append(h('p', { class: 'prompt' }, '🗄️ Le tiroir s’ouvre : ton passeport personnalisé !')); passeport(body); },
-    tableau: () => { body.append(h('p', { class: 'prompt' }, '🖼️ Tu touches le tableau de Londres… il devient tout doux et tu entres dans la peinture !')); speakEN('Welcome to the painting!'); setTimeout(() => { UI.closeDialog(); window.__game && window.__game.goScene('ldn-jardin'); }, 2000); },
+    tableau: () => { body.append(h('p', { class: 'prompt' }, '🖼️ Tu touches le tableau de Londres… il devient tout doux et tu entres dans la peinture !')); film(body, 'tableau', () => { UI.closeDialog(); window.__game && window.__game.goScene('ldn-jardin'); }); body.append(h('div', { class: 'actions' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { UI.closeDialog(); window.__game && window.__game.goScene('ldn-jardin'); } }, '🌹 Entrer dans le jardin'))); },
     canape: () => { body.append(h('p', { class: 'prompt' }, '🐾 Muezza file sous le canapé… un tapis se déroule et le parquet devient une salle de gym lumineuse !')); setTimeout(() => { UI.closeDialog(); window.__game && window.__game.goScene('ldn-gym'); }, 2000); },
     tasses: () => { const air = ['do', 'mi', 'sol', 'do'], notes = { do: 523, re: 587, mi: 659, fa: 698, sol: 784 }; let pos = 0;
       const jouer = (n) => { try { const A = window.__ldnAc || (window.__ldnAc = new (window.AudioContext || window.webkitAudioContext)()); const o = A.createOscillator(), g = A.createGain(); o.frequency.value = notes[n]; g.gain.setValueAtTime(0.25, A.currentTime); g.gain.exponentialRampToValueAtTime(0.001, A.currentTime + 0.6); o.connect(g).connect(A.destination); o.start(); o.stop(A.currentTime + 0.6); } catch (e) { /* */ } };
@@ -349,19 +358,19 @@ function intro(b, t) {
     h('p', null, h('b', null, `📞 « ${l} »`)), h('small', { class: 'muted' }, '« Bonjour Soumaya ! Londres a besoin de ton aide. Peux-tu trouver les sept clés d’or ? »'),
     h('p', { class: 'prompt' }, `🗝️ Chaque objet du salon cache un passage secret vers un monde caché. Certains secrets n’ont même pas de bouton… observe bien ! Tu as ${nbKeys()} / 7 clés d’or.`),
     h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', onclick: () => speakEN(l) }, '🔊 Réécouter')));
-  setTimeout(() => speakEN(l), 400); t('Londres a besoin de toi ! Trouve les sept clés d’or. La cabine, c’est aussi ta première mission : parle avec Mister Brown !', false);
+  film(b, 'intro', () => speakEN(l)); t('Londres a besoin de toi ! Trouve les sept clés d’or. La cabine, c’est aussi ta première mission : parle avec Mister Brown !', false);
 }
 
 // ---------- ouverture des panneaux ----------
 const PANEL = 'ldn-panel';
-const TABS_SALLE = (r) => [...(r === 'cabine' ? [['intro', '📞 Allô ?', intro]] : []), ['mots', '🗣️ Les mots', (b, t) => mots(r, b, t)], ['ecoute', '🎧 Écoute et trouve', (b, t) => ecoute(r, b, t)], ['dialogue', '💬 Dialogue', (b, t) => dialogue(r, b, t)], ['mission', '🗝️ Mission : la clé', (b, t) => mission(r, b, t)],
+const TABS_SALLE = (r) => [...(r === 'cabine' ? [['intro', '📞 Allô ?', intro]] : []), ...(FILMS[r] ? [['film', '🎬 Le film', (b, t) => { film(b, r); t(`${ROOMS[r].lieu} : regarde le film, puis lance les activités !`, false); }]] : []), ['mots', '🗣️ Les mots', (b, t) => mots(r, b, t)], ['ecoute', '🎧 Écoute et trouve', (b, t) => ecoute(r, b, t)], ['dialogue', '💬 Dialogue', (b, t) => dialogue(r, b, t)], ['mission', '🗝️ Mission : la clé', (b, t) => mission(r, b, t)],
   ...(r === 'dressing' ? [['habille', '🪞 Habille-moi !', habille]] : []), ['pass', '🛂 Passeport', passeport]];
 export function open(arg = '') {
   stopEN();
   const [a, tab] = arg.split('-');
   if (ROOMS[a]) { panneau(ROOMS[a].t, TABS_SALLE(a), { first: tab, sous: `${ROOMS[a].lieu} · ${ROOMS[a].theme}`, cls: PANEL, onClose: stopEN }); return; }
-  if (a === 'gym') { panneau('🤸 La salle de gymnastique anglaise', [['simon', '🎯 Simon says', simon], ['consignes', '💪 Les consignes', consignes]], { first: tab, sous: 'Écoute les consignes en anglais… et bouge avec Hajar !', cls: PANEL, onClose: stopEN }); return; }
-  if (a === 'labo') { panneau('🎧 Le laboratoire de prononciation', [['labo', '🎙️ Prononcer', labo], ['dico', '📖 Mon dictionnaire', dico]], { first: tab, sous: '3 niveaux : l’aide en français disparaît peu à peu', cls: PANEL, onClose: stopEN }); return; }
+  if (a === 'gym') { panneau('🤸 La salle de gymnastique anglaise', [['film', '🎬 Le film', (b) => film(b, 'gym')], ['simon', '🎯 Simon says', simon], ['consignes', '💪 Les consignes', consignes]], { first: tab, sous: 'Écoute les consignes en anglais… et bouge avec Hajar !', cls: PANEL, onClose: stopEN }); return; }
+  if (a === 'labo') { panneau('🎧 Le laboratoire de prononciation', [['film', '🎬 Le film', (b) => film(b, 'labo')], ['labo', '🎙️ Prononcer', labo], ['dico', '📖 Mon dictionnaire', dico]], { first: tab, sous: '3 niveaux : l’aide en français disparaît peu à peu', cls: PANEL, onClose: stopEN }); return; }
   if (a === 'palais') { panneau('👑 The Royal Sky Palace', [['palais', '👑 Le palais', palais], ['pass', '🛂 Passeport', passeport]], { cls: PANEL, onClose: stopEN }); return; }
   if (a === 'pass') { panneau('🛂 Mon passeport londonien', [['pass', '🛂 Passeport', passeport], ['dico', '📖 Dictionnaire', dico]], { first: tab, cls: PANEL, onClose: stopEN }); return; }
   if (a === 'heure') { panneau('🕰️ L’heure de Londres', [['h', 'Maintenant', heure]], { cls: PANEL, onClose: stopEN }); return; }
