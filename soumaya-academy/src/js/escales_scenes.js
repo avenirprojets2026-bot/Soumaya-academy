@@ -185,6 +185,7 @@ export const ESCALES = {
   'es-aeroport': base('es-aeroport', 'Soumaya World Travel', 'aeroport', '#ffd1e0', { hotspots: [
     P('ae-depart', 'Le tableau des départs', '✈️', 0.18, 0.22, 'escales-aeroport-voyage'),
     P('ae-carte', 'La carte du monde', '🗺️', 0.4, 0.35, 'escales-aeroport-voyage'),
+    { id: 'ae-balance', label: 'La balance à bagages', icon: '⚖️', cls: 'hs-actu', x: 0.27, y: 0.52, stand: { x: 0.31, y: 0.8 }, act: { type: 'panel', panel: 'escales-aeroport-balance' } },
     P('ae-porte', 'La porte d’embarquement', '🛫', 0.66, 0.42, 'escales-aeroport-voyage'),
     P('ae-passeport', 'Le contrôle des passeports', '🛂', 0.87, 0.42, 'escales-aeroport-passeport'),
     RET] }),

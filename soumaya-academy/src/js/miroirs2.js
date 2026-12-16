@@ -162,10 +162,20 @@ function chIles(body, talk) {
   });
 }
 function chCite(body, talk) {
-  const m = M(); const EL = [['🏰', 'Château'], ['🌉', 'Pont suspendu'], ['⛲', 'Fontaine'], ['🌷', 'Jardin'], ['🎈', 'Montgolfière'], ['🏡', 'Maison'], ['🌳', 'Arbre'], ['🌈', 'Arc-en-ciel']];
-  const cite = h('div', { class: 'mr-cite' });
+  // Construire sa cité… en écrivant le pluriel de chaque élément (règle des noms en -eau, -s et cas particuliers).
+  const m = M(); const EL = [['🏰', 'un château', 'des châteaux'], ['🐦', 'un oiseau', 'des oiseaux'], ['🚩', 'un drapeau', 'des drapeaux'], ['⛵', 'un bateau volant', 'des bateaux volants'], ['🌉', 'un pont suspendu', 'des ponts suspendus'], ['⛲', 'une fontaine', 'des fontaines'], ['🌷', 'un jardin', 'des jardins'], ['🎈', 'une montgolfière', 'des montgolfières'], ['🏡', 'une maison', 'des maisons'], ['🌳', 'un arbre', 'des arbres'], ['🌈', 'un arc-en-ciel', 'des arcs-en-ciel']];
+  const cite = h('div', { class: 'mr-cite' }), zone = h('div');
   const maj = () => cite.replaceChildren(...(m.cite.length ? m.cite.map((e) => h('span', null, e)) : [h('small', { class: 'muted' }, 'Ta cité est encore vide…')]));
-  body.append(h('p', null, 'Construis ta propre cité dans les nuages !'), row(...EL.map(([e, n]) => btn(e + ' ' + n, () => { if (m.cite.length < 24) { m.cite.push(e); save(); maj(); Sfx.tap(); } }, 'small'))), cite, row(btn('↩️ Retirer le dernier', () => { m.cite.pop(); save(); maj(); }, 'small')));
+  const norm = (x) => x.trim().toLowerCase().replace(/\s+/g, ' ').replace(/[’']/g, '');
+  const demande = ([e, sg, pl]) => {
+    if (m.cite.length >= 24) { talk('Ta cité est pleine ! Retire un élément pour en ajouter un autre.', false); return; }
+    const inp = h('input', { class: 'es-in', type: 'text', autocomplete: 'off', 'data-testid': 'cite-in', placeholder: 'des …' }); const fb = h('p', { class: 'muted' });
+    const ok = () => { if (norm(inp.value) === norm(pl) || norm('des ' + inp.value) === norm(pl)) { for (let k = 0; k < 2; k++) m.cite.push(e); save(); maj(); Sfx.ok(); zone.replaceChildren(h('p', { class: 'mr-frag-ok' }, `✔️ Bravo : ${pl} ! Tu en places deux dans ta cité.`)); } else { Sfx.tap(); fb.textContent = `Pas encore… Indice : ${/eau\b/.test(sg) ? 'les noms en -eau prennent un x au pluriel.' : sg.includes('arc-en-ciel') ? 'seul le premier mot (arc) prend un s.' : 'la plupart des noms prennent un s au pluriel (et l’adjectif aussi !).'}`; } };
+    inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') ok(); });
+    zone.replaceChildren(h('p', { class: 'prompt' }, `${e} Pour placer deux éléments, écris le pluriel : ${sg} → des … ?`), h('div', { class: 'es-row' }, inp, btn('Valider', ok, 'primary')), fb);
+    setTimeout(() => inp.focus(), 50);
+  };
+  body.append(h('p', null, 'Construis ta cité dans les nuages ! Touche un élément, écris son pluriel correctement, et il apparaît deux fois dans ta cité.'), row(...EL.map((x) => btn(x[0] + ' ' + x[1].replace(/^une? /, ''), () => demande(x), 'small'))), zone, cite, row(btn('↩️ Retirer le dernier', () => { m.cite.pop(); save(); maj(); }, 'small')));
   maj();
 }
 

@@ -92,7 +92,7 @@ export function open() {
     let ctrl;
     if (type === 'n') {
       const inp = h('input', { class: 'ps-num', inputmode: 'decimal', autocomplete: 'off', placeholder: '?', 'aria-label': 'Ta réponse', 'data-testid': 'ps-num' });
-      ctrl = h('form', { class: 'actions', onsubmit: (e) => { e.preventDefault(); const s = inp.value.trim().replace(',', '.').replace(/[€\s]/g, ''); if (s && Number(s) === Number(q[1])) succes(); else note(q[3]); } }, inp, h('button', { class: 'btn primary', type: 'submit', 'data-testid': 'ps-ok' }, 'Valider'));
+      ctrl = h('form', { class: 'actions', onsubmit: (e) => { e.preventDefault(); const s = inp.value.trim().replace(',', '.').replace(/[€\s]/g, ''); if (!s) { note('✏️ Écris ta réponse dans la case, puis touche « Valider ».'); return; } if (Number(s) === Number(q[1])) succes(); else { try { Sfx.ko(); } catch (er) { /* */ } inp.classList.remove('ps-faux'); void inp.offsetWidth; inp.classList.add('ps-faux'); note('❌ « ' + inp.value.trim() + ' », ce n’est pas encore la bonne réponse. Essaie encore ! 💡 ' + q[3]); } } }, inp, h('button', { class: 'btn primary', type: 'submit', 'data-testid': 'ps-ok' }, 'Valider'));
     } else {
       const ordre = type === 'o' ? a.map((_, j) => (j + 1) % a.length) : a.map((_, j) => j);
       ctrl = h('div', { class: 'ps-choix' }, ...ordre.map((j) => B(a[j], (e) => choisir(j, e.currentTarget), '', 'ps-c' + j)));

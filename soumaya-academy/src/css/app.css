@@ -2979,3 +2979,13 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .vb-graph { padding:1.6em 0 1.8em; }
 .vb-legende { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:.4rem 0; }
 .vb-legende span { padding:.3rem .6rem; border-radius:8px; background:#fff7e6; color:#5a3a10; font-size:14px; }
+.es-film { position:fixed; inset:0; z-index:9999; background:rgba(10,6,30,.9); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:12px; }
+.es-film p { color:#ffe9a8; font-weight:800; font-size:clamp(16px,2.6vw,22px); margin:0; text-align:center; }
+.es-film video { width:min(96vw,1100px); max-height:78vh; border-radius:14px; box-shadow:0 0 30px rgba(255,190,120,.5); background:#000; }
+.es-pesee { display:flex; align-items:flex-end; justify-content:center; gap:14px; margin:.4rem 0; }
+.es-balance .es-aiguille { transform-origin:130px 140px; transition:transform 1.1s cubic-bezier(.3,1.6,.5,1); }
+.es-plateau { font-size:54px; line-height:1; }
+.es-plateau.pose { animation: esPose .7s ease-out; }
+@keyframes esPose { 0%{transform:translateY(-60px);opacity:0} 70%{transform:translateY(4px);opacity:1} 100%{transform:none} }
+.ps-num.ps-faux { animation: psFaux .45s; border-color:#ff6b6b !important; box-shadow:0 0 0 3px rgba(255,107,107,.45); }
+@keyframes psFaux { 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)} }

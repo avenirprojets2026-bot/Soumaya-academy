@@ -295,11 +295,15 @@ const CORPS = [{ q: 'Quand Soumaya plie le bras, le muscle qui se contracte deva
 function corps(body, talk) { const host = h('div'); body.append(h('p', { class: 'prompt' }, '💪 Muscles et squelette : comprendre le corps qui bouge.'), host); qcm(host, talk, shuffle(CORPS).slice(0, 6), (o) => { if (o >= 5) reussi('gym-corps', body); encore(body, () => { body.replaceChildren(); corps(body, talk); }); }); }
 const MOUV = [['🤸 Roue', 360], ['🌀 Pirouette (demi-tour)', 180], ['↪️ Quart de tour', 90], ['⭐ Saut groupé', 0], ['🔄 Tour complet', 360], ['🦢 Équilibre', 0]];
 function choree(body, talk) {
-  const seq = []; const ligne = h('div', { class: 'es-chips' }); const tot = h('b', null, '0°');
-  const maj = () => { ligne.replaceChildren(...seq.map((m) => h('span', { class: 'cf-mot pris' }, m[0]))); tot.textContent = seq.reduce((s, m) => s + m[1], 0) + '°'; };
-  body.append(h('p', { class: 'prompt' }, '🎵 La salle de chorégraphie : compose ton enchaînement de 5 mouvements. Combien de degrés de rotation au total ?'), h('div', { class: 'es-chips' }, ...MOUV.map((m) => h('button', { class: 'btn small', type: 'button', onclick: () => { if (seq.length < 5) { seq.push(m); maj(); Sfx.tap(); } } }, m[0]))), ligne,
-    h('div', { class: 'actions' }, h('button', { class: 'btn small', type: 'button', onclick: () => { seq.length = 0; maj(); } }, '↩️ Effacer'), h('button', { class: 'btn primary', type: 'button', onclick: () => { if (seq.length < 5) { talk('Choisis 5 mouvements !', false); return; } const t = seq.reduce((s, m) => s + m[1], 0); const host = h('div'); body.append(host);
-      nombres(host, talk, [{ q: 'Combien de degrés de rotation fait ton enchaînement ?', a: t, unit: '°', why: seq.map((m) => m[1]).join(' + ') + ' = ' + t + '°.' }, { q: 'Combien de tours complets cela représente-t-il ? (360° = 1 tour ; arrondis vers le bas)', a: Math.floor(t / 360), unit: 'tours', why: `${t} ÷ 360 → ${Math.floor(t / 360)} tour(s) complet(s).` }], (o) => { if (o >= 1) reussi('gym-choree', body); }); } }, '✅ Présenter mon enchaînement')), h('p', null, 'Rotation : ', tot));
+  // Chaque bouton montre sa rotation ; le total n'est plus affiché (c'est la réponse à trouver). Un seul bloc de questions à la fois.
+  const seq = []; const ligne = h('div', { class: 'es-chips' }); const compte = h('b', null, '0 / 5'); const host = h('div');
+  const maj = () => { ligne.replaceChildren(...seq.map((m) => h('span', { class: 'cf-mot pris' }, `${m[0]} (${m[1]}°)`))); compte.textContent = `${seq.length} / 5`; host.replaceChildren(); };
+  body.append(h('p', { class: 'prompt' }, '🎵 La salle de chorégraphie : 1) touche 5 mouvements ; 2) touche « Présenter mon enchaînement » ; 3) additionne les degrés de tes 5 mouvements et écris le total.'),
+    h('div', { class: 'es-chips' }, ...MOUV.map((m) => h('button', { class: 'btn small', type: 'button', onclick: () => { if (seq.length < 5) { seq.push(m); maj(); Sfx.tap(); } else talk('Tu as déjà 5 mouvements : touche « Présenter » ou « Effacer ».', false); } }, `${m[0]} · ${m[1]}°`))),
+    h('p', null, 'Mon enchaînement : ', compte), ligne,
+    h('div', { class: 'actions' }, h('button', { class: 'btn small', type: 'button', onclick: () => { seq.length = 0; maj(); } }, '↩️ Effacer'), h('button', { class: 'btn primary', type: 'button', onclick: () => { if (seq.length < 5) { talk(`Choisis encore ${5 - seq.length} mouvement${5 - seq.length > 1 ? 's' : ''} !`, false); return; } if (host.childElementCount) return; const t = seq.reduce((s2, m) => s2 + m[1], 0);
+      host.append(h('p', { class: 'muted' }, '💡 Additionne : ' + seq.map((m) => m[1] + '°').join(' + ') + ' = ?'));
+      nombres(host, talk, [{ q: 'Combien de degrés de rotation fait ton enchaînement ?', a: t, unit: '°', why: seq.map((m) => m[1]).join(' + ') + ' = ' + t + '°.' }, { q: 'Combien de tours complets cela représente-t-il ? (360° = 1 tour ; arrondis vers le bas)', a: Math.floor(t / 360), unit: 'tours', why: `${t} ÷ 360 → ${Math.floor(t / 360)} tour(s) complet(s).` }], (o) => { if (o >= 1) reussi('gym-choree', body); }); } }, '✅ Présenter mon enchaînement')), host);
 }
 function gymSym(body, talk) { body.append(h('p', { class: 'prompt' }, '🪞 Le praticable : reproduis la figure de l’autre côté de l’axe de symétrie.')); symetrie(body, talk, pick(MOT), '#ff5aa5', (f) => { talk(f ? `Encore ${f} case${f > 1 ? 's' : ''} à corriger.` : 'Symétrie parfaite !', false); if (!f) { reussi('gym-sym', body); encore(body, () => { body.replaceChildren(); gymSym(body, talk); }); } }); }
 function zumba(body, talk) {
@@ -357,7 +361,75 @@ function voyage(body, talk) {
   choix(); talk('Bienvenue à l’aéroport ! Où partons-nous ?');
 }
 function passeport(body) { const e = ES(); body.append(h('p', { class: 'prompt' }, `🛂 Mon passeport de voyage : ${e.tampons.length}/12 tampons.`), h('div', { class: 'es-dest' }, ...DEST.map((d) => h('div', { class: 'es-dcard' + (e.tampons.includes(d.k) ? ' on' : '') }, h('b', null, e.tampons.includes(d.k) ? d.d : '🔒 ???'), h('small', null, e.tampons.includes(d.k) ? '✅ visité' : 'à découvrir'))))); }
-function aeroport(tab) { panneau('✈️ Soumaya World Travel', [['voyage', '✈️ Partir en voyage', voyage], ['passeport', '🛂 Mon passeport', passeport]], { first: tab, sous: 'Météo, valise, billet, durée, budget et découvertes du monde.' }); }
+// ⚖️ La balance à bagages : Soumaya pose ses valises, l'aiguille tourne, puis exercices de mesures (masses).
+function cadran(v) {
+  const s = sv('svg', { viewBox: '0 0 260 170', width: 260, class: 'es-balance', role: 'img', 'aria-label': 'Balance de 0 à 30 kg' });
+  s.append(sv('rect', { x: 4, y: 4, width: 252, height: 162, rx: 22, fill: '#1d2440', stroke: '#d4a93b', 'stroke-width': 4 }), sv('path', { d: 'M30 140 A100 100 0 0 1 230 140', fill: '#fffdf6', stroke: '#888' }));
+  for (let k = 0; k <= 30; k++) { const a = Math.PI - (k / 30) * Math.PI, r1 = k % 5 ? 90 : 82, x1 = 130 + 98 * Math.cos(a), y1 = 140 - 98 * Math.sin(a), x2 = 130 + r1 * Math.cos(a), y2 = 140 - r1 * Math.sin(a);
+    s.append(sv('line', { x1, y1, x2, y2, stroke: k > 23 ? '#c0392b' : '#333', 'stroke-width': k % 5 ? 1.2 : 2.4 }));
+    if (k % 5 === 0) s.append(sv('text', { x: 130 + 70 * Math.cos(a), y: 140 - 70 * Math.sin(a) + (Math.sin(a) < 0.3 ? -6 : 5), 'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle', fill: '#1d2440' }, String(k))); }
+  s.append(sv('text', { x: 130, y: 118, 'font-size': 13, 'text-anchor': 'middle', fill: '#555' }, 'kg'), sv('text', { x: 218, y: 158, 'font-size': 10, 'text-anchor': 'end', fill: '#c0392b' }, 'max 23 kg'));
+  const ai = sv('line', { x1: 130, y1: 140, x2: 130, y2: 50, stroke: '#e23b3b', 'stroke-width': 4, 'stroke-linecap': 'round', class: 'es-aiguille' }); s.append(ai, sv('circle', { cx: 130, cy: 140, r: 8, fill: '#e23b3b' }));
+  const met = (x) => { ai.style.transform = `rotate(${-90 + (x / 30) * 180}deg)`; }; met(0); if (v != null) setTimeout(() => met(v), 80); s.met = met; return s;
+}
+function balance(body, talk) {
+  const VAL = shuffle([['🧳 La valise rose', ri(15, 21)], ['🧳 La valise turquoise', ri(24, 27)], ['🧳 La valise dorée', ri(9, 14)]]);
+  const sc = cadran(null), plat = h('div', { class: 'es-plateau' }, '⬜'), host = h('div');
+  body.append(h('p', { class: 'prompt' }, '⚖️ Soumaya pèse ses bagages avant d’embarquer. En soute, une valise ne peut pas dépasser 23 kg. Chaque petit trait vaut 1 kg.'), h('div', { class: 'es-pesee' }, sc, plat), host);
+  let i = 0; const lus = [];
+  const suite = () => {
+    if (i >= VAL.length) return exos();
+    const [nom, kg] = VAL[i]; plat.textContent = '🧳'; plat.classList.remove('pose'); void plat.offsetWidth; plat.classList.add('pose'); Sfx.tap(); sc.met(kg); setTimeout(() => Sfx.coin(), 900);
+    host.replaceChildren(); const z = h('div'); host.append(h('p', null, h('b', null, nom), ' est posée sur la balance…'), z);
+    nombres(z, talk, [{ q: `Lis la balance : combien pèse ${nom.slice(3).toLowerCase()} ?`, a: kg, unit: 'kg', why: `L’aiguille montre ${kg} kg.` }], () => { lus.push([nom, kg]); i++; setTimeout(suite, 900); });
+  };
+  const exos = () => {
+    sc.met(0); plat.textContent = '⬜';
+    const [a, b, c] = lus, lourde = lus.find((x) => x[1] > 23), tot = a[1] + b[1] + c[1];
+    host.replaceChildren(h('div', { class: 'es-step' }, h('b', null, '📋 Mes pesées : '), lus.map(([n, k]) => `${n.slice(3)} ${k} kg`).join(' · ')));
+    const z = h('div'); host.append(z);
+    nombres(z, talk, [
+      { q: `Combien pèsent les trois valises ensemble ?`, a: tot, unit: 'kg', why: `${a[1]} + ${b[1]} + ${c[1]} = ${tot} kg.` },
+      { q: `${lourde[0].slice(3)} pèse ${lourde[1]} kg. Combien de kilos faut-il enlever pour arriver à 23 kg ?`, a: lourde[1] - 23, unit: 'kg', why: `${lourde[1]} − 23 = ${lourde[1] - 23} kg.` },
+      { q: 'Combien de grammes dans 1 kg ?', a: 1000, unit: 'g', why: '1 kg = 1 000 g.' },
+      { q: 'Le sac de Muezza pèse 2 kg 500 g. Combien de grammes ?', a: 2500, unit: 'g', why: '2 kg = 2 000 g, + 500 g = 2 500 g.' },
+      { q: 'La trousse de toilette pèse 750 g, le livre 450 g. Combien de grammes en tout ?', a: 1200, unit: 'g', why: '750 + 450 = 1 200 g, c’est-à-dire 1 kg 200 g.' },
+    ], () => {
+      const y = h('div'); z.append(h('h3', null, '📏 Les unités de mesure'), y);
+      qcm(y, talk, [
+        { q: 'Quelle unité pour peser une valise ?', opts: ['le kilogramme (kg)', 'le mètre (m)', 'le litre (l)'], why: 'Une masse se mesure en grammes ou en kilogrammes.' },
+        { q: 'Quelle unité pour la longueur de la piste de l’avion ?', opts: ['le kilomètre (km)', 'le gramme (g)', 'le centilitre (cl)'], why: 'Une grande longueur se mesure en kilomètres.' },
+        { q: 'Quelle unité pour la bouteille d’eau du voyage ?', opts: ['le litre (l)', 'le kilogramme (kg)', 'le centimètre (cm)'], why: 'Une contenance se mesure en litres.' },
+        { q: 'Qu’est-ce qui est le plus lourd ?', opts: ['3 kg', '2 500 g', '900 g'], why: '3 kg = 3 000 g, plus que 2 500 g.' },
+        { q: '1 kg de plumes ou 1 kg de cailloux : lequel est le plus lourd ?', opts: ['Ils pèsent pareil', 'Les cailloux', 'Les plumes'], why: '1 kg, c’est 1 kg ! Les plumes prennent juste plus de place.' },
+      ], (ok) => { if (ok >= 4) { reussi('ae-balance', body); burst(body); } });
+    });
+  };
+  suite();
+}
+// ✈️ Première bonne réponse à l'aéroport (une fois par visite) : Soumaya monte dans l'avion pour le Maroc, Papa commandant la félicite.
+let avionVu = null;
+function avionFilm() {
+  const g = window.__game, room = g && g.room;
+  if (!room || !room.def || room.def.id !== 'es-aeroport' || avionVu === room) return;
+  avionVu = room;
+  setTimeout(() => {
+    if (g.room !== room) return;
+    try { Voice.stop(); } catch (e) { /* */ }
+    const v = h('video', { src: asset('assets/cine/avion_maroc.webm'), autoplay: true, playsinline: true, controls: true, 'data-testid': 'avion-film' });
+    const fin = () => { try { v.pause(); } catch (e) { /* */ } wrap.remove(); };
+    const sous = h('p', null, '✈️ Bravo ! Soumaya embarque…');
+    const wrap = h('div', { class: 'es-film', role: 'dialog', 'aria-label': 'Le voyage au Maroc' }, sous, v, h('button', { class: 'btn primary', type: 'button', onclick: fin, 'data-testid': 'avion-fin' }, 'Continuer ▶'));
+    v.addEventListener('timeupdate', () => { sous.textContent = v.currentTime < 15 ? '✈️ Bravo ! Soumaya embarque pour un voyage surprise…' : v.currentTime < 24 ? '🎉 Surprise ! Hajar et Zakaria sont déjà là !' : '👨‍✈️ « Bravo ma Soumaya ! Tu as mérité ton voyage au Maroc ! »'; });
+    v.addEventListener('ended', () => setTimeout(fin, 800));
+    document.body.append(wrap);
+  }, 1500);
+}
+function aeroport(tab) {
+  const ecoute = (e) => { if (!e.detail || e.detail.ok !== false) avionFilm(); };
+  window.addEventListener('es:reponse', ecoute);
+  panneau('✈️ Soumaya World Travel', [['voyage', '✈️ Partir en voyage', voyage], ['balance', '⚖️ La balance à bagages', balance], ['passeport', '🛂 Mon passeport', passeport]], { first: tab, sous: 'Météo, valise, pesée, billet, durée, budget et découvertes du monde.', onClose: () => window.removeEventListener('es:reponse', ecoute) });
+}
 
 // =================== L'île des Vacances ===================
 function glacier(body, talk) {
@@ -424,7 +496,19 @@ function fiches(body, talk) {
 }
 const SEMAINE = [['lundi', '🏫 école', '🌧️', ['imperméable et bottes', 'maillot de bain', 'robe de soirée']], ['mardi', '🤸 gym', '☀️', ['justaucorps et baskets', 'combinaison de ski', 'pyjama']], ['mercredi', '⛷️ ski', '❄️', ['combinaison de ski et bonnet', 'short et sandales', 'robe légère']],
   ['jeudi', '🏫 école', '☁️', ['uniforme bleu et blanc d’El Hikma', 'maillot de bain', 'déguisement']], ['vendredi', '🎂 anniversaire', '🌤️', ['jolie robe et ballerines', 'combinaison de ski', 'tenue de gym']], ['samedi', '🏖️ piscine', '☀️', ['maillot et serviette', 'manteau d’hiver', 'uniforme']], ['dimanche', '📚 révisions au chalet', '🌨️', ['pull douillet et chaussons', 'maillot', 'robe de bal']]];
-function dressing(body, talk) { const host = h('div'); body.append(h('p', { class: 'prompt' }, '👗 Mon dressing : prépare tes tenues de la semaine selon ton agenda et la météo.'), host); qcm(host, talk, SEMAINE.map(([j, a, m, o]) => ({ q: `${j} : ${a}, météo ${m}. Quelle tenue ?`, opts: o, why: `Pour ${a} avec ${m} : ${o[0]}.` })), (o) => { if (o >= 6) reussi('cha-dressing', body); }); }
+// À chaque bonne réponse du dressing : un film (3 tenues en rotation) où Soumaya entre dans son dressing, en ressort habillée et choisit ses plus belles baskets.
+function dressFilm(n) {
+  try { Voice.stop(); } catch (e) { /* */ }
+  const v = h('video', { src: asset(`assets/cine/dressing_${n + 1}.webm`), autoplay: true, playsinline: true, controls: true, 'data-testid': 'dress-film' });
+  const fin = () => { try { v.pause(); } catch (e) { /* */ } wrap.remove(); };
+  const wrap = h('div', { class: 'es-film', role: 'dialog', 'aria-label': 'Soumaya dans son dressing' }, h('p', null, ['👗 Bravo ! Soumaya file dans son dressing…', '❄️ Bravo ! Une nouvelle tenue d’hiver…', '✨ Bravo ! Une tenue de fête !'][n]), v, h('button', { class: 'btn primary', type: 'button', onclick: fin, 'data-testid': 'dress-fin' }, 'Continuer ▶'));
+  v.addEventListener('ended', () => setTimeout(fin, 600));
+  document.body.append(wrap);
+}
+function dressing(body, talk) {
+  const ecoute = (e) => { if (!body.isConnected) { window.removeEventListener('es:reponse', ecoute); return; } if (!e.detail || !e.detail.ok) return; const st = S.get(); const n = (st.dressVid || 0) % 3; st.dressVid = n + 1; S.save(); setTimeout(() => dressFilm(n), 1300); };
+  window.addEventListener('es:reponse', ecoute);
+  const host = h('div'); body.append(h('p', { class: 'prompt' }, '👗 Mon dressing : prépare tes tenues de la semaine selon ton agenda et la météo.'), host); qcm(host, talk, SEMAINE.map(([j, a, m, o]) => ({ q: `${j} : ${a}, météo ${m}. Quelle tenue ?`, opts: o, why: `Pour ${a} avec ${m} : ${o[0]}.` })), (o) => { if (o >= 6) reussi('cha-dressing', body); }); }
 function jacuzzi(body, talk) {
   const L = ri(6, 9) * 100, d = ri(15, 30); body.append(h('p', { class: 'prompt' }, `🛁 La terrasse : le jacuzzi familial contient ${L} litres. Le robinet verse ${d} litres par minute.`));
   nombres(body, talk, [{ q: 'Combien de minutes faut-il pour le remplir (arrondis vers le haut) ?', a: Math.ceil(L / d), unit: 'min', why: `${L} ÷ ${d} ≈ ${num((L / d).toFixed(1))} → ${Math.ceil(L / d)} min.` }, { q: 'Combien de seaux de 10 litres faudrait-il ?', a: L / 10, unit: 'seaux', why: `${L} ÷ 10 = ${L / 10}.` }, { q: '1 litre = combien de millilitres ?', a: 1000, unit: 'ml', why: '1 l = 1 000 ml.' }], (o) => { if (o >= 2) reussi('cha-jacuzzi', body); });
