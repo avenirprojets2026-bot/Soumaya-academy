@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import GLB from './soumaya.glb';
+import CATGLB from './muezza.glb';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 const $ = (s) => document.querySelector(s);
@@ -130,22 +131,45 @@ mill.position.set(6.5, 0, MILLZ); scene.add(mill);
 // ---------- Soumaya à vélo (silhouette 3D stylisée) ----------
 const rider = new THREE.Group(); scene.add(rider);
 const bike = new THREE.Group(); rider.add(bike); bike.scale.setScalar(0.8);
-const teal = M('#1f9a8c', { roughness: 0.4, metalness: 0.3 }), dark = M('#2a2633');
+const teal = new THREE.MeshPhysicalMaterial({ color: '#1c8f86', roughness: 0.28, metalness: 0.35, clearcoat: 1, clearcoatRoughness: 0.08 }), dark = M('#26232c', { roughness: 0.9 });
+const chrome = M('#e8e8ee', { metalness: 1, roughness: 0.18 }), creamB = new THREE.MeshPhysicalMaterial({ color: '#f6ecd6', roughness: 0.35, clearcoat: 0.8 }), leather = M('#6b3a24', { roughness: 0.55 });
 const wheels = [];
 for (const z of [0.62, -0.62]) {
   const w = new THREE.Group(); w.position.set(0, 0.36, z);
-  const tire = mesh(new THREE.TorusGeometry(0.34, 0.045, 8, 28), dark); tire.rotation.y = Math.PI / 2; w.add(tire);
-  for (let s = 0; s < 6; s++) { const sp = mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.66, 3), M('#cfcfd8'), false); sp.rotation.x = s * Math.PI / 6; w.add(sp); }
+  const tire = mesh(new THREE.TorusGeometry(0.33, 0.045, 12, 40), dark); tire.rotation.y = Math.PI / 2; w.add(tire);
+  const rim = mesh(new THREE.TorusGeometry(0.3, 0.014, 8, 40), chrome); rim.rotation.y = Math.PI / 2; w.add(rim);
+  const hub = mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.1, 12), chrome); hub.rotation.z = Math.PI / 2; w.add(hub);
+  for (let s = 0; s < 12; s++) { const sp = mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.6, 3), chrome, false); sp.rotation.x = s * Math.PI / 12; sp.position.x = (s % 2 ? 0.02 : -0.02); w.add(sp); }
   bike.add(w); wheels.push(w);
+  const guard = mesh(new THREE.TorusGeometry(0.39, 0.022, 6, 24, 2.3), creamB); guard.rotation.set(0, Math.PI / 2, z > 0 ? 0.55 : 0.3); guard.position.set(0, 0.36, z); bike.add(guard);
 }
-const tube = (a, b, r = 0.035, m = teal) => { const v = new THREE.Vector3().subVectors(b, a); const c = mesh(new THREE.CylinderGeometry(r, r, v.length(), 6), m); c.position.copy(a).addScaledVector(v, 0.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.clone().normalize()); bike.add(c); return c; };
+const tube = (a, b, r = 0.03, m = teal) => { const v = new THREE.Vector3().subVectors(b, a); const c = mesh(new THREE.CylinderGeometry(r, r, v.length(), 10), m); c.position.copy(a).addScaledVector(v, 0.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.clone().normalize()); bike.add(c); return c; };
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-tube(V(0, 0.36, 0.62), V(0, 0.95, 0.42)); tube(V(0, 0.36, -0.62), V(0, 0.82, -0.18)); tube(V(0, 0.45, 0), V(0, 0.95, 0.42)); tube(V(0, 0.45, 0), V(0, 0.82, -0.18)); tube(V(0, 0.36, -0.62), V(0, 0.45, 0));
-tube(V(-0.28, 1.0, 0.42), V(0.28, 1.0, 0.42), 0.025, dark);
-const seat = mesh(new THREE.BoxGeometry(0.16, 0.06, 0.26), M('#5a2d2d')); seat.position.set(0, 0.86, -0.2); bike.add(seat);
-const basket = mesh(new THREE.CylinderGeometry(0.24, 0.2, 0.24, 12, 1, true), M('#ffffff', { map: T_WICKER, side: THREE.DoubleSide })); basket.position.set(0, 1.02, 0.78); bike.add(basket);
-const bow = mesh(new THREE.SphereGeometry(0.06, 8, 6), M('#e0306a')); bow.position.set(0, 1.0, 1.02); bike.add(bow);
-for (let k = 0; k < 6; k++) { const tl = mesh(new THREE.SphereGeometry(0.06, 7, 5), M(TCOL[k % 4])); tl.position.set(-0.15 + (k % 3) * 0.15, 1.2 + (k > 2 ? 0.06 : 0), 0.7 + (k > 2 ? 0.12 : 0)); bike.add(tl); }
+const BB = V(0, 0.38, 0), RA = V(0, 0.36, -0.62), FA = V(0, 0.36, 0.62), SC = V(0, 0.8, -0.17), HT = V(0, 0.93, 0.43), HB = V(0, 0.72, 0.5);
+tube(BB, HB, 0.034); tube(BB, SC, 0.03); tube(V(0, 0.62, -0.1), V(0, 0.76, 0.47), 0.026); tube(HB, HT, 0.036);
+for (const x of [-0.045, 0.045]) { tube(V(x, 0.38, 0), V(x, 0.36, -0.62), 0.016); tube(V(x, 0.78, -0.17), V(x, 0.36, -0.62), 0.014); tube(V(0, 0.72, 0.5), V(x, 0.36, 0.62), 0.017, chrome); }
+const guardC = mesh(new THREE.BoxGeometry(0.02, 0.1, 0.5), creamB); guardC.position.set(0.06, 0.42, -0.3); guardC.rotation.x = 0.03; bike.add(guardC);
+// pédalier qui tourne
+const crank = new THREE.Group(); crank.position.copy(BB); bike.add(crank);
+const ring = mesh(new THREE.TorusGeometry(0.08, 0.012, 6, 24), chrome); ring.rotation.y = Math.PI / 2; ring.position.x = 0.06; crank.add(ring);
+for (const s of [-1, 1]) { const arm = mesh(new THREE.BoxGeometry(0.02, 0.16, 0.025), chrome); arm.position.set(s * 0.08, s * 0.08, 0); crank.add(arm); const pd = mesh(new THREE.BoxGeometry(0.1, 0.025, 0.06), dark); pd.position.set(s * 0.13, s * 0.16, 0); crank.add(pd); }
+// selle, tige, guidon, sonnette, phare, porte-bagages
+tube(SC, V(0, 0.88, -0.19), 0.016, chrome);
+const saddle = mesh(new THREE.SphereGeometry(0.1, 16, 10), leather); saddle.scale.set(0.85, 0.32, 1.3); saddle.position.set(0, 0.9, -0.2); bike.add(saddle);
+tube(HT, V(0, 1.0, 0.4), 0.018, chrome);
+tube(V(-0.26, 1.03, 0.32), V(-0.12, 1.0, 0.4), 0.016, chrome); tube(V(-0.12, 1.0, 0.4), V(0.12, 1.0, 0.4), 0.016, chrome); tube(V(0.12, 1.0, 0.4), V(0.26, 1.03, 0.32), 0.016, chrome);
+for (const s of [-1, 1]) { const gr = mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.1, 10), creamB); gr.rotation.z = Math.PI / 2; gr.position.set(s * 0.29, 1.035, 0.31); bike.add(gr); }
+const bell = mesh(new THREE.SphereGeometry(0.025, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), chrome); bell.position.set(0.16, 1.02, 0.4); bike.add(bell);
+const lamp = mesh(new THREE.CylinderGeometry(0.04, 0.035, 0.07, 14), chrome); lamp.rotation.x = Math.PI / 2; lamp.position.set(0, 0.8, 0.56); bike.add(lamp);
+const lens = mesh(new THREE.CircleGeometry(0.034, 16), M('#fff7d6', { emissive: '#fff2b0', emissiveIntensity: 0.8 })); lens.position.set(0, 0.8, 0.596); bike.add(lens);
+for (const x of [-0.11, 0.11]) tube(V(x, 0.62, -0.75), V(x, 0.62, -0.32), 0.008, chrome);
+tube(V(-0.11, 0.62, -0.75), V(0.11, 0.62, -0.75), 0.008, chrome); for (const x of [-0.11, 0.11]) tube(V(x, 0.62, -0.75), V(x * 0.4, 0.37, -0.62), 0.008, chrome);
+// panier en osier
+const basket = mesh(new THREE.CylinderGeometry(0.23, 0.19, 0.22, 24, 1, true), M('#ffffff', { map: T_WICKER, side: THREE.DoubleSide, roughness: 0.9 })); basket.position.set(0, 1.0, 0.72); bike.add(basket);
+const brim = mesh(new THREE.TorusGeometry(0.23, 0.018, 8, 32), M('#8a5a2b')); brim.rotation.x = Math.PI / 2; brim.position.set(0, 1.11, 0.72); bike.add(brim);
+const bottom = mesh(new THREE.CircleGeometry(0.19, 24), M('#8a5a2b')); bottom.rotation.x = -Math.PI / 2; bottom.position.set(0, 0.9, 0.72); bike.add(bottom);
+const bow = new THREE.Group(); for (const s of [-1, 1]) { const lp = mesh(new THREE.SphereGeometry(0.045, 10, 8), M('#e0306a', { roughness: 0.4 })); lp.scale.set(1.3, 0.7, 0.5); lp.position.x = s * 0.05; bow.add(lp); } bow.add(mesh(new THREE.SphereGeometry(0.025, 8, 6), M('#e0306a'))); bow.position.set(0, 1.03, 0.95); bike.add(bow);
+for (let k = 0; k < 6; k++) { const tl = mesh(new THREE.LatheGeometry([[0, -0.07], [0.04, -0.06], [0.065, -0.02], [0.07, 0.03], [0.05, 0.07], [0.055, 0.04]].map(([a, b]) => new THREE.Vector2(a, b)), 8), M(TCOL[k % 4], { side: THREE.DoubleSide })); tl.position.set(k % 2 ? 0.15 : -0.15, 1.12 + (k % 3) * 0.04, 0.6 + Math.floor(k / 2) * 0.06); bike.add(tl); }
 // Muezza dans le panier
 const cat = new THREE.Group(); cat.position.set(0.02, 1.2, 0.84);
 const fur = M('#b08a5e'); const ch = mesh(new THREE.SphereGeometry(0.11, 12, 10), fur); cat.add(ch);
@@ -210,6 +234,13 @@ new GLTFLoader().parse(GLB.buffer, '', (g) => {
   m.position.set(-hp.x, 0.74 - hp.y, -0.15 - hp.z);
 }, (e) => console.error('glb', e));
 
+// Muezza 3D dans le panier
+new GLTFLoader().parse(CATGLB.buffer, '', (g) => {
+  const m = g.scene; m.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
+  const box = new THREE.Box3().setFromObject(m), sz = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
+  const k = 0.42 / sz.y; m.scale.setScalar(k); m.position.set(-ctr.x * k, -box.min.y * k, -ctr.z * k);
+  cat.clear(); cat.add(m); cat.position.set(0, 0.96, 0.76);
+}, (e) => console.error('cat', e));
 // ---------- consignes / pistes ----------
 const LANE = 1.15;
 const PATCH = { r: '#f2304f', w: '#ffffff', y: '#ffd21f', p: '#ff86a0' };
@@ -280,7 +311,7 @@ function update(dt) {
   // pose de Soumaya
   pedal += speed * dt * 1.9;
   rider.position.set(x, 0, z); rider.rotation.y = Math.PI; rider.rotation.z = (lane * LANE - x) * -0.18;
-  wheels.forEach((w) => { w.rotation.x -= speed * dt / 0.29; });
+  wheels.forEach((w) => { w.rotation.x -= speed * dt / 0.29; }); crank.rotation.x = -pedal;
   if (real.ok) poseReal(pedal);
   legs.forEach(([up, lo], i) => { const ph = pedal + i * Math.PI; up.rotation.x = -1.0 + Math.sin(ph) * 0.45; lo.rotation.x = 1.1 + Math.cos(ph) * 0.35; });
   body.position.y = Math.sin(pedal * 2) * 0.012;
