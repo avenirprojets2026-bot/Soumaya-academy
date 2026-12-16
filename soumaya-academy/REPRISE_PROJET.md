@@ -146,3 +146,9 @@ Après chaque modification, vérifier : build, `content.test`, ouverture du pann
 - **Bouclier numérique 2** (`src/js/bouclier2.js`, panneaux `bn-…`) : scènes `bn-gare` (Gare des données : voyage d’un message, données personnelles, clochette « Papa ou Maman »), `bn-ville` (Ville d’Internet : chemin sûr, pièges/publicités, empreinte numérique, temps d’écran), `bn-pixels` (Salle des pixels : boucles, pixel art par coordonnées, code secret, charte, médaille + lettre de Papa en voix clonée). Accès : zone 🚆 du Bouclier. 8 vidéos `bn_*.webm`.
 - **Vallée 2** (`src/js/vallee2.js`, panneaux `vb-…`) : scènes `vb-balcon` (montgolfière : Ardenne, plaines/Campine, polders/côte ; régions naturelles ; points cardinaux ; coucher de soleil + diplôme), `vb-saisons` (4 portes-saisons, station météo, calendrier), `vb-relief` (bloc-diagramme, carte/échelle, fleuves, altitudes). Accès : zone 🎈 de la Vallée. 11 vidéos `vl_*.webm`.
 - Publié le 16/12 (commit `234e526`, « success ») ; sources `5570122`.
+
+## 16/12/2026 (après-midi) — publié (commit dc2ae66)
+- Soumaya : boutons « 📝 Examens blancs » / « 🎓 Examens interdiocésains » dans le menu (passeport, événement `menu:open` → XB/IDIO). Avion : le PREMIER film (dessin animé) est remis — Karim le préfère ; une version « vrais visages » en style dessin animé reste à faire (maquette d'abord, ~90 cr).
+- Albums : photo h19_grandpere_sept retirée (c'était l'hôtelier) ; h19_papa_porte = « Grand-père avec Soumaya et sa cousine ».
+- Hajar : gym poutre/barres/tapis refaites (tête toujours visible ; anciennes dans le scratchpad hgcut/old). Dressing météo : 4 films hdress_{soleil,pluie,neige,vent}.webm, onglet chambre « La météo du dressing » + film dans Dressing enchanté → fenêtre magique (situation « vent » ajoutée).
+- À faire : moteur de recherche (maquette validée « Lance la maquette », pas encore codé) ; Londres invisible (14e monde, maquettes v2 faites, attente validation).
