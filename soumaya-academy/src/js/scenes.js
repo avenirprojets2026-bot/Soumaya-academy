@@ -1,5 +1,6 @@
 import { ESCALES } from './escales_scenes.js';
 import { ESCALES3 } from './escales_scenes3.js';
+import { LONDRES } from './londres_scenes.js';
 // Définition des salles du château. Coordonnées en fraction (0-1) de l'illustration.
 // act: description de l'activité déclenchée par la zone interactive.
 export const SCENES = {
@@ -367,6 +368,7 @@ export const SCENES = {
       { id: 'en-quiz', label: 'Listen and find', icon: '🎧', x: 0.66, y: 0.58, stand: { x: 0.64, y: 0.86 }, act: { type: 'panel', panel: 'en-quiz' } },
       { id: 'en-dial', label: 'Petit dialogue', icon: '💬', x: 0.3, y: 0.6, stand: { x: 0.32, y: 0.86 }, act: { type: 'panel', panel: 'en-dialogue' } },
       { id: 'en-ecole', label: 'My school day', icon: '🏫', x: 0.21, y: 0.27, stand: { x: 0.26, y: 0.84 }, act: { type: 'panel', panel: 'en-hikma' } },
+      { id: 'en-londres', label: 'Le Londres invisible 🇬🇧', icon: '📞', cls: 'hs-actu', x: 0.5, y: 0.62, stand: { x: 0.5, y: 0.86 }, act: { type: 'go', scene: 'ldn-salon' } },
     ],
   },
   philo: {
@@ -1001,4 +1003,4 @@ export const SCENES = {
 export const ROOM_SUBJECT = {
   biblio: 'francais', chateau: 'francais', atelier2: 'francais', bos: 'francais', foret: 'francais', arbre: 'francais', fleuve: 'francais', statistica: 'maths', paperia: 'maths', theatre: 'eveil', atelier: 'maths', nombres: 'maths', archives: 'eveil', observatoire: 'eveil',
 };
-Object.assign(SCENES, ESCALES, ESCALES3);
+Object.assign(SCENES, ESCALES, ESCALES3, LONDRES);

@@ -37,6 +37,7 @@ import * as EXA from './examens.js';
 import * as IDIO from './interdio.js';
 import * as XB from './examblanc.js';
 import * as SR from './search.js';
+import * as LDN from './londres.js';
 import * as LBOS from './leesbos.js';
 import * as TH from './theatre.js';
 import * as NU from './numerique.js';
@@ -197,7 +198,7 @@ function enterScene(id, { quiet = false } = {}) {
   if (room) room.destroy();
   Sfx.ambient(SHIFT[id] || 0);
   Sfx.oceanFx(id === 'ocean');
-  if (!quiet && SCENES[id] && id !== 'ocean' && !SANS_VOIX.has(id)) Voice.say('room_' + id, { once: true, delay: arriveVia ? 2200 : 1800 });
+  if (!quiet && SCENES[id] && id !== 'ocean' && !SANS_VOIX.has(id) && !String(id).startsWith('ldn-')) Voice.say('room_' + id, { once: true, delay: arriveVia ? 2200 : 1800 });
   if (id === 'ocean') oceanWonder();
   const def = SCENES[id];
   const prevScene = sceneId;
@@ -348,6 +349,7 @@ function openPanel(p) {
   else if (p.startsWith('mandrin')) MANDRIN.open(p.slice(8) || 'film');
   else if (p === 'escales-intro') ESC.intro(() => goScene('carnet'));
   else if (p.startsWith('escales2-')) ESC2.open(p.slice(9));
+  else if (p.startsWith('ldn-')) LDN.open(p.slice(4));
   else if (p.startsWith('escales3-')) ESC3.open(p.slice(9));
   else if (p.startsWith('escales-')) ESC.open(p.slice(8));
   else if (p === 'jt') JT.open();
