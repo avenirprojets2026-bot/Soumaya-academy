@@ -924,7 +924,7 @@ export class Room {
     } else if (A.kind === 'marelle') {
       const a = A.a, T = a.tiles, lerp = (p, q, u) => ({ x: p.x + (q.x - p.x) * u, y: p.y + (q.y - p.y) * u });
       this.hscaleOv = a.scaleMin || null;
-      if (A.t < A.wdur) { const u = A.t / A.wdur; this.pos = lerp(A.from, a.entry, u); this.hfacing = a.entry.x >= A.from.x ? 1 : -1; this.showPose(['marche_1', 'marche_2', 'marche_3', 'marche_4'][Math.floor(A.t / 0.13) % 4]); }
+      if (A.t < A.wdur) { const u = A.t / A.wdur; this.pos = lerp(A.from, a.entry, u); if (a.entry.s != null) this.hscaleOv = A.s0 + (a.entry.s - A.s0) * u; this.hfacing = a.entry.x >= A.from.x ? 1 : -1; this.showPose(['marche_1', 'marche_2', 'marche_3', 'marche_4'][Math.floor(A.t / 0.13) % 4]); }
       else {
         const k = Math.floor((A.t - A.wdur) / A.hdur), f = ((A.t - A.wdur) % A.hdur) / A.hdur;
         if (k < A.seq.length && a.steps) {
@@ -935,7 +935,8 @@ export class Room {
           if (f >= 0.62 && A.hop !== k) { A.hop = k; this.marelleGlow(a.quads, dst.tiles); Sfx.coin(); this.hsay(dst.say || (dst.open ? 'Écarté !' : 'Joint !'), 650); }
         } else if (k < A.seq.length) {
           const src = k === 0 ? a.entry : T[A.seq[k - 1]], dst = T[A.seq[k]];
-          const q = lerp(src, dst, Math.min(1, f / 0.7)); q.y -= Math.sin(Math.PI * Math.min(1, f / 0.7)) * (a.hopH || 0.05); this.pos = q;
+          const q = lerp(src, dst, Math.min(1, f / 0.7)); q.y -= Math.sin(Math.PI * Math.min(1, f / 0.7)) * (dst.hop || a.hopH || 0.05); this.pos = q;
+          if (dst.s != null) { const s0 = src.s != null ? src.s : (a.scaleMin || 1); this.hscaleOv = s0 + (dst.s - s0) * Math.min(1, f / 0.7); }
           this.hfacing = dst.x >= src.x ? 1 : -1; this.showPose(f < 0.7 ? 'joie' : (k % 2 ? 'bravo' : 'salut'));
           if (f >= 0.7 && A.hop !== k) { A.hop = k; this.marelleTile(dst, T[A.seq[k]].c || '#ffd84a'); Sfx.coin(); if (dst.say) this.hsay(dst.say, 900); }
         } else if (A.hop < A.seq.length) { A.hop = A.seq.length; if (a.steps && a.quads) this.marelleGlow(a.quads, Object.keys(a.quads), true); this.showPose('bravo'); this.heroJump(); Sfx.win(); this.hsay(a.endSay || 'Bravo, j’ai gagné la marelle ! 🎉', 2000); this.puff(this.pos.x, this.pos.y - 0.25, '⭐', 5); }

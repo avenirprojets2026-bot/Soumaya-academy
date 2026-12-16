@@ -341,6 +341,7 @@ function openPanel(p) {
   else if (p.startsWith('etats-')) ETATS.open(p.slice(6));
   else if (p.startsWith('europe-')) EUR.open(p.slice(7));
   else if (p === 'expose-fr') NL.openExpose('fr');
+  else if (p === 'nl-molen') UI.openDialog(h('div', { class: 'panel be-panel ws-panel es-panel pg-panel' }, UI.closeButton(), h('h2', null, '🏡 Het geheim van de molen'), h('iframe', { class: 'pg-frame', src: 'assets/molen/index.html', title: 'Le secret du moulin', allow: 'microphone' })), { label: 'Le secret du moulin' });
   else if (p.startsWith('nl-')) NL.open(p.slice(3));
   else if (p.startsWith('en-')) EN.open(p.slice(3));
   else if (p.startsWith('philo-')) PHILO.open(p.slice(6));

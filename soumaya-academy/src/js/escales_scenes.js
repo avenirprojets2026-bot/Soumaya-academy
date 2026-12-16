@@ -194,7 +194,8 @@ export const ESCALES = {
     P('il-souv', 'La boutique de souvenirs', '🐢', 0.1, 0.46, 'escales-ile-souv'),
     P('il-aqua', 'Les toboggans aquatiques', '🌊', 0.56, 0.32, 'escales-ile-aqua'),
     P('il-hotel', 'L’hôtel : Soumaya directrice', '🏨', 0.38, 0.2, 'escales-ile-hotel'),
-    G('il-bateau', 'Le bateau : plongée sous-marine', '🤿', 0.9, 0.5, 'ocean'),
+    { id: 'il-bateau', label: 'Le yacht : promenade et plongée', icon: '🛥️', cls: 'hs-actu', x: 0.9, y: 0.5, stand: { x: 0.88, y: 0.86 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/ile_yacht.webm', path: [{ x: 0.88, y: 0.86 }], say: 'En route pour le yacht !' } },
+    G('il-ocean', 'Plonger dans l’océan des savoirs', '🤿', 0.76, 0.62, 'ocean'),
     P('il-soleil', 'La promenade au coucher du soleil', '🌅', 0.94, 0.3, 'escales-ile-coucher'),
     RET] }),
 };

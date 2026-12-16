@@ -349,6 +349,7 @@ export const SCENES = {
       { id: 'nl-fluence', label: 'Vlot lezen', icon: '⏱️', x: 0.36, y: 0.74, stand: { x: 0.38, y: 0.9 }, act: { type: 'panel', panel: 'vlot-lezen' } },
       { id: 'nl-omtrek', label: 'De omtrek', icon: '🧵', x: 0.64, y: 0.74, stand: { x: 0.64, y: 0.9 }, act: { type: 'panel', panel: 'nl-omtrek' } },
       { id: 'nl-provincies', label: 'De provincies', icon: '🗺️', x: 0.8, y: 0.64, stand: { x: 0.78, y: 0.88 }, act: { type: 'panel', panel: 'nl-provincies' } },
+      { id: 'nl-molen', label: 'Het geheim van de molen 🌷', icon: '🏡', cls: 'hs-actu', x: 0.22, y: 0.3, stand: { x: 0.24, y: 0.84 }, act: { type: 'panel', panel: 'nl-molen' } },
       { id: 'nl-dieren', label: 'Wat eten de dieren?', icon: '🦊', x: 0.48, y: 0.62, stand: { x: 0.48, y: 0.88 }, act: { type: 'panel', panel: 'nl-dieren' } },
     ],
   },
@@ -864,6 +865,7 @@ export const SCENES = {
     hotspots: [
       { id: 'bg-train', label: 'Le train des données', icon: '🚆', cls: 'hs-actu', x: 0.68, y: 0.45, stand: { x: 0.68, y: 0.86 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/bn_train.webm', path: [{ x: 0.68, y: 0.86 }], panelAfter: 'bn-voyage', cineSub: Object.assign([{ t: 1, d: 4.5, txt: 'Mon message voyage dans le train des données !' }], { always: true }) } },
       { id: 'bg-porte', label: 'Le coffre aux données', icon: '🔒', cls: 'hs-actu', x: 0.21, y: 0.34, stand: { x: 0.21, y: 0.86 }, act: { type: 'action', kind: 'cross', hold: 60, cine: 'assets/cine/bn_porte.webm', path: [{ x: 0.21, y: 0.86 }], panelAfter: 'bn-donnees', cineSub: Object.assign([{ t: 1, d: 4.5, txt: 'La grande porte du coffre s’ouvre…' }], { always: true }) } },
+      { id: 'bg-dalles', label: 'Sauter jusqu’au château des nuages', icon: '🏰', cls: 'hs-actu', x: 0.33, y: 0.2, stand: { x: 0.5, y: 0.8 }, act: { type: 'action', kind: 'marelle', hold: 1, scaleMin: 0.32, hopDur: 0.62, entry: { x: 0.52, y: 0.62, s: 0.32 }, tiles: [{ x: 0.497, y: 0.556, s: 0.3, c: '#7fe3ff' }, { x: 0.456, y: 0.53, s: 0.27, c: '#a0f0ff' }, { x: 0.431, y: 0.503, s: 0.25, c: '#7fe3ff' }, { x: 0.406, y: 0.486, s: 0.23, c: '#c9b8ff' }, { x: 0.38, y: 0.472, s: 0.21, c: '#7fe3ff' }, { x: 0.352, y: 0.457, s: 0.19, c: '#a0f0ff' }, { x: 0.343, y: 0.441, s: 0.18, c: '#ffe58a' }, { x: 0.352, y: 0.388, s: 0.16, c: '#7fe3ff' }, { x: 0.362, y: 0.367, s: 0.15, c: '#c9b8ff' }, { x: 0.33, y: 0.235, s: 0.12, c: '#ffd86b', hop: 0.12, say: 'Je suis au château des nuages ! 🏰' }], seq: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0], say: 'Je saute de dalle en dalle jusqu’au château !', endSay: 'Quelle aventure dans les nuages ! 🎉' } },
       { id: 'bg-cloche', label: 'La clochette « Papa ou Maman »', icon: '🔔', cls: 'hs-actu', x: 0.93, y: 0.42, stand: { x: 0.93, y: 0.86 }, act: { type: 'panel', panel: 'bn-clochette' } },
       { id: 'bg-ville', label: 'La Ville d’Internet', icon: '🏙️', x: 0.95, y: 0.86, stand: { x: 0.88, y: 0.92 }, act: { type: 'go', scene: 'bn-ville' } },
       { id: 'bg-back', label: 'Retour au Bouclier numérique', icon: '🛡️', x: 0.04, y: 0.86, stand: { x: 0.12, y: 0.92 }, act: { type: 'go', scene: 'bouclier' } },
