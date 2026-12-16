@@ -244,6 +244,7 @@ export function passport() {
       h('div', null, h('b', null, `${pagesRestored()}/${PAGES}`), h('small', null, 'pages du Grimoire'))),
     ...rows,
     h('div', { class: 'actions' },
+      h('button', { class: 'btn primary', type: 'button', 'data-testid': 'menu-search', onclick: () => document.dispatchEvent(new CustomEvent('menu:open', { detail: 'search' })) }, '🔍 Rechercher'),
       h('button', { class: 'btn', type: 'button', 'data-testid': 'open-mimi', onclick: mimiPanel }, '🐾 Muezza'),
       h('button', { class: 'btn primary', type: 'button', 'data-testid': 'open-english', onclick: () => English.open() }, '🇬🇧 English Academy'),
       h('button', { class: 'btn', type: 'button', onclick: settings }, '⚙️ Réglages et sauvegarde')),

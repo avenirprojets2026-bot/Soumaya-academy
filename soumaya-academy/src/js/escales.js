@@ -420,7 +420,7 @@ function avionFilm() {
     const fin = () => { try { v.pause(); } catch (e) { /* */ } wrap.remove(); };
     const sous = h('p', null, '✈️ Bravo ! Soumaya embarque…');
     const wrap = h('div', { class: 'es-film', role: 'dialog', 'aria-label': 'Le voyage au Maroc' }, sous, v, h('button', { class: 'btn primary', type: 'button', onclick: fin, 'data-testid': 'avion-fin' }, 'Continuer ▶'));
-    v.addEventListener('timeupdate', () => { sous.textContent = v.currentTime < 15 ? '✈️ Bravo ! Soumaya embarque pour un voyage surprise…' : v.currentTime < 24 ? '🎉 Surprise ! Hajar et Zakaria sont déjà là !' : '👨‍✈️ « Bravo ma Soumaya ! Tu as mérité ton voyage au Maroc ! »'; });
+    v.addEventListener('timeupdate', () => { sous.textContent = v.currentTime < 15.4 ? '✈️ Bravo ! Soumaya embarque pour un voyage surprise…' : v.currentTime < 17.7 ? '🎉 Surprise ! Hajar et Zakaria sont déjà là !' : '👨‍✈️ « Bravo ma Soumaya ! Tu as mérité ton voyage au Maroc ! »'; });
     v.addEventListener('ended', () => setTimeout(fin, 800));
     document.body.append(wrap);
   }, 1500);

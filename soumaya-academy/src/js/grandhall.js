@@ -120,7 +120,7 @@ function missions(body, talk) {
 }
 
 // ---------- l'album de famille (vraies photos) ----------
-const ALBUM = [['papa_marrakech2.jpg', 'Un grand sourire avec Papa à Marrakech ❤️'], ['h26_papa_hiver.jpg', 'Papa et nous trois en hiver (janvier 2026) ❄️'], ['papa_jemaa.jpg', 'Sur la place Jemaa el-Fna avec Papa 🌙'], ['h24_papa_caftans.jpg', 'En caftan avec Papa et Hajar (août 2024) ✨'], ['papa_vent_2024.jpg', 'Du vent plein les cheveux avec Papa (août 2024) 🌬️'], ['ski_papa_2025.jpg', 'Au ski avec Papa et Hajar (février 2025) ⛷️'], ['papa_soumaya.jpg', 'Papa et moi, en jaune 💛'], ['papa_docteur.jpg', 'Avec Papa le docteur 🩺']];
+export const ALBUM = [['papa_marrakech2.jpg', 'Un grand sourire avec Papa à Marrakech ❤️'], ['h26_papa_hiver.jpg', 'Papa et nous trois en hiver (janvier 2026) ❄️'], ['papa_jemaa.jpg', 'Sur la place Jemaa el-Fna avec Papa 🌙'], ['h24_papa_caftans.jpg', 'En caftan avec Papa et Hajar (août 2024) ✨'], ['papa_vent_2024.jpg', 'Du vent plein les cheveux avec Papa (août 2024) 🌬️'], ['ski_papa_2025.jpg', 'Au ski avec Papa et Hajar (février 2025) ⛷️'], ['papa_soumaya.jpg', 'Papa et moi, en jaune 💛'], ['papa_docteur.jpg', 'Avec Papa le docteur 🩺']];
 function album(body, talk) {
   const big = h('img', { class: 'gh-photo', alt: '', src: A('photos/' + ALBUM[0][0]) }); const leg = h('p', { class: 'prompt' }, ALBUM[0][1]);
   body.append(h('div', { class: 'gh-album' }, big, leg), h('div', { class: 'gh-mini' }, ...ALBUM.map(([f, t]) => h('button', { class: 'gh-th', type: 'button', onclick: () => { big.src = A('photos/' + f); leg.textContent = t; Sfx.tap(); } }, h('img', { src: A('photos/' + f), alt: t })))),

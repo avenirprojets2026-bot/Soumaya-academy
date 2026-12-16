@@ -36,6 +36,7 @@ import * as CAH from './cahier.js';
 import * as EXA from './examens.js';
 import * as IDIO from './interdio.js';
 import * as XB from './examblanc.js';
+import * as SR from './search.js';
 import * as LBOS from './leesbos.js';
 import * as TH from './theatre.js';
 import * as NU from './numerique.js';
@@ -111,7 +112,8 @@ export function boot() {
   document.getElementById('btn-menu').addEventListener('click', () => UI.passport());
   // Muezza réagit aux réponses et au lien d'amitié
   document.addEventListener('quiz:answered', (e) => { e.detail.ok ? Sfx.ok() : Sfx.ko(); if (!e.detail.exam) { streak = e.detail.ok ? streak + 1 : 0; if (e.detail.ok && [3, 5, 8, 12].includes(streak)) Voice.say('streak', { delay: 300 }); else Voice.say(e.detail.ok ? 'ok' : 'ko', { chance: e.detail.ok ? 0.45 : 0.65, delay: 300 }); } if (!e.detail.exam) room && room.mimiReact(e.detail.ok ? 'ok' : 'ko'); });
-  document.addEventListener('menu:open', (e) => { if (e.detail === 'interdio') IDIO.open(); else if (e.detail === 'examblanc') XB.open(); });
+  document.addEventListener('menu:open', (e) => { if (e.detail === 'interdio') IDIO.open(); else if (e.detail === 'examblanc') XB.open(); else if (e.detail === 'search') SR.open(); });
+  { const bs = document.getElementById('btn-search'); if (bs) bs.addEventListener('click', () => SR.open()); }
   document.addEventListener('mimi:petted', () => Voice.say('calin', { chance: 0.4, delay: 500 }));
   armIdle(); document.addEventListener('pointerdown', () => armIdle(), true);
   document.addEventListener('mimi:levelup', (e) => { Sfx.levelup(); Voice.say('mimi_up', { delay: 900 });
