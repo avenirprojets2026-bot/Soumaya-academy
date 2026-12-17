@@ -9,7 +9,7 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import GLB from './soumaya.glb';
 import CATGLB from './muezza.glb';
-import D_MIR from './deco_miroir.glb'; import D_TAP from './deco_tapis.glb'; import D_FAU from './deco_fauteuil.glb'; import D_LIV from './deco_livres.glb'; import D_BOU from './deco_bougeoir.glb'; import D_PLA from './deco_plante.glb';
+import D_ARB from './deco_arbre.glb'; import D_BIB from './deco_biblio.glb'; import D_FEN from './deco_fenetre.glb'; import D_MIR from './deco_miroir.glb'; import D_TAP from './deco_tapis.glb'; import D_FAU from './deco_fauteuil.glb'; import D_LIV from './deco_livres.glb'; import D_BOU from './deco_bougeoir.glb'; import D_PLA from './deco_plante.glb';
 
 const $ = (s) => document.querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -136,7 +136,7 @@ const keyhole = new THREE.PointLight('#ffd36a', 2.2, 6); keyhole.position.set(0,
   const books = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.8, 0.5), M('#ffffff', { roughness: 0.6 }), 400); let bi = 0; const col = new THREE.Color();
   for (let r = 0; r < 5; r++) { let x = -2.8; while (x < 2.8 && bi < 400) { const w = rnd(0.7, 1.4); o.position.set(x, 0.65 + r * 1.0, 0.18); o.scale.set(w, rnd(0.8, 1.05), 1); o.rotation.set(0, 0, 0); o.updateMatrix(); books.setMatrixAt(bi, o.matrix); col.setHSL(rnd(0, 1), 0.45, rnd(0.25, 0.42)); books.setColorAt(bi++, col); x += 0.16 * w + 0.01; } }
   books.count = bi; g.add(books); for (let r = 0; r <= 5; r++) { const sh = mesh(new THREE.BoxGeometry(6, 0.08, 0.55), wood, false); sh.position.set(0, 0.2 + r * 1.0, 0.18); g.add(sh); }
-  scene.add(g); const pl = new THREE.PointLight('#ff9be0', 6, 7); pl.position.set(-7.8, 2.6, 0); scene.add(pl); }
+  g.visible = false; scene.add(g); const pl = new THREE.PointLight('#ff9be0', 6, 7); pl.position.set(-7.8, 2.6, 0); scene.add(pl); }
 // lanternes
 const lanternPos = [[-3.2, -6.7], [3.2, -6.7], [-7.4, 3.5], [7.2, 4.6]];
 for (const [x, z] of lanternPos) { const g = new THREE.Group(); g.position.set(x, 0, z); { const pole = mesh(new THREE.CylinderGeometry(0.1, 0.16, 1.1, 8), GOLD); pole.position.y = 0.55; g.add(pole); }
@@ -148,15 +148,20 @@ const SC = new THREE.Vector2(5.2, -5.8), SR = 3.2, PHI0 = 70 * Math.PI / 180, SW
 const phiOf = (u) => PHI0 - (u / NST) * SWEEP;
 const stairPos = (u) => { const p = phiOf(u); return [SC.x + Math.cos(p) * SR, SC.y + Math.sin(p) * SR]; };
 const heightOf = (u) => u <= 0 ? 0 : u >= NST ? NST * RISE : RISE * (Math.floor(u) + smooth(0, 0.35, u - Math.floor(u)));
-const marble = M('#e9dcc6', { roughness: 0.4 });
+const T_MARB = tex(256, 256, (g, w, h) => { g.fillStyle = '#efe4d0'; g.fillRect(0, 0, w, h); for (let i = 0; i < 26; i++) { g.strokeStyle = `rgba(${150 + rnd(0, 40)},${130 + rnd(0, 30)},${110 + rnd(0, 30)},${rnd(0.12, 0.35)})`; g.lineWidth = rnd(0.6, 2.2); g.beginPath(); let x = rnd(0, w), y = 0; g.moveTo(x, y); for (let k = 0; k < 8; k++) { x += rnd(-28, 28); y += h / 8; g.lineTo(x, y); } g.stroke(); } }, 1, 1);
+const marble = new THREE.MeshPhysicalMaterial({ color: '#ffffff', map: T_MARB, roughness: 0.22, clearcoat: 0.8, clearcoatRoughness: 0.15 });
 const stairSteps = [];
 for (let s = 0; s < NST + LAND; s++) { const top = Math.min(s + 1, NST) * RISE, [x, z] = stairPos(s + 0.5), len = (SR * SWEEP / NST) * 1.03;
   const b = mesh(new THREE.BoxGeometry(2.2, top, len), s >= NST ? M('#d8c7a8', { roughness: 0.45 }) : marble, true, true); b.position.set(x, top / 2, z); b.rotation.y = -phiOf(s + 0.5); scene.add(b); b.userData.u = s + 0.5; stairSteps.push(b);
   if (s < NST) { const nose = mesh(new THREE.BoxGeometry(2.25, 0.04, 0.05), GOLD, false); nose.position.set(x, top + 0.005, z); nose.rotation.y = b.rotation.y; nose.translateZ(len / 2); scene.add(nose); } }
-// rampe dorée (extérieur) + colonnettes
-{ const pts = []; for (let k = 0; k <= 60; k++) { const u = (k / 60) * (NST + LAND), p = phiOf(u), r = SR + 1.08; pts.push(new THREE.Vector3(SC.x + Math.cos(p) * r, heightOf(u) + 1.0, SC.y + Math.sin(p) * r)); }
-  scene.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 90, 0.06, 6), GOLD, false));
-  for (let s = 0; s < NST + LAND; s += 1) { const u = s + 0.5, p = phiOf(u), r = SR + 1.08; const b = mesh(new THREE.CylinderGeometry(0.025, 0.025, 1, 5), GOLD, false); b.position.set(SC.x + Math.cos(p) * r, heightOf(u) + 0.5, SC.y + Math.sin(p) * r); scene.add(b); } }
+// rampes dorées ouvragées (extérieur + intérieur) : main courante épaisse, balustres tournés, volutes, boules d'angle
+for (const [dr, rail] of [[1.08, 0.075], [-1.08, 0.06]]) { const pts = []; for (let k = 0; k <= 90; k++) { const u = (k / 90) * (NST + LAND), p = phiOf(u), r = SR + dr; pts.push(new THREE.Vector3(SC.x + Math.cos(p) * r, heightOf(u) + 1.02, SC.y + Math.sin(p) * r)); }
+  scene.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 140, rail, 8), GOLD, false));
+  const lo = pts.map((v) => v.clone().setY(v.y - 0.86)); scene.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(lo), 140, 0.03, 6), GOLD, false));
+  for (let s2 = 0; s2 < (NST + LAND) * 3; s2++) { const u = s2 / 3 + 0.17, p = phiOf(u), r = SR + dr, y0 = heightOf(u), x = SC.x + Math.cos(p) * r, z = SC.y + Math.sin(p) * r;
+    const b = mesh(new THREE.CylinderGeometry(0.018, 0.03, 0.92, 6), GOLD, false); b.position.set(x, y0 + 0.54, z); scene.add(b);
+    if (s2 % 3 === 1) { const ball = mesh(new THREE.SphereGeometry(0.05, 8, 6), GOLD, false); ball.position.set(x, y0 + 0.5, z); scene.add(ball); const sc = mesh(new THREE.TorusGeometry(0.1, 0.012, 5, 14, Math.PI * 1.6), GOLD, false); sc.position.set(x, y0 + 0.78, z); sc.rotation.y = -p + Math.PI / 2; scene.add(sc); } }
+  for (const u of [0, NST + LAND - 0.2]) { const p = phiOf(u), r = SR + dr; const nw = mesh(new THREE.SphereGeometry(0.13, 10, 8), GOLD, false); nw.position.set(SC.x + Math.cos(p) * r, heightOf(u) + 1.15, SC.y + Math.sin(p) * r); scene.add(nw); const pi = mesh(new THREE.CylinderGeometry(0.06, 0.09, 1.1, 8), GOLD, false); pi.position.set(nw.position.x, heightOf(u) + 0.55, nw.position.z); scene.add(pi); } }
 // repères d'or sur le palier intermédiaire (fin du 1er volet de 7 marches)
 { const [x, z] = stairPos(7); const ring = new THREE.Mesh(new THREE.RingGeometry(0.75, 0.9, 32), new THREE.MeshBasicMaterial({ color: '#ffd36a', toneMapped: false, side: THREE.DoubleSide })); ring.rotation.x = -Math.PI / 2; ring.position.set(x, 7 * RISE + 0.02, z); scene.add(ring); }
 // marche qui s'allume au passage
@@ -198,7 +203,11 @@ prop(D_FAU, 1.5, -7.2, 2.6, faceC(-7.2, 2.6) + 0.35);
 prop(D_LIV, 0.9, -7.6, -3.0, 0.6);
 prop(D_PLA, 2.0, -6.4, -5.6, 0); prop(D_PLA, 1.7, 6.2, 6.6, 1.2);
 prop(D_BOU, 2.0, -1.9, -7.2, 0, { light: true, emis: '#ffcf7a' }); prop(D_BOU, 2.0, 1.9, -7.2, 0, { light: true, emis: '#ffcf7a' });
-prop(D_MIR, 3.3, -3.6, 8.0, faceC(-3.6, 8.0), { light: false });
+prop(D_MIR, 4.4, -3.6, 8.2, faceC(-3.6, 8.2), { light: false });
+// pièces maîtresses générées depuis la maquette
+// arbre Tripo non retenu (corps invisible en jeu)
+prop(D_BIB, 5.6, -8.3, 0, 0);
+for (const [x, z, ry] of [[-9.5, -6.5, 0], [-9.5, 6.5, 0], [9.5, 6.5, Math.PI]]) { prop(D_FEN, 6.2, x, z, ry, { cb: (G) => { const l = new THREE.PointLight('#8fb4ff', 2.2, 9); l.position.set(ry ? -1.2 : 1.2, 3.4, 0); G.add(l); } }); }
 window.__prop = prop; window.__D = { D_MIR };
 window.createImageBitmap = _cib;
 
