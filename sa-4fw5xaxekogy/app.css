@@ -3081,3 +3081,4 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 
 .es-spa-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .es-spa:has(.es-spa-img) { height: auto; aspect-ratio: 4 / 3; background: none; }
+.es-spa:has(.es-spa-img) { margin-bottom: 4px; }
