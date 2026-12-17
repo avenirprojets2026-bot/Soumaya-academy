@@ -9,6 +9,7 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import GLB from './soumaya.glb';
 import CATGLB from './muezza.glb';
+import D_MIR from './deco_miroir.glb'; import D_TAP from './deco_tapis.glb'; import D_FAU from './deco_fauteuil.glb'; import D_LIV from './deco_livres.glb'; import D_BOU from './deco_bougeoir.glb'; import D_PLA from './deco_plante.glb';
 
 const $ = (s) => document.querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -186,6 +187,19 @@ new GLTFLoader().parse(GLB.buffer, '', (g) => { const m = g.scene;
 }, (e) => console.error('glb', e));
 new GLTFLoader().parse(CATGLB.buffer, '', (g) => { const m = g.scene; m.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.frustumCulled = false; } });
   const bb = new THREE.Box3().setFromObject(m), sz = bb.getSize(new THREE.Vector3()), c = bb.getCenter(new THREE.Vector3()), k = 1.0 / sz.y; m.scale.setScalar(k); m.position.set(-c.x * k, -bb.min.y * k, -c.z * k); cat.add(m); }, (e) => console.error('cat', e));
+// décor généré en 3D (Meshy) : mis à l'échelle par la hauteur voulue, posé au sol
+function prop(buf, h, x, z, ry = 0, opt = {}) { new GLTFLoader().parse(buf.buffer, '', (g) => { const m = g.scene; m.traverse((n) => { if (n.isMesh) { n.castShadow = !opt.flat; n.receiveShadow = true; if (n.material) { n.material.envMapIntensity = 0.8; if (opt.emis) { n.material.emissive = new THREE.Color(opt.emis); n.material.emissiveMap = n.material.map; n.material.emissiveIntensity = 0.35; } } } });
+    if (opt.flat) { const s0 = new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3()); if (s0.z < s0.y) { m.rotation.x = -Math.PI / 2; m.updateMatrixWorld(true); } }
+    const bb = new THREE.Box3().setFromObject(m), sz = bb.getSize(new THREE.Vector3()), k = (opt.w ? opt.w / Math.max(sz.x, sz.z) : h / sz.y), c = bb.getCenter(new THREE.Vector3()); m.scale.setScalar(k); m.position.set(-c.x * k, -bb.min.y * k + (opt.y || 0), -c.z * k);
+    const G = new THREE.Group(); G.add(m); G.position.set(x, 0, z); G.rotation.y = ry; if (opt.flat) G.scale.y = 0.3; scene.add(G); if (opt.light) { const l = new THREE.PointLight('#ffb561', 1.6, 6); l.position.set(0, h * 0.9, 0); G.add(l); } if (opt.cb) opt.cb(G); }, (e) => console.error('deco', e)); }
+const faceC = (x, z) => Math.atan2(-x, -z); // oriente vers le centre de la salle
+prop(D_TAP, 0, -6.0, -0.2, 0.3, { w: 5.2, flat: true, y: 0.02 });
+prop(D_FAU, 1.5, -7.2, 2.6, faceC(-7.2, 2.6) + 0.35);
+prop(D_LIV, 0.9, -7.6, -3.0, 0.6);
+prop(D_PLA, 2.0, -6.4, -5.6, 0); prop(D_PLA, 1.7, 6.2, 6.6, 1.2);
+prop(D_BOU, 2.0, -1.9, -7.2, 0, { light: true, emis: '#ffcf7a' }); prop(D_BOU, 2.0, 1.9, -7.2, 0, { light: true, emis: '#ffcf7a' });
+prop(D_MIR, 3.3, -3.6, 8.0, faceC(-3.6, 8.0), { light: false });
+window.__prop = prop; window.__D = { D_MIR };
 window.createImageBitmap = _cib;
 
 const AX = [1, 0, 0], AY = [0, 1, 0], AZ = [0, 0, 1];
