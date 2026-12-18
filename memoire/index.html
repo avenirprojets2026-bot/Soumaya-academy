@@ -1,0 +1,52 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mémoire · Soumaya & Hajar Academy</title>
+<meta name="claude:search" content="Jeu de mémoire : retrouver les paires d'illustrations, 8 paires (Hajar) ou 24 paires (Soumaya), étoiles à gagner.">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(#2b1b5a,#5b2a86);color:#fff;min-height:100vh;text-align:center;padding-bottom:16px}
+header{padding:12px 16px 2px;text-align:left}h1{margin:0;font-size:24px}.st{float:right;background:#ffc928;color:#222;border-radius:16px;padding:4px 12px;font-weight:800}
+#info{display:flex;justify-content:center;gap:18px;margin:6px;font-size:17px;font-weight:700}
+#msg{min-height:24px;font-size:18px;font-weight:700;margin:2px 8px 6px}
+#grid{display:grid;gap:8px;justify-content:center;margin:4px auto}
+.c{perspective:600px;cursor:pointer;width:var(--s);height:var(--s)}
+.c i{display:block;position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.c.f i,.c.m i{transform:rotateY(180deg)}
+.c b,.c u{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;text-decoration:none}
+.c b{background:linear-gradient(135deg,#ffc928,#ff8a3d);border:3px solid #fff8;display:flex;align-items:center;justify-content:center;font-size:calc(var(--s)*.42)}
+.c u{transform:rotateY(180deg);border:3px solid #fff;background-size:cover;background-position:center}
+.c.m u{border-color:#2ecc71;box-shadow:0 0 14px #2ecc71aa}.c.m{animation:pop .5s}
+@keyframes pop{50%{transform:scale(1.08)}}
+.row{display:flex;gap:10px;justify-content:center;margin:12px}.row button{border:0;border-radius:16px;padding:11px 18px;font-size:16px;font-weight:800;background:#ffffff30;color:#fff}.row .on{background:#fff;color:#4b1e7a}
+</style></head><body>
+<header><span class="st" id="st">⭐ 0</span><h1>🃏 Mémoire</h1></header>
+<div id="info"><span id="mv">Coups : 0</span><span id="pr">Paires : 0</span></div>
+<div id="msg"></div><div id="grid"></div>
+<div class="row"><button id="new">🔀 Nouvelle partie</button><button id="lvl"></button></div>
+<script>
+const L={ra_atlas:"les montagnes de l'Atlas",ra_sahara:"le désert du Sahara",ra_essaouira:"les remparts d'Essaouira",ra_cuisine:"la cuisine marocaine",pa_jardin:"le jardin d'orangers",pa_fontaine:"la fontaine et le thé à la menthe",gr_escalier:"l'escalier magique",fu_astronaute:"l'astronaute",fu_medecin:"la doctoresse",fu_pilote:"la pilote",fu_ecrivaine:"l'écrivaine",fu_architecte:"l'architecte",fu_chercheuse:"la chercheuse",fu_enseignante:"l'enseignante",fu_journaliste:"la journaliste",pa_biblio:"la bibliothèque",pa_chat:"le coin du chat",pa_patio:"le patio",pa_terrasse:"la terrasse aux étoiles",pa_tresor:"le trésor",pa_zellige:"l'étoile en zellige",ra_souk:"le souk",ra_village:"le village de l'Atlas",ra_zellige:"la place aux zelliges"};
+const FACILE=['ra_atlas','ra_sahara','ra_essaouira','ra_cuisine','pa_jardin','pa_fontaine','gr_escalier','fu_astronaute','fu_medecin','fu_pilote','fu_ecrivaine','ra_village'];
+const TOUS=Object.keys(L);
+const KEY='memoire-v1';let sv={s:0};try{sv=Object.assign(sv,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const qm=new URLSearchParams(location.search).get('m');let hard=qm==='1'?1:qm==='2'?0:(sv.hard||0);
+const $=s=>document.querySelector(s);const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({s:sv.s,hard}))}catch(e){}$('#st').textContent='⭐ '+sv.s};
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';speechSynthesis.speak(u)}catch(e){}};
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+let g;
+function size(){const {C,R}=g||{C:4,R:4};const w=Math.min(innerWidth*.96,900),h=innerHeight-230;const s=Math.max(38,Math.floor(Math.min((w-(C-1)*8)/C,(h-(R-1)*8)/R)));$('#grid').style.setProperty('--s',s+'px');$('#grid').style.gridTemplateColumns=`repeat(${C},${s}px)`}
+function start(){const np=hard?24:8,por=innerHeight>innerWidth,C=hard?(por?6:8):4,R=hard?(por?8:6):4;
+ const pool=mix(hard?TOUS:FACILE).slice(0,np);const cards=mix(pool.concat(pool));
+ g={C,R,np,cards,open:[],lock:false,found:0,moves:0};
+ $('#lvl').textContent=hard?'🃏 24 paires (Soumaya)':'🃏 8 paires (Hajar)';$('#lvl').className=hard?'on':'';
+ $('#msg').textContent='Retrouve les paires !';info();
+ const gr=$('#grid');gr.innerHTML='';
+ cards.forEach((n,i)=>{const d=document.createElement('div');d.className='c';d.innerHTML=`<i><b>❓</b><u style="background-image:url(img/${n}.webp)"></u></i>`;d.onclick=()=>tap(i,d);gr.appendChild(d)});size()}
+function info(){$('#mv').textContent='Coups : '+g.moves;$('#pr').textContent='Paires : '+g.found+' / '+g.np}
+function tap(i,d){if(g.lock||d.classList.contains('f')||d.classList.contains('m'))return;d.classList.add('f');g.open.push([i,d]);
+ if(g.open.length<2)return;g.moves++;const [[a,da],[b,db]]=g.open;g.open=[];
+ if(g.cards[a]===g.cards[b]){da.classList.replace('f','m');db.classList.replace('f','m');g.found++;info();say(L[g.cards[a]][0].toUpperCase()+L[g.cards[a]].slice(1));
+  $('#msg').textContent='✅ '+L[g.cards[a]];
+  if(g.found===g.np){const bonus=hard?12:4;sv.s+=bonus;save();$('#msg').textContent='🎉 Bravo ! +'+bonus+' ⭐ en '+g.moves+' coups';setTimeout(()=>say('Bravo !'),1500);setTimeout(start,4500)}}
+ else{g.lock=true;setTimeout(()=>{da.classList.remove('f');db.classList.remove('f');g.lock=false},hard?700:900)}
+ info()}
+$('#new').onclick=start;$('#lvl').onclick=()=>{hard=hard?0:1;save();start()};addEventListener('resize',size);
+save();start();
+</script></body></html>

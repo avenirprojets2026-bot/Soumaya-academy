@@ -25,14 +25,18 @@
 <noscript>Soumaya Academy nécessite JavaScript.</noscript>
 <script src="app.js"></script>
 <script>
-/* Bouton « La famille infernale » : ouvre la page de lecture sans modifier le jeu */
-(function(){try{var M=1;var b=document.createElement('button');b.id='fam-btn';b.setAttribute('aria-label','La famille infernale');b.textContent='📖';
-b.style.cssText='position:fixed;left:50%;margin-left:-23px;bottom:10px;z-index:2147483000;width:46px;height:46px;border-radius:50%;border:2px solid #ffffff90;background:#5b2a86d0;color:#fff;font-size:22px;box-shadow:0 2px 10px #0006;opacity:.9';
-b.onclick=function(){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:2147483001;background:#2b1b5a';
-var f=document.createElement('iframe');f.src='../famille/?m='+M;f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';f.allow='autoplay';
+/* Boutons « La famille infernale » (📖) et « Puzzles » (🧩) : ouvrent une page à part, sans modifier le jeu */
+(function(){try{var M=1;
+var st=document.createElement('style');st.textContent='.bdz-box:not(.big){overflow:hidden!important}';document.head.appendChild(st);
+function ouvre(url){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:2147483001;background:#2b1b5a';
+var f=document.createElement('iframe');f.src=url+'?m='+M;f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';f.allow='autoplay';
 var x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-label','Fermer');x.style.cssText='position:absolute;right:10px;bottom:12px;z-index:2;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:#ffc928;color:#222;font-size:20px;font-weight:800';
-x.onclick=function(){try{f.contentWindow.speechSynthesis.cancel()}catch(e){}o.remove()};o.appendChild(f);o.appendChild(x);document.body.appendChild(o)};
-document.body.appendChild(b)}catch(e){}})();
+x.onclick=function(){try{f.contentWindow.speechSynthesis.cancel()}catch(e){}o.remove()};o.appendChild(f);o.appendChild(x);document.body.appendChild(o)}
+function bt(id,txt,lab,ml,url){var b=document.createElement('button');b.id=id;b.setAttribute('aria-label',lab);b.textContent=txt;
+b.style.cssText='position:fixed;left:50%;margin-left:'+ml+'px;bottom:10px;z-index:2147483000;width:46px;height:46px;border-radius:50%;border:2px solid #ffffff90;background:#5b2a86d0;color:#fff;font-size:22px;box-shadow:0 2px 10px #0006;opacity:.9';
+b.onclick=function(){ouvre(url)};document.body.appendChild(b)}
+bt('fam-btn','📖','La famille infernale',-75,'../famille/');bt('pz-btn','🧩','Puzzles',-23,'../puzzle/');bt('mem-btn','🃏','Mémoire',29,'../memoire/');setInterval(function(){var r=document.querySelector('.region-bar'),up=r&&r.offsetParent&&r.getBoundingClientRect().top>innerHeight/2;['fam-btn','pz-btn','mem-btn'].forEach(function(i){var e=document.getElementById(i);if(e)e.style.bottom=up?'66px':'10px'})},500);
+}catch(e){}})();
 </script>
 
 </body>

@@ -1,0 +1,41 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puzzles · Soumaya & Hajar Academy</title>
+<meta name="claude:search" content="Puzzles d'images pour enfants : toucher deux morceaux pour les échanger, 30 illustrations, étoiles à gagner.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(#2b1b5a,#5b2a86);color:#fff;min-height:100vh;text-align:center;padding-bottom:20px}
+header{padding:12px 16px 4px;text-align:left}h1{margin:0;font-size:24px}.st{float:right;background:#ffc928;color:#222;border-radius:16px;padding:4px 12px;font-weight:800}
+.pick{display:flex;gap:8px;overflow-x:auto;padding:8px 14px}.pick button{flex:none;border:3px solid transparent;border-radius:12px;padding:0;background:none;opacity:.75}.pick button.on{border-color:#ffc928;opacity:1}.pick img{display:block;width:96px;height:54px;border-radius:9px;object-fit:cover}
+#msg{margin:8px;font-size:18px;font-weight:700;min-height:24px}
+#box{display:grid;gap:1px;margin:6px auto;width:min(96vw,860px);aspect-ratio:16/9;background:#0004;padding:3px;border-radius:14px}
+#box div{background-repeat:no-repeat;border-radius:2px;cursor:pointer;border:2px solid transparent;box-sizing:border-box}#box .ok{border-color:#2ecc7188}#box .sel{border-color:#ffc928;transform:scale(.96);filter:brightness(1.2)}
+.row{display:flex;gap:10px;justify-content:center;margin:10px}.row button{border:0;border-radius:16px;padding:11px 18px;font-size:16px;font-weight:800;background:#ffffff30;color:#fff}.row .on{background:#fff;color:#4b1e78}
+.pv{width:min(60vw,260px);border-radius:10px;opacity:.9}
+</style></head><body>
+<header><span class="st" id="st">⭐ 0</span><h1>🧩 Puzzles</h1></header>
+<div class="pick" id="pick"></div>
+<div id="msg"></div><div id="box"></div>
+<div class="row"><button id="mix">🔀 Mélanger</button><button id="lvl"></button><button id="peek">👁️ Voir le modèle</button></div>
+<img id="pv" class="pv" hidden>
+<script>
+const IM=['ra_atlas','ra_sahara','ra_essaouira','ra_cuisine','pa_jardin','pa_fontaine','gr_escalier','fu_astronaute','sc_arbre','sc_at_architectes','sc_at_genies','sc_at_phare','sc_at_temps','sc_atelier','sc_atelier2','sc_bn_gare','sc_bos','sc_carte','sc_chateau','sc_cite','sc_escalier','sc_fleuve','sc_foret_vivante','sc_globe_map','sc_ile','sc_jardin_philosophes','sc_mr_carnaval','sc_paperia','sc_papeterie','sc_pp_labo'];
+const KEY='puzzle-v1';let sv={s:0};try{sv=Object.assign(sv,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const qm=new URLSearchParams(location.search).get('m');let hard=qm==='1'?1:qm==='2'?0:(sv.hard||0);
+const $=s=>document.querySelector(s);const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({s:sv.s,hard}))}catch(e){}$('#st').textContent='⭐ '+sv.s};
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';speechSynthesis.speak(u)}catch(e){}};
+let k=0,pz;
+function dims(){return hard?[10,10]:[6,6]}
+function start(i){k=i;const [C,R]=dims(),n=C*R;
+ $('#pick').innerHTML=IM.map((m,j)=>`<button class="${j===k?'on':''}" data-j="${j}"><img src="img/${m}_t.webp" alt=""></button>`).join('');
+ $('#pick').querySelectorAll('button').forEach(b=>b.onclick=()=>start(+b.dataset.j));
+ $('#lvl').textContent=hard?'🧩 10 × 10 · 100 morceaux (Soumaya)':'🧩 6 × 6 · 36 morceaux (Hajar)';$('#lvl').className=hard?'on':'';
+ let o;do{o=[...Array(n).keys()].sort(()=>Math.random()-.5)}while(o.every((v,i)=>v===i));
+ pz={o,sel:null,over:false,C,R};$('#msg').textContent='Touche 2 morceaux pour les échanger';$('#pv').hidden=true;$('#pv').src='img/'+IM[k]+'.webp';draw()}
+function draw(){const {C,R,o}=pz,b=$('#box');b.style.gridTemplateColumns=`repeat(${C},1fr)`;b.style.gridTemplateRows=`repeat(${R},1fr)`;b.innerHTML='';
+ o.forEach((v,pos)=>{const d=document.createElement('div');d.style.backgroundImage=`url(img/${IM[k]}.webp)`;d.style.backgroundSize=`${C*100}% ${R*100}%`;
+  d.style.backgroundPosition=`${C>1?(v%C)/(C-1)*100:0}% ${R>1?Math.floor(v/C)/(R-1)*100:0}%`;if(pz.sel===pos)d.className='sel';else if(v===pos)d.className='ok';
+  d.onclick=()=>{if(pz.over)return;if(pz.sel==null){pz.sel=pos;return draw()}const a=pz.sel;pz.sel=null;[o[a],o[pos]]=[o[pos],o[a]];draw();
+   if(o.every((x,i)=>x===i)){pz.over=true;sv.s+=hard?10:5;save();$('#msg').textContent='🎉 Bravo ! +'+(hard?10:5)+' ⭐';say('Bravo !');setTimeout(()=>start((k+1)%IM.length),2600)}};
+  b.appendChild(d)})}
+$('#mix').onclick=()=>start(k);$('#lvl').onclick=()=>{hard=hard?0:1;save();start(k)};$('#peek').onclick=()=>{$('#pv').hidden=!$('#pv').hidden};
+save();start(0);
+</script></body></html>
