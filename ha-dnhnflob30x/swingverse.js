@@ -67,8 +67,8 @@
     const t = h('b');
     const fin = () => { ecrire({ endsAt }); cadre('🕸️ Swingverse', h('p', { style: 'text-align:center;font-size:1.1em' }, '⏰ Temps écoulé ! Tu pourras rejouer dans 1 heure.'), h('div', { style: 'text-align:center' }, h('button', { type: 'button', style: btn, onclick: fermer }, 'Fermer')), codeParent(lancer)); };
     cadre('🕸️ Swingverse', h('div', { style: 'text-align:center;margin-bottom:8px' }, '⏳ Temps restant : ', t),
-      h('iframe', { src: URL_JEU, title: 'Swingverse', allow: 'fullscreen; gamepad; autoplay', referrerpolicy: 'no-referrer', style: 'width:100%;height:min(62dvh,560px);border:0;border-radius:14px;background:#000' }),
-      h('div', { style: 'text-align:center;margin-top:8px' }, h('a', { href: URL_JEU, target: '_blank', rel: 'noopener', style: 'color:#ffe9a8' }, 'Le jeu ne s’affiche pas ? Ouvrir dans un nouvel onglet')));
+      h('div', { style: 'text-align:center;padding:26px 0' }, h('a', { href: URL_JEU, target: '_blank', rel: 'noopener', style: btn + ';display:inline-block;text-decoration:none;font-size:1.3em;padding:18px 28px' }, '🎮 Lancer le jeu')),
+      h('div', { style: 'text-align:center;margin-top:8px' }, h('a', { href: URL_JEU, target: '_blank', rel: 'noopener', style: 'color:#ffe9a8' }, 'Le jeu s’ouvre dans un nouvel onglet : reviens ici pour voir le temps restant.')));
     const maj = () => { const r = endsAt - Date.now(); if (r <= 0) { stop(); fin(); } else t.textContent = mmss(r); };
     maj(); tick = setInterval(maj, 1000);
   }
