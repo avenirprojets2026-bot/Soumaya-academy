@@ -35,8 +35,8 @@ var x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-
 x.onclick=function(){try{f.contentWindow.speechSynthesis.cancel()}catch(e){}o.remove()};o.appendChild(f);o.appendChild(x);document.body.appendChild(o)}
 function bt(id,txt,lab,ml,url){var b=document.createElement('button');b.id=id;b.setAttribute('aria-label',lab);b.textContent=txt;
 b.style.cssText='position:fixed;left:50%;margin-left:'+ml+'px;bottom:10px;z-index:2147483000;width:46px;height:46px;border-radius:50%;border:2px solid #ffffff90;background:#5b2a86d0;color:#fff;font-size:22px;box-shadow:0 2px 10px #0006;opacity:.9';
-b.onclick=function(){ouvre(url)};document.body.appendChild(b)}
-bt('fam-btn','📖','La famille infernale',-75,'../famille/');bt('pz-btn','🧩','Puzzles',-23,'../puzzle/');bt('mem-btn','🃏','Mémoire',29,'../memoire/');setInterval(function(){var r=document.querySelector('.region-bar'),up=r&&r.offsetParent&&r.getBoundingClientRect().top>innerHeight/2;['fam-btn','pz-btn','mem-btn'].forEach(function(i){var e=document.getElementById(i);if(e)e.style.bottom=up?'66px':'10px'})},500);
+b.onclick=function(){if(url)ouvre(url);else if(window.__sv)window.__sv()};document.body.appendChild(b)}
+bt('fam-btn','📖','La famille infernale',-101,'../famille/');bt('pz-btn','🧩','Puzzles',-49,'../puzzle/');bt('mem-btn','🃏','Mémoire',3,'../memoire/');bt('sv-btn','🕸️','Swingverse',55,null);setInterval(function(){var r=document.querySelector('.region-bar'),up=r&&r.offsetParent&&r.getBoundingClientRect().top>innerHeight/2;['fam-btn','pz-btn','mem-btn','sv-btn'].forEach(function(i){var e=document.getElementById(i);if(e)e.style.bottom=up?'66px':'10px'})},500);
 }catch(e){}})();
 </script>
 
