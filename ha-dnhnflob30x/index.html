@@ -8,6 +8,16 @@
 <title>Hajar Academy</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="app.css">
+<style id="big-q">
+.dialog:not(.title){min-width:min(980px,98vw);max-height:97dvh;padding:16px 20px}
+.dialog:not(.title) .prompt{font-size:clamp(22px,4.6vw,30px);line-height:1.45}
+.dialog:not(.title) .choice{min-height:68px;font-size:clamp(19px,4.2vw,26px);padding:12px 16px}
+.dialog:not(.title) .choice .letter{width:40px;height:40px;font-size:20px}
+.dialog:not(.title) .passage-text{font-size:19px;max-height:30dvh}
+.dialog:not(.title) .feedback{font-size:clamp(18px,3.8vw,22px)}
+.dialog .goodans{font-size:clamp(20px,4.4vw,28px);font-weight:900;color:#d6ffe6;background:#1f8a63;border-radius:12px;padding:10px 14px;margin:8px 0}
+.dialog:not(.title) .answers{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+</style>
 </head>
 <body>
 <div id="app" data-screen="boot">
@@ -35,7 +45,7 @@ x.onclick=function(){try{f.contentWindow.speechSynthesis.cancel()}catch(e){}o.re
 function bt(id,txt,lab,ml,url){var b=document.createElement('button');b.id=id;b.setAttribute('aria-label',lab);b.textContent=txt;
 b.style.cssText='position:fixed;left:50%;margin-left:'+ml+'px;bottom:10px;z-index:2147483000;width:46px;height:46px;border-radius:50%;border:2px solid #ffffff90;background:#5b2a86d0;color:#fff;font-size:22px;box-shadow:0 2px 10px #0006;opacity:.9';
 b.onclick=function(){if(url)ouvre(url);else if(window.__sv)window.__sv()};document.body.appendChild(b)}
-bt('fam-btn','📖','La famille infernale',-101,'../famille/');bt('pz-btn','🧩','Puzzles',-49,'../puzzle/');bt('mem-btn','🃏','Mémoire',3,'../memoire/');bt('sv-btn','🕸️','Swingverse',55,null);setInterval(function(){var r=document.querySelector('.region-bar'),up=r&&r.offsetParent&&r.getBoundingClientRect().top>innerHeight/2;['fam-btn','pz-btn','mem-btn','sv-btn'].forEach(function(i){var e=document.getElementById(i);if(e)e.style.bottom=up?'66px':'10px'});var ov=false;[].forEach.call(document.body.children,function(n){if(/^(fam|pz|mem|sv)-btn$/.test(n.id)||n.tagName==='SCRIPT')return;var cs=getComputedStyle(n);if(cs.position==='fixed'&&cs.display!=='none'&&cs.visibility!=='hidden'&&(+cs.zIndex||0)>=1000){var r=n.getBoundingClientRect();if(r.width>innerWidth*.5&&r.height>innerHeight*.4)ov=true}});['fam-btn','pz-btn','mem-btn','sv-btn'].forEach(function(i){var e=document.getElementById(i);if(e)e.style.display=ov?'none':''})},500);
+bt('fam-btn','📖','La famille infernale',-101,'../famille/');bt('pz-btn','🧩','Puzzles',-49,'../puzzle/');bt('mem-btn','🃏','Mémoire',3,'../memoire/');bt('sv-btn','🕸️','Swingverse',55,null);setInterval(function(){var r=document.querySelector('.region-bar'),up=r&&r.offsetParent&&r.getBoundingClientRect().top>innerHeight/2;['fam-btn','pz-btn','mem-btn','sv-btn'].forEach(function(i){var e=document.getElementById(i);if(e)e.style.bottom=up?'66px':'10px'});var dl=document.getElementById('dialog-layer'),ov=!!(dl&&dl.querySelector('.dialog:not(.title)'));[].forEach.call(document.body.children,function(n){if(/^(fam|pz|mem|sv)-btn$/.test(n.id)||n.tagName==='SCRIPT')return;var cs=getComputedStyle(n);if(cs.position==='fixed'&&cs.display!=='none'&&cs.visibility!=='hidden'&&(+cs.zIndex||0)>=1000){var r=n.getBoundingClientRect();if(r.width>innerWidth*.5&&r.height>innerHeight*.4)ov=true}});['fam-btn','pz-btn','mem-btn','sv-btn'].forEach(function(i){var e=document.getElementById(i);if(e)e.style.display=ov?'none':''})},500);
 }catch(e){}})();
 </script>
 
