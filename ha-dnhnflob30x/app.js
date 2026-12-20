@@ -4139,15 +4139,17 @@ return mk(c,"0 0 600 300")}
 function valleySvg(mode,P){
 var c="";
 c+='<rect width="600" height="260" fill="#cfe9ff"/>';
-c+='<rect class="cx-crue" x="118" y="158" width="364" height="110" fill="#4aa3f0" fill-opacity=".55" stroke="#2b7fd6" stroke-width="3" stroke-dasharray="8 5"/>';
-c+='<polygon points="0,50 0,260 600,260 600,50 480,170 380,170 350,214 250,214 220,170 120,170" fill="#7a5a3a"/>';
-c+='<polygon points="0,50 120,170 220,170 250,214 350,214 380,170 480,170 600,50 600,64 482,184 382,184 352,228 248,228 218,184 118,184 0,64" fill="#5b9d4b"/>';
-c+='<polygon points="254,204 346,204 350,214 250,214" fill="#3e9bf0"/>';
-c+='<text class="cx-crue" x="300" y="140" text-anchor="middle" font-size="17" font-weight="800" fill="#12427a">Crue !</text>';
+c+='<rect class="cx-crue1" x="190" y="182" width="220" height="80" fill="#4aa3f0" fill-opacity=".55" stroke="#2b7fd6" stroke-width="3" stroke-dasharray="8 5"/>';
+c+='<rect class="cx-crue2" x="105" y="154" width="390" height="108" fill="#4aa3f0" fill-opacity=".4" stroke="#2b7fd6" stroke-width="3" stroke-dasharray="8 5"/>';
+c+='<polygon points="0,50 0,260 600,260 600,50 490,160 410,160 400,188 360,188 345,214 255,214 240,188 200,188 190,160 110,160" fill="#7a5a3a"/>';
+c+='<polygon points="0,50 110,160 190,160 200,188 240,188 255,214 345,214 360,188 400,188 410,160 490,160 600,50 600,64 490,174 410,174 400,202 360,202 345,228 255,228 240,202 200,202 190,174 110,174 0,64" fill="#5b9d4b"/>';
+c+='<polygon points="259,204 341,204 345,214 255,214" fill="#3e9bf0"/>';
+c+='<text class="cx-crue1 cx-l1" x="300" y="150" text-anchor="middle" font-size="17" font-weight="800" fill="#12427a">Crue moyenne</text>';
+c+='<text class="cx-crue2 cx-l2" x="300" y="130" text-anchor="middle" font-size="17" font-weight="800" fill="#12427a">Crue exceptionnelle</text>';
 if(mode=="zones"){
-c+=zn("mineur",'<rect class="hit" x="250" y="196" width="100" height="40"/>')+zn("berges",'<polygon class="hit" points="218,168 252,216 262,216 230,168"/><polygon class="hit" points="382,168 348,216 338,216 370,168"/>')+zn("majeur",'<rect class="hit" x="120" y="150" width="96" height="28"/><rect class="hit" x="384" y="150" width="96" height="28"/>')+zn("versant",'<polygon class="hit" points="0,48 122,168 122,196 0,76"/><polygon class="hit" points="600,48 478,168 478,196 600,76"/>')
+c+=zn("mineur",'<rect class="hit" x="255" y="196" width="90" height="40"/>')+zn("berges",'<polygon class="hit" points="238,186 258,216 268,216 248,186"/><polygon class="hit" points="362,186 342,216 332,216 352,186"/>')+zn("inter",'<rect class="hit" x="200" y="172" width="40" height="28"/><rect class="hit" x="360" y="172" width="40" height="28"/>')+zn("majeur",'<rect class="hit" x="110" y="144" width="80" height="26"/><rect class="hit" x="410" y="144" width="80" height="26"/>')+zn("versant",'<polygon class="hit" points="0,48 106,156 106,184 0,76"/><polygon class="hit" points="600,48 494,156 494,184 600,76"/>')
 }else{
-c+=pt("mineur",300,236,P.mineur)+pt("berges",226,192,P.berges)+pt("majeur",168,152,P.majeur)
+c+=pt("mineur",300,238,P.mineur)+pt("berges",248,204,P.berges)+pt("inter",220,172,P.inter)+pt("majeur",150,140,P.majeur)
 }
 var d=mk(c,"0 0 600 260");return d}
 function mapSvg(P){
@@ -4189,16 +4191,18 @@ stage("Petit quiz :",[box]);show()}
 return {h:h,host:host,say:say,mk:mk,pt:pt,zn:zn,stage:stage,place:place,zoneQ:zoneQ,mcq:mcq,cycleSvg:cycleSvg,valleySvg:valleySvg,mapSvg:mapSvg,NS:NS}}
 function cycX(m){var E=cxEng(m),h=E.h,host=E.host,say=E.say,place=E.place,zoneQ=E.zoneQ,mcq=E.mcq,cycleSvg=E.cycleSvg,valleySvg=E.valleySvg,mapSvg=E.mapSvg;
 function riverBonus(){
-var crue=h("button",{class:"btn small",type:"button"},"\ud83c\udf27\ufe0f Voir une crue");
-var v=valleySvg("pts",{mineur:1,berges:2,majeur:3});
-crue.onclick=function(){v.classList.toggle("crue");crue.textContent=v.classList.contains("crue")?"\u2600\ufe0f Retour au temps normal":"\ud83c\udf27\ufe0f Voir une crue"};
+var crue=h("button",{class:"btn small",type:"button"},"\ud83c\udf27\ufe0f Voir une crue moyenne"),lvl=0;
+var v=valleySvg("pts",{mineur:1,berges:2,inter:3,majeur:4});
+crue.onclick=function(){lvl=(lvl+1)%3;v.classList.remove("crue1","crue2");if(lvl==1)v.classList.add("crue1");if(lvl==2)v.classList.add("crue2");crue.textContent=["\ud83c\udf27\ufe0f Voir une crue moyenne","\ud83c\udf0a Voir une crue exceptionnelle","\u2600\ufe0f Retour au temps normal"][lvl]};
 place("La vall\u00e9e d\u2019une rivi\u00e8re, vue en coupe :",v,[
 {k:"mineur",label:"le lit mineur",n:1,info:"Le lit mineur, c\u2019est l\u2019endroit o\u00f9 la rivi\u00e8re coule en temps normal."},
 {k:"berges",label:"les berges",n:2,info:"Les berges sont les bords en pente du lit mineur."},
-{k:"majeur",label:"le lit majeur",n:3,info:"Le lit majeur est la plaine que l\u2019eau recouvre quand la rivi\u00e8re d\u00e9borde : c\u2019est la crue."}],function(){
+{k:"inter",label:"le lit interm\u00e9diaire",n:3,info:"Le lit interm\u00e9diaire (ou lit moyen) est recouvert par les crues moyennes, assez fr\u00e9quentes."},
+{k:"majeur",label:"le lit majeur",n:4,info:"Le lit majeur est recouvert seulement par les crues exceptionnelles, plus rares. Plus la crue est grande, plus elle est rare."}],function(){
 zoneQ("O\u00f9 est-ce ?",valleySvg("zones"),[
 {q:"O\u00f9 l\u2019eau coule-t-elle en temps normal ?",z:"mineur",info:"C\u2019est le lit mineur."},
-{q:"Quelle partie est inond\u00e9e quand la rivi\u00e8re d\u00e9borde ?",z:"majeur",info:"C\u2019est le lit majeur."},
+{q:"Quelle partie est recouverte par une crue moyenne ?",z:"inter",info:"C\u2019est le lit interm\u00e9diaire."},
+{q:"Quelle partie n\u2019est inond\u00e9e que par une crue exceptionnelle ?",z:"majeur",info:"C\u2019est le lit majeur."},
 {q:"Montre les bords en pente du lit mineur.",z:"berges",info:"Ce sont les berges."}],function(){
 place("Le voyage d\u2019une rivi\u00e8re :",mapSvg({source:1,affluent:2,confluent:3,embouchure:4}),[
 {k:"source",label:"la source",n:1,info:"La source, c\u2019est l\u2019endroit o\u00f9 la rivi\u00e8re na\u00eet, souvent en montagne."},
@@ -4206,7 +4210,8 @@ place("Le voyage d\u2019une rivi\u00e8re :",mapSvg({source:1,affluent:2,confluen
 {k:"confluent",label:"le confluent",n:3,info:"Le confluent est l\u2019endroit o\u00f9 deux cours d\u2019eau se rejoignent."},
 {k:"embouchure",label:"l\u2019embouchure",n:4,info:"L\u2019embouchure est l\u2019endroit o\u00f9 le fleuve se jette dans la mer."}],function(){
 mcq([
-{q:"Quand la rivi\u00e8re d\u00e9borde, l\u2019eau envahit\u2026",o:["le lit majeur","le lit mineur","la source"],info:"Le lit majeur se remplit pendant la crue."},
+{q:"Une crue moyenne recouvre\u2026",o:["le lit interm\u00e9diaire","la source","l\u2019embouchure"],info:"Les crues moyennes remplissent le lit interm\u00e9diaire."},
+{q:"Une crue exceptionnelle recouvre tout\u2026",o:["le lit majeur","le lit mineur","un affluent"],info:"Seule une crue exceptionnelle recouvre tout le lit majeur."},
 {q:"Comment s\u2019appelle l\u2019endroit o\u00f9 naissent les cours d\u2019eau ?",o:["la source","l\u2019embouchure","le confluent"],info:"La source est au d\u00e9but de la rivi\u00e8re."},
 {q:"Une petite rivi\u00e8re qui rejoint une plus grande, c\u2019est\u2026",o:["un affluent","une berge","une crue"],info:"Un affluent alimente le cours d\u2019eau principal."}],function(){
 host.replaceChildren(h("p",{class:"prompt"},"\ud83c\udf1f Bravo ! Tu connais le lit mineur, le lit majeur et le voyage d\u2019une rivi\u00e8re !"));say("Bravo ! Tu connais le vocabulaire de la rivi\u00e8re.");m.cel()})})})},[crue])}
