@@ -4145,7 +4145,8 @@ var HR_S=[
 {t:"Les figures",p:[["Le triangle","3 c\u00f4t\u00e9s"],["Le carr\u00e9","4 c\u00f4t\u00e9s"],["Le cercle","0 c\u00f4t\u00e9"]]},
 {t:"\u00c0 quoi \u00e7a sert",p:[["Le livre","se lit"],["Le jus","se boit"],["Le stylo","\u00e9crit"],["Le lit","on y dort"]]},
 {t:"Les contraires",p:[["grand","petit"],["chaud","froid"],["lourd","l\u00e9ger"],["rapide","lent"]]},
-{t:"Les unit\u00e9s",p:[["La longueur","le m\u00e8tre"],["La masse","le gramme"],["La capacit\u00e9","le litre"]]}];
+{t:"Les unit\u00e9s",p:[["La longueur","le m\u00e8tre"],["La masse","le gramme"],["La capacit\u00e9","le litre"]]},
+{t:"Mots de la m\u00eame famille",p:[["froid","refroidir"],["plante","plantation"],["danger","dangereux"],["triangle","triangulaire"]]}];
 function HRel(){
 var host=i("div",{class:"lb-box"}),say=function(t,sp){if(sp!==!1)W(t)};
 var sets=infShuf(HR_S).slice(0,3),r=0,good=0,mist=0;
