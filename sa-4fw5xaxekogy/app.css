@@ -3082,3 +3082,29 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .es-spa-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .es-spa:has(.es-spa-img) { height: auto; aspect-ratio: 4 / 3; background: none; }
 .es-spa:has(.es-spa-img) { margin-bottom: 4px; }
+.cx-svg{margin:6px 0}
+.cx-svg svg{display:block;width:100%;height:auto;max-height:42vh;border-radius:14px}
+.cx-svg .pt{cursor:pointer}
+.cx-svg .pt circle{fill:#fff;stroke:#7a4ad8;stroke-width:3}
+.cx-svg .pt text.n{font:800 18px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#4a2aa0;pointer-events:none}
+.cx-svg .pt.sel circle{fill:#ffe48a}
+.cx-svg .pt.ok circle{fill:#2fae6a;stroke:#1b7a49}
+.cx-svg .pt.ok text.n,.cx-svg .pt.rev text.n{fill:#fff}
+.cx-svg .pt.rev circle{fill:#f39a3d;stroke:#b3650f}
+.cx-svg .pt.pulse circle{animation:cxp .55s ease-in-out 4;transform-box:fill-box;transform-origin:center}
+@keyframes cxp{50%{transform:scale(1.45);fill:#ffd35a}}
+.cx-svg .pt text.cap{font:800 15px system-ui,sans-serif;fill:#173a63;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;text-anchor:start;dominant-baseline:central;pointer-events:none}
+.cx-svg .z{cursor:pointer}
+.cx-svg .z .hit{fill:transparent}
+.cx-svg .z:hover .hit{fill:rgba(255,228,138,.45)}
+.cx-svg .z.pulse .hit{fill:rgba(255,204,51,.6);stroke:#f39a3d;stroke-width:4;stroke-dasharray:8 5;animation:cxb .5s ease-in-out infinite alternate}
+@keyframes cxb{to{fill:rgba(255,204,51,.25)}}
+.cx-svg .z.okz .hit{fill:rgba(47,174,106,.5)}
+.cx-svg .cx-crue{opacity:0;transition:opacity .8s}
+.cx-svg.crue .cx-crue{opacity:1}
+.cx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.cx-chips .btn.sel{outline:3px solid #ffd35a;background:#ffe48a;color:#2a1b5c}
+.cx-chips .btn:disabled{opacity:.45}
+.cx-chips .btn.ok{background:#2fae6a;color:#fff}
+.cx-chips .btn.ko{background:#d9534f;color:#fff}
+.cx-q{font-weight:800;margin:6px 0}
