@@ -3108,3 +3108,9 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .cx-chips .btn.ok{background:#2fae6a;color:#fff}
 .cx-chips .btn.ko{background:#d9534f;color:#fff}
 .cx-q{font-weight:800;margin:6px 0}
+.cx-svg .satl{opacity:0;transition:opacity .5s;pointer-events:none}
+.cx-svg.sat svg{filter:saturate(.75) contrast(1.15) brightness(.9)}
+.cx-svg.sat .satl{opacity:1}
+.cx-chips .sw{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:1px solid #fff8}
+.cx-svg.cro .z{cursor:pointer}
+.cx-svg.cro .z.pulse{filter:drop-shadow(0 0 7px #f39a3d)}
