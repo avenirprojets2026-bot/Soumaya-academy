@@ -18,16 +18,16 @@ header{padding:12px 16px 4px;text-align:left}h1{margin:0;font-size:24px}.st{floa
 <img id="pv" class="pv" hidden>
 <script>
 const IM=['ra_atlas','ra_sahara','ra_essaouira','ra_cuisine','pa_jardin','pa_fontaine','gr_escalier','fu_astronaute','sc_arbre','sc_at_architectes','sc_at_genies','sc_at_phare','sc_at_temps','sc_atelier','sc_atelier2','sc_bn_gare','sc_bos','sc_carte','sc_chateau','sc_cite','sc_escalier','sc_fleuve','sc_foret_vivante','sc_globe_map','sc_ile','sc_jardin_philosophes','sc_mr_carnaval','sc_paperia','sc_papeterie','sc_pp_labo'];
-const KEY='puzzle-v1';let sv={s:0};try{sv=Object.assign(sv,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const KEY='puzzle-v2';let sv={s:0};try{const old=JSON.parse(localStorage.getItem('puzzle-v1')||'{}');sv.s=old.s||0;sv=Object.assign(sv,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const qm=new URLSearchParams(location.search).get('m');let hard=qm==='1'?1:qm==='2'?0:(sv.hard||0);
 const $=s=>document.querySelector(s);const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({s:sv.s,hard}))}catch(e){}$('#st').textContent='⭐ '+sv.s};
 const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';speechSynthesis.speak(u)}catch(e){}};
 let k=0,pz;
-function dims(){return hard?[10,10]:[6,6]}
+function dims(){return hard?[8,8]:[6,6]}
 function start(i){k=i;const [C,R]=dims(),n=C*R;
  $('#pick').innerHTML=IM.map((m,j)=>`<button class="${j===k?'on':''}" data-j="${j}"><img src="img/${m}_t.webp" alt=""></button>`).join('');
  $('#pick').querySelectorAll('button').forEach(b=>b.onclick=()=>start(+b.dataset.j));
- $('#lvl').textContent=hard?'🧩 10 × 10 · 100 morceaux (Soumaya)':'🧩 6 × 6 · 36 morceaux (Hajar)';$('#lvl').className=hard?'on':'';
+ $('#lvl').textContent=hard?'🧩 8 × 8 · 64 morceaux (Soumaya)':'🧩 6 × 6 · 36 morceaux (Hajar)';$('#lvl').className=hard?'on':'';
  let o;do{o=[...Array(n).keys()].sort(()=>Math.random()-.5)}while(o.every((v,i)=>v===i));
  pz={o,sel:null,over:false,C,R,tries:0};$('#hint').hidden=true;$('#msg').textContent='Touche 2 morceaux pour les échanger';$('#pv').hidden=true;$('#pv').src='img/'+IM[k]+'.webp';draw()}
 function draw(){const {C,R,o}=pz,b=$('#box');b.style.gridTemplateColumns=`repeat(${C},1fr)`;b.style.gridTemplateRows=`repeat(${R},1fr)`;b.innerHTML='';const W=Math.min(innerWidth*.99,1200),A=Math.max(1.4,Math.min(16/9,W/Math.max(300,innerHeight-250))),K=(16/9)/A;b.style.aspectRatio=A;
