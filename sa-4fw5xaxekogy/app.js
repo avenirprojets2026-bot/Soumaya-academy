@@ -4529,6 +4529,8 @@ var GR_R=[
 {t:"Les unit\u00e9s",p:[["La longueur","le m\u00e8tre"],["La capacit\u00e9","le litre"],["La masse","le gramme"],["La dur\u00e9e","la seconde"]]},
 {t:"Les mesures",p:[["Une cannette","33 cl"],["La hauteur d\u2019une porte","2 m"],["Un \u00e9l\u00e9phant","5 tonnes"],["Un verre d\u2019eau","20 cl"]]},
 {t:"P\u00e9rim\u00e8tre ou aire",p:[["Le tour d\u2019une figure","le p\u00e9rim\u00e8tre"],["La surface \u00e0 l\u2019int\u00e9rieur","l\u2019aire"],["Le nombre de carr\u00e9s de 1 cm de c\u00f4t\u00e9","l\u2019aire en cm\u00b2"]]},
+{t:"Les synonymes",p:[["malin","rus\u00e9"],["casser","briser"],["gentil","adorable"]]},
+{t:"Les synonymes (2)",p:[["fini","termin\u00e9"],["rapidit\u00e9","vitesse"],["b\u00eatise","idiotie"]]},
 {t:"Les pr\u00e9fixes",p:[["kilo","1 000 fois plus grand"],["centi","100 fois plus petit"],["milli","1 000 fois plus petit"],["hecto","100 fois plus grand"]]}];
 function grRel(host,say){
 var sets=grShuf(GR_R).slice(0,3),r=0,good=0,mist=0;
