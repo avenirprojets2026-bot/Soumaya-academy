@@ -3125,3 +3125,5 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .brou-cv{width:100%;max-width:420px;height:auto;background:#fffdf3 repeating-linear-gradient(0deg,transparent 0 23px,#cfe3f5 23px 24px);border-radius:12px;touch-action:none;margin-top:6px;display:block}
 
 .trou-slot{display:inline-block;min-width:90px;border-bottom:3px dashed #ffd35a;margin:0 4px;text-align:center;font-weight:800}.trou-slot.ok{color:#2fd37a;border-bottom-color:#2fd37a}.trou-ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.trou-w.ok{background:#2fae6a;color:#fff}.trou-w.bad{background:#d9534f;color:#fff;opacity:.6}
+
+.cf-scene{position:relative;width:100%;aspect-ratio:4/3;background:linear-gradient(#2a2a35,#4a3a2a);border-radius:16px;overflow:hidden}.cf-bg{position:absolute;inset:0;width:100%;height:100%}.cf-o{position:absolute;width:17%;aspect-ratio:1;background:#0003;border:0;border-radius:12px;padding:3px}.cf-o.ok{outline:4px solid #3ddc84}.cf-o.bad{outline:4px solid #d9534f}
