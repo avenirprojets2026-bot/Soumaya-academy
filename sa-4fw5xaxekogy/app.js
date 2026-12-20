@@ -4715,9 +4715,9 @@ gen();render()}
 function grMe(host,say){
 var qs=[],i=0,good=0,err=0,lock=!1;
 function R(n){return Math.floor(Math.random()*n)}
-var T=[[["g",1],["dag",10],["hg",100],["kg",1000]],[["ml",1],["cl",10],["dl",100],["l",1000]],[["mm",1],["cm",10],["dm",100],["m",1000]]];
+var T=[[["mg",1],["g",1000],["dag",10000],["hg",100000],["kg",1000000]],[["ml",1],["cl",10],["dl",100],["l",1000]],[["mm",1],["cm",10],["dm",100],["m",1000],["km",1000000]]];
 function fm(t){var x=t/10;return String(x).replace(".",",")}
-function gen(){qs=[];for(var k=0;k<8;k++){var U=T[k%3],a=R(4),b=R(4);while(b==a)b=R(4);var t1=1+R(R(2)?300:60),t2,f1=U[a][1],f2=U[b][1];
+function gen(){qs=[];for(var k=0;k<8;k++){var U=T[k%3],a=R(U.length),b=R(U.length);while(b==a)b=R(U.length);var t1=1+R(R(2)?300:60),t2,f1=U[a][1],f2=U[b][1];
 if(k%4==0&&f1>f2)t2=t1*f1/f2;else if(k%4==0){var tmp=a;a=b;b=tmp;f1=U[a][1];f2=U[b][1];t2=t1*f1/f2}
 else{var c=t1*f1/f2;t2=Math.max(1,Math.round(c*(0.2+Math.random()*1.8)));if(t2*f2==t1*f1)t2+=1}
 var l=t1*f1,r=t2*f2,sg=l==r?"=":l>r?">":"<";
