@@ -3115,3 +3115,5 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .cx-chips .sw{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:1px solid #fff8}
 .cx-svg.cro .z{cursor:pointer}
 .cx-svg.cro .z.pulse{filter:drop-shadow(0 0 7px #f39a3d)}
+
+.gr-bar{height:12px;border-radius:8px;background:#ffffff33;margin:6px 0;overflow:hidden}.gr-fill{height:100%;background:#2fae6a;transition:width .4s}.gr-num{font-weight:700;opacity:.8;margin:4px 0}.gr-opts{display:grid;gap:8px;margin:8px 0}.gr-opt{text-align:left;justify-content:flex-start}.gr-opt.ok{background:#2fae6a;color:#fff}.gr-opt.ko{background:#d9534f;color:#fff}.gr-fb{margin:8px 0;font-weight:600}.gr-r.ok{color:#2fae6a}.gr-r.ko{color:#d9534f}.gr-stairs{display:flex;gap:3px;margin:8px 0 18px;align-items:flex-start}.gr-step{flex:1;text-align:center;padding:8px 0;border-radius:8px;background:#ffffff26;font-weight:800;min-width:0}.gr-step.from{background:#ff9d3d;color:#2a1b5c}.gr-step.to{background:#4aa8ff;color:#fff}
