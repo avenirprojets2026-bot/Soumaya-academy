@@ -17,7 +17,7 @@ function next(){
  if(st.i%2===0){const a=TA[R(TA.length)];st.q=cap(a[1])+' vit sur la terre ou dans l’eau ?';st.say=cap(a[1])+' est un animal '+(a[2]?'aquatique':'terrestre')+' !';
   body.innerHTML='<div class="em">'+a[0]+'</div>';
   [['Terre 🌍',0,'t'],['Eau 🌊',1,'']].forEach(o=>{const b=document.createElement('button');b.className='ch '+o[2];b.textContent=o[0];b.onclick=()=>pickA(o[1]===a[2],b);row.append(b)});body.append(row)}
- else{const e=EAT[R(EAT.length)];st.q=cap(e[1])+' : qu’est-ce qu’il mange ou aime ?';st.say=cap(e[1])+' aime '+e[3]+' !';
+ else{const e=EAT[R(EAT.length)];st.q='Qu’est-ce que mange '+e[1]+' ?';st.say=cap(e[1])+' aime '+e[3]+' !';
   body.innerHTML='<div class="em">'+e[0]+'</div>';
   const others=EAT.filter(x=>x[2]!==e[2]).sort(()=>Math.random()-.5).slice(0,2);
   [e].concat(others).sort(()=>Math.random()-.5).forEach(o=>{const b=document.createElement('button');b.className='ch big';b.textContent=o[2];b.onclick=()=>{tts(o[3]);pickA(o[2]===e[2],b)};row.append(b)});body.append(row)}
