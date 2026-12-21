@@ -1,7 +1,7 @@
 // AAE3D — séquence de vol énergétique (Zakaria). Effets et décor originaux.
 import * as THREE from 'three';
 import { loadModel } from './loader.js?v=5';
-import { PowerFX, LEVELS } from './power.js?v=6';
+import { PowerFX, LEVELS } from './power.js?v=7';
 
 // bruit de valeur lissé (déterministe)
 function hash(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
@@ -165,7 +165,7 @@ export class FlightZone {
   update(dt) {
     const g = this.g; this.t += dt;
     // ralenti pendant la question
-    let target = 1; if (this.rings && this.rings.G.position.z - this.z > -110) target = 0.33; if (this.cineT > 0) target = 0.02; this.slow += (target - this.slow) * Math.min(1, dt * 3);
+    let target = 1; if (this.rings && this.rings.G.position.z - this.z > -80) target = 0.5; if (this.cineT > 0) target = 0.02; this.slow += (target - this.slow) * Math.min(1, dt * 3);
     const v = this.speed * this.slow * (this.slow > 0.9 ? this.g.speedX : 1), dz = v * dt; this.z -= dz;
     const J = g.joy; if (J && (J.x || J.y) && this.cineT <= 0) { this.xFree = Math.max(-19, Math.min(19, this.xFree + J.x * 24 * dt)); this.altOff = Math.max(-7, Math.min(7, this.altOff - J.y * 10 * dt)); this.lastVert = this.t;
       const nc = Math.max(0, Math.min(2, Math.round(this.xFree / 16 + 1))); if (nc !== this.col) { this.rollT = 0.6; this.rollDir = nc > this.col ? 1 : -1; this.col = nc; } }

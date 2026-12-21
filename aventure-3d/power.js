@@ -13,6 +13,31 @@ export const LEVELS = [
 function glow(c1, c2) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, c1); gr.addColorStop(0.4, c2); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); }
 function flameTex() { const c = document.createElement('canvas'); c.width = 64; c.height = 256; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 256, 0, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.25, 'rgba(255,255,255,.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(32, 128, 22, 126, 0, 0, 7); g.fill(); return new THREE.CanvasTexture(c); }
 
+// longues mèches en pointes (cheveux d'énergie originaux), en unités « taille de tête »
+function hairGeometry() {
+  const parts = [], up = new THREE.Vector3(0, 1, 0);
+  const add = (base, dir, len, rad) => {
+    const g = new THREE.ConeGeometry(rad, len, 6, 1); g.translate(0, len / 2, 0);
+    const q = new THREE.Quaternion().setFromUnitVectors(up, dir.clone().normalize());
+    g.applyQuaternion(q); g.translate(base.x, base.y, base.z); parts.push(g.toNonIndexed());
+  };
+  // couronne de grandes pointes vers le haut et l'arrière
+  for (let i = 0; i < 11; i++) { const a = -Math.PI * 0.95 + (i / 10) * Math.PI * 1.9; const sx = Math.sin(a), cz = Math.cos(a);
+    const base = new THREE.Vector3(sx * 0.42, 0.25 + Math.abs(cz) * 0.05, -cz * 0.42 * -1);
+    const dir = new THREE.Vector3(sx * 0.9, 1.1, -0.9 + cz * 0.25);
+    add(base, dir, 1.05 + Math.random() * 0.5 + (cz < 0 ? 0.35 : 0), 0.2 + Math.random() * 0.05); }
+  // pointes du sommet
+  for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; add(new THREE.Vector3(Math.cos(a) * 0.2, 0.5, Math.sin(a) * 0.2 - 0.1), new THREE.Vector3(Math.cos(a) * 0.4, 1.4, -0.7 + Math.sin(a) * 0.2), 1.2 + Math.random() * 0.4, 0.22); }
+  // longues mèches dans le dos
+  for (let i = 0; i < 5; i++) { const x = (i - 2) * 0.2; add(new THREE.Vector3(x, 0.15, -0.35), new THREE.Vector3(x * 0.8, -0.35, -1), 1.3 + Math.random() * 0.4, 0.18); }
+  // mèches de devant
+  for (let i = 0; i < 4; i++) { const x = (i - 1.5) * 0.22; add(new THREE.Vector3(x, 0.35, 0.38), new THREE.Vector3(x * 0.6, -0.6, 0.9), 0.45 + Math.random() * 0.15, 0.1); }
+  let n = 0; parts.forEach((p) => n += p.attributes.position.count);
+  const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3); let o = 0;
+  parts.forEach((p) => { pos.set(p.attributes.position.array, o * 3); nor.set(p.attributes.normal.array, o * 3); o += p.attributes.position.count; });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); return g;
+}
+
 export class PowerFX {
   constructor(scene) {
     this.S = scene; this.level = 0; this.t = 0; this.U = { uHair: { value: new THREE.Color(0xffd23a) }, uHairAmt: { value: 0 }, uRim: { value: new THREE.Color(0) }, uRimAmt: { value: 0 }, uHairY: { value: 0.88 }, uBackY: { value: 0.74 }, uBackZ: { value: 0 }, uH: { value: 1 }, uMinY: { value: 0 } };
@@ -57,6 +82,20 @@ export class PowerFX {
       };
       o.material.needsUpdate = true;
     });
+    // cheveux d'énergie accrochés à l'os de la tête
+    try {
+      let head = null; model.traverse((o) => { if (!head && o.isBone && /head/i.test(o.name) && !/top|end|nub/i.test(o.name)) head = o; });
+      if (head) {
+        model.updateMatrixWorld(true); const wb = new THREE.Box3().setFromObject(model); const hp = head.getWorldPosition(new THREE.Vector3());
+        const mq = model.getWorldQuaternion(new THREE.Quaternion()); const mUp = new THREE.Vector3(0, 1, 0).applyQuaternion(mq);
+        const pp = head.parent && head.parent.isBone ? head.parent.getWorldPosition(new THREE.Vector3()) : null; const hs = Math.max(0.01, pp ? hp.distanceTo(pp) * 2.2 : (wb.max.y - hp.y) * 0.95);
+        const P = hp.clone().addScaledVector(mUp, hs * 0.55);
+        this.hairBone = head; this.hairLocal = head.worldToLocal(P.clone()); this.hairSize = hs;
+        this.hairQ = head.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(mq);
+        this.hairMat = new THREE.MeshStandardMaterial({ color: 0xffd23a, emissive: 0xffd23a, emissiveIntensity: 0.7, roughness: 0.35, metalness: 0.1, flatShading: true });
+        this.hair = new THREE.Mesh(hairGeometry(), this.hairMat); this.hair.visible = false; this.hair.frustumCulled = false; this.S.add(this.hair);
+      }
+    } catch (e) { this.hair = null; }
     // fantômes pour le flash (copies du héros)
     for (let i = 0; i < 4; i++) { const gh = skClone(model); gh.traverse((o) => { if (o.isMesh) { o.material = new THREE.MeshBasicMaterial({ color: 0xffd23a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }); o.frustumCulled = false; } }); gh.visible = false; this.S.add(gh); this.ghosts.push({ m: gh, life: 0 }); }
   }
@@ -65,6 +104,7 @@ export class PowerFX {
     this.level = l; const L = LEVELS[l]; const U = this.U;
     U.uHairAmt.value = L.hair ? 1 : 0; if (L.hair && L.hair !== 'cosmic') U.uHair.value.set(L.hair);
     U.uRim.value.set(L.rim); U.uRimAmt.value = l ? 1.3 : 0;
+    if (this.hair) { this.hair.visible = !!L.hair; if (L.hair && L.hair !== 'cosmic') { this.hairMat.color.set(L.hair); this.hairMat.emissive.set(L.hair); } this.hairPop = 0.35; }
     const ac = new THREE.Color(L.aura); this.halo.material.color.copy(ac); this.flames.forEach((f) => f.material.color.copy(ac)); this.sparks.material.color.copy(ac);
     this.bolts.material.color.set(l >= 2 ? 0xcfeeff : 0xffffff); this.ghosts.forEach((g) => g.m.traverse((o) => { if (o.isMesh) o.material.color.copy(ac); }));
   }
@@ -81,6 +121,14 @@ export class PowerFX {
   update(dt, center, fwd, speed) {
     this.t += dt; const L = this.level, on = L > 0;
     if (LEVELS[L].hair === 'cosmic') this.U.uHair.value.setHSL((this.t * 0.25) % 1, 0.8, 0.65);
+    if (this.hair && this.hair.visible) {
+      const b = this.hairBone; b.updateWorldMatrix(true, false);
+      this.hair.position.copy(b.localToWorld(this.hairLocal.clone())); this.hair.quaternion.copy(b.getWorldQuaternion(new THREE.Quaternion())).multiply(this.hairQ);
+      if (LEVELS[L].hair === 'cosmic') { this.hairMat.color.setHSL((this.t * 0.25) % 1, 0.8, 0.6); this.hairMat.emissive.copy(this.hairMat.color); }
+      this.hairPop = Math.max(0, (this.hairPop || 0) - dt);
+      const k = this.hairSize * (1 + this.hairPop * 1.2); this.hair.scale.set(k, k * (1 + Math.sin(this.t * 18) * 0.04), k);
+      this.hairMat.emissiveIntensity = 0.6 + Math.sin(this.t * 9) * 0.15 + this.hairPop;
+    }
     this.group.position.copy(center);
     this.halo.material.opacity = on ? 0.55 + Math.sin(this.t * 14) * 0.12 : 0.25; const hs = on ? 5.5 + Math.sin(this.t * 11) * 0.5 : 3.8; this.halo.scale.set(hs, hs, 1);
     this.flames.forEach((f, i) => { const u = f.userData; u.ph += dt * (3 + i % 3); const k = (u.ph % 1); const r = u.r * (1 + 0.4 * Math.sin(u.ph * 2));

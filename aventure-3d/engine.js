@@ -1,8 +1,8 @@
 // Academy Adventure Engine 3D — moteur commun (Three.js, sans étape de compilation)
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { KIDS, shuffle, R } from './content.js?v=7';
-import { FlightZone } from './flight.js?v=6';
+import { KIDS, shuffle, R } from './content.js?v=8';
+import { FlightZone } from './flight.js?v=7';
 import { loadModel } from './loader.js?v=5';
 import { buildDecor } from './decor.js?v=3';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -279,7 +279,7 @@ export class Game {
     if (this.mixer) { if (this.run) this.run.timeScale = this.state === 'run' ? Math.min(2.4, Math.max(0.35, this.speedMul * this.speedX)) * 1.1 : 0.4; this.mixer.update(dt); }
     // vitesse : ralenti net pendant la question
     let target = 1;
-    if (this.gate && this.gate.G.position.z > -48) target = c.slowFactor / this.speedX;
+    if (this.gate && this.gate.G.position.z > -32) target = c.slowFactor / this.speedX;
     if (this.stumbleT > 0) { this.stumbleT -= dt; target = Math.min(target, 0.35); }
     if (this.state !== 'run') target = 0;
     this.speedMul += (target - this.speedMul) * Math.min(1, dt * 3);
