@@ -81,44 +81,62 @@ export function buildDecor(game) {
 
 
   // --- Décors sculptés 3D (monde premium) ---
-  const PREM = { soumaya: true };
+  const L = () => (Math.random() < 0.5 ? -1 : 1);
+  // [fichier, nombre, placement -> [x, hauteur, y], intensité lumineuse, rôle]
+  const PREM = {
+    soumaya: { f: (n) => n, stone: [150, 45, -8, -22], gap: '#3d4a36', moss: 'rgba(70,130,60,.55)', grass: ['#2f6b33', '#3f8a3e', '#265a2b', '#6fb04f'], spec: [
+      ['arbre', perf ? 6 : 10, () => [L() * rnd(9.5, 18), rnd(9, 13)], 0, 'tree'],
+      ['cristaux', perf ? 4 : 8, () => [L() * rnd(5.4, 7.8), rnd(1.6, 2.6)], 0.9, 'side'],
+      ['champis', perf ? 5 : 10, () => [L() * rnd(5.2, 8.5), rnd(0.9, 1.4)], 0.55, 'side'],
+      ['ruines', perf ? 2 : 3, () => [L() * rnd(10, 14), rnd(4.5, 6)], 0, 'far'],
+      ['coffre', 2, () => [L() * 5.6, 1.1], 0.25, 'face'],
+      ['portail', 1, () => [0, 12.5], 0.45, 'arch']] },
+    hajar: { f: (n) => 'hajar_' + n, stone: [228, 50, -12, -4], gap: '#e7b9d6', moss: 'rgba(255,170,220,.6)', grass: ['#9fd88f', '#b7e8a5', '#86c77a', '#f7b6dc'], spec: [
+      ['arbre', perf ? 6 : 10, () => [L() * rnd(9.5, 18), rnd(8, 11)], 0, 'tree'],
+      ['cristaux', perf ? 4 : 8, () => [L() * rnd(5.4, 7.8), rnd(1.5, 2.4)], 0.9, 'side'],
+      ['fleurs', perf ? 5 : 10, () => [L() * rnd(5.2, 8.5), rnd(1.0, 1.5)], 0.5, 'side'],
+      ['maison', perf ? 2 : 3, () => [L() * rnd(10, 14), rnd(4, 5.5)], 0.15, 'face'],
+      ['doudou', 2, () => [L() * 6.4, 2.4], 0, 'face'],
+      ['portail', 1, () => [0, 11.5], 0.4, 'arch']] },
+    zakaria: { f: (n) => 'zakaria_' + n, stone: [215, 35, -5, -30], gap: '#8fcf7a', moss: 'rgba(120,200,90,.55)', grass: ['#56b84a', '#6fcf5c', '#44a03e', '#ffe066'], spec: [
+      ['arbre', perf ? 6 : 10, () => [L() * rnd(9.5, 18), rnd(8, 11)], 0, 'tree'],
+      ['blocs', perf ? 4 : 8, () => [L() * rnd(5.6, 8), rnd(1.4, 2.2)], 0.12, 'side'],
+      ['etoiles', perf ? 5 : 10, () => [L() * rnd(5.2, 8.5), rnd(1.0, 1.5)], 0.8, 'side'],
+      ['ile', perf ? 2 : 3, () => [L() * rnd(11, 16), rnd(4.5, 6), rnd(4, 7)], 0.1, 'far'],
+      ['trophee', 2, () => [L() * 5.8, 1.7], 0.3, 'face'],
+      ['but', 1, () => [0, 9.5], 0.45, 'arch']] },
+  };
+  const W = PREM[game.k];
   const props = [];
-  if (PREM[game.k]) (async () => {
+  if (W) (async () => {
     const D = 'models/deco/';
-    const spec = [
-      ['arbre', perf ? 6 : 10, () => [(Math.random() < 0.5 ? -1 : 1) * rnd(9.5, 18), rnd(9, 13)], 0],
-      ['cristaux', perf ? 4 : 8, () => [(Math.random() < 0.5 ? -1 : 1) * rnd(5.4, 7.8), rnd(1.6, 2.6)], 0.9],
-      ['champis', perf ? 5 : 10, () => [(Math.random() < 0.5 ? -1 : 1) * rnd(5.2, 8.5), rnd(0.9, 1.4)], 0.55],
-      ['ruines', perf ? 2 : 3, () => [(Math.random() < 0.5 ? -1 : 1) * rnd(10, 14), rnd(4.5, 6)], 0],
-      ['coffre', 2, () => [(Math.random() < 0.5 ? -1 : 1) * 5.6, 1.1], 0.25],
-      ['portail', 1, () => [0, 12.5], 0.45],
-    ];
+    const spec = W.spec;
     const box = new THREE.Box3(), sz = new THREE.Vector3(), ctr = new THREE.Vector3();
-    for (const [name, n, place, glow] of spec) {
-      const g = await loadModel(D + name + '.glb.b64.txt'); if (!g) continue;
+    for (const [name, n, place, glow, role] of spec) {
+      const g = await loadModel(D + W.f(name) + '.glb.b64.txt'); if (!g) continue;
       const base = g.scene; base.updateMatrixWorld(true); box.setFromObject(base); box.getSize(sz); box.getCenter(ctr);
       base.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = true; const m = o.material; if (m && glow && m.map) { m.emissive = new THREE.Color(0xffffff); m.emissiveMap = m.map; m.emissiveIntensity = glow; } if (m) m.needsUpdate = true; } });
       for (let i = 0; i < n; i++) {
-        const [x, h] = place(); const k = h / sz.y;
+        const [x, h, y0] = place(); const k = h / sz.y;
         const wrap = new THREE.Group(), inner = base.clone(true);
         inner.position.set(-ctr.x, -box.min.y, -ctr.z); wrap.add(inner); wrap.scale.setScalar(k);
-        wrap.rotation.y = name === 'portail' ? 0 : name === 'coffre' ? (x < 0 ? Math.PI / 2 : -Math.PI / 2) : rnd(0, 6.28);
-        const z = name === 'portail' ? -70 : -(LOOP / n) * i - rnd(0, LOOP / n);
-        wrap.position.set(x, 0, z); S.add(wrap); props.push({ o: wrap, name, place });
+        wrap.rotation.y = role === 'arch' ? 0 : role === 'face' ? (x < 0 ? Math.PI / 2 : -Math.PI / 2) : rnd(0, 6.28);
+        const z = role === 'arch' ? -70 : -(LOOP / n) * i - rnd(0, LOOP / n);
+        wrap.position.set(x, y0 || 0, z); S.add(wrap); props.push({ o: wrap, name, place, role, y0: y0 || 0 });
       }
     }
-    // piste en pavés moussus, herbe au sol, massifs simples retirés
-    try {
+    // piste en pavés, herbe au sol, massifs simples retirés
+    try { const Wd = W;
       if (game.bushes) game.bushes.m.visible = false;
       const tc = game.trackTex && game.trackTex.image;
       if (tc && tc.getContext) {
         const g = tc.getContext('2d'), W = tc.width, H = tc.height;
-        g.fillStyle = '#3d4a36'; g.fillRect(0, 0, W, H);
+        g.fillStyle = Wd.gap; g.fillRect(0, 0, W, H);
         for (let y = 0; y < H; y += 28) for (let x = -20; x < W; x += 0) {
-          const w = rnd(34, 62), h = rnd(22, 27), sh = 150 + Math.random() * 45 | 0;
-          g.fillStyle = `rgb(${sh},${sh - 8},${sh - 22})`; g.beginPath(); g.roundRect(x + 2, y + 2, w - 4, h - 4, 7); g.fill();
+          const w = rnd(34, 62), h = rnd(22, 27), sh = Wd.stone[0] + Math.random() * Wd.stone[1] | 0;
+          g.fillStyle = `rgb(${sh},${Math.max(0, Math.min(255, sh + Wd.stone[2]))},${Math.max(0, Math.min(255, sh + Wd.stone[3]))})`; g.beginPath(); g.roundRect(x + 2, y + 2, w - 4, h - 4, 7); g.fill();
           g.fillStyle = 'rgba(255,255,255,.12)'; g.beginPath(); g.roundRect(x + 4, y + 3, w - 10, 5, 3); g.fill();
-          if (Math.random() < 0.35) { g.fillStyle = 'rgba(70,130,60,.55)'; g.beginPath(); g.ellipse(x + rnd(4, w - 4), y + rnd(3, h - 3), rnd(4, 10), rnd(3, 6), 0, 0, 7); g.fill(); }
+          if (Math.random() < 0.35) { g.fillStyle = Wd.moss; g.beginPath(); g.ellipse(x + rnd(4, w - 4), y + rnd(3, h - 3), rnd(4, 10), rnd(3, 6), 0, 0, 7); g.fill(); }
           x += w;
         }
         g.globalAlpha = 0.85; g.fillStyle = '#ffd76b'; [170, 342].forEach((x) => { for (let y = 0; y < H; y += 32) { g.beginPath(); g.arc(x, y + 16, 4, 0, 7); g.fill(); } }); g.globalAlpha = 1;
@@ -126,14 +144,14 @@ export function buildDecor(game) {
       }
       if (game.gndMat) {
         const gt = document.createElement('canvas'); gt.width = gt.height = 256; const g2 = gt.getContext('2d');
-        g2.fillStyle = '#2f6b33'; g2.fillRect(0, 0, 256, 256);
-        for (let i = 0; i < 2600; i++) { const v = Math.random(); g2.strokeStyle = v < 0.5 ? '#3f8a3e' : v < 0.85 ? '#265a2b' : '#6fb04f'; g2.beginPath(); const x = Math.random() * 256, y = Math.random() * 256; g2.moveTo(x, y); g2.lineTo(x + rnd(-2, 2), y - rnd(3, 8)); g2.stroke(); }
+        g2.fillStyle = Wd.grass[0]; g2.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 2600; i++) { const v = Math.random(); g2.strokeStyle = v < 0.5 ? Wd.grass[1] : v < 0.85 ? Wd.grass[2] : Wd.grass[3]; g2.beginPath(); const x = Math.random() * 256, y = Math.random() * 256; g2.moveTo(x, y); g2.lineTo(x + rnd(-2, 2), y - rnd(3, 8)); g2.stroke(); }
         const t2 = new THREE.CanvasTexture(gt); t2.colorSpace = THREE.SRGBColorSpace; t2.wrapS = t2.wrapT = THREE.RepeatWrapping; t2.repeat.set(90, 90);
         game.gndMat.map = t2; game.gndMat.color.set(0xffffff); game.gndMat.needsUpdate = true;
       }
     } catch (e) {}
     // les arbres sculptés remplacent les arbres simples
-    if (props.some((p) => p.name === 'arbre')) { trunk.visible = crown.visible = false; }
+    if (props.some((p) => p.role === 'tree')) { trunk.visible = crown.visible = false; }
   })();
   let t = 0;
   function update(dz, dt) {
@@ -167,7 +185,7 @@ export function buildDecor(game) {
 
     mists.forEach((m, i) => { m.z += dz; if (m.z > 12) m.z -= LOOP; q.setFromAxisAngle(p.set(1, 0, 0), -Math.PI / 2); p.set(m.x, 0.08 + i * 0.002, m.z); s.set(m.s, m.s * 0.6, 1); m4.compose(p, q, s); mist.setMatrixAt(i, m4); });
     mist.instanceMatrix.needsUpdate = true;
-    for (const p of props) { p.o.position.z += dz; if (p.o.position.z > 14) { p.o.position.z -= LOOP; if (p.name !== 'portail' && p.name !== 'coffre') p.o.position.x = p.place()[0]; } if (p.name === 'portail') p.o.rotation.z = Math.sin(t * 0.3) * 0.02; }
+    for (const p of props) { p.o.position.z += dz; if (p.o.position.z > 14) { p.o.position.z -= LOOP; if (p.role !== 'arch' && p.role !== 'face') p.o.position.x = p.place()[0]; } if (p.role === 'arch') p.o.rotation.z = Math.sin(t * 0.3) * 0.02; if (p.y0) p.o.position.y = p.y0 + Math.sin(t * 0.6 + p.o.position.x) * 0.3; }
   }
   update(0, 0);
   return { update };

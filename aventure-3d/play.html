@@ -48,7 +48,7 @@ body.joyon #bL,body.joyon #bR{visibility:hidden}
 <div class="layer" id="end"><div class="card"><h1>Bravo !</h1><div id="endStars"></div><h2 id="endScore"></h2><div id="endSkills" style="font-size:15px;margin-bottom:10px"></div><button class="big" id="again">🔁 Rejouer</button><div class="opt"><a href="index.html" style="color:#ffe9a8">Retour</a></div></div></div>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 <script type="module">
-import { Game } from './engine.js?v=8';
+import { Game } from './engine.js?v=9';
 const kid = new URLSearchParams(location.search).get('kid') || 'soumaya';
 const g = new Game(kid); window.__game = g; g.start().then(() => { window.__ready = true; });
 </script>

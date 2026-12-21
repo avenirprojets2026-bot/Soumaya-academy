@@ -1,10 +1,10 @@
 // Academy Adventure Engine 3D — moteur commun (Three.js, sans étape de compilation)
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { KIDS, shuffle, R } from './content.js?v=6';
+import { KIDS, shuffle, R } from './content.js?v=7';
 import { FlightZone } from './flight.js?v=6';
 import { loadModel } from './loader.js?v=5';
-import { buildDecor } from './decor.js?v=2';
+import { buildDecor } from './decor.js?v=3';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
