@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Zakaria Academy · Mes images</title>
+<meta name="claude:search" content="Page de coloriage au doigt et album photo décoré d’autocollants et petit cinéma de 3 films, pour enfant. Les images restent sur l’appareil.">
+<style>
+:root{--bg:#0b3c8c;--card:#1456c9;--or:#ffc928;--vert:#2ecc71;--txt:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(#0b3c8c,#0a8fb0);color:var(--txt);min-height:100vh}
+h1{margin:0;padding:14px 16px 4px;font-size:26px}
+p.sub{margin:0 16px 10px;opacity:.9}
+.btn{font-size:22px;border:0;border-radius:22px;padding:16px 22px;background:var(--or);color:#222;font-weight:800;box-shadow:0 5px 0 #b88a00;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b88a00}
+.btn.sec{background:#fff;box-shadow:0 5px 0 #aab}
+.btn.ok{background:var(--vert);box-shadow:0 5px 0 #1b8a4a;color:#fff}
+.btn.rouge{background:#ff6b6b;box-shadow:0 5px 0 #b33;color:#fff}
+.bar{display:flex;gap:10px;flex-wrap:wrap;padding:8px 16px}
+#grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:12px 16px 40px}
+.vignette{aspect-ratio:1;border-radius:18px;background:#fff center/cover no-repeat;border:4px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.25);cursor:pointer}
+.vide{margin:20px 16px;padding:20px;border-radius:18px;background:rgba(255,255,255,.15);font-size:20px}
+#atelier{position:fixed;inset:0;background:#10306e;display:none;flex-direction:column}
+#atelier.on{display:flex}#atelier .bar{padding-top:46px}
+#zone{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:6px}
+#pile{position:relative;background:#fff;border-radius:10px;overflow:hidden;touch-action:none}
+#pile canvas{position:absolute;inset:0;width:100%;height:100%}
+#outils{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:8px;background:#0a2252}
+.couleur{width:48px;height:48px;border-radius:50%;border:4px solid #fff;cursor:pointer}
+.couleur.sel{outline:5px solid var(--or)}
+.taille{width:48px;height:48px;border-radius:50%;background:#fff;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.taille.sel{outline:5px solid var(--or)}
+.taille i{display:block;border-radius:50%;background:#222}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000c;color:#fff;padding:12px 20px;border-radius:20px;font-size:20px;display:none}
+
+.onglets{display:flex;gap:8px;padding:0 16px 6px}
+.onglet{flex:1;font-size:20px;border:0;border-radius:18px 18px 0 0;padding:12px;background:#ffffff30;color:#fff;font-weight:800;cursor:pointer}
+.onglet.on{background:#fff;color:#0b3c8c}
+#livre{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;padding:6px 0 30px;-webkit-overflow-scrolling:touch}
+.pg{flex:0 0 100%;scroll-snap-align:center;padding:8px 18px;display:flex;justify-content:center}
+.feuille{width:min(92vw,460px);border-radius:22px;padding:18px 18px 14px;box-shadow:0 10px 0 rgba(0,0,0,.22),0 18px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;color:#222}
+.couv{background:linear-gradient(160deg,#ffc928,#ff8a3d);min-height:420px;justify-content:center;text-align:center;font-size:30px;font-weight:900}
+.couv b{font-size:44px;line-height:1.05;text-shadow:0 3px 0 #fff8}
+.couv span{font-size:80px}
+.polaroid{position:relative;background:#fff;padding:12px 12px 44px;border-radius:6px;box-shadow:0 8px 16px rgba(0,0,0,.3);width:100%;transform:rotate(var(--rot,-2deg))}
+.polaroid::before{content:"";position:absolute;top:-14px;left:50%;width:90px;height:28px;margin-left:-45px;background:#ffe27a99;transform:rotate(-3deg);border-radius:3px}
+.cadre{position:relative;width:100%;aspect-ratio:4/3;background:#ddd center/cover no-repeat;border-radius:3px;overflow:hidden}
+.cadre.placer{outline:4px dashed var(--or);cursor:crosshair}
+.aut{position:absolute;font-size:44px;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 3px 2px #0005)}
+.legende{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:800 22px/1.1 "Comic Sans MS","Chalkboard SE",system-ui,sans-serif;color:#333;padding:0 8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.mini.sel{background:#ffd23f}#chaps .mini{font-size:16px;padding:8px 12px;flex:none}
+.mini{font-size:24px;border:0;border-radius:16px;padding:10px 14px;background:#fff;box-shadow:0 4px 0 #0003;cursor:pointer}
+.palette{display:none;gap:6px;flex-wrap:wrap;justify-content:center;background:#fff9;border-radius:16px;padding:8px}
+.palette.on{display:flex}
+.palette button{font-size:34px;border:0;background:none;cursor:pointer;border-radius:12px;padding:2px 6px}
+.palette button.sel{background:var(--or)}
+.compteur{text-align:center;opacity:.85;margin-top:-18px;padding-bottom:20px}
+#eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;padding:10px 16px 40px}
+.ep{border-radius:20px;background:#fff;color:#0b3c8c;border:4px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.25);overflow:hidden;cursor:pointer;text-align:center}
+.ep .aff{aspect-ratio:16/9;background:#10306e center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:64px;color:#fff;text-shadow:0 3px 8px #000a}
+.ep b{display:block;padding:8px 6px 2px;font-size:20px}.ep small{display:block;padding:0 6px 10px;font-size:16px;opacity:.8}
+.ep.vide2{opacity:.6;cursor:default}
+#cine{position:fixed;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:200;padding:8px}
+#cine.on{display:flex}#vid{max-width:100%;max-height:78vh;background:#000;border-radius:12px}
+#cx{position:absolute;top:8px;right:8px}#suite{min-height:70px;display:flex;gap:10px}
+</style><meta name="robots" content="noindex,nofollow"><script src="gate.js"></script></head><body><a href="index.html" style="position:fixed;top:6px;left:6px;z-index:99;background:#fff;border-radius:20px;padding:6px 12px;font:700 15px sans-serif;text-decoration:none;color:#0a4;box-shadow:0 2px 6px #0003">← Royaume</a>
+<h1>Zakaria Academy</h1>
+<div class="onglets"><button class="onglet on" id="t1">🎨 Mes images</button><button class="onglet" id="t2">📖 Mon album</button><button class="onglet" id="t3">🎬 Cinéma</button></div>
+<section id="p1"><p class="sub">Ajoute tes images, touche-en une, puis colorie avec ton doigt ! Elles restent sur ce téléphone.</p>
+<div class="bar"><button class="btn" id="ajout">➕ Ajouter une image</button><button class="btn sec" id="blanc">🖍️ Page blanche</button></div>
+<input type="file" id="fichier" accept="image/*" multiple hidden>
+<div id="grille"></div></section>
+<section id="p2" hidden><p class="sub">Tes photos et tes vidéos en vrai album ! Elles restent sur ce téléphone.</p><div class="bar"><button class="btn sec" id="dbl">🧹 Retirer les doublons</button><a class="btn ok" href="album/" style="text-decoration:none">📸 Mes vraies photos</a><button class="btn" id="aj2">➕ Photos ou vidéos</button><button class="btn sec" id="aj4">✂️ Planche → 4 images</button></div><input type="file" id="f2" accept="image/*,video/*" multiple hidden><input type="file" id="f4" accept="image/*" multiple hidden><div id="chaps" style="display:flex;gap:6px;overflow-x:auto;padding:4px 8px;white-space:nowrap"></div><div id="livre"></div><div class="compteur" id="cpt"></div></section>
+
+<section id="p3" hidden><p class="sub">Les films de Zaki ! Ajoute les 3 épisodes une seule fois. Ils restent sur cet appareil.</p><div class="bar"><button class="btn" id="aj3">➕ Ajouter les épisodes</button></div><input type="file" id="f3" accept="video/*" multiple hidden><div id="eps"></div></section>
+<div id="cine"><button class="btn sec" id="cx">✖ Fermer</button><video id="vid" controls playsinline></video><div id="suite"></div></div>
+
+<div id="atelier" role="dialog" aria-label="Atelier de coloriage">
+  <div class="bar"><button class="btn sec" id="retour">⬅️ Retour</button><button class="btn rouge" id="efface">🧽 Tout effacer</button><button class="btn ok" id="garde">💾 Garder</button><button class="btn rouge" id="suppr">🗑️</button></div>
+  <div id="zone"><div id="pile"><canvas id="fond"></canvas><canvas id="traits"></canvas></div></div>
+  <div id="outils"></div>
+</div>
+<div id="toast"></div>
+<script>
+const $ = (s) => document.querySelector(s);
+const COULEURS = ['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#ec407a','#6d4c41','#212121','#ffffff'];
+const TAILLES = [6, 14, 28];
+let couleur = COULEURS[0], taille = TAILLES[1], gomme = false, courant = null; // courant = {id|null}
+// ---- Stockage local (IndexedDB) : les images ne quittent jamais l'appareil ----
+const bd = new Promise((ok, ko) => { const r = indexedDB.open('zakaria-mes-images', 3); r.onupgradeneeded = () => { const d = r.result; if (!d.objectStoreNames.contains('img')) d.createObjectStore('img', { keyPath: 'id', autoIncrement: true }); if (!d.objectStoreNames.contains('album')) d.createObjectStore('album', { keyPath: 'id', autoIncrement: true }); if (!d.objectStoreNames.contains('video')) d.createObjectStore('video', { keyPath: 'ep' }); }; r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
+const tx = async (mode, f, st = 'img') => { const d = await bd; return new Promise((ok, ko) => { const t = d.transaction(st, mode); const r = f(t.objectStore(st)); t.oncomplete = () => ok(r.result); t.onerror = () => ko(t.error); }); };
+const toutes = () => tx('readonly', (s) => s.getAll());
+const ajoute = (blob) => tx('readwrite', (s) => s.add({ blob, date: Date.now() }));
+const retire = (id) => tx('readwrite', (s) => s.delete(id));
+const parle = (t) => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = .9; speechSynthesis.speak(u); } catch (e) {} };
+const toast = (t) => { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; setTimeout(() => e.style.display = 'none', 1800); };
+async function grille() {
+  const g = $('#grille'); g.replaceChildren(); const L = (await toutes()).reverse();
+  if (!L.length) g.append(Object.assign(document.createElement('div'), { className: 'vide', textContent: '👆 Touche « Ajouter une image » pour choisir une image de ton téléphone.' }));
+  for (const it of L) { const d = document.createElement('div'); d.className = 'vignette'; d.setAttribute('role', 'button'); d.style.backgroundImage = `url(${URL.createObjectURL(it.blob)})`; d.onclick = () => ouvre(it); g.append(d); }
+}
+// ---- Atelier : image au fond, traits au doigt par-dessus ----
+const fond = $('#fond'), traits = $('#traits'), pile = $('#pile');
+async function ouvre(it) {
+  courant = it || null; $('#atelier').classList.add('on'); $('#suppr').style.display = it ? '' : 'none';
+  let W = 1000, H = 1000, img = null;
+  if (it) { img = await createImageBitmap(it.blob); const k = Math.min(1600 / Math.max(img.width, img.height), 1); W = Math.round(img.width * k); H = Math.round(img.height * k); }
+  [fond, traits].forEach((c) => { c.width = W; c.height = H; });
+  const zone = $('#zone').getBoundingClientRect(); const k = Math.min((zone.width - 12) / W, (zone.height - 12) / H);
+  pile.style.width = Math.floor(W * k) + 'px'; pile.style.height = Math.floor(H * k) + 'px';
+  const f = fond.getContext('2d'); f.fillStyle = '#fff'; f.fillRect(0, 0, W, H); if (img) f.drawImage(img, 0, 0, W, H);
+  traits.getContext('2d').clearRect(0, 0, W, H); parle('Colorie avec ton doigt !');
+}
+function pos(e) { const r = traits.getBoundingClientRect(); return [(e.clientX - r.left) * traits.width / r.width, (e.clientY - r.top) * traits.height / r.height]; }
+let dessine = false, dernier = null;
+traits.addEventListener('pointerdown', (e) => { dessine = true; dernier = pos(e); traits.setPointerCapture(e.pointerId); trait(dernier, dernier); });
+traits.addEventListener('pointermove', (e) => { if (!dessine) return; const p = pos(e); trait(dernier, p); dernier = p; });
+['pointerup', 'pointercancel'].forEach((n) => traits.addEventListener(n, () => { dessine = false; }));
+function trait(a, b) { const c = traits.getContext('2d'); const k = traits.width / 1000; c.lineCap = c.lineJoin = 'round'; c.lineWidth = taille * k * 1.4; c.globalCompositeOperation = gomme ? 'destination-out' : 'source-over'; c.strokeStyle = couleur; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0] + .01, b[1]); c.stroke(); }
+function outils() {
+  const o = $('#outils'); o.replaceChildren();
+  COULEURS.forEach((c) => { const b = document.createElement('button'); b.className = 'couleur' + (c === couleur && !gomme ? ' sel' : ''); b.style.background = c; b.setAttribute('aria-label', 'couleur'); b.onclick = () => { couleur = c; gomme = false; outils(); }; o.append(b); });
+  TAILLES.forEach((t) => { const b = document.createElement('button'); b.className = 'taille' + (t === taille ? ' sel' : ''); b.innerHTML = `<i style="width:${t * .8 + 6}px;height:${t * .8 + 6}px"></i>`; b.setAttribute('aria-label', 'taille du pinceau'); b.onclick = () => { taille = t; outils(); }; o.append(b); });
+  const g = document.createElement('button'); g.className = 'taille' + (gomme ? ' sel' : ''); g.textContent = '🩹'; g.style.fontSize = '26px'; g.setAttribute('aria-label', 'gomme'); g.onclick = () => { gomme = !gomme; outils(); }; o.append(g);
+}
+$('#ajout').onclick = () => $('#fichier').click();
+$('#fichier').onchange = async (e) => { for (const f of e.target.files) await ajoute(f); e.target.value = ''; await grille(); toast('Image ajoutée ✔️'); };
+$('#blanc').onclick = () => ouvre(null);
+$('#retour').onclick = () => { $('#atelier').classList.remove('on'); speechSynthesis.cancel(); };
+$('#efface').onclick = () => { traits.getContext('2d').clearRect(0, 0, traits.width, traits.height); };
+$('#garde').onclick = async () => { const c = document.createElement('canvas'); c.width = fond.width; c.height = fond.height; const x = c.getContext('2d'); x.drawImage(fond, 0, 0); x.drawImage(traits, 0, 0); const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', .9)); await ajoute(blob); await grille(); toast('Ton coloriage est gardé ! 🎉'); parle('Bravo ! Ton coloriage est gardé.'); };
+$('#suppr').onclick = async () => { if (courant && confirm('Retirer cette image de ce téléphone ?')) { await retire(courant.id); $('#atelier').classList.remove('on'); await grille(); } };
+
+// ---- Album photo : pages à feuilleter, photos en polaroïd, autocollants, légendes ----
+const AUT = ['⭐','❤️','🍎','🍌','⚽','✈️','🎿','🍪','🌈','🦁','🚀','🎉'];
+const TEINTES = ['#ffe0ec','#dff4ff','#e3ffd9','#fff3c9','#eadcff','#ffe1cc'];
+const aToutes = () => tx('readonly', (s) => s.getAll(), 'album');
+const aAjoute = (o) => tx('readwrite', (s) => s.add(o), 'album');
+const aMaj = (o) => tx('readwrite', (s) => s.put(o), 'album');
+const aRetire = (id) => tx('readwrite', (s) => s.delete(id), 'album');
+let autSel = AUT[0];
+const CH = ['Tous','⚡ Super pouvoirs','🤝 Amis et héros','👨‍👩‍👧 Famille','✈️ Voyages','🎄 Noël','🏖️ Souvenirs','🎬 Vidéos'];
+let chap = 'Tous';
+async function livre() {
+  const L = $('#livre'); L.replaceChildren(); const TOUT = await aToutes(); const P = chap === 'Tous' ? TOUT : TOUT.filter((x) => x.chap === chap);
+  const barre = $('#chaps'); barre.replaceChildren(); CH.forEach((c) => { const b = document.createElement('button'); b.className = 'mini' + (c === chap ? ' sel' : ''); b.textContent = c; b.onclick = () => { chap = c; livre(); }; barre.append(b); });
+  const couv = document.createElement('div'); couv.className = 'pg';
+  couv.innerHTML = '<div class="feuille couv"><span>📖</span><b>L’album de Zakaria</b><div>⭐ ' + (P.length ? P.length + ' photo' + (P.length > 1 ? 's' : '') : 'Ajoute ta 1re photo !') + '</div><div style="font-size:20px;font-weight:700">Glisse pour tourner la page 👉</div></div>';
+  L.append(couv);
+  P.forEach((it, i) => {
+    const pg = document.createElement('div'); pg.className = 'pg';
+    const f = document.createElement('div'); f.className = 'feuille'; f.style.background = TEINTES[i % TEINTES.length];
+    const pol = document.createElement('div'); pol.className = 'polaroid'; pol.style.setProperty('--rot', ((i % 2 ? 1 : -1) * (1 + (i % 3))) + 'deg');
+    const cad = document.createElement('div'); cad.className = 'cadre'; const estVid = (it.blob && it.blob.type || '').startsWith('video');
+    if (estVid) { const v = document.createElement('video'); v.src = URL.createObjectURL(it.blob) + '#t=0.5'; v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000'; cad.append(v); cad.style.aspectRatio = '3/4'; } else cad.style.backgroundImage = `url(${URL.createObjectURL(it.blob)})`;
+    (it.aut || []).forEach((a) => { const e = document.createElement('span'); e.className = 'aut'; e.textContent = a.e; e.style.left = a.x + '%'; e.style.top = a.y + '%'; cad.append(e); });
+    const leg = document.createElement('div'); leg.className = 'legende'; leg.textContent = it.legende || '';
+    pol.append(cad, leg);
+    const pal = document.createElement('div'); pal.className = 'palette';
+    AUT.forEach((e) => { const b = document.createElement('button'); b.textContent = e; b.className = e === autSel ? 'sel' : ''; b.onclick = () => { autSel = e; pal.querySelectorAll('button').forEach((x) => x.classList.toggle('sel', x === b)); cad.classList.add('placer'); }; pal.append(b); });
+    cad.addEventListener('click', async (ev) => { if (!cad.classList.contains('placer')) return; const r = cad.getBoundingClientRect(); (it.aut = it.aut || []).push({ e: autSel, x: Math.round((ev.clientX - r.left) / r.width * 100), y: Math.round((ev.clientY - r.top) / r.height * 100) }); await aMaj(it); const s = document.createElement('span'); s.className = 'aut'; s.textContent = autSel; s.style.left = it.aut.at(-1).x + '%'; s.style.top = it.aut.at(-1).y + '%'; cad.append(s); });
+    const act = document.createElement('div'); act.className = 'actions';
+    const bt = (t, lab, fn) => { const b = document.createElement('button'); b.className = 'mini'; b.textContent = t; b.setAttribute('aria-label', lab); b.onclick = fn; act.append(b); return b; };
+    bt('🔊', 'écouter', () => parle(it.legende || 'Une belle photo !'));
+    bt('⭐', 'autocollants', () => { pal.classList.toggle('on'); if (!pal.classList.contains('on')) cad.classList.remove('placer'); else cad.classList.add('placer'); });
+    bt('↩️', 'enlever le dernier autocollant', async () => { if (it.aut && it.aut.length) { it.aut.pop(); await aMaj(it); cad.querySelector('.aut:last-of-type')?.remove(); } });
+    bt('✏️', 'légende', async () => { const t = prompt('Écris une légende (un mot ou une phrase) :', it.legende || ''); if (t !== null) { it.legende = t.slice(0, 60); await aMaj(it); leg.textContent = it.legende; } });
+    bt('📁', 'ranger dans un chapitre', async () => { const t = prompt('Chapitre ?\n' + CH.slice(1).map((c, k) => (k + 1) + ' = ' + c).join('\n'), '1'); const k = parseInt(t, 10); if (k >= 1 && k < CH.length) { it.chap = CH[k]; await aMaj(it); toast('Rangé : ' + CH[k]); if (chap !== 'Tous') livre(); } });
+    if (!estVid) bt('🧩', 'mettre en puzzle', async () => { it.puz = !it.puz; await aMaj(it); toast(it.puz ? 'Ajoutée aux puzzles 🧩' : 'Retirée des puzzles'); });
+    bt('🗑️', 'retirer la photo', async () => { if (confirm('Retirer cette photo de l’album ?')) { await aRetire(it.id); livre(); } });
+    f.append(pol, pal, act); pg.append(f); L.append(pg);
+  });
+  const maj = () => { const n = Math.round(L.scrollLeft / L.clientWidth); $('#cpt').textContent = n === 0 ? 'Couverture' : `Page ${n} sur ${P.length}`; };
+  L.onscroll = maj; maj();
+}
+const montre = (n) => { $('#p1').hidden = n !== 1; $('#p2').hidden = n !== 2; $('#p3').hidden = n !== 3; [1, 2, 3].forEach((k) => $('#t' + k).classList.toggle('on', n === k)); if (n === 2) { semer().then(livre); parle('Voici ton album !'); } if (n === 3) { cinema(); parle('Voici le cinéma de Zaki !'); } };
+$('#t1').onclick = () => montre(1); $('#t2').onclick = () => montre(2); $('#t3').onclick = () => montre(3);
+$('#aj2').onclick = () => $('#f2').click();
+async function empreinte(b) { const d = await crypto.subtle.digest('SHA-256', await b.arrayBuffer()); return b.size + ':' + Array.from(new Uint8Array(d)).map((x) => x.toString(16).padStart(2, '0')).join(''); }
+async function sansDoublons() {
+  const T = await aToutes(); const vus = new Map(); let n = 0;
+  for (const it of T) { const k = await empreinte(it.blob); if (vus.has(k)) { const ref = vus.get(k); if (!ref.chap && it.chap) { ref.chap = it.chap; await aMaj(ref); } if (!(ref.legende) && it.legende) { ref.legende = it.legende; await aMaj(ref); } await aRetire(it.id); n++; } else vus.set(k, it); }
+  await livre(); toast(n ? n + ' doublon' + (n > 1 ? 's' : '') + ' retiré' + (n > 1 ? 's' : '') + ' ✔️' : 'Aucun doublon 👍');
+}
+$('#dbl').onclick = () => { if (confirm('Retirer les photos en double ? (la 1re est gardée)')) sansDoublons(); };
+
+// ---- Cinéma : 3 épisodes, stockés sur l'appareil ----
+const EPS = [[1, 'Décollage'], [2, 'Les portes du temps'], [3, 'Le vœu']];
+const vAll = () => tx('readonly', (s) => s.getAll(), 'video');
+const vPut = (o) => tx('readwrite', (s) => s.put(o), 'video');
+const poster = (blob) => new Promise((ok) => { const v = document.createElement('video'), u = URL.createObjectURL(blob); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = u; const fin = (r) => { URL.revokeObjectURL(u); ok(r); }; v.onloadeddata = () => { v.currentTime = Math.min(3, (v.duration || 4) / 2); }; v.onseeked = () => { try { const c = document.createElement('canvas'); c.width = 480; c.height = Math.round(480 * v.videoHeight / v.videoWidth) || 270; c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); c.toBlob((b) => fin(b), 'image/jpeg', .8); } catch (e) { fin(null); } }; v.onerror = () => fin(null); setTimeout(() => fin(null), 8000); });
+let epsUrls = [];
+async function cinema() {
+  epsUrls.forEach(URL.revokeObjectURL); epsUrls = [];
+  const box = $('#eps'); box.replaceChildren(); const L = await vAll();
+  for (const [n, t] of EPS) {
+    const it = L.find((x) => x.ep === n); const d = document.createElement('div'); d.className = 'ep' + (it ? '' : ' vide2');
+    const a = document.createElement('div'); a.className = 'aff';
+    if (it && it.poster) { const u = URL.createObjectURL(it.poster); epsUrls.push(u); a.style.backgroundImage = `url(${u})`; }
+    a.textContent = it ? '▶️' : '🔒';
+    d.append(a); d.insertAdjacentHTML('beforeend', `<b>Épisode ${n}</b><small>${t}${it ? '' : ' · à ajouter'}</small>`);
+    if (it) d.onclick = () => joue(n, L); box.append(d);
+  }
+}
+function etoile(n) { try { const K = 'zakaria-academy-v1'; const S = JSON.parse(localStorage.getItem(K) || '{"stars":0,"done":{}}'); S.done = S.done || {}; if (!S.done['film' + n]) { S.done['film' + n] = true; S.stars = (S.stars || 0) + 3; localStorage.setItem(K, JSON.stringify(S)); return true; } } catch (e) {} return false; }
+let vUrl = null;
+function joue(n, L) {
+  const it = L.find((x) => x.ep === n); if (!it) return;
+  if (vUrl) URL.revokeObjectURL(vUrl); vUrl = URL.createObjectURL(it.blob);
+  const v = $('#vid'); v.src = vUrl; $('#suite').replaceChildren(); $('#cine').classList.add('on'); v.play().catch(() => {});
+  v.onended = () => {
+    const gagne = etoile(n); const s = $('#suite'); s.replaceChildren();
+    const m = document.createElement('div'); m.style.cssText = 'color:#fff;font-size:22px;font-weight:800;align-self:center'; m.textContent = gagne ? '⭐⭐⭐ Bravo !' : 'Bravo !'; s.append(m);
+    if (L.find((x) => x.ep === n + 1)) { const b = document.createElement('button'); b.className = 'btn ok'; b.textContent = '▶️ Épisode ' + (n + 1); b.onclick = () => joue(n + 1, L); s.append(b); }
+  };
+}
+$('#cx').onclick = () => { const v = $('#vid'); v.pause(); v.removeAttribute('src'); v.load(); $('#cine').classList.remove('on'); if (vUrl) { URL.revokeObjectURL(vUrl); vUrl = null; } };
+$('#aj3').onclick = () => $('#f3').click();
+$('#f3').onchange = async (e) => {
+  const L = await vAll(); const pris = new Set(L.map((x) => x.ep)); let n = 0;
+  for (const f of [...e.target.files].sort((a, b) => a.name.localeCompare(b.name))) {
+    const m = /(?:^|[^0-9])0?([1-3])(?:[^0-9]|$)/.exec(f.name); let ep = m ? +m[1] : [1, 2, 3].find((k) => !pris.has(k));
+    if (!ep) continue; pris.add(ep);
+    await vPut({ ep, blob: f, name: f.name, poster: await poster(f), date: Date.now() }); n++;
+  }
+  e.target.value = ''; await cinema(); toast(n + ' épisode' + (n > 1 ? 's' : '') + ' ajouté' + (n > 1 ? 's' : '') + ' ✔️');
+};
+$('#aj4').onclick = () => $('#f4').click();
+$('#f4').onchange = async (e) => {
+  let n = 0;
+  for (const f of e.target.files) {
+    const img = await createImageBitmap(f); const W = img.width, H = img.height, m = Math.max(2, Math.round(W * .003));
+    const w = Math.floor(W / 2), h = Math.floor(H / 2);
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) {
+      const sx = c * w + (c ? m : 0), sy = r * h + (r ? m : 0), sw = w - m, sh = h - m;
+      const cv = document.createElement('canvas'); cv.width = sw; cv.height = sh; cv.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+      const blob = await new Promise((ok) => cv.toBlob(ok, 'image/jpeg', .92));
+      await aAjoute({ blob, date: Date.now(), aut: [], legende: '', chap: chap === 'Tous' ? '' : chap }); n++;
+    }
+  }
+  e.target.value = ''; await livre(); toast(n + ' images ajoutées ✔️');
+};
+$('#f2').onchange = async (e) => { let nv = 0; for (const f of e.target.files) { const vid = (f.type || '').startsWith('video'); if (vid) nv++; await aAjoute({ blob: f, date: Date.now(), aut: [], legende: '', chap: chap === 'Tous' ? (vid ? '🎬 Vidéos' : '') : chap }); } e.target.value = ''; await livre(); toast(nv ? 'Vidéo ajoutée à l’album 🎬' : 'Photo ajoutée ✔️'); };
+// ---- Souvenirs envoyés par Papa : rangés une seule fois dans l'album ----
+const SOUV = [
+  ['assets/souvenirs/v1_plage.mp4', '🎬 Vidéos', 'Soleil et sable à la plage 🏖️'],
+  ['assets/souvenirs/v2_sport.mp4', '🎬 Vidéos', 'Zakaria l’équilibriste 🤸'],
+  ['assets/souvenirs/p1_gateau.jpg', '🏖️ Souvenirs', 'Le gâteau de la crèche 🎂'],
+  ['assets/souvenirs/p2_diplome.jpg', '🏖️ Souvenirs', 'Mon diplôme de la crèche 🎓'],
+  ['assets/souvenirs/p3_copain.jpg', '🏖️ Souvenirs', 'Un câlin à mon copain 🤗'],
+  ['assets/souvenirs/p4_doudou.jpg', '🏖️ Souvenirs', 'Au sport avec mon doudou ⚽']];
+let semEnCours = null;
+function semer() {
+  if (semEnCours) return semEnCours;
+  semEnCours = (async () => {
+    let faits = []; try { faits = JSON.parse(localStorage.getItem('zk-souvenirs-v1') || '[]'); } catch (e) {}
+    for (const [u, c, l] of SOUV) {
+      if (faits.includes(u)) continue;
+      try { const r = await fetch(u); if (!r.ok) continue; const b = await r.blob(); await aAjoute({ blob: b, date: Date.now(), aut: [], legende: l, chap: c, souv: u }); faits.push(u); localStorage.setItem('zk-souvenirs-v1', JSON.stringify(faits)); } catch (e) {}
+    }
+  })().finally(() => { semEnCours = null; });
+  return semEnCours;
+}
+semer();
+outils(); grille();
+</script></body></html>

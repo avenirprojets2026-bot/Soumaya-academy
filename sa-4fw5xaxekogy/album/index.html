@@ -8,7 +8,7 @@ body{margin:0;min-height:100vh;font-family:system-ui,sans-serif;color:#fff;backg
 h1{margin:0;padding:18px 16px 4px;text-align:center;font-size:26px}
 .sub{text-align:center;opacity:.85;margin:0 0 10px}
 #verrou{display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px 16px}
-#points{display:flex;gap:14px;margin:6px 0}
+#points{display:flex;gap:8px;margin:6px 0}
 #points i{width:20px;height:20px;border-radius:50%;border:3px solid #fff;display:block}
 #points i.on{background:#ffd23f;border-color:#ffd23f}
 #clav{display:grid;grid-template-columns:repeat(3,78px);gap:12px}
@@ -27,10 +27,10 @@ h1{margin:0;padding:18px 16px 4px;text-align:center;font-size:26px}
 .couv b{font-size:40px}.couv span{font-size:76px}
 </style></head><body>
 <h1>📸 Mon album · Soumaya</h1>
-<div id="verrou"><p class="sub">Tape le code secret de la famille</p><div id="points"><i></i><i></i><i></i><i></i></div><div id="clav"></div><div id="err"></div></div>
+<div id="verrou"><p class="sub">Tape ta date de naissance (jour, mois, année)</p><div id="points"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="clav"></div><div id="err"></div></div>
 <div id="livre"></div><div id="cpt"></div>
 <script>
-const K='alb-code',$=s=>document.querySelector(s);let saisie='';
+const K='alb-code-v2',$=s=>document.querySelector(s);let saisie='';
 const parle=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.92;speechSynthesis.speak(u)}catch(e){}};
 const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 async function cle(code){const s=await (await fetch('s.json',{cache:'no-store'})).json();const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:hex(s.salt),iterations:s.iter,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['decrypt'])}
@@ -48,7 +48,7 @@ async function ouvre(code){
 }
 function points(){document.querySelectorAll('#points i').forEach((e,i)=>e.classList.toggle('on',i<saisie.length))}
 ['1','2','3','4','5','6','7','8','9','⌫','0','✔'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=async()=>{
-  if(t==='⌫')saisie=saisie.slice(0,-1);else if(t!=='✔'&&saisie.length<4)saisie+=t;points();
-  if(saisie.length===4){try{await ouvre(saisie)}catch(e){$('#err').textContent='Ce n’est pas le bon code 🙂';parle('Ce n’est pas le bon code');saisie='';setTimeout(points,300)}}};$('#clav').append(b)});
+  if(t==='⌫')saisie=saisie.slice(0,-1);else if(t!=='✔'&&saisie.length<8)saisie+=t;points();
+  if(saisie.length===8){try{await ouvre(saisie)}catch(e){$('#err').textContent='Ce n’est pas le bon code 🙂';parle('Ce n’est pas le bon code');saisie='';setTimeout(points,300)}}};$('#clav').append(b)});
 (async()=>{let c=null;try{c=localStorage.getItem(K)}catch(e){}if(c){try{await ouvre(c)}catch(e){try{localStorage.removeItem(K)}catch(_){}}}})();
 </script></body></html>

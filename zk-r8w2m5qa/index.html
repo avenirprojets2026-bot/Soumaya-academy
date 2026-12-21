@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zakaria Academy · Le Royaume de Zakaria</title>
+<meta name="claude:search" content="Jeu éducatif en français pour jeune enfant : une cabane magique avec un chat en peluche mène à une ville des petits héros (pompiers, boulangerie, chantier), au royaume des neiges, à un avion dans les nuages, à Marrakech, au football, à Noël et à une carte d’îles avec des mini-jeux (compter jusqu’à 20, autocollants à gagner, lettres et syllabes, suites logiques, additions, devinettes, animaux, formes, couleurs, néerlandais, arabe) et un atelier créatif (puzzle, jeu de mémoire, coloriage, bricolage guidé, chansons, xylophone). Illustré en 3D de style dessin animé. Les consignes sont lues à voix haute.">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0b2a4a;font-family:system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+.screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#0b2a4a}
+.screen.on{display:flex}
+.stage{position:relative;width:min(100vw,133.3vh);aspect-ratio:4/3}
+.stage img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px}
+.hot{position:absolute;transform:translate(-50%,-50%);width:15%;aspect-ratio:1;border-radius:50%;border:3px solid #fff9;background:#ffffff22;
+ display:flex;align-items:center;justify-content:center;font-size:clamp(18px,4.5vw,38px);cursor:pointer;animation:pulse 2s infinite}
+.hot.done{border-color:#ffd93b;background:#ffd93b55}
+.hot.lock{opacity:.5;animation:none}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.1);background:#ffffff55}}
+.hud{position:fixed;top:6px;right:8px;display:flex;gap:6px;z-index:5}
+.pill{background:#fff;border-radius:20px;padding:6px 12px;font-weight:800;font-size:16px;box-shadow:0 2px 6px #0004;text-decoration:none;color:#0a3d6b;border:0}
+.back{position:fixed;top:6px;left:8px;z-index:5}
+#quiz{background:linear-gradient(#58b7ff,#bfe8ff);flex-direction:column;gap:10px;padding:56px 14px 14px;overflow-y:auto;overflow-x:hidden}#quiz>#prog{margin-top:auto}#quiz>#qch{margin-bottom:auto}#qtxt{max-width:100%;overflow-wrap:anywhere}
+#qtop{font-size:clamp(20px,5vw,34px);font-weight:800;color:#0a3d6b;text-align:center;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+#qbig{font-size:clamp(46px,13vw,110px);line-height:1.1;text-align:center;min-height:1.2em;max-width:100%;overflow-wrap:anywhere;flex:none}
+#qch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:700px}#qch.c2{grid-template-columns:repeat(2,1fr)}#qch.c1{grid-template-columns:1fr}
+.ch{min-width:0;overflow-wrap:anywhere;line-height:1.1;background:#fff;border:4px solid #fff;border-radius:22px;font-size:clamp(30px,min(12vw,9vh),80px);padding:10px 4px;cursor:pointer;box-shadow:0 5px 0 #0a3d6b44;color:#0a3d6b;font-weight:800}
+.ch.bad{animation:sh .35s;border-color:#ff9a9a;background:#ffe6e6}
+.ch.ok{border-color:#38c172;background:#e0ffe9}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#prog{font-size:26px;letter-spacing:4px}
+.zph{width:clamp(70px,16vw,110px);aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 35%;border:5px solid #ffd93b;box-shadow:0 4px 14px #0007;position:absolute;top:56px;left:12px;z-index:4}
+.zph.big2{position:static;width:clamp(110px,28vw,170px);flex:none}
+#qsay{width:auto;height:auto;border-radius:34px;padding:14px 30px;font:900 clamp(24px,6vw,38px) system-ui;color:#0a3d6b;animation:pls2 1.4s infinite}
+#qsay.tap{animation:none;transform:scale(.94)}
+@keyframes pls2{50%{transform:scale(1.08)}}
+.say{background:#ffd93b;border:0;border-radius:50%;width:54px;height:54px;font-size:26px;cursor:pointer;box-shadow:0 3px 0 #b8941f}
+#stk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,640px)}
+#stk .sk{background:#ffffff22;border-radius:16px;padding:8px 4px;text-align:center;color:#fff;font:700 13px system-ui}
+#stk .sk span{display:block;font-size:34px;filter:grayscale(1) opacity(.3)}#stk .sk.got{background:#ffd93b;color:#123}#stk .sk.got span{filter:none;animation:jmp .8s}
+#pochette{margin:10px 0 0;padding:12px;border-radius:16px;background:#ffffff22;color:#fff;font:700 15px system-ui;text-align:center;width:min(100%,640px)}#pochette.open{background:#e53935}
+#toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-30px);opacity:0;background:#ffd93b;color:#123;font:800 20px system-ui;padding:12px 20px;border-radius:30px;box-shadow:0 6px 0 #0004;z-index:50;pointer-events:none;transition:.3s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#pzpick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#pzpick button{border:3px solid #fff0;border-radius:12px;padding:0;background:none;width:64px;height:40px;overflow:hidden;cursor:pointer}#pzpick button.on{border-color:#ffd93b}#pzpick img{width:100%;height:100%;object-fit:cover}
+#pzbox{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:min(92vw,560px);aspect-ratio:3/2}
+#pzbox div{background-size:300% 200%;border-radius:6px;cursor:pointer;border:3px solid #0000}#pzbox div.sel{border-color:#ffd93b}
+#mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:min(96vw,860px,calc((100vh - 150px)*4/3))}
+#mgrid button{aspect-ratio:1;border:0;border-radius:22px;background:#ffd93b;font-size:0;box-shadow:0 5px 0 #b8941f;cursor:pointer;transition:transform .2s}
+#mgrid button{padding:0;min-width:0}#mgrid.c5 button.up,#mgrid.c5 button.ok{font-size:clamp(30px,9.5vw,92px)}#mgrid button.up{background:#fff;font-size:clamp(48px,15vw,120px)}#mgrid button.ok{background:#b6f2c2;font-size:clamp(48px,15vw,120px)}
+body.big .ch{min-height:120px;font-size:44px}body.big #bBack{transform:scale(1.4);transform-origin:top left}body.big .ucard,body.big #stk .sk{font-size:20px}body.big .pill{font-size:20px}
+#bPar{padding:4px 10px}#parq input{font:800 28px system-ui;width:120px;text-align:center;border-radius:12px;border:0;padding:8px}
+#card{background:#000c;flex-direction:column;gap:10px;color:#fff;text-align:center;z-index:20}
+#card img{height:68vh;max-width:92vw;object-fit:contain;border-radius:20px;box-shadow:0 0 60px #ffd93b}
+#card h2{margin:0;font-size:clamp(26px,7vw,44px)}
+.btn{background:#ffd93b;color:#0a3d6b;font-weight:900;border:0;border-radius:30px;padding:12px 26px;font-size:20px;cursor:pointer;box-shadow:0 4px 0 #b8941f}
+#album{background:#0b2a4a;flex-direction:column;gap:10px;color:#fff;padding:56px 10px 10px;overflow:auto;justify-content:flex-start}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,640px)}
+#grid div{border-radius:14px;overflow:hidden;background:#123;aspect-ratio:3/4;position:relative}
+#grid img{width:100%;height:100%;object-fit:cover}
+#grid .lk img{filter:brightness(0) opacity(.35)}
+#grid .lk:after{content:"🔒";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px}
+#fold{flex-direction:column;gap:12px;padding:56px 14px 14px;background:linear-gradient(#ffe9a8,#ffc36b);color:#6a3b00;text-align:center}
+#fold .box{background:#fff;border-radius:24px;padding:18px;max-width:560px;width:100%;font-size:clamp(18px,4.6vw,26px);font-weight:700}
+#fold .big{font-size:clamp(60px,18vw,120px)}
+
+#atelier{background:linear-gradient(#ffe29a,#ffb36b);flex-direction:column;gap:10px;padding:56px 12px 12px}
+#atelier h2{margin:0;color:#7a3b00}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:min(100%,560px)}
+.menu button{background:#fff;border:0;border-radius:24px;padding:16px 8px;font-size:clamp(18px,4.8vw,26px);font-weight:800;color:#7a3b00;box-shadow:0 5px 0 #b8741f66;cursor:pointer}
+.menu button b{display:block;font-size:clamp(38px,11vw,64px)}
+#color{background:#e8f6ff;flex-direction:column;gap:8px;padding:50px 10px 10px}
+#cshapes,#pal,#craftlist{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#cshapes button,#craftlist button{background:#fff;border:3px solid #fff;border-radius:16px;font-size:clamp(24px,7vw,38px);padding:6px 12px;cursor:pointer;box-shadow:0 3px 0 #0a3d6b33}
+#cshapes button.on{border-color:#ffd93b}
+#cart{width:min(92vw,62vh);aspect-ratio:1;background:#fff;border-radius:18px;box-shadow:0 4px 14px #0003}
+#cart svg{width:100%;height:100%}
+#cart .r{fill:#fff;stroke:#0a3d6b;stroke-width:3;stroke-linejoin:round;cursor:pointer}
+.sw{width:clamp(34px,9vw,52px);aspect-ratio:1;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 5px #0004;cursor:pointer}
+.sw.on{border-color:#0a3d6b;transform:scale(1.15)}
+#songs{background:linear-gradient(#d9c3ff,#ffd6f0);flex-direction:column;gap:10px;padding:56px 12px 12px;color:#4b1a7a;justify-content:flex-start}
+#songlist{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#songlist button{background:#fff;border:3px solid #fff;border-radius:16px;padding:8px 14px;font-weight:800;color:#4b1a7a;font-size:18px;cursor:pointer}
+#songlist button.on{border-color:#7a3bd1}
+#lyrics{background:#fff;border-radius:22px;padding:14px 18px;width:min(100%,560px);font-size:clamp(20px,5.2vw,30px);font-weight:700;line-height:1.5}
+#lyrics p{margin:6px 0;opacity:.45}#lyrics p.hl{opacity:1;color:#c2185b;transform:scale(1.03)}
+#xylo{background:linear-gradient(#bfe8ff,#fff7c2);flex-direction:column;gap:14px;padding:56px 10px 10px}
+#bars{display:flex;gap:6px;align-items:flex-end;height:50vh;width:min(100%,640px)}
+#bars button{flex:1;border:0;border-radius:14px;cursor:pointer;box-shadow:0 5px 0 #0003;color:#fff;font-size:20px;font-weight:900}
+#bars button.lit{filter:brightness(1.5);transform:translateY(5px)}
+
+.stage.wide{width:min(100vw,177.7vh);aspect-ratio:16/9}
+.hit{position:absolute;transform:translate(-50%,-50%);width:11%;aspect-ratio:1;border-radius:50%;cursor:pointer;background:transparent;border:0}
+.hit.wd{width:30%;aspect-ratio:3.4;border-radius:40px}
+#mous{position:fixed;right:8px;bottom:8px;width:clamp(70px,16vw,130px);pointer-events:none;z-index:6;display:none}
+#quiz.on ~ #mous,body.inq #mous{display:block;top:54px;bottom:auto;width:clamp(44px,9vw,70px)}
+#mous.jump{animation:jmp .6s}
+@keyframes jmp{30%{transform:translateY(-26px) rotate(-6deg)}60%{transform:translateY(0) rotate(5deg)}}
+
+.hit.play{width:15%;background:radial-gradient(#ffe27a,#ffb400);box-shadow:0 0 0 6px #fff8,0 0 28px #ffd23f;font-size:clamp(30px,8vw,60px);display:flex;align-items:center;justify-content:center;animation:pls 1.6s infinite}
+@keyframes pls{50%{transform:translate(-50%,-50%) scale(1.1)}}
+.univbtn{position:absolute;transform:translate(-50%,-50%);background:#ffd23f;border:0;border-radius:30px;padding:10px 18px;font:800 clamp(14px,3.6vw,22px) system-ui;box-shadow:0 4px 0 #0004;cursor:pointer}
+.ucard{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:0;border-radius:20px;padding:8px;box-shadow:0 5px 0 #0003;font:800 16px system-ui;cursor:pointer}
+.ucard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+#univers{overflow-y:auto;overflow-x:hidden;align-items:flex-start;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+#ugrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:70px 14px 40px;width:min(96vw,700px);margin:0 auto}
+#photos{background:linear-gradient(#58b7ff,#bfe8ff);flex-direction:column;gap:10px;padding:56px 10px 10px;overflow-y:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch}
+#photos h2{margin:0;color:#0a3d6b}
+#pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:min(96vw,560px)}
+#pgrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;border:5px solid #ffd93b;box-shadow:0 5px 0 #0a3d6b44;cursor:pointer}
+#pbig{position:fixed;inset:0;background:#000d;z-index:30;display:none;align-items:center;justify-content:center}
+#pbig.on{display:flex}
+#pbig img{max-width:94vw;max-height:88vh;border-radius:26px;border:6px solid #ffd93b}
+.zph{cursor:pointer}
+#qpic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.2);font-size:clamp(90px,34vw,300px);line-height:1;opacity:0;pointer-events:none;z-index:30;text-align:center;max-width:96%;word-break:break-all;text-shadow:0 8px 30px rgba(0,0,0,.25)}#qpic.on{animation:qpop 1.5s ease-out forwards}@keyframes qpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}30%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}</style>
+<meta name="robots" content="noindex,nofollow"><script src="gate.js"></script></head>
+<body>
+
+<div class="hud"><span class="pill" id="stars">⭐ 0</span><button class="pill" id="bPar" aria-label="Parents">⚙️</button><button class="pill" id="bAlbum">🧑‍🚀 Mes héros</button></div>
+<button class="pill back" id="bBack" style="display:none">←</button>
+
+<div class="screen" id="room"><div class="stage">
+ <img class="bg" src="assets/chambre.webp" alt="">
+ <div class="hot" data-go="home" style="left:72%;top:80%" title="Trappe secrète">🚪</div>
+ <div class="hot" data-go="home" style="left:63%;top:30%">✨</div>
+ <a class="hot" href="mes-images.html" style="left:91%;top:22%;text-decoration:none;width:11%">🖼️</a>
+ <a class="hot" href="mes-images.html" style="left:30%;top:80%;text-decoration:none;width:13%">🎨</a>
+</div></div>
+
+
+<div class="screen on" id="cabane"><img class="zph" src="assets/zaki_photo.webp" alt="Zaki"><div class="stage wide"><img class="bg" src="assets/cabane_hub.webp" alt="">
+ <button class="hit" data-go="home" style="left:20.6%;top:42.7%" aria-label="Porte secrète"></button>
+ <button class="hit" id="hChest" style="left:85.3%;top:49.1%" aria-label="Coffre"></button>
+ <button class="hit" id="hDrum" style="left:24%;top:73.2%" aria-label="Tambour"></button>
+ <button class="hit" data-go="ville" style="left:77.7%;top:26.6%" aria-label="Fenêtre"></button>
+ <button class="univbtn" data-go="univers" style="left:13%;top:90%">🌍 Mes univers</button><a class="hit wd" href="mes-images.html" style="left:49.6%;top:88.2%" aria-label="Mon album"></a></div></div>
+<div class="screen" id="ville"><div class="stage wide"><img class="bg" src="assets/ville_hub.webp" alt="">
+ <button class="hit" data-q="12" style="left:25%;top:25.7%" aria-label="Caserne"></button>
+ <button class="hit" data-q="5" style="left:66%;top:32.2%" aria-label="Boulangerie"></button>
+ <button class="hit" data-q="13" style="left:95.5%;top:44.4%" aria-label="Chantier"></button>
+ <a class="hit wd" href="mes-images.html" style="left:50%;top:90%" aria-label="Mon album"></a></div></div>
+<div class="screen" id="neige"><div class="stage wide"><img class="bg" src="assets/neige_hub.webp" alt="">
+ <button class="hit" data-go="atelier" style="left:18.9%;top:34.7%" aria-label="Chalet"></button>
+ <button class="hit" data-go="home" style="left:91.2%;top:30.8%" aria-label="Télécabine"></button>
+ <button class="hit" data-q="8" style="left:91.5%;top:60.4%" aria-label="Igloo"></button>
+ <a class="hit wd" href="mes-images.html" style="left:50%;top:89.3%" aria-label="Mon album"></a></div></div>
+<img id="mous" src="assets/moustache.webp" alt="">
+<div class="screen" id="avion"><div class="stage wide"><img class="bg" src="assets/avion_hub.webp" alt=""><button class="hit play" data-q="14" style="left:50%;top:85%" aria-label="Jouer">✈️</button></div></div>
+<div class="screen" id="marrakech"><div class="stage wide"><img class="bg" src="assets/marrakech2_hub.webp" alt=""><button class="hit play" data-q="15" style="left:50%;top:85%" aria-label="Jouer">🕌</button></div></div>
+<div class="screen" id="foot"><div class="stage wide"><img class="bg" src="assets/foot_hub.webp" alt=""><button class="hit play" data-q="16" style="left:50%;top:85%" aria-label="Jouer">⚽</button></div></div>
+<div class="screen" id="noel"><div class="stage wide"><img class="bg" src="assets/noel_hub.webp" alt=""><button class="hit play" data-q="17" style="left:50%;top:85%" aria-label="Jouer">🎁</button></div></div>
+<div class="screen" id="univers"><div id="ugrid"><button class="ucard" data-q="19"><div style="font-size:56px;padding:14px 0">🔤</div>Lettres et mots</button><button class="ucard" data-q="20"><div style="font-size:56px;padding:14px 0">🔢</div>Nombres et suites</button><button class="ucard" data-go="avion"><img src="assets/avion_hub.webp" alt="">✈️ Avion</button><button class="ucard" data-go="marrakech"><img src="assets/marrakech2_hub.webp" alt="">🕌 Marrakech</button><button class="ucard" data-go="foot"><img src="assets/foot_hub.webp" alt="">⚽ Football</button><button class="ucard" data-go="noel"><img src="assets/noel_hub.webp" alt="">🎄 Noël</button><button class="ucard" data-go="ville"><img src="assets/ville_hub.webp" alt="">🚒 Ville</button><button class="ucard" data-go="neige"><img src="assets/neige_hub.webp" alt="">⛷️ Neige</button></div></div>
+<div class="screen" id="home"><div class="stage" id="mapstage"><img class="bg" src="assets/carte.webp" alt=""></div></div>
+
+<div class="screen" id="quiz">
+ <div id="prog"></div>
+ <div id="qtop"><button class="say" id="qsay">🔊 Écouter</button><span id="qtxt"></span></div>
+ <div id="qbig"></div>
+ <div id="qch"></div>
+</div>
+
+<div class="screen" id="fold"><div class="box"><div class="big" id="fbig"></div><div id="ftxt"></div><br><button class="btn" id="fnext">C'est fait ✔</button></div></div>
+
+
+<div class="screen" id="atelier"><h2>🎨 L’Atelier de Zakaria</h2><div class="menu">
+ <button data-a="color"><b>🖍️</b>Coloriage</button>
+ <button data-a="craft"><b>✂️</b>Bricolage</button>
+ <button data-a="songs"><b>🎤</b>Chansons</button>
+ <button data-a="xylo"><b>🎹</b>Musique</button>
+ <button data-a="draw"><b>✏️</b>Dessin libre</button>
+ <button data-a="puzzle"><b>🧩</b>Puzzle</button>
+ <button data-a="memo"><b>🃏</b>Mémoire</button>
+ <button data-a="album"><b>📸</b>Mon album</button></div></div>
+<div class="screen" id="puzzle" style="flex-direction:column;gap:12px;padding:56px 12px 12px"><div id="pzpick"></div><div id="pzbox"></div><div id="pzmsg" style="color:#fff;font:800 20px system-ui;min-height:28px"></div></div>
+<div class="screen" id="memo" style="flex-direction:column;gap:12px;padding:56px 12px 12px"><div id="mgrid"></div><div id="mmsg" style="color:#fff;font:800 clamp(22px,4vw,32px) system-ui;min-height:36px"></div></div>
+<div class="screen" id="color"><div id="cshapes"></div><div id="cart"></div><div id="pal"></div><button class="btn" id="cdone">Mon coloriage est fini ✔</button></div>
+<div class="screen" id="craft" style="background:linear-gradient(#ffe9a8,#ffc36b);flex-direction:column;gap:12px;padding:56px 12px 12px"><h2 style="margin:0;color:#7a3b00">✂️ Bricolage</h2><div id="craftlist"></div></div>
+<div class="screen" id="songs"><h2 style="margin:0">🎤 Chansons de Zakaria</h2><div id="songlist"></div><div id="lyrics"></div><button class="btn" id="splay">▶ Écouter</button></div>
+<div class="screen" id="xylo"><h2 style="margin:0;color:#0a3d6b">🎹 Xylophone</h2><div id="bars"></div><button class="btn" id="simon">🎯 Répète la mélodie</button><div id="simsg" style="font-weight:800;color:#0a3d6b;min-height:1.4em"></div></div>
+
+<div class="screen" id="card"><img id="cimg" alt=""><h2 id="ctxt"></h2><button class="btn" id="cok">Super !</button></div>
+
+<div class="screen" id="album"><img class="zph big2" src="assets/zaki_photo.webp" alt="Zaki"><h2 style="margin:0">Mes héros</h2><div id="grid"></div><h3 style="margin:10px 0 4px">Mes autocollants</h3><div id="stk"></div><div id="pochette"></div></div>
+
+<div class="screen" id="par" style="z-index:60;background:#0b2a4a;flex-direction:column;gap:12px;color:#fff;font:700 18px system-ui;text-align:center;padding:20px">
+<div id="parq"></div>
+<div id="parpanel" style="display:none;flex-direction:column;gap:12px;align-items:center">
+<h2 style="margin:0">⚙️ Espace parents</h2>
+<button class="btn" id="pSound"></button><button class="btn" id="pLimit"></button><button class="btn" id="pBig"></button>
+<div id="pUsed" style="font-size:15px;opacity:.8"></div><button class="btn" id="pClose">Fermer</button></div></div>
+<div class="screen" id="timeup" style="z-index:70;background:#0b2a4a;flex-direction:column;gap:14px;color:#fff;font:800 28px system-ui;text-align:center;padding:20px"><div style="font-size:90px">🌙</div>C’est fini pour aujourd’hui !<br>À demain, super Zakaria !<button class="btn" id="tuPar" style="font-size:14px;opacity:.7">Parents</button></div>
+<div class="screen" id="photos"><h2>📸 Photos de Zakaria</h2><div id="pgrid"></div></div>
+<div id="pbig"><img alt=""></div>
+<div id="toast"></div>
+<script src="game.js"></script><script src="clock.js"></script><script src="temps.js"></script><script src="formes.js"></script><script src="nombres.js"></script><script src="lettres.js"></script><script src="couleurs.js"></script><script src="observer.js"></script><script src="animaux.js"></script><script src="phrases.js"></script><script src="train.js"></script><script src="articles.js"></script><script src="compter.js"></script><script src="vivant.js"></script><script src="bowling.js"></script><script src="jeux2.js"></script><script src="sauvage.js"></script><script src="trace.js"></script><script src="jungle.js"></script></body>
+</html>
