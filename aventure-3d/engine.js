@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { KIDS, shuffle, R } from './content.js?v=5';
-import { FlightZone } from './flight.js?v=5';
+import { FlightZone } from './flight.js?v=6';
 import { loadModel } from './loader.js?v=5';
 
 const LANES = [-2.6, 0, 2.6];
@@ -200,6 +200,13 @@ export class Game {
     $('#btnResume').onclick = () => this.setPause(false);
     $('#btnSound').onclick = () => { Audio.on = !Audio.on; $('#btnSound').textContent = Audio.on ? '🔊' : '🔇'; };
     $('#btnListen').onclick = () => { if (this.gate) Audio.say(this.gate.q.say, c.voice); };
+    this.joy = { x: 0, y: 0, used: 0 };
+    if (this.k === 'zakaria') { document.body.classList.add('joyon'); const J = $('#joy'), K = $('#knob'); J.style.display = ''; let id = null, prev = { x: 0, y: 0 };
+      const setK = (e) => { const r = J.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, R = r.width / 2 - 20; let dx = e.clientX - cx, dy = e.clientY - cy; const L = Math.hypot(dx, dy); if (L > R) { dx *= R / L; dy *= R / L; } K.style.transform = `translate(${dx}px,${dy}px)`; this.joy.x = dx / R; this.joy.y = dy / R; this.joy.used = performance.now();
+        if (!(this.fz && this.fz.active)) { if (Math.abs(this.joy.x) > 0.6 && Math.abs(prev.x) <= 0.6) this.move(Math.sign(this.joy.x)); if (this.joy.y < -0.6 && prev.y >= -0.6) this.jump(); if (this.joy.y > 0.6 && prev.y <= 0.6) this.slide(); } prev = { x: this.joy.x, y: this.joy.y }; };
+      J.addEventListener('pointerdown', (e) => { id = e.pointerId; J.setPointerCapture(id); Audio.init(); setK(e); });
+      J.addEventListener('pointermove', (e) => { if (e.pointerId === id) setK(e); });
+      const up = (e) => { if (e.pointerId !== id) return; id = null; K.style.transform = ''; this.joy.x = this.joy.y = 0; prev = { x: 0, y: 0 }; }; J.addEventListener('pointerup', up); J.addEventListener('pointercancel', up); }
     $('#bL').onclick = () => this.move(-1); $('#bR').onclick = () => this.move(1); $('#bJ').onclick = () => this.jump(); $('#bS').onclick = () => this.slide(); const bt = $('#bT'); bt.textContent = this.k === 'zakaria' ? '⚽' : '🤸'; bt.onclick = () => { if (!(this.fz && this.fz.active)) this.trick(); }; bt.onpointerdown = () => { if (this.fz && this.fz.active) this.fz.charge(true); }; bt.onpointerup = bt.onpointerleave = () => { if (this.fz && this.fz.active) this.fz.charge(false); };
     $('#qual').value = this.quality; $('#qual').onchange = (e) => { this.save.quality = e.target.value; Store.save(this.k, this.save); location.reload(); };
     $('#rm').checked = this.reduced; $('#rm').onchange = (e) => { this.reduced = e.target.checked; this.save.reduced = this.reduced; Store.save(this.k, this.save); };

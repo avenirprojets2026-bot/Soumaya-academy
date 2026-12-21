@@ -1,7 +1,7 @@
 // AAE3D — séquence de vol énergétique (Zakaria). Effets et décor originaux.
 import * as THREE from 'three';
 import { loadModel } from './loader.js?v=5';
-import { PowerFX, LEVELS } from './power.js?v=5';
+import { PowerFX, LEVELS } from './power.js?v=6';
 
 // bruit de valeur lissé (déterministe)
 function hash(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
@@ -138,7 +138,7 @@ export class FlightZone {
     // pose de vol : bras levés (clip victoire figé), corps à l'horizontale
     if (g.mixer) { g.mixer.stopAllAction(); g.cur = null; } this.pose = null;
     if (!this.pw) { this.pw = new PowerFX(this.scene); this.pw.attach(g.body); } this.pw.setLevel(0); this.aura.visible = false;
-    this.ay = this.alt; this.altOff = 0; this.loopYc = 0; this.lastVert = -9; this.rollT = 0; this.loopT = 0; this.cineT = 0; this.ballC = 0; this.ball = null;
+    this.ay = this.alt; this.altOff = 0; this.loopYc = 0; this.xFree = this.colX(this.col); this.lastVert = -9; this.rollT = 0; this.loopT = 0; this.cineT = 0; this.ballC = 0; this.ball = null;
     g.body.rotation.y = Math.PI;
     for (let i = 0; i < 30; i++) this.addOrb(-60 - i * 18, (i % 3) - 1);
     this.ringAt = -260; this.spawnRings();
@@ -156,7 +156,7 @@ export class FlightZone {
       const lab = new THREE.Mesh(new THREE.PlaneGeometry(8, 4.7), new THREE.MeshBasicMaterial({ map: starLabel(n), transparent: true, depthWrite: false })); lab.position.set(this.colX(i), this.alt + 9, 0); G.add(lab); });
     this.scene.add(G); this.rings = { G, q, shown: false, retry: !!retry };
   }
-  input(d) { if (!this.active || this.cineT > 0) return; const c = Math.max(0, Math.min(2, this.col + d)); if (c !== this.col) { this.rollT = 0.6; this.rollDir = d; } this.col = c; }
+  input(d) { if (!this.active || this.cineT > 0) return; const c = Math.max(0, Math.min(2, this.col + d)); if (c !== this.col) { this.rollT = 0.6; this.rollDir = d; } this.col = c; this.xFree = this.colX(c); }
   vert(d) { if (!this.active || this.cineT > 0) return; this.altOff = Math.max(-7, Math.min(7, this.altOff + d * 3.5)); this.lastVert = this.t; if (d < 0) this.diveT = 0.5; }
   charge(on) { if (!this.active || this.cineT > 0) return; if (on) { this.charging = true; this.ballC = 0; if (!this.orbBall) { this.orbBall = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('rgba(255,255,255,1)', 'rgba(120,200,255,.6)'), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); this.scene.add(this.orbBall); } this.orbBall.visible = true; }
     else if (this.charging) { this.charging = false; if (this.ballC > 0.25) { this.ball = { z: this.orbBall.position.z, x: this.colX(this.col), y: this.orbBall.position.y, col: this.col }; this.g.sfx('good'); } else this.orbBall.visible = false; } }
@@ -167,7 +167,9 @@ export class FlightZone {
     // ralenti pendant la question
     let target = 1; if (this.rings && this.rings.G.position.z - this.z > -110) target = 0.33; if (this.cineT > 0) target = 0.02; this.slow += (target - this.slow) * Math.min(1, dt * 3);
     const v = this.speed * this.slow * (this.slow > 0.9 ? this.g.speedX : 1), dz = v * dt; this.z -= dz;
-    const tx = this.colX(this.col); this.vx = (tx - this.x) * 3; this.x += this.vx * dt;
+    const J = g.joy; if (J && (J.x || J.y) && this.cineT <= 0) { this.xFree = Math.max(-19, Math.min(19, this.xFree + J.x * 24 * dt)); this.altOff = Math.max(-7, Math.min(7, this.altOff - J.y * 10 * dt)); this.lastVert = this.t;
+      const nc = Math.max(0, Math.min(2, Math.round(this.xFree / 16 + 1))); if (nc !== this.col) { this.rollT = 0.6; this.rollDir = nc > this.col ? 1 : -1; this.col = nc; } }
+    const tx = this.xFree; this.vx = (tx - this.x) * 3; this.x += this.vx * dt;
     // altitude : contrôle ⬆️⬇️ + aide douce vers la hauteur des anneaux
     if (this.rings && this.rings.G.position.z - this.z > -140 && this.t - this.lastVert > 1.5) this.altOff += ((this.ringOff || 0) - this.altOff) * Math.min(1, dt * 0.8);
     this.ay += (this.alt + this.altOff - this.ay) * Math.min(1, dt * 3);
@@ -219,10 +221,10 @@ export class FlightZone {
     // gerbe d'énergie (anneau qui s'agrandit)
     if (this.burst.material.opacity > 0) { this.burst.scale.multiplyScalar(1 + dt * 4); this.burst.material.opacity -= dt * 1.4; this.burst.position.set(this.x, this.alt, this.z - 2); }
     // caméra : derrière, au-dessus, regard plongeant vers l'avant (comme une vue aérienne)
-    const cm = new URLSearchParams(location.search).get('cam'), close = cm === 'close'; const side = 4.6 + Math.sin(this.t * 0.22) * 1.0; const camT = new THREE.Vector3(this.x + side, this.alt + 2.0, this.z + 5.2);
+    const cm = new URLSearchParams(location.search).get('cam'), close = cm === 'close'; const portrait = innerWidth < innerHeight; const side = portrait ? 1.6 + Math.sin(this.t * 0.22) * 0.5 : 4.6 + Math.sin(this.t * 0.22) * 1.0; const camT = new THREE.Vector3(this.x + side, this.alt + (portrait ? 2.6 : 2.0), this.z + (portrait ? 6.5 : 5.2));
     if (this.phase === 'takeoff' && this.t < 1.5) camT.add(new THREE.Vector3(6 * (1.5 - this.t), -4 * (1.5 - this.t), 6 * (1.5 - this.t)));
     if (cm === 'side') camT.set(this.x + 7, this.alt + 1, this.z - 1.5); if (this.cineT > 0) { this.camA += dt * 1.3; const r = 10; camT.set(this.x + Math.sin(this.camA + 1.2) * r, this.ay + 2.6, this.z + Math.cos(this.camA + 1.2) * r); this.cam.position.lerp(camT, Math.min(1, dt * 4)); }
-    else { const k = Math.min(1, dt * (g.reduced ? 1.5 : 2.5)); this.cam.position.x += (camT.x - this.cam.position.x) * k; this.cam.position.y += (camT.y + this.altOff + this.loopYc - this.cam.position.y) * k; this.cam.position.z = camT.z; } if (this.cineT > 0) this.cam.lookAt(this.x, this.ay + 2.4, this.z); else if (cm === 'side') this.cam.lookAt(this.x, this.ay + 0.5, this.z - 1.5); else this.cam.lookAt(this.x - 0.6, this.ay + 0.3 + this.loopYc, this.z - 9); this.cam.rotateZ(-this.vx * 0.01);
+    else { const k = Math.min(1, dt * (g.reduced ? 1.5 : 2.5)); this.cam.position.x += (camT.x - this.cam.position.x) * k; this.cam.position.y += (camT.y + this.altOff + this.loopYc - this.cam.position.y) * k; this.cam.position.z = camT.z; } if (this.cineT > 0) this.cam.lookAt(this.x, this.ay + 2.4, this.z); else if (cm === 'side') this.cam.lookAt(this.x, this.ay + 0.5, this.z - 1.5); else this.cam.lookAt(this.x - (innerWidth < innerHeight ? 0.2 : 0.6), this.ay + 0.3 + this.loopYc, this.z - 9); this.cam.rotateZ(-this.vx * 0.01);
     this.cam.aspect = innerWidth / innerHeight; this.cam.fov = (innerWidth < innerHeight ? 70 : 55) + (this.speed > 30 ? 6 : 0); this.cam.updateProjectionMatrix();
     this.sky.position.set(this.x, 0, this.z); this.mtn.position.set(this.x, 0, this.z);
     if (this.phase === 'landing') { this.landT -= dt; if (this.landT <= 0) this.end(); }

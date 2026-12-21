@@ -19,6 +19,9 @@ button.pill{color:#fff;cursor:pointer}
 .ctl{position:fixed;bottom:16px;left:0;right:0;display:flex;justify-content:space-between;padding:0 14px;z-index:5}
 .ctl .g{display:flex;gap:12px}.ctl button{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.7);font-size:30px;color:#fff}
 .ctl button:active{background:rgba(255,255,255,.5)}
+#joy{position:fixed;left:18px;bottom:18px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,.06));border:3px solid rgba(255,255,255,.7);z-index:6;touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c2,#ffc83a);box-shadow:0 4px 12px rgba(0,0,0,.35);pointer-events:none}
+body.joyon #bL,body.joyon #bR{visibility:hidden}
 .layer{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,6,30,.55);z-index:10;backdrop-filter:blur(3px)}.layer.show{display:flex}
 .card{background:linear-gradient(#2b1d4f,#4b2a7a);border:3px solid #ffd76b;border-radius:26px;padding:22px 26px;text-align:center;max-width:90vw;box-shadow:0 0 50px #ffd76b66}
 .card h1{margin:0;font-size:40px;color:#ffe9a8}.card h2{margin:4px 0 14px;font-size:18px;font-weight:700}
@@ -33,6 +36,7 @@ button.pill{color:#fff;cursor:pointer}
 <div class="bar"><div id="prog"></div></div>
 <div id="qBox"><div id="qText"></div><div id="qHint"></div><button id="btnListen">🔊 Écouter</button></div>
 <div id="msg"></div><div id="flash" style="position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:8"></div><div id="warn"></div>
+<div id="joy" style="display:none"><div id="knob"></div></div>
 <div class="ctl"><div class="g"><button id="bL" aria-label="Gauche">⬅️</button><button id="bR" aria-label="Droite">➡️</button></div><button id="bT" aria-label="Acrobatie" style="background:rgba(255,200,60,.45);border-color:#ffd76b">🤸</button><div class="g"><button id="bS" aria-label="Glisser">⤵️</button><button id="bJ" aria-label="Sauter">⤴️</button></div></div>
 <div class="layer show" id="intro"><div class="card"><h1 id="introT"></h1><h2 id="introW"></h2><button class="big" id="go">▶ Jouer</button><button class="big" id="goFly" style="display:none">🚀 Voler tout de suite</button>
 <div class="help">Glisse ⬅️ ➡️ pour changer de chemin · ⬆️ sauter · ⬇️ glisser · 🤸/⚽ acrobatie<br>Clavier : flèches · T acrobatie · P pause</div>
@@ -44,7 +48,7 @@ button.pill{color:#fff;cursor:pointer}
 <div class="layer" id="end"><div class="card"><h1>Bravo !</h1><div id="endStars"></div><h2 id="endScore"></h2><div id="endSkills" style="font-size:15px;margin-bottom:10px"></div><button class="big" id="again">🔁 Rejouer</button><div class="opt"><a href="index.html" style="color:#ffe9a8">Retour</a></div></div></div>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 <script type="module">
-import { Game } from './engine.js?v=5';
+import { Game } from './engine.js?v=6';
 const kid = new URLSearchParams(location.search).get('kid') || 'soumaya';
 const g = new Game(kid); window.__game = g; g.start().then(() => { window.__ready = true; });
 </script>
