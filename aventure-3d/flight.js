@@ -1,6 +1,7 @@
 // AAE3D — séquence de vol énergétique (Zakaria). Effets et décor originaux.
 import * as THREE from 'three';
-import { loadModel } from './loader.js?v=4';
+import { loadModel } from './loader.js?v=5';
+import { PowerFX, LEVELS } from './power.js?v=5';
 
 // bruit de valeur lissé (déterministe)
 function hash(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
@@ -136,6 +137,8 @@ export class FlightZone {
     g.hero.scale.set(2.6, 2.6, 2.6);
     // pose de vol : bras levés (clip victoire figé), corps à l'horizontale
     if (g.mixer) { g.mixer.stopAllAction(); g.cur = null; } this.pose = null;
+    if (!this.pw) { this.pw = new PowerFX(this.scene); this.pw.attach(g.body); } this.pw.setLevel(0); this.aura.visible = false;
+    this.ay = this.alt; this.altOff = 0; this.loopYc = 0; this.lastVert = -9; this.rollT = 0; this.loopT = 0; this.cineT = 0; this.ballC = 0; this.ball = null;
     g.body.rotation.y = Math.PI;
     for (let i = 0; i < 30; i++) this.addOrb(-60 - i * 18, (i % 3) - 1);
     this.ringAt = -260; this.spawnRings();
@@ -146,28 +149,45 @@ export class FlightZone {
   addOrb(z, c) { const m = new THREE.Mesh(this.orbG, this.orbM); m.position.set(this.colX(c + 1), this.alt + Math.sin(z * 0.05) * 2, z); this.scene.add(m); this.orbs.push(m); }
   spawnRings(retry) {
     const q = retry || this.g.cfg.gen(this.g.save.level || 1); if (retry) q.choices = q.choices.slice().sort(() => Math.random() - 0.5);
-    const G = new THREE.Group(); G.position.z = this.z + this.ringAt;
+    const G = new THREE.Group(); G.position.z = this.z + this.ringAt; this.ringOff = [-4.5, 0, 4.5][Math.floor(Math.random() * 3)]; G.position.y = this.ringOff;
     q.choices.forEach((n, i) => { const c = [0xffc43a, 0x3ad0ff, 0xff6fd0][i];
       const ring = new THREE.Mesh(new THREE.TorusGeometry(5.2, 0.55, 12, 48), new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 1.6 })); ring.position.set(this.colX(i), this.alt, 0); G.add(ring);
       const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('rgba(255,255,255,.9)', `rgba(${(c >> 16) & 255},${(c >> 8) & 255},${c & 255},.4)`), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); glow.scale.set(16, 16, 1); glow.position.copy(ring.position); G.add(glow);
       const lab = new THREE.Mesh(new THREE.PlaneGeometry(8, 4.7), new THREE.MeshBasicMaterial({ map: starLabel(n), transparent: true, depthWrite: false })); lab.position.set(this.colX(i), this.alt + 9, 0); G.add(lab); });
     this.scene.add(G); this.rings = { G, q, shown: false, retry: !!retry };
   }
-  input(d) { if (!this.active) return; this.col = Math.max(0, Math.min(2, this.col + d)); }
+  input(d) { if (!this.active || this.cineT > 0) return; const c = Math.max(0, Math.min(2, this.col + d)); if (c !== this.col) { this.rollT = 0.6; this.rollDir = d; } this.col = c; }
+  vert(d) { if (!this.active || this.cineT > 0) return; this.altOff = Math.max(-7, Math.min(7, this.altOff + d * 3.5)); this.lastVert = this.t; if (d < 0) this.diveT = 0.5; }
+  charge(on) { if (!this.active || this.cineT > 0) return; if (on) { this.charging = true; this.ballC = 0; if (!this.orbBall) { this.orbBall = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('rgba(255,255,255,1)', 'rgba(120,200,255,.6)'), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); this.scene.add(this.orbBall); } this.orbBall.visible = true; }
+    else if (this.charging) { this.charging = false; if (this.ballC > 0.25) { this.ball = { z: this.orbBall.position.z, x: this.colX(this.col), y: this.orbBall.position.y, col: this.col }; this.g.sfx('good'); } else this.orbBall.visible = false; } }
   flash() { const f = document.getElementById('flash'); if (!f) return; f.style.transition = 'none'; f.style.opacity = 1; requestAnimationFrame(() => { f.style.transition = 'opacity .7s'; f.style.opacity = 0; }); }
 
   update(dt) {
     const g = this.g; this.t += dt;
     // ralenti pendant la question
-    let target = 1; if (this.rings && this.rings.G.position.z - this.z > -110) target = 0.33; this.slow += (target - this.slow) * Math.min(1, dt * 3);
+    let target = 1; if (this.rings && this.rings.G.position.z - this.z > -110) target = 0.33; if (this.cineT > 0) target = 0.02; this.slow += (target - this.slow) * Math.min(1, dt * 3);
     const v = this.speed * this.slow * (this.slow > 0.9 ? this.g.speedX : 1), dz = v * dt; this.z -= dz;
     const tx = this.colX(this.col); this.vx = (tx - this.x) * 3; this.x += this.vx * dt;
+    // altitude : contrôle ⬆️⬇️ + aide douce vers la hauteur des anneaux
+    if (this.rings && this.rings.G.position.z - this.z > -140 && this.t - this.lastVert > 1.5) this.altOff += ((this.ringOff || 0) - this.altOff) * Math.min(1, dt * 0.8);
+    this.ay += (this.alt + this.altOff - this.ay) * Math.min(1, dt * 3);
+    let loopY = 0, loopZ = 0, loopP = 0; if (this.loopT > 0) { this.loopT -= dt; const th = Math.PI * 2 * (1 - Math.max(0, this.loopT) / 1.3); loopY = 4 * (1 - Math.cos(th)); loopZ = -4 * Math.sin(th) * 0.4; loopP = th; }
     const bob = Math.sin(this.t * 2) * 0.6;
-    const h = g.hero; h.position.set(this.x, this.alt + bob, this.z);
-    h.rotation.set(-1.32 + Math.sin(this.t * 1.7) * 0.04, 0, -this.vx * 0.045 + Math.sin(this.t * 1.1) * 0.03); // corps à l'horizontale, virages inclinés
-    if (g.body) poseFlight(g.body, this.t);
-    this.fx.position.set(this.x, this.alt + bob + 0.6, this.z - 1.8);
-    this.mates.forEach((m, i) => { const ox = m.ox * (innerWidth < innerHeight ? 0.42 : 1); m.x += (this.x + ox - m.x) * Math.min(1, dt * 2); const b2 = Math.sin(this.t * 2.2 + m.ph) * 0.8; m.grp.position.set(m.x, this.alt + (m.ox > -5 ? 3.2 : 0.6) + b2, this.z - (m.ox > -5 ? 7 : 2)); m.grp.rotation.set(-1.32 + Math.sin(this.t * 1.5 + m.ph) * 0.05, 0, -this.vx * 0.04 + Math.sin(this.t * 0.9 + m.ph) * 0.05); if (m.model) poseFlight(m.model, this.t + m.ph); m.aura.material.opacity = 0.28 + Math.sin(this.t * 3 + i) * 0.05; });
+    const h = g.hero; h.position.set(this.x, this.ay + bob + loopY, this.z + loopZ); this.loopYc = loopY;
+    if (this.diveT > 0) this.diveT -= dt;
+    let pitch = -1.32 + Math.sin(this.t * 1.7) * 0.04 - loopP + (this.diveT > 0 ? 0.35 : 0);
+    if (this.cineT > 0) { const k = Math.min(1, (2.8 - this.cineT) / 0.5); pitch = pitch * (1 - k) - 0.12 * k; h.position.x += Math.sin(this.t * 60) * 0.04 * k; }
+    h.rotation.set(pitch, 0, -this.vx * 0.045 + Math.sin(this.t * 1.1) * 0.03);
+    if (g.body) { poseFlight(g.body, this.t); let ry = Math.PI; if (this.rollT > 0) { this.rollT -= dt; const e = 1 - Math.max(0, this.rollT) / 0.6; ry += this.rollDir * Math.PI * 2 * (e * e * (3 - 2 * e)); } g.body.rotation.y = ry; }
+    this.fx.position.set(this.x, this.ay + bob + 0.6, this.z - 1.8);
+    const ctr = new THREE.Vector3(); g.body.getWorldPosition(ctr); const up = new THREE.Vector3(0, 1, 0).applyQuaternion(h.quaternion); ctr.addScaledVector(up, 1.9);
+    this.pw.cine = this.cineT > 0; this.pw.update(dt, ctr, null, this.speed * this.slow);
+    if (this.charging) { this.ballC += dt; const s2 = 1 + Math.min(this.ballC, 1.2) * 3; this.orbBall.scale.set(s2, s2, 1); this.orbBall.position.copy(ctr).addScaledVector(up, 1.6); }
+    if (this.ball) { this.ball.z -= 90 * dt; this.orbBall.position.set(this.ball.x, this.ay + 1, this.ball.z); if (this.ball.z < this.z - 320) { this.ball = null; this.orbBall.visible = false; } }
+    if (this.cineT > 0) { this.cineT -= dt; if (!this.cineFired && this.cineT < 1.4) { this.cineFired = true; this.pw.setLevel(this.cineLevel); this.flash(); this.pw.shockwave(ctr, new THREE.Vector3(0, 1, 0)); this.pw.burst(ctr, 160, 12); g.sfx('good'); document.getElementById('msg').textContent = '⚡ ' + LEVELS[this.cineLevel].name + ' !'; g.say(LEVELS[this.cineLevel].name + ' !');
+        this.mates.forEach((m) => { m.aura.material.opacity = 0.6; m.aura.scale.set(6, 6, 1); }); }
+      if (this.cineT <= 0) { document.getElementById('msg').textContent = ''; if (this.cineLevel === 4) { this.phase = 'landing'; this.landT = 2.4; g.say('Bravo champion ! On atterrit !'); } else if (this.pendingRings) { this.pendingRings = false; this.spawnRings(); } } }
+    this.mates.forEach((m, i) => { const ox = m.ox * (innerWidth < innerHeight ? 0.42 : 1); m.x += (this.x + ox - m.x) * Math.min(1, dt * 2); const b2 = Math.sin(this.t * 2.2 + m.ph) * 0.8; m.grp.position.set(m.x, this.ay + (m.ox > -5 ? 3.2 : 0.6) + b2, this.z - (m.ox > -5 ? 7 : 2)); m.grp.rotation.set(-1.32 + Math.sin(this.t * 1.5 + m.ph) * 0.05, 0, -this.vx * 0.04 + Math.sin(this.t * 0.9 + m.ph) * 0.05); if (m.model) poseFlight(m.model, this.t + m.ph); m.aura.material.opacity = 0.28 + Math.sin(this.t * 3 + i) * 0.05; });
     const feet = [new THREE.Vector3(this.x, this.alt + bob - 0.2, this.z + 1.6)].concat(this.mates.map((m) => m.grp.position.clone().add(new THREE.Vector3(0, -0.2, 1.4))));
     this.trails.forEach((T, i) => { const p = feet[i]; if (!p || i === 0) { T.mesh.visible = false; return; } T.hist.unshift({ x: p.x, y: p.y }); for (const h2 of T.hist) h2.y += (p.y - h2.y) * 0.5; if (T.hist.length > 40) T.hist.pop(); const P = T.mesh.geometry.attributes.position;
       for (let k = 0; k < 40; k++) { const q = T.hist[Math.min(k, T.hist.length - 1)], w2 = 0.22 * (1 - k / 40); P.setXYZ(k * 2, q.x - w2, q.y, p.z + k * 0.08); P.setXYZ(k * 2 + 1, q.x + w2, q.y, p.z + k * 0.08); } P.needsUpdate = true; });
@@ -189,9 +209,11 @@ export class FlightZone {
     const R = this.rings;
     if (R) { const rz = R.G.position.z;
       if (!R.shown && rz - this.z > -180) { R.shown = true; g.showQuestion(R.q); }
-      if (this.z < rz) { const ok = R.q.choices[this.col] === R.q.ok; this.scene.remove(R.G); this.rings = null; document.getElementById('qBox').classList.remove('show');
-        if (ok) { this.done++; g.qGood++; g.score += 100; g.sfx('good'); g.say(['Bravo !', 'Super !', 'Génial !'][this.done % 3] + ' Zakaria !'); this.boost(); document.getElementById('msg').textContent = '✅ Bravo !';
-          if (this.done >= this.need) { this.phase = 'landing'; this.landT = 2.2; g.say('Bravo champion ! On atterrit !'); } else { this.ringAt = -300; setTimeout(() => this.active && this.spawnRings(), 900); for (let i = 0; i < 10; i++) this.addOrb(this.z - 80 - i * 16, (i % 3) - 1); } }
+      const byBall = this.ball && this.ball.z <= rz; if (byBall) { this.col = this.ball.col; this.ball = null; this.orbBall.visible = false; this.pw.burst(new THREE.Vector3(this.colX(this.col), this.alt + this.ringOff, rz), 150, 10); }
+      if (this.z < rz || byBall) { const ok = R.q.choices[this.col] === R.q.ok; this.scene.remove(R.G); this.rings = null; document.getElementById('qBox').classList.remove('show');
+        if (ok) { this.done++; g.qGood++; g.score += 100; g.sfx('good'); g.say(['Bravo !', 'Super !', 'Génial !'][this.done % 3] + ' Zakaria !'); this.boost(); this.loopT = 1.3; document.getElementById('msg').textContent = '✅ Bravo !';
+          const nl = this.done >= this.need ? 4 : Math.min(3, this.pw.level + 1); setTimeout(() => this.active && this.startCine(nl), 1350);
+          if (this.done < this.need) { this.ringAt = -300; this.pendingRings = true; for (let i = 0; i < 10; i++) this.addOrb(this.z - 120 - i * 16, (i % 3) - 1); } }
         else { g.sfx('bad'); g.say('Pas grave ! ' + R.q.explain + ' On réessaie !'); document.getElementById('msg').innerHTML = '💡 ' + R.q.explain; this.ringAt = -220; setTimeout(() => this.active && this.spawnRings(R.q), 1500); }
         setTimeout(() => { if (this.active) document.getElementById('msg').textContent = ''; }, 2500); } }
     // gerbe d'énergie (anneau qui s'agrandit)
@@ -199,14 +221,16 @@ export class FlightZone {
     // caméra : derrière, au-dessus, regard plongeant vers l'avant (comme une vue aérienne)
     const cm = new URLSearchParams(location.search).get('cam'), close = cm === 'close'; const side = 4.6 + Math.sin(this.t * 0.22) * 1.0; const camT = new THREE.Vector3(this.x + side, this.alt + 2.0, this.z + 5.2);
     if (this.phase === 'takeoff' && this.t < 1.5) camT.add(new THREE.Vector3(6 * (1.5 - this.t), -4 * (1.5 - this.t), 6 * (1.5 - this.t)));
-    if (cm === 'side') camT.set(this.x + 7, this.alt + 1, this.z - 1.5); { const k = Math.min(1, dt * (g.reduced ? 1.5 : 2.5)); this.cam.position.x += (camT.x - this.cam.position.x) * k; this.cam.position.y += (camT.y - this.cam.position.y) * k; this.cam.position.z = camT.z; } if (cm === 'side') this.cam.lookAt(this.x, this.alt + 0.5, this.z - 1.5); else this.cam.lookAt(this.x - 0.6, this.alt + 0.3, this.z - 9); this.cam.rotateZ(-this.vx * 0.01);
+    if (cm === 'side') camT.set(this.x + 7, this.alt + 1, this.z - 1.5); if (this.cineT > 0) { this.camA += dt * 1.3; const r = 10; camT.set(this.x + Math.sin(this.camA + 1.2) * r, this.ay + 2.6, this.z + Math.cos(this.camA + 1.2) * r); this.cam.position.lerp(camT, Math.min(1, dt * 4)); }
+    else { const k = Math.min(1, dt * (g.reduced ? 1.5 : 2.5)); this.cam.position.x += (camT.x - this.cam.position.x) * k; this.cam.position.y += (camT.y + this.altOff + this.loopYc - this.cam.position.y) * k; this.cam.position.z = camT.z; } if (this.cineT > 0) this.cam.lookAt(this.x, this.ay + 2.4, this.z); else if (cm === 'side') this.cam.lookAt(this.x, this.ay + 0.5, this.z - 1.5); else this.cam.lookAt(this.x - 0.6, this.ay + 0.3 + this.loopYc, this.z - 9); this.cam.rotateZ(-this.vx * 0.01);
     this.cam.aspect = innerWidth / innerHeight; this.cam.fov = (innerWidth < innerHeight ? 70 : 55) + (this.speed > 30 ? 6 : 0); this.cam.updateProjectionMatrix();
     this.sky.position.set(this.x, 0, this.z); this.mtn.position.set(this.x, 0, this.z);
     if (this.phase === 'landing') { this.landT -= dt; if (this.landT <= 0) this.end(); }
   }
-  boost() { this.burst.material.opacity = 0.9; this.burst.scale.setScalar(1); this.speed = 40; setTimeout(() => { this.speed = 28; }, 1200); }
+  boost() { this.burst.material.opacity = 0.9; this.burst.scale.setScalar(1); this.speed = 40; setTimeout(() => { this.speed = 28; }, 1200); if (this.pw) this.pw.dash(this.g.body); }
+  startCine(level) { this.cineT = 2.8; this.cineLevel = level; this.cineFired = false; this.camA = 0; document.getElementById('msg').textContent = ''; this.g.say(level === 4 ? 'Waouh ! Forme cosmique !' : 'Zakaria se transforme !'); }
   end() {
-    const g = this.g; this.active = false; this.flash();
+    const g = this.g; this.active = false; this.flash(); if (this.pw) this.pw.setLevel(0); if (this.orbBall) this.orbBall.visible = false;
     this.prevParent.add(g.hero); g.hero.rotation.set(0, 0, 0); g.hero.scale.set(1, 1, 1);
     if (this.pose) { this.pose.paused = false; this.pose.stop(); } if (g.acts) { g.cur = null; g.play('run'); }
     this.orbs.forEach((o) => this.scene.remove(o)); this.orbs = []; if (this.rings) { this.scene.remove(this.rings.G); this.rings = null; }

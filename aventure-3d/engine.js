@@ -1,9 +1,9 @@
 // Academy Adventure Engine 3D — moteur commun (Three.js, sans étape de compilation)
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { KIDS, shuffle, R } from './content.js?v=4';
-import { FlightZone } from './flight.js?v=4';
-import { loadModel } from './loader.js?v=4';
+import { KIDS, shuffle, R } from './content.js?v=5';
+import { FlightZone } from './flight.js?v=5';
+import { loadModel } from './loader.js?v=5';
 
 const LANES = [-2.6, 0, 2.6];
 const $ = (s) => document.querySelector(s);
@@ -186,8 +186,8 @@ export class Game {
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 30) return; if (Math.abs(dx) > Math.abs(dy)) this.move(dx > 0 ? 1 : -1); else if (dy < 0) this.jump(); else this.slide(); }, { passive: true });
   }
   move(d) { if (this.fz && this.fz.active) { if (!this.paused) this.fz.input(d); return; } if (this.state !== 'run' || this.paused) return; this.lane = Math.max(0, Math.min(2, this.lane + d)); }
-  jump() { if (this.state !== 'run' || this.paused || this.y > 0.01 || this.flightT > 0) return; this.vy = 7.2; this.slideT = 0; this.play('jump', 0.68); Audio.beep(520, 0.1, 'triangle', 0.08); }
-  slide() { if (this.state !== 'run' || this.paused || this.flightT > 0) return; if (this.y > 0.01) this.vy = -12; this.slideT = 0.75; this.play('slide', 0.75); }
+  jump() { if (this.fz && this.fz.active) { if (!this.paused) this.fz.vert(1); return; } if (this.state !== 'run' || this.paused || this.y > 0.01 || this.flightT > 0) return; this.vy = 7.2; this.slideT = 0; this.play('jump', 0.68); Audio.beep(520, 0.1, 'triangle', 0.08); }
+  slide() { if (this.fz && this.fz.active) { if (!this.paused) this.fz.vert(-1); return; } if (this.state !== 'run' || this.paused || this.flightT > 0) return; if (this.y > 0.01) this.vy = -12; this.slideT = 0.75; this.play('slide', 0.75); }
   setPause(p) { if (this.state === 'end') return; this.paused = p; $('#pause').classList.toggle('show', p); }
 
   // ---------- Interface ----------
@@ -200,7 +200,7 @@ export class Game {
     $('#btnResume').onclick = () => this.setPause(false);
     $('#btnSound').onclick = () => { Audio.on = !Audio.on; $('#btnSound').textContent = Audio.on ? '🔊' : '🔇'; };
     $('#btnListen').onclick = () => { if (this.gate) Audio.say(this.gate.q.say, c.voice); };
-    $('#bL').onclick = () => this.move(-1); $('#bR').onclick = () => this.move(1); $('#bJ').onclick = () => this.jump(); $('#bS').onclick = () => this.slide(); const bt = $('#bT'); bt.textContent = this.k === 'zakaria' ? '⚽' : '🤸'; bt.onclick = () => this.trick();
+    $('#bL').onclick = () => this.move(-1); $('#bR').onclick = () => this.move(1); $('#bJ').onclick = () => this.jump(); $('#bS').onclick = () => this.slide(); const bt = $('#bT'); bt.textContent = this.k === 'zakaria' ? '⚽' : '🤸'; bt.onclick = () => { if (!(this.fz && this.fz.active)) this.trick(); }; bt.onpointerdown = () => { if (this.fz && this.fz.active) this.fz.charge(true); }; bt.onpointerup = bt.onpointerleave = () => { if (this.fz && this.fz.active) this.fz.charge(false); };
     $('#qual').value = this.quality; $('#qual').onchange = (e) => { this.save.quality = e.target.value; Store.save(this.k, this.save); location.reload(); };
     $('#rm').checked = this.reduced; $('#rm').onchange = (e) => { this.reduced = e.target.checked; this.save.reduced = this.reduced; Store.save(this.k, this.save); };
     if (c.altModel) { const t = $('#tenue'); t.parentElement.style.display = ''; t.value = this.save.tenue || 'lilas'; t.onchange = (e) => { this.save.tenue = e.target.value; Store.save(this.k, this.save); location.reload(); }; }
