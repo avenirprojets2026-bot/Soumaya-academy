@@ -16,19 +16,44 @@ function starLabel(n) { const c = document.createElement('canvas'); c.width = 51
   for (let i = 0; i < n; i++) { const r = Math.floor(i / cols), cc = i % cols, cn = r === rows - 1 && rows > 1 ? n - cols : cols; g.fillText('⭐', 256 + (cc - (cn - 1) / 2) * s, 150 + (r - (rows - 1) / 2) * s * 1.05); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 
+// Pose de vol réglée os par os (repère du modèle : +Y haut, +Z avant, +X gauche du personnage)
+const FLY_POSE = [
+  ['RightArm', [-0.12, 1, 0.28]], ['RightForeArm', [-0.08, 1, 0.22]],
+  ['LeftArm', [0.32, -1, 0.05]], ['LeftForeArm', [0.22, -1, 0.18]],
+  ['LeftUpLeg', [0.05, -1, -0.12]], ['LeftLeg', [0.03, -1, -0.32]],
+  ['RightUpLeg', [-0.05, -1, -0.06]], ['RightLeg', [-0.03, -1, -0.12]],
+  ['Spine', [0, 1, 0.08]],
+];
+export function poseFlight(model, t = 0) {
+  model.updateMatrixWorld(true);
+  const mq = new THREE.Quaternion(); model.getWorldQuaternion(mq);
+  const find = (n) => { let r = null; model.traverse((o) => { if (!r && o.isBone && o.name.toLowerCase() === n.toLowerCase()) r = o; }); return r; };
+  for (const [name, dir] of FLY_POSE) {
+    const b = find(name); if (!b || !b.children.length) continue;
+    const c = b.children.find((x) => x.isBone) || b.children[0];
+    b.updateMatrixWorld(true);
+    const bp = new THREE.Vector3().setFromMatrixPosition(b.matrixWorld), cp = new THREE.Vector3().setFromMatrixPosition(c.matrixWorld);
+    const d0 = cp.sub(bp).normalize(); const sway = name.includes('Leg') ? Math.sin(t * 2.2 + (name.startsWith('Left') ? 0 : 1.6)) * 0.06 : 0;
+    const d1 = new THREE.Vector3(dir[0], dir[1], dir[2] - sway).normalize().applyQuaternion(mq);
+    const qw = new THREE.Quaternion().setFromUnitVectors(d0, d1);
+    const bw = new THREE.Quaternion(); b.getWorldQuaternion(bw); const pw = new THREE.Quaternion(); b.parent.getWorldQuaternion(pw);
+    b.quaternion.copy(pw.invert().multiply(qw.multiply(bw))); b.updateMatrixWorld(true);
+  }
+}
+
 export class FlightZone {
   constructor(game) { this.g = game; this.active = false; this.built = false; }
 
   build() {
     const S = this.scene = new THREE.Scene(); this.built = true;
-    const sky = 0x6fb6ff; S.background = new THREE.Color(sky); S.fog = new THREE.Fog(0xbfe2ff, 120, 900);
+    const sky = 0x9cc8f0; S.background = new THREE.Color(sky); S.fog = new THREE.Fog(0xf3d9b8, 160, 1000);
     // ciel dégradé
     const skyM = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: {},
       vertexShader: 'varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-      fragmentShader: 'varying vec3 p; void main(){ float h = clamp(p.y*1.4,0.,1.); vec3 c = mix(vec3(.80,.92,1.), vec3(.18,.45,.95), pow(h,.7)); gl_FragColor = vec4(c,1.); }' });
+      fragmentShader: 'varying vec3 p; void main(){ float h = clamp(p.y*1.4,0.,1.); vec3 c = mix(vec3(1.,.86,.66), vec3(.22,.48,.9), pow(h,.55)); gl_FragColor = vec4(c,1.); }' });
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(1500, 32, 16), skyM); S.add(this.sky);
-    S.add(new THREE.HemisphereLight(0xdff0ff, 0x4a7a3a, 1.3));
-    const sun = new THREE.DirectionalLight(0xfff4e0, 2.4); sun.position.set(-200, 300, 100); S.add(sun);
+    S.add(new THREE.HemisphereLight(0xffe9cf, 0x3f6a3a, 1.15));
+    const sun = new THREE.DirectionalLight(0xffc98a, 2.8); sun.position.set(-300, 160, -200); S.add(sun);
     // terrain
     const W = 900, L = 3600, seg = this.g.quality === 'performance' ? 90 : 160;
     const tg = new THREE.PlaneGeometry(W, L, seg, seg * 3); tg.rotateX(-Math.PI / 2); tg.translate(0, 0, -L / 2 + 150);
@@ -37,6 +62,12 @@ export class FlightZone {
       const n = fbm(x * 0.03, z * 0.03); tmp.copy(cA).lerp(cB, n); if (fbm(x * 0.008 + 3, z * 0.008) > 0.62) tmp.lerp(cC, 0.75); col.set([tmp.r, tmp.g, tmp.b], i * 3); }
     tg.setAttribute('color', new THREE.BufferAttribute(col, 3)); tg.computeVertexNormals();
     S.add(new THREE.Mesh(tg, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 })));
+    // rivière sinueuse
+    { const pts = []; for (let z = 150; z > -3400; z -= 40) pts.push(new THREE.Vector3(Math.sin(z * 0.004) * 90 + Math.sin(z * 0.011) * 25, 0, z));
+      const curve = new THREE.CatmullRomCurve3(pts), N = 600, w = 14, pos2 = []; const idx = [];
+      for (let i = 0; i <= N; i++) { const p = curve.getPoint(i / N), tg2 = curve.getTangent(i / N); const nx = -tg2.z, nz = tg2.x; [-1, 1].forEach((sd) => { const x = p.x + nx * w * sd, z = p.z + nz * w * sd; pos2.push(x, groundH(x, z) + 0.6, z); }); if (i < N) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
+      const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(pos2, 3)); rg.setIndex(idx); rg.computeVertexNormals();
+      S.add(new THREE.Mesh(rg, new THREE.MeshStandardMaterial({ color: 0x4aa8d8, roughness: 0.15, metalness: 0.4, side: THREE.DoubleSide }))); }
     // plateaux rocheux (mesas) — cylindres déformés, flancs ocre, sommet vert
     const mg = new THREE.CylinderGeometry(1, 1.25, 1, 18, 4); const mp = mg.attributes.position, mcol = new Float32Array(mp.count * 3);
     for (let i = 0; i < mp.count; i++) { const x = mp.getX(i), y = mp.getY(i), z = mp.getZ(i), a = Math.atan2(z, x); const r = 1 + 0.18 * Math.sin(a * 5 + y * 3) + 0.08 * Math.sin(a * 13);
@@ -47,7 +78,7 @@ export class FlightZone {
     S.add(mesa);
     // arbres (couronnes rondes + tronc)
     const NT = this.g.quality === 'performance' ? 250 : 600;
-    const crown = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: 0x2f8a3a, roughness: 0.8, flatShading: true }), NT);
+    const crown = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 3), new THREE.MeshStandardMaterial({ color: 0x2f8a3a, roughness: 0.75 }), NT);
     const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.25, 0.35, 1, 6), new THREE.MeshStandardMaterial({ color: 0x6a4a2a }), NT);
     for (let i = 0; i < NT; i++) { const x = (Math.random() - 0.5) * 800, z = 120 - Math.random() * 3400, y = groundH(x, z), s = 2 + Math.random() * 2.5;
       p3.set(x, y + s * 1.6, z); sc.setScalar(s); q.identity(); m4.compose(p3, q, sc); crown.setMatrixAt(i, m4); crown.setColorAt(i, new THREE.Color().setHSL(0.28 + Math.random() * 0.06, 0.55, 0.3 + Math.random() * 0.12));
@@ -61,7 +92,7 @@ export class FlightZone {
     for (let i = 0; i < mtp.count; i++) if (mtp.getY(i) > 0) { const a = Math.atan2(mtp.getZ(i), mtp.getX(i)); mtp.setY(i, 80 * (0.3 + fbm(a * 3 + 10, 1.3)) ); }
     mtn.computeVertexNormals(); const mtnM = new THREE.Mesh(mtn, new THREE.MeshBasicMaterial({ color: 0x7fa6c8, side: THREE.BackSide, fog: false })); mtnM.position.y = 0; S.add(mtnM); this.mtn = mtnM;
     // effets du héros : aura, tourbillons de vent, lignes de vitesse, sphères
-    this.aura = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('rgba(255,255,220,1)', 'rgba(255,200,60,.55)'), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); this.aura.scale.set(5, 5, 1);
+    this.aura = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('rgba(255,250,230,.9)', 'rgba(255,190,90,.25)'), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); this.aura.scale.set(4, 4, 1);
     const swirlTex = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 32; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 256, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.6, 'rgba(255,255,255,.6)'); gr.addColorStop(1, 'rgba(255,255,255,1)'); g.fillStyle = gr; g.fillRect(0, 4, 256, 24); const t = new THREE.CanvasTexture(c); return t; })();
     this.swirls = new THREE.Group(); this.fx = new THREE.Group(); S.add(this.fx);
     for (let k = 0; k < 3; k++) { const pts = []; for (let i = 0; i <= 40; i++) { const t = i / 40, a = t * Math.PI * 2.2 + k * 2.1, r = 1.1 + t * 0.7; pts.push(new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, t * 5)); }
@@ -69,19 +100,29 @@ export class FlightZone {
       this.swirls.add(tube); }
     const NL = 70; this.lines = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.05, 6), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false }), NL); this.lineD = [];
     for (let i = 0; i < NL; i++) this.lineD.push({ a: Math.random() * 6.28, r: 4 + Math.random() * 10, z: -Math.random() * 60 });
-    S.add(this.lines);
+    S.add(this.lines); this.swirls.visible = false;
+    // traînées de lumière (ruban qui suit le héros et ses sœurs)
+    this.trails = [0, 1, 2].map((i) => { const n = 40, g = new THREE.BufferGeometry(); const p = new Float32Array(n * 2 * 3), a = new Float32Array(n * 2); for (let k = 0; k < n; k++) { a[k * 2] = a[k * 2 + 1] = 1 - k / (n - 1); }
+      const ix = []; for (let k = 0; k < n - 1; k++) { const q = k * 2; ix.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); } g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('alpha', new THREE.BufferAttribute(a, 1)); g.setIndex(ix);
+      const col = [new THREE.Color(0xffd27a), new THREE.Color(0xff8fd0), new THREE.Color(0xc9a2ff)][i];
+      const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { c: { value: col } }, vertexShader: 'attribute float alpha; varying float va; void main(){ va = alpha; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'uniform vec3 c; varying float va; void main(){ gl_FragColor = vec4(c, va*va*0.55); }' });
+      const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; S.add(mesh); return { mesh, hist: [] }; });
     this.orbG = new THREE.SphereGeometry(0.9, 16, 12); this.orbM = new THREE.MeshStandardMaterial({ color: 0xffb02e, emissive: 0xff8a00, emissiveIntensity: 0.9, metalness: 0.3, roughness: 0.2 });
     this.orbs = []; this.rings = null;
     this.cam = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.5, 3000);
-    this.dragons = [new Dragon(S, { body: 0xd23a2a, belly: 0xffc23a, phase: 0, len: 70, rad: 2.6, scale: 1.7 }), new Dragon(S, { body: 0x2a6ad2, belly: 0xdfe8ff, phase: 2.3, len: 60, rad: 2.2, scale: 1.45 }), new Dragon(S, { body: 0x2e9a5a, belly: 0xffe27a, phase: 4.1, len: 52, rad: 2.0, scale: 1.3 })];
+    // dragons 3D (modèle généré), en 3 couleurs
+    this.dragons = [];
+    loadModel('models/dragon.glb.b64.txt').then((gd) => { if (!gd) return; const base = gd.scene; const bx = new THREE.Box3().setFromObject(base); const sz = bx.getSize(new THREE.Vector3()); const sc = 14 / Math.max(sz.x, sz.z);
+      [[null, 0], [0xff6a4a, 2.2], [0x7ab8ff, 4.1]].forEach(([tint, ph], i) => { const d = base.clone(true); d.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); if (tint) { const c = new THREE.Color(tint); o.material.color = o.material.color.clone().multiply(c).multiplyScalar(1.6); } o.frustumCulled = false; } });
+        d.scale.setScalar(sc * (1 - i * 0.12)); d.position.y = -bx.getCenter(new THREE.Vector3()).y * sc; const g2 = new THREE.Group(); const inner = new THREE.Group(); inner.add(d); d.rotation.y = Math.PI; g2.add(inner); S.add(g2); this.dragons.push({ g: g2, inner, ph, prev: null }); }); });
     // Soumaya et Hajar volent avec Zakaria
     this.mates = [];
     const self = this;
-    [['models/soumaya.glb.b64.txt', 'models/soumaya_win.anim.b64.txt', -8, 'rgba(255,120,200,.55)'], ['models/hajar.glb.b64.txt', 'models/hajar_win.anim.b64.txt', 8, 'rgba(190,140,255,.55)']].forEach(([mu, au, ox, ac]) => {
+    [['models/soumaya.glb.b64.txt', 'models/soumaya_win.anim.b64.txt', -7, 'rgba(255,120,200,.55)'], ['models/hajar.glb.b64.txt', 'models/hajar_win.anim.b64.txt', -3.2, 'rgba(190,140,255,.55)']].forEach(([mu, au, ox, ac]) => {
       loadModel(mu).then((gm) => { if (!gm) return; const m = gm.scene; m.traverse((o) => { if (o.isMesh) o.frustumCulled = false; }); const bx = new THREE.Box3().setFromObject(m); const s = 1.9 / (bx.max.y - bx.min.y) * 1.55; m.scale.setScalar(s); m.position.y = -bx.min.y * s; m.rotation.y = Math.PI;
         const grp = new THREE.Group(); grp.add(m); const au2 = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('rgba(255,255,255,1)', ac), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); au2.scale.set(8, 8, 1); au2.position.y = 1.7; grp.add(au2);
-        const mate = { grp, ox, aura: au2, x: ox, ph: Math.random() * 6 }; S.add(grp); self.mates.push(mate);
-        loadModel(au).then((ga) => { if (!ga) return; const mix = new THREE.AnimationMixer(m); const clip = ga.animations[0]; clip.tracks = clip.tracks.filter((t) => !t.name.endsWith('.position')); const act = mix.clipAction(clip); act.play(); mix.setTime(clip.duration * 0.32); act.paused = true; mate.mix = mix; });
+        au2.material.opacity = 0.3; au2.scale.set(4.5, 4.5, 1); const mate = { grp, ox, aura: au2, x: ox, ph: Math.random() * 6 }; S.add(grp); self.mates.push(mate);
+        mate.model = m;
       });
     });
     this.burst = new THREE.Mesh(new THREE.TorusGeometry(3, 0.5, 8, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); S.add(this.burst);
@@ -94,7 +135,7 @@ export class FlightZone {
     this.prevParent = g.hero.parent; this.scene.add(g.hero); this.fx.add(this.aura, this.swirls); this.swirls.position.set(0, 0, 0.5);
     g.hero.scale.set(2.6, 2.6, 2.6);
     // pose de vol : bras levés (clip victoire figé), corps à l'horizontale
-    if (g.acts && g.acts.win) { this.pose = g.acts.win; g.mixer.stopAllAction(); this.pose.reset().play(); this.pose.paused = false; this.pose.time = this.pose.getClip().duration * 0.32; this.pose.paused = true; g.mixer.update(0); g.cur = 'win'; }
+    if (g.mixer) { g.mixer.stopAllAction(); g.cur = null; } this.pose = null;
     g.body.rotation.y = Math.PI;
     for (let i = 0; i < 30; i++) this.addOrb(-60 - i * 18, (i % 3) - 1);
     this.ringAt = -260; this.spawnRings();
@@ -123,16 +164,23 @@ export class FlightZone {
     const tx = this.colX(this.col); this.vx = (tx - this.x) * 3; this.x += this.vx * dt;
     const bob = Math.sin(this.t * 2) * 0.6;
     const h = g.hero; h.position.set(this.x, this.alt + bob, this.z);
-    h.rotation.set(-1.25, 0, -this.vx * 0.03); // corps à l'horizontale, inclinaison dans les virages
+    h.rotation.set(-1.32 + Math.sin(this.t * 1.7) * 0.04, 0, -this.vx * 0.045 + Math.sin(this.t * 1.1) * 0.03); // corps à l'horizontale, virages inclinés
+    if (g.body) poseFlight(g.body, this.t);
     this.fx.position.set(this.x, this.alt + bob + 0.6, this.z - 1.8);
-    this.mates.forEach((m, i) => { const ox = m.ox * (innerWidth < innerHeight ? 0.42 : 1); m.x += (this.x + ox - m.x) * Math.min(1, dt * 2); const b2 = Math.sin(this.t * 2.2 + m.ph) * 0.8; m.grp.position.set(m.x, this.alt + 1.2 + b2, this.z - 2); m.grp.rotation.set(-1.25, 0, -this.vx * 0.03); m.aura.material.opacity = 0.5 + Math.sin(this.t * 10 + i) * 0.15; });
-    this.dragons.forEach((d, i) => { const ph = d.o.phase, tt = this.t; d.update(dt, new THREE.Vector3(this.x * 0.5 + Math.sin(tt * 0.35 + ph) * (30 + i * 12), this.alt + 10 + Math.sin(tt * 0.6 + ph) * 7 + i * 5, this.z - 55 - i * 25 + Math.cos(tt * 0.27 + ph) * 20)); });
-    this.aura.material.opacity = 0.55 + Math.sin(this.t * 12) * 0.15; const as = 7 + Math.sin(this.t * 9) * 0.7; this.aura.scale.set(as, as, 1);
+    this.mates.forEach((m, i) => { const ox = m.ox * (innerWidth < innerHeight ? 0.42 : 1); m.x += (this.x + ox - m.x) * Math.min(1, dt * 2); const b2 = Math.sin(this.t * 2.2 + m.ph) * 0.8; m.grp.position.set(m.x, this.alt + (m.ox > -5 ? 3.2 : 0.6) + b2, this.z - (m.ox > -5 ? 7 : 2)); m.grp.rotation.set(-1.32 + Math.sin(this.t * 1.5 + m.ph) * 0.05, 0, -this.vx * 0.04 + Math.sin(this.t * 0.9 + m.ph) * 0.05); if (m.model) poseFlight(m.model, this.t + m.ph); m.aura.material.opacity = 0.28 + Math.sin(this.t * 3 + i) * 0.05; });
+    const feet = [new THREE.Vector3(this.x, this.alt + bob - 0.2, this.z + 1.6)].concat(this.mates.map((m) => m.grp.position.clone().add(new THREE.Vector3(0, -0.2, 1.4))));
+    this.trails.forEach((T, i) => { const p = feet[i]; if (!p || i === 0) { T.mesh.visible = false; return; } T.hist.unshift({ x: p.x, y: p.y }); for (const h2 of T.hist) h2.y += (p.y - h2.y) * 0.5; if (T.hist.length > 40) T.hist.pop(); const P = T.mesh.geometry.attributes.position;
+      for (let k = 0; k < 40; k++) { const q = T.hist[Math.min(k, T.hist.length - 1)], w2 = 0.22 * (1 - k / 40); P.setXYZ(k * 2, q.x - w2, q.y, p.z + k * 0.08); P.setXYZ(k * 2 + 1, q.x + w2, q.y, p.z + k * 0.08); } P.needsUpdate = true; });
+    this.dragons.forEach((d, i) => { const ph = d.ph, tt = this.t; const p = new THREE.Vector3(this.x * 0.5 + Math.sin(tt * 0.3 + ph) * (26 + i * 10), this.alt + 9 + Math.sin(tt * 0.5 + ph) * 5 + i * 5, this.z - 45 - i * 22 + Math.cos(tt * 0.23 + ph) * 14);
+      if (d.prev) { const v = p.clone().sub(d.prev); if (v.lengthSq() > 1e-6) { const target = new THREE.Matrix4().lookAt(d.prev, p, new THREE.Vector3(0, 1, 0)); const q = new THREE.Quaternion().setFromRotationMatrix(target); d.g.quaternion.slerp(q, Math.min(1, dt * 3)); }
+        const lat = new THREE.Vector3(1, 0, 0).applyQuaternion(d.g.quaternion).dot(v) / Math.max(dt, 1e-4); d.inner.rotation.z += (THREE.MathUtils.clamp(-lat * 0.02, -0.6, 0.6) - d.inner.rotation.z) * Math.min(1, dt * 2); }
+      d.inner.rotation.x = Math.sin(tt * 2.2 + ph) * 0.06; d.inner.position.y = Math.sin(tt * 2.2 + ph) * 0.6; d.g.position.copy(p); d.prev = p; });
+    this.aura.material.opacity = 0.35 + Math.sin(this.t * 3) * 0.06; const as = 4.2 + Math.sin(this.t * 2.5) * 0.3; this.aura.scale.set(as, as, 1);
     this.swirls.rotation.z = this.t * 6; this.swirls.children.forEach((s, i) => { s.material.opacity = (0.3 + 0.2 * Math.sin(this.t * 4 + i)) * this.slow; });
     // lignes de vitesse autour du héros
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(1, 1, 1 + this.slow * 2), p = new THREE.Vector3();
     this.lineD.forEach((L, i) => { L.z += dz * 2.2; if (L.z > 10) { L.z -= 70; L.a = Math.random() * 6.28; } p.set(this.x + Math.cos(L.a) * L.r, this.alt + Math.sin(L.a) * L.r, this.z + L.z); m4.compose(p, q, sc); this.lines.setMatrixAt(i, m4); });
-    this.lines.instanceMatrix.needsUpdate = true; this.lines.material.opacity = 0.15 + 0.4 * this.slow;
+    this.lines.instanceMatrix.needsUpdate = true; this.lines.material.opacity = this.speed > 30 ? 0.35 : 0.06;
     // sphères
     for (let i = this.orbs.length - 1; i >= 0; i--) { const o = this.orbs[i]; o.rotation.y += dt * 3;
       if (o.position.distanceTo(h.position) < 4.5) { this.scene.remove(o); this.orbs.splice(i, 1); g.collected++; g.score += 10; g.sfx('coin'); g.updHud(); continue; }
@@ -149,10 +197,10 @@ export class FlightZone {
     // gerbe d'énergie (anneau qui s'agrandit)
     if (this.burst.material.opacity > 0) { this.burst.scale.multiplyScalar(1 + dt * 4); this.burst.material.opacity -= dt * 1.4; this.burst.position.set(this.x, this.alt, this.z - 2); }
     // caméra : derrière, au-dessus, regard plongeant vers l'avant (comme une vue aérienne)
-    const camT = new THREE.Vector3(this.x * 0.85, this.alt + 4.2, this.z + 9.5);
+    const cm = new URLSearchParams(location.search).get('cam'), close = cm === 'close'; const side = 4.6 + Math.sin(this.t * 0.22) * 1.0; const camT = new THREE.Vector3(this.x + side, this.alt + 2.0, this.z + 5.2);
     if (this.phase === 'takeoff' && this.t < 1.5) camT.add(new THREE.Vector3(6 * (1.5 - this.t), -4 * (1.5 - this.t), 6 * (1.5 - this.t)));
-    this.cam.position.lerp(camT, Math.min(1, dt * (g.reduced ? 2 : 4))); this.cam.lookAt(this.x * 0.95, this.alt - 0.5, this.z - 25);
-    this.cam.aspect = innerWidth / innerHeight; this.cam.fov = innerWidth < innerHeight ? 72 : 60; this.cam.updateProjectionMatrix();
+    if (cm === 'side') camT.set(this.x + 7, this.alt + 1, this.z - 1.5); { const k = Math.min(1, dt * (g.reduced ? 1.5 : 2.5)); this.cam.position.x += (camT.x - this.cam.position.x) * k; this.cam.position.y += (camT.y - this.cam.position.y) * k; this.cam.position.z = camT.z; } if (cm === 'side') this.cam.lookAt(this.x, this.alt + 0.5, this.z - 1.5); else this.cam.lookAt(this.x - 0.6, this.alt + 0.3, this.z - 9); this.cam.rotateZ(-this.vx * 0.01);
+    this.cam.aspect = innerWidth / innerHeight; this.cam.fov = (innerWidth < innerHeight ? 70 : 55) + (this.speed > 30 ? 6 : 0); this.cam.updateProjectionMatrix();
     this.sky.position.set(this.x, 0, this.z); this.mtn.position.set(this.x, 0, this.z);
     if (this.phase === 'landing') { this.landT -= dt; if (this.landT <= 0) this.end(); }
   }

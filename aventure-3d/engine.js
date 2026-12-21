@@ -158,7 +158,7 @@ export class Game {
       if (g.animations.length) {
         this.mixer = new THREE.AnimationMixer(m); this.run = this.mixer.clipAction(g.animations[0]); this.run.play(); this.acts = { run: this.run };
         const base = (this.cfg.altModel && this.save.tenue === 'or' ? this.cfg.altModel : this.cfg.model).replace('.glb.b64.txt', '');
-        await Promise.all(['jump', 'slide', 'win'].map(async (k) => {
+        await Promise.all(['jump', 'slide', 'win', 't1', 't2', 't3'].map(async (k) => {
           const a = await tryLoad(`${base}_${k}.anim.b64.txt`); if (!a || !a.animations.length) return;
           const clip = a.animations[0]; clip.tracks = clip.tracks.filter((t) => !t.name.endsWith('.position') || /hips/i.test(t.name)); clip.tracks.forEach((t) => { if (t.name.endsWith('.position')) { const v = t.values, x0 = v[0], z0 = v[2]; for (let i = 0; i < v.length; i += 3) { v[i] = x0; v[i + 2] = z0; } } });
           const act = this.mixer.clipAction(clip); act.setLoop(k === 'win' ? THREE.LoopRepeat : THREE.LoopOnce, k === 'win' ? Infinity : 1); act.clampWhenFinished = true; this.acts[k] = act;
@@ -178,7 +178,7 @@ export class Game {
   bindInput() {
     addEventListener('keydown', (e) => {
       const k = e.key; if (k === 'ArrowLeft' || k === 'q' || k === 'a') this.move(-1); if (k === 'ArrowRight' || k === 'd') this.move(1);
-      if (k === 'ArrowUp' || k === ' ' || k === 'z' || k === 'w') this.jump(); if (k === 'ArrowDown' || k === 's') this.slide(); if (k === 'p' || k === 'Escape') this.setPause(!this.paused);
+      if (k === 'ArrowUp' || k === ' ' || k === 'z' || k === 'w') this.jump(); if (k === 'ArrowDown' || k === 's') this.slide(); if (k === 'p' || k === 'Escape') this.setPause(!this.paused); if (k === 't' || k === 'Enter') this.trick();
     });
     let sx = 0, sy = 0, st = 0; const el = $('#stage');
     el.addEventListener('touchstart', (e) => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = performance.now(); Audio.init(); }, { passive: true });
@@ -200,7 +200,7 @@ export class Game {
     $('#btnResume').onclick = () => this.setPause(false);
     $('#btnSound').onclick = () => { Audio.on = !Audio.on; $('#btnSound').textContent = Audio.on ? '🔊' : '🔇'; };
     $('#btnListen').onclick = () => { if (this.gate) Audio.say(this.gate.q.say, c.voice); };
-    $('#bL').onclick = () => this.move(-1); $('#bR').onclick = () => this.move(1); $('#bJ').onclick = () => this.jump(); $('#bS').onclick = () => this.slide();
+    $('#bL').onclick = () => this.move(-1); $('#bR').onclick = () => this.move(1); $('#bJ').onclick = () => this.jump(); $('#bS').onclick = () => this.slide(); const bt = $('#bT'); bt.textContent = this.k === 'zakaria' ? '⚽' : '🤸'; bt.onclick = () => this.trick();
     $('#qual').value = this.quality; $('#qual').onchange = (e) => { this.save.quality = e.target.value; Store.save(this.k, this.save); location.reload(); };
     $('#rm').checked = this.reduced; $('#rm').onchange = (e) => { this.reduced = e.target.checked; this.save.reduced = this.reduced; Store.save(this.k, this.save); };
     if (c.altModel) { const t = $('#tenue'); t.parentElement.style.display = ''; t.value = this.save.tenue || 'lilas'; t.onchange = (e) => { this.save.tenue = e.target.value; Store.save(this.k, this.save); location.reload(); }; }
@@ -290,7 +290,11 @@ export class Game {
     if (this.flightT > 0) { this.flightT -= dt; const tgt = this.flightT > 0.8 ? 3.2 : 0; this.y += (tgt - this.y) * Math.min(1, dt * 3); if (this.flightT <= 0) { this.y = 0; $('#msg').textContent = ''; } }
     else { this.vy -= 22 * dt; this.y = Math.max(0, this.y + this.vy * dt); if (this.y === 0) this.vy = 0; }
     if (this.slideT > 0) this.slideT -= dt;
-    if (this.acts && this.state === 'run' && this.cur !== 'run' && this.celebT <= 0 && this.slideT <= 0 && this.y === 0 && this.flightT <= 0) this.play('run');
+    if (this.trickT > 0) this.trickT -= dt;
+    if (this.ball) { const B = this.ball, m = this.ballM; B.t += dt; B.vy -= 14 * dt; m.position.z += (B.vz + dz / Math.max(dt, 1e-4) * 0) * dt; m.position.y = Math.max(0.32, m.position.y + B.vy * dt); if (m.position.y <= 0.32 && B.vy < 0) B.vy = -B.vy * 0.55; m.rotation.x -= dt * 15;
+      if (this.gate && m.position.z <= this.gate.G.position.z + 0.5) { this.lane = B.lane; this.scene.remove(m); this.ball = null; $('#msg').textContent = '⚽ BUT !'; this.answer(this.gate); }
+      else if (B.t > 2.2) { this.scene.remove(m); this.ball = null; } }
+    if (this.acts && this.state === 'run' && this.cur !== 'run' && this.celebT <= 0 && this.slideT <= 0 && this.trickT <= 0 && this.y === 0 && this.flightT <= 0) this.play('run');
     this.hero.position.set(this.laneX, this.y, 0);
     const lean = (LANES[this.lane] - this.laneX) * -0.12;
     this.hero.rotation.z = lean; this.hero.rotation.x = this.flightT > 0 ? -0.5 : 0;
@@ -309,7 +313,7 @@ export class Game {
       const o = this.objects[i]; o.m.position.z += dz; const z = o.m.position.z;
       if (o.type === 'coin') { o.m.rotation.y += dt * 3; if (Math.abs(z) < 0.7 && o.lane === this.lane && Math.abs((this.y + 1) - o.y) < 1.1) { this.collect(o); this.objects.splice(i, 1); continue; } }
       if (o.type === 'obs' && !o.hit && Math.abs(z) < 0.5 && o.lane === this.lane && this.flightT <= 0) {
-        const ok = (o.kind === 'low' && this.y > 0.55) || (o.kind === 'high' && this.slideT > 0);
+        const ok = this.trickT > 0 || (o.kind === 'low' && this.y > 0.55) || (o.kind === 'high' && this.slideT > 0);
         if (!ok) { o.hit = true; this.stumble(); }
       }
       if (z > 8) { this.scene.remove(o.m); this.objects.splice(i, 1); }
@@ -332,6 +336,21 @@ export class Game {
     if (this.state === 'intro' && !this.camInit) { this.cam.position.set(4, 4, 9); this.camInit = true; }
   }
 
+  trick() {
+    if (this.state !== 'run' || this.paused || (this.fz && this.fz.active) || this.trickT > 0 || this.y > 0.01) return;
+    const ks = ['t1', 't2', 't3'].filter((k) => this.acts && this.acts[k]); if (!ks.length) return;
+    const k = ks[this.trickN = ((this.trickN || 0) + 1) % ks.length]; this.trickT = 1.15; this.vy = 8.2; this.slideT = 0; this.play(k, 1.15);
+    const now = this.t; this.combo = now - (this.lastTrick || -9) < 3.5 ? (this.combo || 1) + 1 : 1; this.lastTrick = now;
+    const pts = 25 * this.combo; this.score += pts; this.updHud(); this.fireBurst(); Audio.beep(780, 0.12, 'triangle', 0.1);
+    const names = this.k === 'zakaria' ? { t1: '⚽ Frappe !', t2: '⚽ Volée !', t3: '⚽ Retourné !' } : { t1: '🤸 Salto !', t2: '🤸 Flip sur les mains !', t3: '🤸 Salto arrière !' };
+    $('#msg').textContent = names[k] + ' +' + pts + (this.combo > 1 ? ' · combo ×' + this.combo : ''); clearTimeout(this.msgT); this.msgT = setTimeout(() => { $('#msg').textContent = ''; }, 1400);
+    if (this.k === 'zakaria') this.kickBall();
+  }
+  kickBall() {
+    if (!this.ballM) { const t = canvasTex(256, 128, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#111'; for (let i = 0; i < 10; i++) { const x = (i % 5) * 52 + 26 + (i > 4 ? 26 : 0), y = i > 4 ? 90 : 38; g.beginPath(); for (let a = 0; a < 5; a++) { const an = a / 5 * Math.PI * 2 - Math.PI / 2; g.lineTo(x + Math.cos(an) * 14, y + Math.sin(an) * 14); } g.fill(); } });
+      this.ballM = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 14), new THREE.MeshStandardMaterial({ map: t, roughness: 0.5 })); this.ballM.castShadow = true; }
+    const b = this.ballM; this.scene.add(b); b.position.set(this.laneX, 0.6, -0.6); this.ball = { lane: this.lane, vz: -26, vy: 6, t: 0 };
+  }
   say(t) { Audio.say(t, this.cfg.voice); }
   sfx(n) { Audio[n] && Audio[n](); }
   play(name, dur) {

@@ -22,9 +22,11 @@ Prototype **indépendant** des trois académies, qui n'ont pas été modifiées.
 | zakaria.gltf.json (maillot n°7) | Meshy, depuis sprites/zakaria/face.webp | riggé, course ; trace du ballon sur le bras gauche |
 | Décors de fond | peintures existantes des académies (foret_vivante, jardin_fables, carte de Zakaria Academy) | panorama |
 | muezza.gltf.json | Muezza de Soumaya Academy (mimi.glb), choix de Karim | sans squelette : petits bonds calculés par le code, à côté de Soumaya |
+| *_t1 / *_t2 / *_t3 (acrobaties) | Meshy : Backflip, Handstand Flip, Backflip and Rise (filles) ; Kick a Soccer Ball, Rising Flying Kick, Backflip Sweep Kick (Zakaria) | bouton 🤸/⚽, touche T, combos |
+| dragon.glb | Meshy 6 texte→3D, dragon original vert et or | 3 exemplaires teintés, vol plané procédural |
 | *_jump / *_slide / *_win.anim.json | Meshy, animations Jump_Run, slide_light, Victory_Cheer, recalées par nom d'os | squelettiques, 3 par personnage (12 au total) |
 
-Coût engagé : 4 modèles × 38 = 152 crédits + 12 animations × 8 = 96 crédits, soit **248 crédits** Higgsfield (accords de Karim du 21/12).
+Coût engagé : 4 modèles × 38 = 152 + 12 animations (saut, glissade, victoire) × 8 = 96 + 12 acrobaties × 8 = 96 + 1 dragon 3D = 25, soit **369 crédits** Higgsfield (accords de Karim du 21/12).
 
 ## VALIDATION (ce qui a été réellement testé)
 - Navigateur sans écran, rendu logiciel (SwiftShader) : les 3 jeux se chargent sans erreur.
@@ -33,7 +35,7 @@ Coût engagé : 4 modèles × 38 = 152 crédits + 12 animations × 8 = 96 crédi
 - **Pas encore testé** : sur un vrai téléphone (Galaxy Z Fold, Samsung Internet), donc les images par seconde ne sont pas mesurées. Le rendu logiciel donne 7 à 9 images/s, ce qui ne dit rien d'un vrai téléphone. Voix française du téléphone non testée.
 
 ## Simulé ou simplifié (honnêtement)
-- Course, saut, glissade et victoire sont de vraies animations squelettiques, avec un fondu entre elles. Vol de Zakaria : pose de vol obtenue en figeant l'animation de victoire (bras levés), corps mis à l'horizontale. Les dragons sont faits et animés par le code (pas de modèle généré).
+- Course, saut, glissade et victoire sont de vraies animations squelettiques, avec un fondu entre elles. Vol : pose de super-héros réglée os par os dans le code (poseFlight), légère ondulation ; caméra de trois quarts ; traînées lumineuses ; dragons 3D générés qui planent (ailes fixes, pas de battement).
 - Muezza n'a pas de squelette : ses bonds sont calculés par le code.
 - Décor : piste, buissons, lanternes et portails sont des formes simples faites par le code, avec la peinture de l'académie en fond. Ce ne sont pas encore de vrais décors 3D modélisés.
 - Voix : synthèse vocale du téléphone, pas la voix de papa.
