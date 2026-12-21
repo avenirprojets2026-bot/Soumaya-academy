@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Academy Adventure 3D</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:"Trebuchet MS",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage{position:fixed;inset:0}#stage canvas{display:block}
+.top{position:fixed;top:10px;left:10px;right:10px;display:flex;gap:8px;align-items:center;z-index:5}
+.pill{background:rgba(10,14,40,.55);border:2px solid rgba(255,255,255,.35);border-radius:20px;padding:6px 12px;font-weight:800;font-size:16px;backdrop-filter:blur(4px)}
+button.pill{color:#fff;cursor:pointer}
+#name{flex:1;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{position:fixed;top:52px;left:50%;transform:translateX(-50%);width:min(60vw,360px);height:8px;border-radius:6px;background:rgba(255,255,255,.25);z-index:5}#prog{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#ffd76b,#ff8fd6);transition:width .4s}
+#qBox{position:fixed;top:70px;left:50%;transform:translate(-50%,-20px);opacity:0;transition:.35s;z-index:6;background:linear-gradient(#fffdf4,#f3ead0);color:#2a2140;border-radius:22px;padding:10px 18px 12px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.25);min-width:240px;max-width:92vw}
+#qBox.show{opacity:1;transform:translate(-50%,0)}#qText{font-weight:900;font-size:clamp(24px,5vw,34px)}#qHint{font-size:13px;font-weight:700;color:#6a5a8a}
+#btnListen{margin-top:6px;border:0;border-radius:18px;padding:8px 18px;font:900 18px system-ui;background:#ffcf3a;color:#2a2140}
+#msg{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:6;font-weight:900;font-size:clamp(18px,4vw,26px);text-align:center;text-shadow:0 2px 6px #000;max-width:90vw}
+#warn{position:fixed;bottom:6px;left:8px;font-size:12px;z-index:6;color:#ffd76b;text-shadow:0 1px 3px #000}
+.ctl{position:fixed;bottom:16px;left:0;right:0;display:flex;justify-content:space-between;padding:0 14px;z-index:5}
+.ctl .g{display:flex;gap:12px}.ctl button{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.7);font-size:30px;color:#fff}
+.ctl button:active{background:rgba(255,255,255,.5)}
+.layer{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,6,30,.55);z-index:10;backdrop-filter:blur(3px)}.layer.show{display:flex}
+.card{background:linear-gradient(#2b1d4f,#4b2a7a);border:3px solid #ffd76b;border-radius:26px;padding:22px 26px;text-align:center;max-width:90vw;box-shadow:0 0 50px #ffd76b66}
+.card h1{margin:0;font-size:40px;color:#ffe9a8}.card h2{margin:4px 0 14px;font-size:18px;font-weight:700}
+.big{border:0;border-radius:24px;padding:14px 34px;font:900 24px system-ui;background:linear-gradient(#ffe17a,#ffb83a);color:#3a2300;box-shadow:0 6px 0 #b8741a;margin:6px}
+.opt{font-size:14px;margin-top:12px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.opt select{font-size:14px;border-radius:8px}
+#endStars{font-size:54px}
+.help{font-size:13px;opacity:.85;margin-top:8px}
+</style></head><body>
+<div id="stage"></div>
+<div class="top"><span class="pill" id="name"></span><span class="pill" id="score">⭐ 0</span><span class="pill" id="coll"></span><button class="pill" id="btnSound">🔊</button><button class="pill" id="btnPause">⏸</button></div>
+<div class="bar"><div id="prog"></div></div>
+<div id="qBox"><div id="qText"></div><div id="qHint"></div><button id="btnListen">🔊 Écouter</button></div>
+<div id="msg"></div><div id="warn"></div>
+<div class="ctl"><div class="g"><button id="bL" aria-label="Gauche">⬅️</button><button id="bR" aria-label="Droite">➡️</button></div><div class="g"><button id="bS" aria-label="Glisser">⤵️</button><button id="bJ" aria-label="Sauter">⤴️</button></div></div>
+<div class="layer show" id="intro"><div class="card"><h1 id="introT"></h1><h2 id="introW"></h2><button class="big" id="go">▶ Jouer</button>
+<div class="help">Glisse ⬅️ ➡️ pour changer de chemin · ⬆️ sauter · ⬇️ glisser<br>Clavier : flèches · P pause</div>
+<div class="opt">Qualité <select id="qual"><option value="performance">Performance</option><option value="equilibre">Équilibré</option><option value="ultra">Ultra</option></select>
+<label><input type="checkbox" id="rm"> Moins de mouvements</label></div>
+<div class="opt" style="display:none">Tenue <select id="tenue"><option value="lilas">Cape lilas</option><option value="or">Tenue dorée</option></select></div>
+<div class="opt"><a href="index.html" style="color:#ffe9a8">⬅ Choisir un autre enfant</a></div></div></div>
+<div class="layer" id="pause"><div class="card"><h1>Pause</h1><button class="big" id="btnResume">▶ Continuer</button><div class="opt"><a href="index.html" style="color:#ffe9a8">Quitter</a></div></div></div>
+<div class="layer" id="end"><div class="card"><h1>Bravo !</h1><div id="endStars"></div><h2 id="endScore"></h2><div id="endSkills" style="font-size:15px;margin-bottom:10px"></div><button class="big" id="again">🔁 Rejouer</button><div class="opt"><a href="index.html" style="color:#ffe9a8">Retour</a></div></div></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module">
+import { Game } from './engine.js';
+const kid = new URLSearchParams(location.search).get('kid') || 'soumaya';
+const g = new Game(kid); window.__game = g; g.start().then(() => { window.__ready = true; });
+</script>
+</body></html>
