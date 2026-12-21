@@ -4,6 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { KIDS, shuffle, R } from './content.js?v=5';
 import { FlightZone } from './flight.js?v=6';
 import { loadModel } from './loader.js?v=5';
+import { buildDecor } from './decor.js?v=1';
 
 const LANES = [-2.6, 0, 2.6];
 const $ = (s) => document.querySelector(s);
@@ -144,6 +145,7 @@ export class Game {
       else { g.fillStyle = '#4fb3ff'; g.fillRect(0, 0, w, h); g.font = '48px serif'; g.textAlign = 'center'; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) g.fillText(['⭐', '1', '2', '3'][(x + y) % 4], x * 64 + 32, y * 64 + 48); g.strokeStyle = '#fff'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10); }
     });
     this.M.wood = new THREE.MeshStandardMaterial({ map: wrap, roughness: 0.6 });
+    try { this.decor = buildDecor(this); } catch (e) { this.decor = null; }
     this.G = { coin: this.cfg.collect === 'cristal' ? new THREE.OctahedronGeometry(0.36) : this.cfg.collect === 'sphère' ? new THREE.SphereGeometry(0.34, 20, 14) : new THREE.TorusGeometry(0.32, 0.11, 12, 24) };
   }
 
@@ -285,6 +287,7 @@ export class Game {
     lamps.lg.instanceMatrix.needsUpdate = lamps.pg.instanceMatrix.needsUpdate = true;
     const B = this.bushes; const q4 = new THREE.Quaternion(), sc = new THREE.Vector3(), ps = new THREE.Vector3();
     B.d.forEach((b, i) => { b.z += dz; if (b.z > 10) b.z -= 125; ps.set(b.x, b.s * 0.55, b.z); sc.setScalar(b.s); q4.setFromAxisAngle(ps.set(0, 1, 0), i * 1.7); ps.set(b.x, b.s * 0.55, b.z); mtx.compose(ps, q4, sc); B.m.setMatrixAt(i, mtx); }); B.m.instanceMatrix.needsUpdate = true;
+    if (this.decor) this.decor.update(dz, dt);
     const dp = this.dust.geometry.attributes.position; for (let i = 0; i < dp.count; i++) { let z = dp.getZ(i) + dz * 0.5; if (z > 8) z -= 128; dp.setZ(i, z); } dp.needsUpdate = true;
     // génération
     if (this.state === 'run') {

@@ -261,4 +261,50 @@ function semer() {
 }
 semer();
 outils(); grille();
+</script>
+<script>
+/* Sauvegarde / restauration de « Mes images » (reste sur l'appareil, rien n'est envoyé) */
+(() => {
+  const bar = document.querySelector('#p2 .bar'); if (!bar) return;
+  const bEx = document.createElement('button'); bEx.className = 'btn sec'; bEx.textContent = '📤 Exporter mes images';
+  const bIm = document.createElement('button'); bIm.className = 'btn sec'; bIm.textContent = '📥 Importer';
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.zakaria,application/octet-stream,*/*'; inp.hidden = true;
+  bar.append(bEx, bIm, inp);
+  const MAG = 'ZKIMG1';
+  bEx.onclick = async () => {
+    try {
+      toast('Préparation…');
+      const parts = [], man = [];
+      for (const st of ['img', 'album']) {
+        const rows = await tx('readonly', (s) => s.getAll(), st);
+        for (const r of rows) { if (!(r.blob instanceof Blob)) continue; const { id, blob, ...meta } = r; man.push({ st, meta, type: blob.type || '', size: blob.size }); parts.push(blob); }
+      }
+      if (!man.length) { toast('Aucune image à exporter'); return; }
+      const head = new TextEncoder().encode(JSON.stringify(man)), len = new Uint8Array(4); new DataView(len.buffer).setUint32(0, head.length);
+      const nom = 'mes-images-zakaria.zakaria';
+      const file = new File([MAG, len, head, ...parts], nom, { type: 'application/octet-stream' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'Mes images de Zakaria' }); toast(man.length + ' images exportées ✔️'); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+      const u = URL.createObjectURL(file), a = document.createElement('a'); a.href = u; a.download = nom; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+      toast(man.length + ' images exportées ✔️');
+    } catch (e) { toast('Export impossible 😕'); }
+  };
+  bIm.onclick = () => inp.click();
+  inp.onchange = async (e) => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try {
+      const buf = await f.arrayBuffer(), u8 = new Uint8Array(buf);
+      if (new TextDecoder().decode(u8.slice(0, 6)) !== MAG) { toast('Ce fichier ne vient pas de « Exporter »'); return; }
+      const n = new DataView(buf, 6, 4).getUint32(0), man = JSON.parse(new TextDecoder().decode(u8.slice(10, 10 + n)));
+      const deja = new Set(); for (const st of ['img', 'album']) for (const r of await tx('readonly', (s) => s.getAll(), st)) if (r.blob) deja.add(st + '|' + r.blob.size + '|' + (r.date || 0));
+      let off = 10 + n, ajout = 0;
+      for (const m of man) {
+        const blob = new Blob([u8.slice(off, off + m.size)], { type: m.type }); off += m.size;
+        if (deja.has(m.st + '|' + m.size + '|' + (m.meta.date || 0))) continue;
+        await tx('readwrite', (s) => s.add({ ...m.meta, blob }), m.st); ajout++;
+      }
+      try { await livre(); } catch (_) {} try { await grille(); } catch (_) {}
+      toast(ajout ? ajout + ' images importées ✔️' : 'Tout était déjà là 👍');
+    } catch (err) { toast('Import impossible 😕'); }
+  };
+})();
 </script></body></html>
