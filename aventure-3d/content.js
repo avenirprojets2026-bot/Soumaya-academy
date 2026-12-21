@@ -51,7 +51,7 @@ export function genZakaria(level = 1) {
 export const KIDS = {
   soumaya: {
     name: 'Soumaya', level: 'P4', world: 'La forêt enchantée', gen: genSoumaya,
-    model: 'models/soumaya.glb.b64.txt', companion: 'models/muezza.glb.b64.txt', bg: 'img/foret_vivante.webp', heightM: 1.35,
+    model: 'models/soumaya.glb.b64.txt', companion: 'models/muezza.glb.b64.txt', bg: 'img/foret_premium.webp', heightM: 1.35,
     speed: 11, questions: 6, slowFactor: 0.28,
     pal: { fog: 0x2b4a3a, ground: 0x24402e, tileA: '#3a5a3c', tileB: '#2f4d33', lane: '#ffd76b', rim: 0x9be8ff, gold: 0xffc94a, sky: 0xcfe8ff, amb: 0x4a6a50, portal: [0x4fd18b, 0x6ec8ff, 0xffb43a] },
     collect: 'cristal', voice: 'fr-BE',

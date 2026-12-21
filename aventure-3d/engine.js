@@ -1,10 +1,14 @@
 // Academy Adventure Engine 3D — moteur commun (Three.js, sans étape de compilation)
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { KIDS, shuffle, R } from './content.js?v=5';
+import { KIDS, shuffle, R } from './content.js?v=6';
 import { FlightZone } from './flight.js?v=6';
 import { loadModel } from './loader.js?v=5';
-import { buildDecor } from './decor.js?v=1';
+import { buildDecor } from './decor.js?v=2';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const LANES = [-2.6, 0, 2.6];
 const $ = (s) => document.querySelector(s);
@@ -82,7 +86,9 @@ export class Game {
     $('#stage').append(r.domElement);
     this.scene = new THREE.Scene();
     this.cam = new THREE.PerspectiveCamera(innerWidth < innerHeight ? 64 : 52, innerWidth / innerHeight, 0.1, 400);
-    addEventListener('resize', () => { this.cam.aspect = innerWidth / innerHeight; this.cam.fov = innerWidth < innerHeight ? 64 : 52; this.cam.updateProjectionMatrix(); this.r.setSize(innerWidth, innerHeight); });
+    // rendu cinéma : halo lumineux (bloom) sur cristaux, portails, lucioles
+    if (q !== 'performance') { try { const c = this.composer = new EffectComposer(r); c.setPixelRatio(r.getPixelRatio()); c.setSize(innerWidth, innerHeight); c.addPass(new RenderPass(this.scene, this.cam)); this.bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), q === 'ultra' ? 0.55 : 0.45, 0.5, 0.86); c.addPass(this.bloom); c.addPass(new OutputPass()); } catch (e) { this.composer = null; } }
+    addEventListener('resize', () => { this.cam.aspect = innerWidth / innerHeight; this.cam.fov = innerWidth < innerHeight ? 64 : 52; this.cam.updateProjectionMatrix(); this.r.setSize(innerWidth, innerHeight); if (this.composer) this.composer.setSize(innerWidth, innerHeight); });
   }
 
   buildWorld() {
@@ -266,7 +272,7 @@ export class Game {
     const ts = +new URLSearchParams(location.search).get('t') || 1; const dt = Math.min(this.clock.getDelta(), 0.05) * ts; this.t += dt;
     if (this.fz && this.fz.active) { if (!this.paused) this.fz.update(dt); if (this.fz.active) { this.r.render(this.fz.scene, this.fz.cam); return; } }
     if (!this.paused) this.update(dt);
-    this.r.render(this.scene, this.cam);
+    if (this.composer) this.composer.render(); else this.r.render(this.scene, this.cam);
   }
   update(dt) {
     const c = this.cfg;

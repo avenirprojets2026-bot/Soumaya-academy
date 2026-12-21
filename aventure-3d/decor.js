@@ -2,6 +2,7 @@
 // lucioles, rayons de lumière et brume au sol. Tout défile avec la course.
 import * as THREE from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { loadModel } from './loader.js?v=5';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 
@@ -74,10 +75,66 @@ export function buildDecor(game) {
   S.add(rays);
 
   // --- Brume au sol de chaque côté de la piste ---
-  const mist = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: dot, color: T.mist, transparent: true, opacity: 0.22, depthWrite: false }), perf ? 10 : 24);
+  const mist = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: dot, color: T.mist, transparent: true, opacity: 0.1, depthWrite: false }), perf ? 8 : 16);
   const mists = []; for (let i = 0; i < mist.count; i++) mists.push({ x: (i % 2 ? 1 : -1) * rnd(5, 14), z: -rnd(0, LOOP), s: rnd(5, 10) });
   S.add(mist);
 
+
+  // --- Décors sculptés 3D (monde premium) ---
+  const PREM = { soumaya: true };
+  const props = [];
+  if (PREM[game.k]) (async () => {
+    const D = 'models/deco/';
+    const spec = [
+      ['arbre', perf ? 6 : 10, () => [(Math.random() < 0.5 ? -1 : 1) * rnd(9.5, 18), rnd(9, 13)], 0],
+      ['cristaux', perf ? 4 : 8, () => [(Math.random() < 0.5 ? -1 : 1) * rnd(5.4, 7.8), rnd(1.6, 2.6)], 0.9],
+      ['champis', perf ? 5 : 10, () => [(Math.random() < 0.5 ? -1 : 1) * rnd(5.2, 8.5), rnd(0.9, 1.4)], 0.55],
+      ['ruines', perf ? 2 : 3, () => [(Math.random() < 0.5 ? -1 : 1) * rnd(10, 14), rnd(4.5, 6)], 0],
+      ['coffre', 2, () => [(Math.random() < 0.5 ? -1 : 1) * 5.6, 1.1], 0.25],
+      ['portail', 1, () => [0, 12.5], 0.45],
+    ];
+    const box = new THREE.Box3(), sz = new THREE.Vector3(), ctr = new THREE.Vector3();
+    for (const [name, n, place, glow] of spec) {
+      const g = await loadModel(D + name + '.glb.b64.txt'); if (!g) continue;
+      const base = g.scene; base.updateMatrixWorld(true); box.setFromObject(base); box.getSize(sz); box.getCenter(ctr);
+      base.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = true; const m = o.material; if (m && glow && m.map) { m.emissive = new THREE.Color(0xffffff); m.emissiveMap = m.map; m.emissiveIntensity = glow; } if (m) m.needsUpdate = true; } });
+      for (let i = 0; i < n; i++) {
+        const [x, h] = place(); const k = h / sz.y;
+        const wrap = new THREE.Group(), inner = base.clone(true);
+        inner.position.set(-ctr.x, -box.min.y, -ctr.z); wrap.add(inner); wrap.scale.setScalar(k);
+        wrap.rotation.y = name === 'portail' ? 0 : name === 'coffre' ? (x < 0 ? Math.PI / 2 : -Math.PI / 2) : rnd(0, 6.28);
+        const z = name === 'portail' ? -70 : -(LOOP / n) * i - rnd(0, LOOP / n);
+        wrap.position.set(x, 0, z); S.add(wrap); props.push({ o: wrap, name, place });
+      }
+    }
+    // piste en pavés moussus, herbe au sol, massifs simples retirés
+    try {
+      if (game.bushes) game.bushes.m.visible = false;
+      const tc = game.trackTex && game.trackTex.image;
+      if (tc && tc.getContext) {
+        const g = tc.getContext('2d'), W = tc.width, H = tc.height;
+        g.fillStyle = '#3d4a36'; g.fillRect(0, 0, W, H);
+        for (let y = 0; y < H; y += 28) for (let x = -20; x < W; x += 0) {
+          const w = rnd(34, 62), h = rnd(22, 27), sh = 150 + Math.random() * 45 | 0;
+          g.fillStyle = `rgb(${sh},${sh - 8},${sh - 22})`; g.beginPath(); g.roundRect(x + 2, y + 2, w - 4, h - 4, 7); g.fill();
+          g.fillStyle = 'rgba(255,255,255,.12)'; g.beginPath(); g.roundRect(x + 4, y + 3, w - 10, 5, 3); g.fill();
+          if (Math.random() < 0.35) { g.fillStyle = 'rgba(70,130,60,.55)'; g.beginPath(); g.ellipse(x + rnd(4, w - 4), y + rnd(3, h - 3), rnd(4, 10), rnd(3, 6), 0, 0, 7); g.fill(); }
+          x += w;
+        }
+        g.globalAlpha = 0.85; g.fillStyle = '#ffd76b'; [170, 342].forEach((x) => { for (let y = 0; y < H; y += 32) { g.beginPath(); g.arc(x, y + 16, 4, 0, 7); g.fill(); } }); g.globalAlpha = 1;
+        game.trackTex.needsUpdate = true;
+      }
+      if (game.gndMat) {
+        const gt = document.createElement('canvas'); gt.width = gt.height = 256; const g2 = gt.getContext('2d');
+        g2.fillStyle = '#2f6b33'; g2.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 2600; i++) { const v = Math.random(); g2.strokeStyle = v < 0.5 ? '#3f8a3e' : v < 0.85 ? '#265a2b' : '#6fb04f'; g2.beginPath(); const x = Math.random() * 256, y = Math.random() * 256; g2.moveTo(x, y); g2.lineTo(x + rnd(-2, 2), y - rnd(3, 8)); g2.stroke(); }
+        const t2 = new THREE.CanvasTexture(gt); t2.colorSpace = THREE.SRGBColorSpace; t2.wrapS = t2.wrapT = THREE.RepeatWrapping; t2.repeat.set(90, 90);
+        game.gndMat.map = t2; game.gndMat.color.set(0xffffff); game.gndMat.needsUpdate = true;
+      }
+    } catch (e) {}
+    // les arbres sculptés remplacent les arbres simples
+    if (props.some((p) => p.name === 'arbre')) { trunk.visible = crown.visible = false; }
+  })();
   let t = 0;
   function update(dz, dt) {
     t += dt;
@@ -110,6 +167,7 @@ export function buildDecor(game) {
 
     mists.forEach((m, i) => { m.z += dz; if (m.z > 12) m.z -= LOOP; q.setFromAxisAngle(p.set(1, 0, 0), -Math.PI / 2); p.set(m.x, 0.08 + i * 0.002, m.z); s.set(m.s, m.s * 0.6, 1); m4.compose(p, q, s); mist.setMatrixAt(i, m4); });
     mist.instanceMatrix.needsUpdate = true;
+    for (const p of props) { p.o.position.z += dz; if (p.o.position.z > 14) { p.o.position.z -= LOOP; if (p.name !== 'portail' && p.name !== 'coffre') p.o.position.x = p.place()[0]; } if (p.name === 'portail') p.o.rotation.z = Math.sin(t * 0.3) * 0.02; }
   }
   update(0, 0);
   return { update };
