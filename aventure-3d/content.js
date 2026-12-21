@@ -66,7 +66,7 @@ export const KIDS = {
   zakaria: {
     name: 'Zakaria', level: 'M3', world: 'La planète des chiffres', gen: genZakaria,
     model: 'models/zakaria.gltf.json', bg: 'img/zak_carte.webp', heightM: 1.05,
-    speed: 6.5, questions: 5, slowFactor: 0.12, flight: true,
+    speed: 6.5, questions: 6, slowFactor: 0.12, flight: true,
     pal: { fog: 0xbfe0f5, ground: 0xd8ecfa, tileA: '#e8f4ff', tileB: '#d2e6f8', lane: '#46b6ff', rim: 0x46d0ff, gold: 0xffcf3a, sky: 0xffffff, amb: 0xa8c8ff, portal: [0xffb43a, 0x37c3ff, 0xff5fc1] },
     collect: 'sphère', voice: 'fr-BE',
   },

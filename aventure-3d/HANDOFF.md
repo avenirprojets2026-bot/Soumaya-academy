@@ -7,6 +7,7 @@ Prototype **indépendant** des trois académies, qui n'ont pas été modifiées.
 ## Fichiers
 - `index.html` : choix de l'enfant
 - `play.html?kid=soumaya|hajar|zakaria` : le jeu
+- `flight.js` : vol énergétique de Zakaria. Grand paysage 3D (plaines, plateaux rocheux, arbres, nuages, montagnes), aura, tourbillons de vent, lignes de vitesse, anneaux d'énergie à étoiles, sphères à ramasser, 3 dragons serpentins originaux animés, Soumaya et Hajar qui volent à ses côtés.
 - `engine.js` : moteur commun. Rendu, piste à 3 couloirs, obstacles, collecte, portails pédagogiques, ralenti pendant les questions, caméra de poursuite, saut et glissade, vol (Zakaria), score, sauvegarde, commandes tactiles, clavier et boutons, pause, qualité, réduction des mouvements
 - `content.js` : configurations par enfant et générateurs de questions déterministes
 - `tests.mjs` : 30 000 questions vérifiées automatiquement (`node tests.mjs`)
@@ -32,7 +33,7 @@ Coût engagé : 4 modèles × 38 = 152 crédits + 12 animations × 8 = 96 crédi
 - **Pas encore testé** : sur un vrai téléphone (Galaxy Z Fold, Samsung Internet), donc les images par seconde ne sont pas mesurées. Le rendu logiciel donne 7 à 9 images/s, ce qui ne dit rien d'un vrai téléphone. Voix française du téléphone non testée.
 
 ## Simulé ou simplifié (honnêtement)
-- Course, saut, glissade et victoire sont de vraies animations squelettiques, avec un fondu entre elles. Le vol de Zakaria reste un mouvement du corps entier calculé par le code (la bibliothèque n'a pas d'animation de vol adaptée).
+- Course, saut, glissade et victoire sont de vraies animations squelettiques, avec un fondu entre elles. Vol de Zakaria : pose de vol obtenue en figeant l'animation de victoire (bras levés), corps mis à l'horizontale. Les dragons sont faits et animés par le code (pas de modèle généré).
 - Muezza n'a pas de squelette : ses bonds sont calculés par le code.
 - Décor : piste, buissons, lanternes et portails sont des formes simples faites par le code, avec la peinture de l'académie en fond. Ce ne sont pas encore de vrais décors 3D modélisés.
 - Voix : synthèse vocale du téléphone, pas la voix de papa.

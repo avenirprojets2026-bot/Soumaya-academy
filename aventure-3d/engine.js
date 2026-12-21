@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { KIDS, shuffle, R } from './content.js';
+import { FlightZone } from './flight.js';
 
 const LANES = [-2.6, 0, 2.6];
 const $ = (s) => document.querySelector(s);
@@ -183,7 +184,7 @@ export class Game {
     el.addEventListener('touchend', (e) => { const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 30) return; if (Math.abs(dx) > Math.abs(dy)) this.move(dx > 0 ? 1 : -1); else if (dy < 0) this.jump(); else this.slide(); }, { passive: true });
   }
-  move(d) { if (this.state !== 'run' || this.paused) return; this.lane = Math.max(0, Math.min(2, this.lane + d)); }
+  move(d) { if (this.fz && this.fz.active) { if (!this.paused) this.fz.input(d); return; } if (this.state !== 'run' || this.paused) return; this.lane = Math.max(0, Math.min(2, this.lane + d)); }
   jump() { if (this.state !== 'run' || this.paused || this.y > 0.01 || this.flightT > 0) return; this.vy = 7.2; this.slideT = 0; this.play('jump', 0.68); Audio.beep(520, 0.1, 'triangle', 0.08); }
   slide() { if (this.state !== 'run' || this.paused || this.flightT > 0) return; if (this.y > 0.01) this.vy = -12; this.slideT = 0.75; this.play('slide', 0.75); }
   setPause(p) { if (this.state === 'end') return; this.paused = p; $('#pause').classList.toggle('show', p); }
@@ -206,6 +207,7 @@ export class Game {
   intro() {
     const c = this.cfg; $('#introT').textContent = c.name; $('#introW').textContent = c.world + ' · ' + c.level;
     $('#go').onclick = () => { Audio.init(); $('#intro').classList.remove('show'); this.state = 'run'; this.introCam = 1.6;
+      if (this.cfg.flight && new URLSearchParams(location.search).get('flight')) setTimeout(() => this.startFlight(), 300);
       Audio.say(this.k === 'zakaria' ? 'C’est parti Zakaria !' : `C’est parti, ${c.name} ! Va dans le bon portail.`, c.voice); };
   }
 
@@ -249,6 +251,7 @@ export class Game {
   loop() {
     requestAnimationFrame(() => this.loop());
     const ts = +new URLSearchParams(location.search).get('t') || 1; const dt = Math.min(this.clock.getDelta(), 0.05) * ts; this.t += dt;
+    if (this.fz && this.fz.active) { if (!this.paused) this.fz.update(dt); if (this.fz.active) { this.r.render(this.fz.scene, this.fz.cam); return; } }
     if (!this.paused) this.update(dt);
     this.r.render(this.scene, this.cam);
   }
@@ -325,6 +328,8 @@ export class Game {
     if (this.state === 'intro' && !this.camInit) { this.cam.position.set(4, 4, 9); this.camInit = true; }
   }
 
+  say(t) { Audio.say(t, this.cfg.voice); }
+  sfx(n) { Audio[n] && Audio[n](); }
   play(name, dur) {
     if (!this.acts || !this.acts[name] || this.cur === name) return;
     const next = this.acts[name], prev = this.acts[this.cur];
@@ -363,8 +368,9 @@ export class Game {
     p.needsUpdate = true; this.burst.material.opacity = 1; this.burst.material.color.set(this.cfg.pal.gold);
   }
   startFlight() {
-    this.flightT = 6; $('#msg').textContent = '🚀 Vol magique ! Ramasse les sphères ⬅️ ➡️'; Audio.say('Waouh ! Tu voles ! Ramasse les sphères !', this.cfg.voice);
-    for (let i = 0; i < 10; i++) this.spawnCoins(i % 3 === 0 ? 0 : i % 3 === 1 ? 1 : 2, -30 - i * 6, 1, 4.1);
+    this.fz = this.fz || new FlightZone(this); this.state = 'fly';
+    this.objects.forEach((o) => this.scene.remove(o.m)); this.objects = []; if (this.gate) { this.scene.remove(this.gate.G); this.gate = null; }
+    this.fz.start((done) => { this.qDone += done; this.firstTry += done; this.updHud(); this.state = 'run'; this.nextSpawn = 20; this.nextGate = 60; if (this.qDone >= this.cfg.questions) setTimeout(() => this.finish(), 800); });
   }
   finish() {
     this.state = 'end'; const c = this.cfg, s = this.save; this.celebT = 999; this.play('win');
