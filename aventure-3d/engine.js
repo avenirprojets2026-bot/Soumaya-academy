@@ -1,8 +1,9 @@
 // Academy Adventure Engine 3D — moteur commun (Three.js, sans étape de compilation)
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { KIDS, shuffle, R } from './content.js';
-import { FlightZone } from './flight.js';
+import { KIDS, shuffle, R } from './content.js?v=4';
+import { FlightZone } from './flight.js?v=4';
+import { loadModel } from './loader.js?v=4';
 
 const LANES = [-2.6, 0, 2.6];
 const $ = (s) => document.querySelector(s);
@@ -58,7 +59,7 @@ export class Game {
     this.lane = 1; this.laneX = 0; this.y = 0; this.vy = 0; this.slideT = 0; this.stumbleT = 0;
     this.score = 0; this.collected = 0; this.qDone = 0; this.qGood = 0; this.firstTry = 0; this.mistakes = [];
     this.objects = []; this.gate = null; this.dist = 0; this.nextSpawn = 30; this.nextGate = 70; this.flightT = 0;
-    this.speedMul = 1; this.t = 0;
+    this.speedMul = 1; this.t = 0; this.speedX = this.save.speedX || 1;
   }
 
   async start() {
@@ -147,7 +148,7 @@ export class Game {
   }
 
   async loadHero() {
-    const tryLoad = (u) => new Promise((res) => new GLTFLoader().load(u, res, undefined, () => res(null)));
+    const tryLoad = loadModel;
     const g = await tryLoad(this.cfg.altModel && this.save.tenue === 'or' ? this.cfg.altModel : this.cfg.model);
     this.hero = new THREE.Group(); this.scene.add(this.hero);
     if (g) {
@@ -156,9 +157,9 @@ export class Game {
       m.scale.setScalar(s); m.position.y = -box.min.y * s; m.rotation.y = Math.PI; this.body = m; this.hero.add(m);
       if (g.animations.length) {
         this.mixer = new THREE.AnimationMixer(m); this.run = this.mixer.clipAction(g.animations[0]); this.run.play(); this.acts = { run: this.run };
-        const base = (this.cfg.altModel && this.save.tenue === 'or' ? this.cfg.altModel : this.cfg.model).replace('.gltf.json', '');
+        const base = (this.cfg.altModel && this.save.tenue === 'or' ? this.cfg.altModel : this.cfg.model).replace('.glb.b64.txt', '');
         await Promise.all(['jump', 'slide', 'win'].map(async (k) => {
-          const a = await tryLoad(`${base}_${k}.anim.json`); if (!a || !a.animations.length) return;
+          const a = await tryLoad(`${base}_${k}.anim.b64.txt`); if (!a || !a.animations.length) return;
           const clip = a.animations[0]; clip.tracks = clip.tracks.filter((t) => !t.name.endsWith('.position') || /hips/i.test(t.name)); clip.tracks.forEach((t) => { if (t.name.endsWith('.position')) { const v = t.values, x0 = v[0], z0 = v[2]; for (let i = 0; i < v.length; i += 3) { v[i] = x0; v[i + 2] = z0; } } });
           const act = this.mixer.clipAction(clip); act.setLoop(k === 'win' ? THREE.LoopRepeat : THREE.LoopOnce, k === 'win' ? Infinity : 1); act.clampWhenFinished = true; this.acts[k] = act;
         }));
@@ -193,6 +194,8 @@ export class Game {
   hud() {
     const c = this.cfg;
     $('#name').textContent = c.name + ' · ' + c.world;
+    const sb = $('#btnSpeed'), SP = [1, 2, 3, 5]; sb.textContent = '⚡×' + this.speedX;
+    sb.onclick = () => { this.speedX = SP[(SP.indexOf(this.speedX) + 1) % SP.length]; sb.textContent = '⚡×' + this.speedX; this.save.speedX = this.speedX; Store.save(this.k, this.save); };
     $('#btnPause').onclick = () => this.setPause(!this.paused);
     $('#btnResume').onclick = () => this.setPause(false);
     $('#btnSound').onclick = () => { Audio.on = !Audio.on; $('#btnSound').textContent = Audio.on ? '🔊' : '🔇'; };
@@ -206,8 +209,9 @@ export class Game {
   updHud() { $('#score').textContent = '⭐ ' + this.score; $('#coll').textContent = this.collected + ' ' + this.cfg.collect + (this.collected > 1 ? 's' : ''); $('#prog').style.width = (this.qDone / this.cfg.questions * 100) + '%'; }
   intro() {
     const c = this.cfg; $('#introT').textContent = c.name; $('#introW').textContent = c.world + ' · ' + c.level;
+    if (c.flight) { const fb = $('#goFly'); fb.style.display = ''; fb.onclick = () => { this.flyNow = true; $('#go').onclick(); }; }
     $('#go').onclick = () => { Audio.init(); $('#intro').classList.remove('show'); this.state = 'run'; this.introCam = 1.6;
-      if (this.cfg.flight && new URLSearchParams(location.search).get('flight')) setTimeout(() => this.startFlight(), 300);
+      if (this.cfg.flight && (this.flyNow || new URLSearchParams(location.search).get('flight'))) { this.flewOnce = true; setTimeout(() => this.startFlight(), 300); }
       Audio.say(this.k === 'zakaria' ? 'C’est parti Zakaria !' : `C’est parti, ${c.name} ! Va dans le bon portail.`, c.voice); };
   }
 
@@ -257,14 +261,14 @@ export class Game {
   }
   update(dt) {
     const c = this.cfg;
-    if (this.mixer) { if (this.run) this.run.timeScale = this.state === 'run' ? Math.max(0.35, this.speedMul) * 1.1 : 0.4; this.mixer.update(dt); }
+    if (this.mixer) { if (this.run) this.run.timeScale = this.state === 'run' ? Math.min(2.4, Math.max(0.35, this.speedMul * this.speedX)) * 1.1 : 0.4; this.mixer.update(dt); }
     // vitesse : ralenti net pendant la question
     let target = 1;
-    if (this.gate && this.gate.G.position.z > -48) target = c.slowFactor;
+    if (this.gate && this.gate.G.position.z > -48) target = c.slowFactor / this.speedX;
     if (this.stumbleT > 0) { this.stumbleT -= dt; target = Math.min(target, 0.35); }
     if (this.state !== 'run') target = 0;
     this.speedMul += (target - this.speedMul) * Math.min(1, dt * 3);
-    const v = c.speed * this.speedMul * (1 + Math.min(this.dist / 2000, 0.25)), dz = v * dt;
+    const v = c.speed * this.speedX * this.speedMul * (1 + Math.min(this.dist / 2000, 0.25)), dz = v * dt;
     this.dist += dz;
     this.trackTex.offset.y += dz / 220 * 26 / 1;
     // lanternes
@@ -351,7 +355,7 @@ export class Game {
       Audio.good(); this.celebT = this.acts && this.acts.win ? 1.3 : 0.8; this.play('win'); this.fireBurst();
       const praise = ['Bravo !', 'Super !', 'Génial !', 'Excellent !'][R(4)]; $('#msg').textContent = '✅ ' + praise; Audio.say(praise + ' ' + (this.k === 'zakaria' ? '' : q.explain), this.cfg.voice);
       setTimeout(() => { if (this.flightT <= 0) $('#msg').textContent = ''; }, 1600);
-      if (this.cfg.flight && this.qGood === 2) this.startFlight();
+      if (this.cfg.flight && this.qGood === 1 && !this.flewOnce) { this.flewOnce = true; setTimeout(() => this.startFlight(), 1500); }
       this.nextGate = this.qDone >= this.cfg.questions ? 1e9 : (this.k === 'zakaria' ? 80 : 95);
       if (this.qDone >= this.cfg.questions) setTimeout(() => this.finish(), 2200);
     } else {

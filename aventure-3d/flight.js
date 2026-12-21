@@ -1,6 +1,6 @@
 // AAE3D — séquence de vol énergétique (Zakaria). Effets et décor originaux.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { loadModel } from './loader.js?v=4';
 
 // bruit de valeur lissé (déterministe)
 function hash(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
@@ -76,12 +76,12 @@ export class FlightZone {
     this.dragons = [new Dragon(S, { body: 0xd23a2a, belly: 0xffc23a, phase: 0, len: 70, rad: 2.6, scale: 1.7 }), new Dragon(S, { body: 0x2a6ad2, belly: 0xdfe8ff, phase: 2.3, len: 60, rad: 2.2, scale: 1.45 }), new Dragon(S, { body: 0x2e9a5a, belly: 0xffe27a, phase: 4.1, len: 52, rad: 2.0, scale: 1.3 })];
     // Soumaya et Hajar volent avec Zakaria
     this.mates = [];
-    const GL = new GLTFLoader(), self = this;
-    [['models/soumaya.gltf.json', 'models/soumaya_win.anim.json', -8, 'rgba(255,120,200,.55)'], ['models/hajar.gltf.json', 'models/hajar_win.anim.json', 8, 'rgba(190,140,255,.55)']].forEach(([mu, au, ox, ac]) => {
-      GL.load(mu, (gm) => { const m = gm.scene; m.traverse((o) => { if (o.isMesh) o.frustumCulled = false; }); const bx = new THREE.Box3().setFromObject(m); const s = 1.9 / (bx.max.y - bx.min.y) * 1.55; m.scale.setScalar(s); m.position.y = -bx.min.y * s; m.rotation.y = Math.PI;
+    const self = this;
+    [['models/soumaya.glb.b64.txt', 'models/soumaya_win.anim.b64.txt', -8, 'rgba(255,120,200,.55)'], ['models/hajar.glb.b64.txt', 'models/hajar_win.anim.b64.txt', 8, 'rgba(190,140,255,.55)']].forEach(([mu, au, ox, ac]) => {
+      loadModel(mu).then((gm) => { if (!gm) return; const m = gm.scene; m.traverse((o) => { if (o.isMesh) o.frustumCulled = false; }); const bx = new THREE.Box3().setFromObject(m); const s = 1.9 / (bx.max.y - bx.min.y) * 1.55; m.scale.setScalar(s); m.position.y = -bx.min.y * s; m.rotation.y = Math.PI;
         const grp = new THREE.Group(); grp.add(m); const au2 = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('rgba(255,255,255,1)', ac), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); au2.scale.set(8, 8, 1); au2.position.y = 1.7; grp.add(au2);
         const mate = { grp, ox, aura: au2, x: ox, ph: Math.random() * 6 }; S.add(grp); self.mates.push(mate);
-        GL.load(au, (ga) => { const mix = new THREE.AnimationMixer(m); const clip = ga.animations[0]; clip.tracks = clip.tracks.filter((t) => !t.name.endsWith('.position')); const act = mix.clipAction(clip); act.play(); mix.setTime(clip.duration * 0.32); act.paused = true; mate.mix = mix; });
+        loadModel(au).then((ga) => { if (!ga) return; const mix = new THREE.AnimationMixer(m); const clip = ga.animations[0]; clip.tracks = clip.tracks.filter((t) => !t.name.endsWith('.position')); const act = mix.clipAction(clip); act.play(); mix.setTime(clip.duration * 0.32); act.paused = true; mate.mix = mix; });
       });
     });
     this.burst = new THREE.Mesh(new THREE.TorusGeometry(3, 0.5, 8, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); S.add(this.burst);
@@ -119,13 +119,13 @@ export class FlightZone {
     const g = this.g; this.t += dt;
     // ralenti pendant la question
     let target = 1; if (this.rings && this.rings.G.position.z - this.z > -110) target = 0.33; this.slow += (target - this.slow) * Math.min(1, dt * 3);
-    const v = this.speed * this.slow, dz = v * dt; this.z -= dz;
+    const v = this.speed * this.slow * (this.slow > 0.9 ? this.g.speedX : 1), dz = v * dt; this.z -= dz;
     const tx = this.colX(this.col); this.vx = (tx - this.x) * 3; this.x += this.vx * dt;
     const bob = Math.sin(this.t * 2) * 0.6;
     const h = g.hero; h.position.set(this.x, this.alt + bob, this.z);
     h.rotation.set(-1.25, 0, -this.vx * 0.03); // corps à l'horizontale, inclinaison dans les virages
     this.fx.position.set(this.x, this.alt + bob + 0.6, this.z - 1.8);
-    this.mates.forEach((m, i) => { m.x += (this.x + m.ox - m.x) * Math.min(1, dt * 2); const b2 = Math.sin(this.t * 2.2 + m.ph) * 0.8; m.grp.position.set(m.x, this.alt + 1.2 + b2, this.z - 2); m.grp.rotation.set(-1.25, 0, -this.vx * 0.03); m.aura.material.opacity = 0.5 + Math.sin(this.t * 10 + i) * 0.15; });
+    this.mates.forEach((m, i) => { const ox = m.ox * (innerWidth < innerHeight ? 0.42 : 1); m.x += (this.x + ox - m.x) * Math.min(1, dt * 2); const b2 = Math.sin(this.t * 2.2 + m.ph) * 0.8; m.grp.position.set(m.x, this.alt + 1.2 + b2, this.z - 2); m.grp.rotation.set(-1.25, 0, -this.vx * 0.03); m.aura.material.opacity = 0.5 + Math.sin(this.t * 10 + i) * 0.15; });
     this.dragons.forEach((d, i) => { const ph = d.o.phase, tt = this.t; d.update(dt, new THREE.Vector3(this.x * 0.5 + Math.sin(tt * 0.35 + ph) * (30 + i * 12), this.alt + 10 + Math.sin(tt * 0.6 + ph) * 7 + i * 5, this.z - 55 - i * 25 + Math.cos(tt * 0.27 + ph) * 20)); });
     this.aura.material.opacity = 0.55 + Math.sin(this.t * 12) * 0.15; const as = 7 + Math.sin(this.t * 9) * 0.7; this.aura.scale.set(as, as, 1);
     this.swirls.rotation.z = this.t * 6; this.swirls.children.forEach((s, i) => { s.material.opacity = (0.3 + 0.2 * Math.sin(this.t * 4 + i)) * this.slow; });

@@ -51,21 +51,21 @@ export function genZakaria(level = 1) {
 export const KIDS = {
   soumaya: {
     name: 'Soumaya', level: 'P4', world: 'La forêt enchantée', gen: genSoumaya,
-    model: 'models/soumaya.gltf.json', companion: 'models/muezza.gltf.json', bg: 'img/foret_vivante.webp', heightM: 1.35,
+    model: 'models/soumaya.glb.b64.txt', companion: 'models/muezza.glb.b64.txt', bg: 'img/foret_vivante.webp', heightM: 1.35,
     speed: 11, questions: 6, slowFactor: 0.28,
     pal: { fog: 0x2b4a3a, ground: 0x24402e, tileA: '#3a5a3c', tileB: '#2f4d33', lane: '#ffd76b', rim: 0x9be8ff, gold: 0xffc94a, sky: 0xcfe8ff, amb: 0x4a6a50, portal: [0x4fd18b, 0x6ec8ff, 0xffb43a] },
     collect: 'cristal', voice: 'fr-BE',
   },
   hajar: {
     name: 'Hajar', level: 'P2', world: 'La forêt des doudous', gen: genHajar,
-    model: 'models/hajar.gltf.json', altModel: 'models/hajar_or.gltf.json', bg: 'img/jardin_fables.webp', heightM: 1.22,
+    model: 'models/hajar.glb.b64.txt', altModel: 'models/hajar_or.glb.b64.txt', bg: 'img/jardin_fables.webp', heightM: 1.22,
     speed: 9, questions: 6, slowFactor: 0.25,
     pal: { fog: 0xf0c8e6, ground: 0xe8c6dc, tileA: '#f6e3f1', tileB: '#ead0e4', lane: '#ff7ccf', rim: 0xff8fd6, gold: 0xffd36b, sky: 0xfff3fb, amb: 0xd6a8e0, portal: [0xff5fc1, 0xb18cff, 0xffb43a] },
     collect: 'étoile', voice: 'fr-BE',
   },
   zakaria: {
     name: 'Zakaria', level: 'M3', world: 'La planète des chiffres', gen: genZakaria,
-    model: 'models/zakaria.gltf.json', bg: 'img/zak_carte.webp', heightM: 1.05,
+    model: 'models/zakaria.glb.b64.txt', bg: 'img/zak_carte.webp', heightM: 1.05,
     speed: 6.5, questions: 6, slowFactor: 0.12, flight: true,
     pal: { fog: 0xbfe0f5, ground: 0xd8ecfa, tileA: '#e8f4ff', tileB: '#d2e6f8', lane: '#46b6ff', rim: 0x46d0ff, gold: 0xffcf3a, sky: 0xffffff, amb: 0xa8c8ff, portal: [0xffb43a, 0x37c3ff, 0xff5fc1] },
     collect: 'sphère', voice: 'fr-BE',
