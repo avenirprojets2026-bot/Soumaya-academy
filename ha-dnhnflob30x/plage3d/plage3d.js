@@ -151,7 +151,7 @@ async function build() {
     if (sl && sl.animations[0]) { const c = normClip(sl.animations[0]); acts.assis = mixer.clipAction(c); acts.assis.userData = { freeze: c.duration * 0.45 }; }
     play(acts.repos ? 'repos' : 'run');
   }
-  const gm = await b64(A3D + 'muezza.glb.b64.txt');
+  const gm = await b64(A3D + 'muezza_bengal.glb.b64.txt');
   if (gm) { muezza = fit(gm.scene, 0.42); muezza.position.set(1.2, 0, 11); scene.add(muezza); }
 
   // zones d'activité

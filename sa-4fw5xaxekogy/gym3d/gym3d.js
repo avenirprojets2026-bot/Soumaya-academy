@@ -94,7 +94,7 @@ async function build() {
   const L = await Promise.all(['marche', 'repos', 'demitour', 'saut', 'ecart', 'salut'].map((n) => glb('models/' + n + '.glb'))); $('#lprog').textContent = '2 / 3';
   ['marche', 'repos', 'demitour', 'saut', 'ecart', 'salut'].forEach((n, i) => add(n, L[i]));
   add('salto', await b64(A3D + 'soumaya_t1.anim.b64.txt')); add('appui', await b64(A3D + 'soumaya_t2.anim.b64.txt')); add('bravo', await b64(A3D + 'soumaya_win.anim.b64.txt'));
-  const gm = await b64(A3D + 'muezza.glb.b64.txt'); $('#lprog').textContent = '3 / 3';
+  const gm = await b64(A3D + 'muezza_bengal.glb.b64.txt'); $('#lprog').textContent = '3 / 3';
   if (gm) { const m = gm.scene; const bx = new THREE.Box3().setFromObject(m); const kk = 0.42 / (bx.max.y - bx.min.y); m.scale.setScalar(kk); m.position.y = -bx.min.y * kk; m.traverse((o) => { if (o.isMesh) o.castShadow = true; }); muezza = new THREE.Group(); muezza.add(m); muezza.position.set(3.4, 0, 6.6); muezza.rotation.y = -0.6; scene.add(muezza); }
   soumaya.position.set(0, 0.1, 5); soumaya.rotation.y = 0.25; az = 0.75; play('repos');
 }
