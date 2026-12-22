@@ -2851,3 +2851,8 @@ canvas.globe-spin.stop{box-shadow:0 0 0 3px #ffe08a,0 0 30px 8px #ffd96acc}
 .gr-bar{height:12px;border-radius:8px;background:#ffffff33;margin:6px 0;overflow:hidden}.gr-fill{height:100%;background:#2fae6a;transition:width .4s}.gr-num{font-weight:700;opacity:.8;margin:4px 0}.gr-fb{margin:8px 0;font-weight:600}
 
 .rel-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}.rel-col{display:grid;gap:8px;align-content:start}.rel-b{justify-content:center;text-align:center;min-height:52px;line-height:1.2}.rel-b.sel{outline:3px solid #ffd35a;background:#ffe48a;color:#2a1b5c}.rel-b.bad{background:#d9534f;color:#fff}.rel-b.pr0{background:#2fae6a;color:#fff}.rel-b.pr1{background:#3d8bff;color:#fff}.rel-b.pr2{background:#a259ff;color:#fff}.rel-b.pr3{background:#ff8a3d;color:#fff}.rel-b:disabled{opacity:1}
+
+/* École enchantée : cadre de question agrandi */
+.dialog:has(.ec-panel){width:min(1280px,96vw);min-height:min(72dvh,820px);padding:26px 30px}
+.ec-panel{max-width:none;font-size:1.1em}
+.ec-panel .actions .btn{font-size:1.05em;padding:12px 20px}
