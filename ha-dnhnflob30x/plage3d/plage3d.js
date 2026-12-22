@@ -1,0 +1,318 @@
+// La Plage Enchantée de Hajar — Les Sept Secrets de l'Océan (3D, Three.js)
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { clone as skClone } from 'three/addons/utils/SkeletonUtils.js';
+
+const A3D = '../../aventure-3d/models/';
+const $ = (s) => document.querySelector(s);
+const rnd = (a, b) => a + Math.random() * (b - a);
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const shuffle = (a) => a.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+const eur = (c) => (c % 100 ? Math.floor(c / 100) + ',' + String(c % 100).padStart(2, '0') : String(c / 100)) + ' €';
+
+// ---------- son ----------
+let AC = null;
+function tone(f = 880, d = 0.12, type = 'triangle', v = 0.16) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, AC.currentTime); g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + d); o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime + d); } catch (e) {} }
+const yay = () => { tone(784, 0.12); setTimeout(() => tone(988, 0.12), 110); setTimeout(() => tone(1318, 0.25), 220); };
+const oops = () => tone(220, 0.25, 'sine', 0.2);
+let vCur = null;
+function voix(n) { try { if (vCur) vCur.pause(); vCur = new Audio('voix/' + n + '.mp3'); vCur.play().catch(() => {}); } catch (e) {} }
+function fx(n = 14, x = innerWidth / 2, y = innerHeight / 2, set = ['✨', '⭐', '💜', '🐚']) { for (let i = 0; i < n; i++) { const s = document.createElement('div'); s.className = 'fx'; s.textContent = set[i % set.length]; s.style.left = x + 'px'; s.style.top = y + 'px'; s.style.setProperty('--dx', rnd(-200, 200) + 'px'); s.style.setProperty('--dy', rnd(-220, 120) + 'px'); document.body.append(s); setTimeout(() => s.remove(), 1350); } }
+let sayT = 0;
+function say(t, ms = 3200) { const e = $('#say'); e.textContent = t; e.classList.add('on'); clearTimeout(sayT); sayT = setTimeout(() => e.classList.remove('on'), ms); }
+
+// ---------- sauvegarde des perles ----------
+const SK = 'hajar-plage3d';
+const save = (() => { try { return JSON.parse(localStorage.getItem(SK)) || { p: {} }; } catch (e) { return { p: {} }; } })();
+const PERLES = ['chateau', 'porte', 'toboggan', 'gaufres', 'train', 'coquillages', 'crabe'];
+function showPerles() { $('#perles').textContent = PERLES.map((k) => (save.p[k] ? '🦪' : '⚪')).join(''); }
+function gagne(k) { if (!save.p[k]) { save.p[k] = 1; try { localStorage.setItem(SK, JSON.stringify(save)); } catch (e) {} } showPerles(); fx(24, innerWidth / 2, innerHeight * 0.4, ['🦪', '✨', '⭐', '💖']); yay(); if (PERLES.every((x) => save.p[x])) setTimeout(finale, 1500); }
+
+// ---------- rendu ----------
+const canvas = $('#c');
+const r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+r.setPixelRatio(Math.min(devicePixelRatio, 1.75)); r.setSize(innerWidth, innerHeight);
+r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.08;
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0xcfeaff, 60, 170);
+const cam = new THREE.PerspectiveCamera(52, innerWidth / innerHeight, 0.1, 400);
+addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); r.setSize(innerWidth, innerHeight); });
+scene.add(new THREE.HemisphereLight(0xdff2ff, 0xf3d8a8, 1.5));
+const sun = new THREE.DirectionalLight(0xfff1d6, 2.6); sun.position.set(18, 30, 14); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 90 }); sun.shadow.bias = -0.0006;
+scene.add(sun, sun.target);
+
+// ciel peint (panorama) sur un grand cylindre
+const tl = new THREE.TextureLoader();
+{
+  const t = tl.load('fond.webp'); t.colorSpace = THREE.SRGBColorSpace;
+  const g = new THREE.CylinderGeometry(150, 150, 120, 64, 1, true, Math.PI * 0.62, Math.PI * 0.76);
+  const m = new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, fog: false, depthWrite: false });
+  const sky = new THREE.Mesh(g, m); sky.position.set(0, 42, 0); sky.renderOrder = -2; scene.add(sky);
+  scene.background = new THREE.Color(0x9fd6ff);
+}
+
+// sable (texture faite au code)
+function sandTex() {
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
+  g.fillStyle = '#f3d49a'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 9000; i++) { const v = Math.random(); g.fillStyle = v < 0.5 ? 'rgba(255,240,205,.5)' : v < 0.85 ? 'rgba(214,170,105,.35)' : 'rgba(255,255,255,.6)'; g.fillRect(Math.random() * 512, Math.random() * 512, 1.6, 1.6); }
+  for (let i = 0; i < 40; i++) { g.strokeStyle = 'rgba(205,160,95,.18)'; g.lineWidth = 2; g.beginPath(); const y = Math.random() * 512; g.moveTo(0, y); for (let x = 0; x <= 512; x += 32) g.lineTo(x, y + Math.sin(x * 0.05 + i) * 6); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(26, 26); t.anisotropy = 4; return t;
+}
+const sand = new THREE.Mesh(new THREE.PlaneGeometry(140, 90, 1, 1), new THREE.MeshStandardMaterial({ map: sandTex(), roughness: 0.95 }));
+sand.rotation.x = -Math.PI / 2; sand.position.set(0, 0, 18); sand.receiveShadow = true; scene.add(sand);
+
+// mer animée
+const seaU = { t: { value: 0 } };
+const seaMat = new THREE.MeshStandardMaterial({ color: 0x3fc3e8, roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.96 });
+seaMat.onBeforeCompile = (sh) => {
+  sh.uniforms.t = seaU.t;
+  sh.vertexShader = 'uniform float t;\nvarying vec3 vW;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+    vec4 w0 = modelMatrix * vec4(transformed,1.0);
+    transformed.z += sin(w0.x*0.35 + t*1.3)*0.12 + cos(w0.z*0.5 + t*1.1)*0.1;
+    vW = (modelMatrix * vec4(transformed,1.0)).xyz;`);
+  sh.fragmentShader = 'uniform float t;\nvarying vec3 vW;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    float shore = smoothstep(-26.0, -20.0, vW.z);
+    vec3 deep = vec3(0.10,0.48,0.78), lag = vec3(0.35,0.86,0.92);
+    diffuseColor.rgb = mix(deep, lag, smoothstep(-90.0, -22.0, vW.z));
+    float foam = smoothstep(0.82, 1.0, sin(vW.z*2.2 - t*2.4 + sin(vW.x*0.3)*1.5)) * shore;
+    float spark = pow(max(0.0, sin(vW.x*3.1+t*2.0)*sin(vW.z*2.7-t*1.7)), 18.0);
+    diffuseColor.rgb += foam*0.75 + spark*0.6;`);
+};
+const sea = new THREE.Mesh(new THREE.PlaneGeometry(320, 160, 160, 60), seaMat);
+sea.rotation.x = -Math.PI / 2; sea.position.set(0, -0.04, -100); scene.add(sea);
+// bande d'écume sur le rivage
+const foam = new THREE.Mesh(new THREE.PlaneGeometry(140, 2.2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 }));
+foam.rotation.x = -Math.PI / 2; foam.position.set(0, 0.02, -20.5); scene.add(foam);
+
+// ---------- chargement ----------
+const loader = new GLTFLoader();
+const glb = (u) => new Promise((res) => loader.load(u, res, undefined, () => res(null)));
+async function b64(u) { try { const t = (await (await fetch(u)).text()).trim(); const bin = atob(t); const b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return await new Promise((res) => loader.parse(b.buffer, '', res, () => res(null))); } catch (e) { return null; } }
+function fit(obj, h, opts = {}) {
+  const box = new THREE.Box3().setFromObject(obj), sz = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+  const k = opts.w ? opts.w / Math.max(sz.x, sz.z) : h / sz.y;
+  const g = new THREE.Group(); obj.position.set(-c.x, -box.min.y, -c.z); g.add(obj); g.scale.setScalar(k);
+  obj.traverse((o) => { if (o.isMesh) { o.castShadow = opts.shadow !== false; o.receiveShadow = true; } });
+  return g;
+}
+let nLoaded = 0, nTotal = 0;
+async function load(name, h, opts) { nTotal++; const g = await glb('models/' + name + '.glb'); nLoaded++; $('#lprog').textContent = nLoaded + ' / ' + nTotal; return g ? fit(g.scene, h, opts) : null; }
+
+const W = {}; // objets du monde
+const zones = []; // zones d'activité
+let hajar, mixer, acts = {}, curAct = null, muezza, crab, train, trainPath, shells = [], towers = [];
+const P = new THREE.Vector3(0, 0, 10), vel = new THREE.Vector3(); let face = Math.PI, busy = false, riding = false;
+
+function play(name, fade = 0.25) { const a = acts[name]; if (!a || curAct === a) return; a.reset().fadeIn(fade).play(); if (a.userData && a.userData.freeze != null) { a.time = a.userData.freeze; a.paused = true; } if (curAct) curAct.fadeOut(fade); curAct = a; }
+function normClip(c) { c.tracks = c.tracks.filter((t) => !t.name.endsWith('.position') || /hips/i.test(t.name)); c.tracks.forEach((t) => { if (t.name.endsWith('.position')) { const v = t.values, x0 = v[0], z0 = v[2]; for (let i = 0; i < v.length; i += 3) { v[i] = x0; v[i + 2] = z0; } } }); return c; }
+
+async function build() {
+  const L = await Promise.all([
+    load('chateau', 3.4), load('gaufrerie', 3.6), load('train', 2.0), load('piscine', 0, { w: 8.5 }), load('cabines', 3.4),
+    load('parasol', 2.9), load('crabe', 0.42), load('coquillages', 0.4), load('palmier', 6),
+  ]);
+  const [chateau, gauf, trainM, pisc, cab, para, crabM, coq, palm] = L;
+  if (chateau) { chateau.position.set(-5, 0, -6); scene.add(chateau); W.chateau = chateau; }
+  if (gauf) { gauf.position.set(11, 0, 1); gauf.rotation.y = -0.7; scene.add(gauf); W.gauf = gauf; }
+  if (pisc) { pisc.position.set(-14, 0, 5); pisc.rotation.y = 0.5; scene.add(pisc); W.pisc = pisc; }
+  if (cab) { cab.position.set(17, 0, -8); cab.rotation.y = -1.0; scene.add(cab); }
+  if (para) [[4, -3, 0.3], [-2, 9, -0.4], [20, 6, 1.0], [-22, -6, 0.2]].forEach(([x, z, ry], i) => { const p = i ? para.clone(true) : para; p.position.set(x, 0, z); p.rotation.y = ry; scene.add(p); });
+  if (palm) [[-26, 10], [24, 14], [-30, -10], [28, -4], [-12, 20], [14, 22]].forEach(([x, z], i) => { const p = i ? palm.clone(true) : palm; p.position.set(x, 0, z); p.rotation.y = rnd(0, 6.28); p.scale.multiplyScalar(rnd(0.85, 1.15)); scene.add(p); });
+  if (coq) [[2, 4], [-9, 1], [7, -9], [-3, 13], [13, 9], [-17, -4]].forEach(([x, z], i) => { const s = i ? coq.clone(true) : coq; s.position.set(x, 0, z); s.rotation.y = rnd(0, 6.28); scene.add(s); shells.push({ o: s, got: false }); });
+  if (crabM) { crab = crabM; crab.position.set(3, 0, -14); scene.add(crab); }
+  // rails du petit train le long de la mer
+  trainPath = new THREE.CatmullRomCurve3([new THREE.Vector3(-34, 0, -16), new THREE.Vector3(-10, 0, -17), new THREE.Vector3(10, 0, -16.5), new THREE.Vector3(34, 0, -15)]);
+  { const pts = trainPath.getSpacedPoints(120); const rail = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 200, 0.06, 6), new THREE.MeshStandardMaterial({ color: 0x9a7a5a, metalness: 0.5, roughness: 0.4 })); rail.position.y = 0.06; scene.add(rail); const r2 = rail.clone(); r2.position.z = 0.9; scene.add(r2); }
+  if (trainM) { train = trainM; trainM.userData.u = 0.06; placeTrain(0.06); scene.add(trainM); }
+  // gare : horloge
+  { const g = new THREE.Group(); const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 2.6, 10), new THREE.MeshStandardMaterial({ color: 0x8a6ab0, metalness: 0.4 })); post.position.y = 1.3; g.add(post);
+    const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#fffaf0'; x.beginPath(); x.arc(128, 128, 120, 0, 7); x.fill(); x.lineWidth = 10; x.strokeStyle = '#8a5ac0'; x.stroke(); x.fillStyle = '#3b1f5c'; x.font = 'bold 30px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; for (let h = 1; h <= 12; h++) { const a = h / 12 * Math.PI * 2; x.fillText(h, 128 + Math.sin(a) * 90, 128 - Math.cos(a) * 90); }
+    const face_ = new THREE.Mesh(new THREE.CircleGeometry(0.45, 32), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) })); face_.position.set(0, 2.75, 0.05); g.add(face_);
+    const hand = (len, w) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, len, 0.02), new THREE.MeshBasicMaterial({ color: 0x3b1f5c })); m.geometry.translate(0, len / 2, 0); m.position.set(0, 2.75, 0.07); g.add(m); return m; };
+    W.hh = hand(0.24, 0.05); W.mh = hand(0.36, 0.03); g.position.set(-1, 0, -13.2); scene.add(g); W.clock = g; setClock(10, 0); }
+
+  // Hajar (même modèle que le dressing et le jeu 3D)
+  const gh = await b64(A3D + 'hajar.glb.b64.txt');
+  if (gh) {
+    const m = gh.scene; const box = new THREE.Box3().setFromObject(m); m.scale.setScalar(1.25 / (box.max.y - box.min.y)); m.position.y = -box.min.y * m.scale.x;
+    m.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
+    hajar = new THREE.Group(); hajar.add(m); scene.add(hajar); mixer = new THREE.AnimationMixer(m);
+    if (gh.animations[0]) acts.run = mixer.clipAction(normClip(gh.animations[0]));
+    const am = await glb('models/hajar_marche.glb'); if (am && am.animations[0]) acts.marche = mixer.clipAction(normClip(am.animations[0]));
+    const w = await b64(A3D + 'hajar_win.anim.b64.txt');
+    if (w && w.animations[0]) { const wc = normClip(w.animations[0]); acts.win = mixer.clipAction(wc); acts.win.setLoop(THREE.LoopOnce, 1); acts.win.clampWhenFinished = true;
+      acts.repos = mixer.clipAction(wc.clone()); acts.repos.userData = { freeze: 0.02 }; }
+    const sl = await b64(A3D + 'hajar_slide.anim.b64.txt');
+    if (sl && sl.animations[0]) { const c = normClip(sl.animations[0]); acts.assis = mixer.clipAction(c); acts.assis.userData = { freeze: c.duration * 0.45 }; }
+    play(acts.repos ? 'repos' : 'run');
+  }
+  const gm = await b64(A3D + 'muezza.glb.b64.txt');
+  if (gm) { muezza = fit(gm.scene, 0.42); muezza.position.set(1.2, 0, 11); scene.add(muezza); }
+
+  // zones d'activité
+  zones.push(
+    { id: 'chateau', at: new THREE.Vector3(-5, 0, -2.6), r: 3.2, lab: '🏰 Construire une tour', go: actChateau },
+    { id: 'porte', at: new THREE.Vector3(-5, 0, -3.3), r: 2.2, lab: '🚪 Entrer dans le château', go: actPorte, need: 'chateau' },
+    { id: 'toboggan', at: new THREE.Vector3(-12, 0, 2.5), r: 3.4, lab: '🛝 Glisser dans la piscine', go: actToboggan },
+    { id: 'gaufres', at: new THREE.Vector3(9.4, 0, 2.6), r: 3, lab: '🧇 Tenir la gaufrerie', go: actGaufres },
+    { id: 'train', at: new THREE.Vector3(-1, 0, -12.2), r: 3, lab: '🚂 Prendre le petit train', go: actTrain },
+    { id: 'crabe', at: new THREE.Vector3(3, 0, -12.6), r: 2.6, lab: '🦀 Suivre le crabe', go: actCrabe, dyn: () => crab && crab.position },
+  );
+  showPerles();
+}
+function placeTrain(u) { if (!train) return; const p = trainPath.getPointAt(Math.min(0.999, Math.max(0, u))), t = trainPath.getTangentAt(Math.min(0.999, Math.max(0, u))); train.position.set(p.x, 0.08, p.z + 0.45); train.rotation.y = Math.atan2(t.x, t.z) - Math.PI / 2; }
+function setClock(h, m) { if (!W.hh) return; W.hh.rotation.z = -((h % 12) + m / 60) / 12 * Math.PI * 2; W.mh.rotation.z = -m / 60 * Math.PI * 2; }
+
+// ---------- commandes : joystick + toucher le sable ----------
+const joy = $('#joy'), knob = joy.querySelector('i'); let jv = { x: 0, y: 0 }, jid = null, target = null;
+joy.addEventListener('pointerdown', (e) => { jid = e.pointerId; joy.setPointerCapture(jid); moveJ(e); });
+joy.addEventListener('pointermove', (e) => { if (e.pointerId === jid) moveJ(e); });
+const endJ = () => { jid = null; jv = { x: 0, y: 0 }; knob.style.transform = ''; };
+joy.addEventListener('pointerup', endJ); joy.addEventListener('pointercancel', endJ);
+function moveJ(e) { const b = joy.getBoundingClientRect(); let x = (e.clientX - b.left - b.width / 2) / (b.width / 2), y = (e.clientY - b.top - b.height / 2) / (b.height / 2); const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } jv = { x, y }; knob.style.transform = `translate(${x * 38}px,${y * 38}px)`; target = null; }
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+canvas.addEventListener('pointerdown', (e) => { if (busy) return; ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, cam);
+  // coquillages : on les touche pour les ramasser
+  for (const s of shells) if (!s.got && ray.intersectObject(s.o, true).length) { if (s.o.position.distanceTo(P) < 4) { pickShell(s); return; } target = s.o.position.clone(); return; }
+  const h = ray.intersectObject(sand)[0]; if (h) { target = h.point.clone(); target.y = 0; } });
+const keys = {}; addEventListener('keydown', (e) => { keys[e.key] = 1; }); addEventListener('keyup', (e) => { keys[e.key] = 0; });
+
+// ---------- panneau d'activité ----------
+const panel = $('#panel'), box = $('#box');
+function open(html) { box.innerHTML = html; panel.classList.add('on'); busy = true; }
+function close() { panel.classList.remove('on'); busy = false; }
+function choices(title, q, opts, good, onOk, extra = '') {
+  open(`<h2>${title}</h2>${extra}<div class="q">${q}</div><div class="row">${opts.map((o, i) => `<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><button class="btn" id="cl">Plus tard</button>`);
+  box.querySelectorAll('.opt').forEach((b) => b.onclick = () => { const i = +b.dataset.i; if (opts[i] === good) { yay(); onOk(); } else { oops(); b.classList.add('no'); b.disabled = true; } });
+  $('#cl').onclick = close;
+}
+
+// 1. château de sable : suites logiques → une tour pousse
+let chRound = 0;
+function actChateau() {
+  const motifs = [['🔺', '🟦'], ['🟨', '🟨', '🟥'], ['⭐', '🌙', '🌙'], ['🐚', '🦀']];
+  const m = pick(motifs), seq = []; for (let i = 0; i < 6; i++) seq.push(m[i % m.length]); const good = m[6 % m.length];
+  const opts = shuffle([...new Set([good, ...m, '🟩', '💜'])]).slice(0, 3); if (!opts.includes(good)) opts[0] = good;
+  choices('🏰 Le château de sable', 'Quelle forme vient ensuite ?<br><span class="big">' + seq.join(' ') + ' ❓</span>', shuffle(opts), good, () => {
+    chRound++; addTower(); close(); say(chRound < 3 ? `Une nouvelle tour ! Encore ${3 - chRound} 🏰` : 'Le château est fini ! La porte secrète s\u2019ouvre ✨');
+    if (chRound >= 3) { gagne('chateau'); glowDoor(); }
+  });
+}
+function addTower() { if (!W.chateau) return; const i = towers.length; const g = new THREE.Group(); const mat = new THREE.MeshStandardMaterial({ map: sand.material.map, color: 0xffe2a8, roughness: 0.9 });
+  const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 1.4, 14), mat); cyl.position.y = 0.7; const cone = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.8, 14), mat); cone.position.y = 1.8;
+  const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.25), new THREE.MeshStandardMaterial({ color: 0xa05ee0, side: THREE.DoubleSide })); flag.position.set(0.2, 2.45, 0); const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.6), new THREE.MeshStandardMaterial({ color: 0x6a4a2a })); pole.position.y = 2.35;
+  g.add(cyl, cone, flag, pole); g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  g.position.set(-5 + [-2.6, 2.6, 0][i % 3], 0, -6 + [1.6, 1.6, 2.8][i % 3]); g.scale.setScalar(0.01); g.userData.grow = 0; scene.add(g); towers.push(g); sparkleAt(g.position); }
+let doorGlow = null;
+function glowDoor() { if (!W.chateau || doorGlow) return; doorGlow = new THREE.PointLight(0xffd76b, 6, 6); doorGlow.position.set(-5, 0.9, -4.2); scene.add(doorGlow); const s = new THREE.Mesh(new THREE.CircleGeometry(0.55, 24), new THREE.MeshBasicMaterial({ color: 0xffe9a0, transparent: true, opacity: 0.85 })); s.position.set(-5, 0.7, -4.25); scene.add(s); W.doorDisc = s; }
+
+// 2. porte secrète : gauche / droite
+function actPorte() {
+  const items = [['🗺️', 'la carte'], ['💎', 'le trésor'], ['🕯️', 'la bougie']]; const L = shuffle(items);
+  const ask = pick([0, 2]); const good = ask === 0 ? 'À gauche' : 'À droite';
+  choices('🚪 La salle secrète', `Dans la salle : <span class="big">${L.map((x) => x[0]).join('  ')}</span><br>Où est ${L[ask][1]} ?`, ['À gauche', 'Au milieu', 'À droite'], good, () => { close(); gagne('porte'); say('Tu as trouvé le secret du château ! 🦪'); });
+}
+
+// 3. toboggan + bouées numérotées (compter de 2 en 2)
+function actToboggan() {
+  busy = true; say('Wiiii ! 🛝', 2200); const start = new THREE.Vector3(-15.8, 2.6, 3.4), end = new THREE.Vector3(-12.6, 0.15, 6.6);
+  let t = 0; const tick = () => { t += 0.016 / 1.6; const k = Math.min(1, t); P.lerpVectors(start, end, k); P.y = start.y * (1 - k) * (1 - k); if (k < 1) requestAnimationFrame(tick); else { splash(end); P.y = 0; setTimeout(buoys, 700); } };
+  P.copy(start); play('assis'); tick();
+}
+function buoys() {
+  const n0 = pick([2, 4]), seq = [n0, n0 + 2, n0 + 4, n0 + 6]; let k = 0;
+  const draw = () => { const opts = shuffle([...new Set([seq[k], seq[k] + 1, seq[k] - 1, seq[k] + 3])]).slice(0, 3); if (!opts.includes(seq[k])) opts[0] = seq[k];
+    choices('🛟 Le parcours de bouées', `Saute de bouée en bouée en comptant de 2 en 2 !<br><span class="big">${seq.slice(0, k).join(' → ') || '…'} → ❓</span>`, shuffle(opts).map((x) => '🛟 ' + x), '🛟 ' + seq[k], () => { k++; if (k < seq.length) draw(); else { close(); play('repos'); gagne('toboggan'); say('Bravo, parcours réussi ! 🦪'); } }); };
+  busy = false; draw();
+}
+
+// 4. gaufrerie : rendre la monnaie
+function actGaufres() {
+  const menu = [['🧇 Gaufre', 250], ['🍦 Glace', 200], ['🥞 Crêpe', 150], ['🧃 Jus', 100]];
+  const a = pick(menu), b = pick(menu.filter((x) => x !== a)), tot = a[1] + b[1], paid = tot <= 400 ? 500 : 1000, m = paid - tot;
+  choices('🧇 La gaufrerie « Chez Hajar »', `Muezza commande ${a[0]} (${eur(a[1])}) et ${b[0]} (${eur(b[1])}).<br>Total : <b>${eur(tot)}</b>. Muezza paie avec <b>${eur(paid)}</b>.<br>Combien Hajar rend-elle ?`, shuffle([m, m + 100, Math.max(50, m - 50)]).map(eur), eur(m), () => { close(); gagne('gaufres'); say('Merci et à bientôt ! — Miaou 🐱'); if (muezza) hop(muezza); });
+}
+
+// 5. petit train : lire l'heure puis balade
+function clockSVG(h, mm) { const a = ((h % 12) + mm / 60) / 12 * 360, b = mm / 60 * 360; return `<svg viewBox="0 0 100 100" width="90" height="90"><circle cx="50" cy="50" r="46" fill="#fffaf0" stroke="#8a5ac0" stroke-width="5"/>${[...Array(12)].map((_, i) => `<text x="${50 + Math.sin((i + 1) / 12 * 6.283) * 34}" y="${54 + -Math.cos((i + 1) / 12 * 6.283) * 34}" font-size="10" text-anchor="middle" fill="#3b1f5c" font-weight="700">${i + 1}</text>`).join('')}<line x1="50" y1="50" x2="${50 + Math.sin(a * Math.PI / 180) * 22}" y2="${50 - Math.cos(a * Math.PI / 180) * 22}" stroke="#3b1f5c" stroke-width="5" stroke-linecap="round"/><line x1="50" y1="50" x2="${50 + Math.sin(b * Math.PI / 180) * 32}" y2="${50 - Math.cos(b * Math.PI / 180) * 32}" stroke="#b0398a" stroke-width="3" stroke-linecap="round"/></svg>`; }
+function actTrain() {
+  const h = pick([2, 3, 4, 5, 9, 10, 11]), mm = pick([0, 30]); const lab = (x, y) => `${x} h${y ? ' 30' : ''}`;
+  const opts = shuffle([[h, mm], [h, mm ? 0 : 30], [(h % 12) + 1, mm]]);
+  open(`<h2>🚂 Le petit train</h2><div class="q">Le train part à <b>${lab(h, mm)}</b>.<br>Quelle horloge montre la bonne heure ?</div><div class="row">${opts.map((o, i) => `<button class="opt" data-i="${i}">${clockSVG(o[0], o[1])}</button>`).join('')}</div><button class="btn" id="cl">Plus tard</button>`);
+  box.querySelectorAll('.opt').forEach((b) => b.onclick = () => { const o = opts[+b.dataset.i]; if (o[0] === h && o[1] === mm) { yay(); setClock(h, mm); close(); ride(); } else { oops(); b.classList.add('no'); b.disabled = true; } });
+  $('#cl').onclick = close;
+}
+function ride() {
+  if (!train) { gagne('train'); return; } busy = true; riding = true; say('Tchou tchou ! 🚂 En voiture !', 2500); tone(660, 0.3, 'square', 0.08);
+  let u = 0.06; train.userData.u = u; play('assis');
+  const tick = () => { u += 0.0016; placeTrain(u); const p = train.position; P.set(p.x, 0.55, p.z + 0.2); face = train.rotation.y + Math.PI / 2;
+    if (muezza) muezza.position.set(p.x - 0.9, 0.6, p.z + 0.2);
+    if (u < 0.94) requestAnimationFrame(tick); else { riding = false; busy = false; P.set(p.x - 1, 0, p.z + 2.5); play('repos'); gagne('train'); say('Quelle belle balade le long de la mer ! 🦪'); setTimeout(() => { placeTrain(0.06); }, 4000); } };
+  tick();
+}
+
+// 6. coquillages : ramasser puis compter
+let got = 0;
+function pickShell(s) { s.got = true; got++; tone(1046 + got * 60, 0.15); sparkleAt(s.o.position); s.o.visible = false; say(`Coquillage ${got} / ${shells.length} 🐚`, 1500);
+  if (got === shells.length && !save.p.coquillages) setTimeout(() => {
+    const a = pick([2, 3]), b = shells.length - a;
+    choices('🐚 Les coquillages', `Tu as ramassé <b>${a}</b> coquillages roses et <b>${b}</b> coquillages blancs.<br>Combien en tout ?`, shuffle([shells.length, shells.length - 1, shells.length + 1]), shells.length, () => { close(); gagne('coquillages'); say('Et dedans… une perle ! 🦪'); });
+  }, 700); }
+
+// 7. crabe : gauche / droite
+function actCrabe() {
+  const dir = pick(['gauche', 'droite']); const sign = dir === 'gauche' ? -1 : 1; crabWalk = sign * 1.6;
+  setTimeout(() => choices('🦀 Le petit crabe', 'Regarde bien le crabe… il marche de côté !<br>Vers où va-t-il ?', ['⬅️ À gauche', 'À droite ➡️'], dir === 'gauche' ? '⬅️ À gauche' : 'À droite ➡️', () => { close(); gagne('crabe'); say('Muezza a essayé de le suivre… raté ! 😹'); if (muezza) hop(muezza); }), 1700);
+}
+let crabWalk = 0;
+
+// ---------- effets ----------
+const parts = [];
+function sparkleAt(p, n = 26, col = 0xffe27a) { for (let i = 0; i < n; i++) { const m = new THREE.Mesh(new THREE.OctahedronGeometry(0.06), new THREE.MeshBasicMaterial({ color: pick([col, 0xff9ff0, 0xffffff]) })); m.position.copy(p).add(new THREE.Vector3(rnd(-0.6, 0.6), rnd(0.3, 2), rnd(-0.6, 0.6))); m.userData.v = new THREE.Vector3(rnd(-1, 1), rnd(1, 3), rnd(-1, 1)); m.userData.life = 1; scene.add(m); parts.push(m); } }
+function splash(p) { for (let i = 0; i < 50; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(rnd(0.04, 0.09), 6, 4), new THREE.MeshBasicMaterial({ color: pick([0xffffff, 0xbff0ff, 0x7fdcff]) })); m.position.copy(p); m.userData.v = new THREE.Vector3(rnd(-3, 3), rnd(3, 6), rnd(-3, 3)); m.userData.life = 1.2; m.userData.g = 1; scene.add(m); parts.push(m); } tone(300, 0.4, 'sine', 0.2); }
+let hopT = 0; function hop(o) { hopT = 0.8; }
+
+function finale() {
+  say('Les 7 perles réveillent le Palais des Marées ! ✨👑', 6000);
+  const glow = new THREE.Mesh(new THREE.SphereGeometry(6, 24, 16), new THREE.MeshBasicMaterial({ color: 0xffe3a0, transparent: true, opacity: 0.35, fog: false, depthWrite: false })); glow.position.set(-95, 30, -105); scene.add(glow); W.palace = glow;
+  for (let i = 0; i < 7; i++) { const p = new THREE.Mesh(new THREE.SphereGeometry(0.9, 20, 14), new THREE.MeshStandardMaterial({ color: 0xfff6ff, emissive: 0xffe9ff, emissiveIntensity: 0.6, roughness: 0.15 })); p.position.set(-95 + (i - 3) * 4, 45 + Math.sin(i) * 2, -100); p.userData.pearl = i; scene.add(p); parts.push(Object.assign(p, { userData: { ...p.userData, life: 999, still: true } })); }
+  play('win'); setTimeout(() => play('repos'), 3000); fx(40, innerWidth / 2, innerHeight / 2, ['🦪', '👑', '✨', '💖']);
+}
+
+// ---------- boucle ----------
+const clock = new THREE.Clock(); let T = 0, near = null;
+const actBtn = $('#act'); actBtn.onclick = () => { if (near && !busy) { actBtn.classList.remove('on'); near.go(); } };
+const camPos = new THREE.Vector3(0, 6, 18);
+function loop() {
+  requestAnimationFrame(loop); const dt = Math.min(clock.getDelta(), 0.05); T += dt; seaU.t.value = T;
+  if (hajar && !busy && !riding) {
+    let mx = jv.x + (keys.ArrowRight || keys.d ? 1 : 0) - (keys.ArrowLeft || keys.q || keys.a ? 1 : 0), mz = jv.y + (keys.ArrowDown || keys.s ? 1 : 0) - (keys.ArrowUp || keys.z || keys.w ? 1 : 0);
+    if (target && !mx && !mz) { const d = target.clone().sub(P); d.y = 0; if (d.length() < 0.25) target = null; else { d.normalize(); mx = d.x; mz = d.z; } }
+    const l = Math.hypot(mx, mz);
+    if (l > 0.08) { const sp = 3.2 * Math.min(1, l); vel.set(mx / l * sp, 0, mz / l * sp); P.addScaledVector(vel, dt); P.x = Math.max(-30, Math.min(30, P.x)); P.z = Math.max(-19.5, Math.min(26, P.z)); face = Math.atan2(vel.x, vel.z); play(acts.marche ? 'marche' : 'run'); if (acts.marche) acts.marche.timeScale = 1.1; }
+    else play(acts.repos ? 'repos' : 'run');
+  }
+  if (hajar) { hajar.position.copy(P); let d = face - hajar.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); hajar.rotation.y += d * Math.min(1, dt * 10); }
+  if (mixer) mixer.update(dt);
+  // Muezza suit Hajar en sautillant
+  if (muezza && !riding) { const goal = P.clone().add(new THREE.Vector3(Math.sin(face + 2.2) * 1.1, 0, Math.cos(face + 2.2) * 1.1)); const d = goal.sub(muezza.position); d.y = 0; const dist = d.length(); if (dist > 0.3) { muezza.position.addScaledVector(d.normalize(), Math.min(dist, dt * 3.6)); muezza.rotation.y = Math.atan2(d.x, d.z); muezza.position.y = Math.abs(Math.sin(T * 12)) * 0.12; } else muezza.position.y *= 0.8;
+    if (hopT > 0) { hopT -= dt; muezza.position.y = Math.sin((0.8 - hopT) / 0.8 * Math.PI) * 0.6; } }
+  // crabe : petits pas de côté
+  if (crab) { const base = crab.userData.x0 ?? (crab.userData.x0 = crab.position.x); if (crabWalk) { crab.position.x += Math.sign(crabWalk) * dt * 1.4; crabWalk -= Math.sign(crabWalk) * dt * 1.4; if (Math.abs(crabWalk) < 0.05) crabWalk = 0; } else crab.position.x = base + Math.sin(T * 0.7) * 1.2 * 0 + (crab.position.x - base) * 0.995; crab.position.y = Math.abs(Math.sin(T * 9)) * 0.03; }
+  towers.forEach((g) => { if (g.userData.grow < 1) { g.userData.grow = Math.min(1, g.userData.grow + dt * 1.5); const k = 1 - Math.pow(1 - g.userData.grow, 3); g.scale.setScalar(Math.max(0.01, k)); } });
+  if (W.doorDisc) W.doorDisc.material.opacity = 0.6 + Math.sin(T * 3) * 0.25;
+  for (let i = parts.length - 1; i >= 0; i--) { const m = parts[i]; if (m.userData.still) { m.position.y += Math.sin(T * 2 + m.userData.pearl) * 0.01; continue; } m.userData.life -= dt; m.position.addScaledVector(m.userData.v, dt); m.userData.v.y -= (m.userData.g ? 12 : 3) * dt; m.rotation.x += dt * 4; if (m.userData.life <= 0) { scene.remove(m); parts.splice(i, 1); } }
+  // zone la plus proche
+  near = null; if (!busy && !riding) { let best = 1e9; for (const z of zones) { if (z.need && !save.p[z.need]) continue; if (save.p[z.id] && z.id !== 'train' && z.id !== 'toboggan') continue; const at = z.dyn ? z.dyn() : z.at; if (!at) continue; const d = Math.hypot(at.x - P.x, at.z - P.z); if (d < z.r && d < best) { best = d; near = z; } } }
+  if (near) { actBtn.textContent = near.lab; actBtn.classList.add('on'); } else actBtn.classList.remove('on');
+  // caméra derrière Hajar
+  const want = new THREE.Vector3(P.x, P.y + (riding ? 4 : 4.6), P.z + (riding ? 8 : 8.5)); camPos.lerp(want, Math.min(1, dt * 3)); cam.position.copy(camPos); cam.lookAt(P.x, P.y + 1.1, P.z - 3);
+  sun.position.set(P.x + 18, 30, P.z + 14); sun.target.position.set(P.x, 0, P.z);
+  r.render(scene, cam);
+}
+build().then(() => { $('#load').remove(); say('Bienvenue sur la plage ! Trouve les 7 perles de l\u2019océan 🦪', 4500); }).catch((e) => { console.error(e); $('#load').textContent = 'Oups, la plage n\u2019a pas pu se charger.'; });
+loop();
+window.__plage = { P, save, zones, gagne, finale, acts: () => Object.keys(acts) };

@@ -23,6 +23,7 @@
 .mg-dress iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .mg-dress .x{position:absolute;right:10px;top:64px;z-index:2;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:#ffc928;color:#222;font-size:20px;font-weight:800}
 .mg-dress .old{position:absolute;left:10px;top:64px;z-index:2;border-radius:22px;border:2px solid #fff;background:#a56be0;color:#fff;font-weight:800;font-size:14px;padding:9px 12px}
+.mg-p3d{position:fixed;right:14px;bottom:96px;z-index:2147483000;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 16px;border-radius:22px;border:3px solid #fff;background:linear-gradient(135deg,#43c6e8,#a56be0);color:#fff;font-size:22px;box-shadow:0 6px 22px #0005;animation:mgp 2.2s ease-in-out infinite}.mg-p3d b{font-size:16px}.mg-p3d small{font-size:12px;opacity:.9}@keyframes mgp{50%{transform:scale(1.07)}}
 @media (prefers-reduced-motion:reduce){.magie *{animation:none!important;transition:none!important}}`;
   const st = document.createElement('style'); st.textContent = CSS; document.head.append(st);
 
@@ -32,12 +33,13 @@
   const el = (cls, css, txt) => { const d = document.createElement('div'); d.className = cls; if (css) Object.assign(d.style, css); if (txt) d.textContent = txt; layer.append(d); return d; };
   const pct = (v) => (v * 100).toFixed(2) + '%';
 
-  function cleanup() { timers.forEach(clearTimeout); timers = []; clearInterval(noteT); if (layer) layer.remove(); layer = null; }
+  function cleanup() { timers.forEach(clearTimeout); timers = []; clearInterval(noteT); if (layer) layer.remove(); layer = null; const pb = document.querySelector('.mg-p3d'); if (pb) pb.remove(); }
   function check() {
     const g = G(); if (!g) return; const sc = g.scene;
     if (sc === cur && (!layer || layer.isConnected)) return;
     cleanup(); cur = sc;
     if (sc === 'chambre' || sc === 'studio') later(700, () => mount(sc));
+    if (sc === 'plage') later(500, () => { if (document.querySelector('.mg-p3d')) return; const b = document.createElement('button'); b.className = 'mg-p3d'; b.innerHTML = '🏖️ <b>Plage 3D</b><small>Les 7 perles</small>'; b.onclick = openPlage3d; document.body.append(b); });
   }
   setInterval(check, 500);
 
@@ -104,9 +106,16 @@
     x.onclick = close; old.onclick = () => { close(); try { G().openPanel('chambre-dressing'); } catch (e) {} };
     o.append(f, x, old); document.body.append(o);
   }
+  function openPlage3d() {
+    const o = document.createElement('div'); o.className = 'mg-dress';
+    const f = document.createElement('iframe'); f.src = 'plage3d/index.html?v=1'; f.allow = 'autoplay';
+    const x = document.createElement('button'); x.className = 'x'; x.textContent = '✕'; x.setAttribute('aria-label', 'Fermer');
+    x.onclick = () => { f.src = 'about:blank'; o.remove(); };
+    o.append(f, x); document.body.append(o);
+  }
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('#stage .hotspots [data-id="ch-dressing"]'); if (!b) return;
     e.stopImmediatePropagation(); e.preventDefault(); openDressing();
   }, true);
-  window.__magie = { openDressing, mount: () => { cur = null; check(); } };
+  window.__magie = { openDressing, openPlage3d, mount: () => { cur = null; check(); } };
 })();

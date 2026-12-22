@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>La Plage Enchantée de Hajar — 3D</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#8fd3ff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#3b1f5c;user-select:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#top{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:10px 14px;pointer-events:none}
+#top h1{margin:0;font-size:clamp(16px,4vw,24px);color:#fff;text-shadow:0 2px 6px #4a1a7a;flex:1}
+#perles{pointer-events:auto;background:#fffb;border:2px solid #fff;border-radius:22px;padding:5px 12px;font-weight:800;font-size:16px;color:#5a2a86;letter-spacing:1px}
+#act{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) scale(.6);opacity:0;pointer-events:none;transition:.25s;border:0;border-radius:26px;padding:14px 26px;font-weight:900;font-size:clamp(17px,4.4vw,22px);background:linear-gradient(180deg,#ffd76b,#ffb72b);color:#5a2a00;box-shadow:0 5px 0 #c47f00,0 10px 30px #0004}
+#act.on{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1)}
+#joy{position:fixed;left:22px;bottom:22px;width:130px;height:130px;border-radius:50%;background:#ffffff40;border:3px solid #ffffffaa;touch-action:none}
+#joy i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:linear-gradient(180deg,#fff,#f0d8ff);box-shadow:0 3px 10px #0004}
+#say{position:fixed;left:50%;top:70px;transform:translateX(-50%);max-width:min(620px,92vw);background:#fffffff0;border:2px solid #e3c9ff;border-radius:18px;padding:10px 16px;font-weight:800;font-size:clamp(14px,3.8vw,18px);text-align:center;box-shadow:0 6px 20px #0003;opacity:0;transition:.3s;pointer-events:none}
+#say.on{opacity:1}
+#panel{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#2a134a66;backdrop-filter:blur(2px);z-index:5}
+#panel.on{display:flex}
+#box{width:min(640px,94vw);max-height:88vh;overflow:auto;background:linear-gradient(170deg,#fffaff,#f2e6ff);border:3px solid #e3c9ff;border-radius:24px;padding:16px 16px 18px;box-shadow:0 14px 40px #0006;text-align:center}
+#box h2{margin:2px 0 8px;font-size:clamp(19px,4.8vw,26px);color:#6a2fa0}
+#box .q{font-size:clamp(17px,4.4vw,22px);font-weight:800;margin:8px 0 12px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.opt{min-width:84px;border:0;border-radius:18px;padding:12px 16px;font-weight:900;font-size:clamp(18px,4.6vw,24px);background:#fff;color:#5a2a86;box-shadow:0 4px 0 #c9a8f0,0 4px 14px #6a2fa022}
+.opt.no{opacity:.35;transform:scale(.95)}
+.btn{border:0;border-radius:18px;padding:11px 20px;font-weight:900;font-size:17px;background:linear-gradient(180deg,#c48cff,#9a5ce0);color:#fff;box-shadow:0 4px 0 #6a3aa0;margin-top:12px}
+.btn.y{background:linear-gradient(180deg,#ffd76b,#ffb72b);color:#5a2a00;box-shadow:0 4px 0 #c47f00}
+.big{font-size:44px;line-height:1.1}
+.listen{border:0;background:#ecdcff;border-radius:14px;padding:6px 12px;font-weight:800;color:#6a3aa0;margin-bottom:6px}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:linear-gradient(180deg,#9fdcff,#ffe3f3);color:#6a2fa0;font-weight:900;font-size:22px;z-index:9}
+#load small{font-weight:700;font-size:15px}
+.fx{position:fixed;pointer-events:none;font-size:26px;animation:fx 1.3s ease-out forwards;z-index:6}
+@keyframes fx{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.4)}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="top"><h1>🏖️ La Plage Enchantée</h1><span id="perles">⚪⚪⚪⚪⚪⚪⚪</span></div>
+<div id="say"></div>
+<div id="joy"><i></i></div>
+<button id="act"></button>
+<div id="panel"><div id="box"></div></div>
+<div id="load">La plage se prépare… 🌊<small id="lprog"></small></div>
+<script type="importmap">{"imports":{"three":"../../aventure-3d/vendor/three.module.min.js","three/addons/":"../../aventure-3d/vendor/addons/"}}</script>
+<script type="module" src="plage3d.js?v=1"></script>
+</body>
+</html>
