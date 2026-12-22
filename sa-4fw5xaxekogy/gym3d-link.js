@@ -1,0 +1,9 @@
+// Bouton « Gym 3D » dans la scène La Gym Academy : ouvre l'enchaînement 3D de Soumaya
+(function () {
+  const css = document.createElement('style');
+  css.textContent = '.g3d-btn{position:fixed;right:14px;bottom:96px;z-index:2147483000;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 16px;border-radius:22px;border:3px solid #fff;background:linear-gradient(135deg,#35c8c4,#e0418f);color:#fff;font:700 22px system-ui,sans-serif;box-shadow:0 6px 22px #0005;animation:g3p 2.2s ease-in-out infinite}.g3d-btn b{font-size:16px}.g3d-btn small{font-size:12px;opacity:.9}@keyframes g3p{50%{transform:scale(1.07)}}.g3d-ov{position:fixed;inset:0;z-index:2147483001;background:#2a0f22}.g3d-ov iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.g3d-ov .x{position:absolute;right:10px;top:64px;z-index:2;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:#ffc928;color:#222;font-size:20px;font-weight:800}@media (prefers-reduced-motion:reduce){.g3d-btn{animation:none}}';
+  document.head.append(css);
+  function open() { const o = document.createElement('div'); o.className = 'g3d-ov'; const f = document.createElement('iframe'); f.src = 'gym3d/index.html?v=1'; f.allow = 'autoplay'; const x = document.createElement('button'); x.className = 'x'; x.textContent = '✕'; x.setAttribute('aria-label', 'Fermer'); x.onclick = () => { f.src = 'about:blank'; o.remove(); }; o.append(f, x); document.body.append(o); }
+  setInterval(() => { const g = window.__game; const on = g && g.scene === 'es-gym'; let b = document.querySelector('.g3d-btn'); if (on && !b) { b = document.createElement('button'); b.className = 'g3d-btn'; b.innerHTML = '🤸‍♀️ <b>Gym 3D</b><small>Mon enchaînement</small>'; b.onclick = open; document.body.append(b); } else if (!on && b) b.remove(); }, 600);
+  window.__gym3dLink = { open };
+})();

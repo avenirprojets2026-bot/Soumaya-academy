@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>La Gym Academy · Mon enchaînement 3D</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#2a0f22;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(#0008,#0000);z-index:3;pointer-events:none}
+#top h1{margin:0;font-size:clamp(16px,4vw,22px);text-shadow:0 2px 6px #0009}
+#stars{margin-left:auto;background:#0007;border-radius:20px;padding:4px 12px;font-weight:700}
+#say{position:fixed;left:50%;top:62px;transform:translateX(-50%);max-width:min(560px,92vw);background:#fffbf2;color:#4a1440;border:3px solid #f2b6dd;border-radius:18px;padding:8px 16px;font-weight:700;text-align:center;opacity:0;transition:.3s;z-index:3;pointer-events:none}
+#say.on{opacity:1}
+#panel{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#2a0f2200,#2a0f22ee 18%);transition:transform .4s}
+#panel.off{transform:translateY(110%)}
+.box{max-width:760px;margin:0 auto;background:#3d1636ee;border:2px solid #ff8fcf55;border-radius:22px;padding:12px}
+.box h2{margin:2px 0 8px;font-size:18px;display:flex;align-items:center;gap:8px}
+.listen{margin-left:auto;border:0;border-radius:14px;background:#ffd34d;color:#4a1440;font-weight:800;padding:6px 10px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mv{border:2px solid #ffffff33;background:#ffffff12;color:#fff;border-radius:14px;padding:9px 10px;text-align:left;font-size:15px;display:flex;gap:8px;align-items:center}
+.mv b{display:block}.mv small{opacity:.8}
+.mv.sel{border-color:#3fe0d0;background:#3fe0d033}
+.mv .n{margin-left:auto;background:#3fe0d0;color:#123;border-radius:50%;width:24px;height:24px;display:none;align-items:center;justify-content:center;font-weight:800}
+.mv.sel .n{display:flex}
+.prog{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px;min-height:30px}
+.chip{background:#ffffff22;border-radius:14px;padding:4px 10px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.btn{border:0;border-radius:16px;padding:11px 18px;font-size:16px;font-weight:800;background:linear-gradient(135deg,#ff5fb5,#b84cff);color:#fff;box-shadow:0 4px 0 #0005}
+.btn:disabled{opacity:.4}
+.opt{border:2px solid #fff6;background:#fff;color:#4a1440;border-radius:14px;padding:10px 18px;font-size:18px;font-weight:800;min-width:88px}
+.opt.no{background:#ffd0d6;opacity:.6}
+.q{text-align:center;font-size:17px;margin:6px 0}
+#replay{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3;display:none}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#2a0f22;z-index:9;font-weight:700;gap:10px}
+.fx{position:fixed;pointer-events:none;font-size:26px;z-index:8;animation:fx 1.3s ease-out forwards}
+@keyframes fx{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+</style>
+<script type="importmap">{"imports":{"three":"../../aventure-3d/vendor/three.module.min.js","three/addons/":"../../aventure-3d/vendor/addons/"}}</script>
+</head><body>
+<canvas id="c"></canvas>
+<div id="top"><h1>🤸‍♀️ La Gym Academy</h1><span id="stars">⭐ 0</span></div>
+<div id="say"></div>
+<div id="panel"><div class="box" id="box"></div></div>
+<button class="btn" id="replay">🔁 Nouvel enchaînement</button>
+<div id="load">🤸‍♀️ Soumaya s'échauffe…<span id="lprog"></span></div>
+<script type="module" src="gym3d.js?v=1"></script>
+</body></html>

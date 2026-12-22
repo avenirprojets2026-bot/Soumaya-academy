@@ -145,7 +145,9 @@ async function build() {
     const w = await b64(A3D + 'hajar_win.anim.b64.txt');
     if (w && w.animations[0]) { const wc = normClip(w.animations[0]); acts.win = mixer.clipAction(wc); acts.win.setLoop(THREE.LoopOnce, 1); acts.win.clampWhenFinished = true;
       acts.repos = mixer.clipAction(wc.clone()); acts.repos.userData = { freeze: 0.02 }; }
-    const sl = await b64(A3D + 'hajar_slide.anim.b64.txt');
+    const ar = await glb('models/hajar_repos.glb'); if (ar && ar.animations[0]) acts.repos = mixer.clipAction(normClip(ar.animations[0]));
+    const as = await glb('models/hajar_assis.glb'); if (as && as.animations[0]) acts.assis = mixer.clipAction(normClip(as.animations[0]));
+    const sl = acts.assis ? null : await b64(A3D + 'hajar_slide.anim.b64.txt');
     if (sl && sl.animations[0]) { const c = normClip(sl.animations[0]); acts.assis = mixer.clipAction(c); acts.assis.userData = { freeze: c.duration * 0.45 }; }
     play(acts.repos ? 'repos' : 'run');
   }
