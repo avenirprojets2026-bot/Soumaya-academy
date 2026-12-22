@@ -219,6 +219,7 @@
   }
 
   function finale() {
+    root.querySelectorAll('.card').forEach((c) => c.remove());
     const p = st.querySelector('#g13plq'); if (p) p.style.opacity = '1';
     while (etat.etoiles < 12) allumer();
     dire('Le wagon 13 s’ouvre ! Bravo Soumaya, tu es une vraie voyageuse européenne.');
