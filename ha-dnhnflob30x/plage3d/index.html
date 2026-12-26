@@ -34,6 +34,12 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #load small{font-weight:700;font-size:15px}
 .fx{position:fixed;pointer-events:none;font-size:26px;animation:fx 1.3s ease-out forwards;z-index:6}
 @keyframes fx{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.4)}}
+.lvs{display:flex;gap:6px;justify-content:center;margin:2px 0 6px}.lvs button{border:0;border-radius:14px;padding:5px 11px;font-weight:800;background:#efe2ff;color:#6a3aa0;font-size:14px}.lvs button.on{background:#9a5ce0;color:#fff}
+.eq{font-size:clamp(24px,6.5vw,38px);font-weight:900;color:#5a2a86;margin:4px 0 12px;letter-spacing:1px}
+.opt.shell{background:radial-gradient(circle at 50% 30%,#fff,#ffe9dc);border:3px solid #f3cdb7;border-radius:50% 50% 44% 44%;min-width:88px;min-height:80px;color:#6a3510;box-shadow:0 4px 0 #d9a88a}
+.opt.good{background:#d9ffe4;border-color:#4cd07a;box-shadow:0 0 0 4px #4cd07a66;transform:scale(1.08)}
+.hintbox{margin-top:12px;background:#fff6d8;border:2px solid #ffd76b;border-radius:16px;padding:9px 12px;font-weight:700;font-size:clamp(15px,4vw,18px)}.hintbox.corr{background:#e9fbef;border-color:#7ad69a}
+.flyp{position:fixed;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f4e9ff 45%,#c9b6e8);box-shadow:0 0 22px #fff,0 0 40px #f6d8ff;z-index:8;pointer-events:none}
 </style>
 </head>
 <body>
@@ -45,6 +51,6 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 <div id="panel"><div id="box"></div></div>
 <div id="load">La plage se prépare… 🌊<small id="lprog"></small></div>
 <script type="importmap">{"imports":{"three":"../../aventure-3d/vendor/three.module.min.js","three/addons/":"../../aventure-3d/vendor/addons/"}}</script>
-<script type="module" src="plage3d.js?v=4"></script>
+<script type="module" src="plage3d.js?v=6"></script>
 </body>
 </html>
