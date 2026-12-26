@@ -104,6 +104,10 @@ async function load(name, h, opts) { nTotal++; const g = await glb('models/' + n
 const W = {}; // objets du monde
 const zones = []; // zones d'activité
 let hajar, mixer, acts = {}, curAct = null, muezza, crab, train, trainPath, shells = [], towers = [];
+const OBS = []; // obstacles : {box:[x0,z0,x1,z1]} ou {c:[x,z,r]}
+function obsBox(o, k = 0.82) { if (!o) return; const ry = o.rotation.y; o.rotation.y = 0; o.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o); o.rotation.y = ry; o.updateMatrixWorld(true); const cx = (b.min.x + b.max.x) / 2 - o.position.x, cz = (b.min.z + b.max.z) / 2 - o.position.z; const c = Math.cos(ry), sn = Math.sin(ry); OBS.push({ ob: [o.position.x + cx * c + cz * sn, o.position.z - cx * sn + cz * c, (b.max.x - b.min.x) / 2 * k, (b.max.z - b.min.z) / 2 * k, ry] }); }
+function obsC(x, z, r) { OBS.push({ c: [x, z, r] }); }
+function collide(p) { const R = 0.32; for (const o of OBS) { if (o.c) { const [x, z, r] = o.c, dx = p.x - x, dz = p.z - z, d = Math.hypot(dx, dz), m = r + R; if (d < m && d > 1e-4) { p.x = x + dx / d * m; p.z = z + dz / d * m; } } else if (o.ob) { const [cx, cz, hx, hz, ry] = o.ob, c = Math.cos(ry), sn = Math.sin(ry), dx = p.x - cx, dz = p.z - cz; let lx = dx * c - dz * sn, lz = dx * sn + dz * c; const ex = hx + R, ez = hz + R; if (Math.abs(lx) < ex && Math.abs(lz) < ez) { if (ex - Math.abs(lx) < ez - Math.abs(lz)) lx = Math.sign(lx || 1) * ex; else lz = Math.sign(lz || 1) * ez; p.x = cx + lx * c + lz * sn; p.z = cz - lx * sn + lz * c; } } else { const [x0, z0, x1, z1] = o.box; if (p.x > x0 - R && p.x < x1 + R && p.z > z0 - R && p.z < z1 + R) { const l = p.x - (x0 - R), r_ = (x1 + R) - p.x, t = p.z - (z0 - R), b = (z1 + R) - p.z, mn = Math.min(l, r_, t, b); if (mn === l) p.x = x0 - R; else if (mn === r_) p.x = x1 + R; else if (mn === t) p.z = z0 - R; else p.z = z1 + R; } } } }
 const P = new THREE.Vector3(0, 0, 10), vel = new THREE.Vector3(); let face = Math.PI, busy = false, riding = false;
 
 function play(name, fade = 0.25) { const a = acts[name]; if (!a || curAct === a) return; a.reset().fadeIn(fade).play(); if (a.userData && a.userData.freeze != null) { a.time = a.userData.freeze; a.paused = true; } if (curAct) curAct.fadeOut(fade); curAct = a; }
@@ -115,12 +119,12 @@ async function build() {
     load('parasol', 2.9), load('crabe', 0.42), load('coquillages', 0.4), load('palmier', 6),
   ]);
   const [chateau, gauf, trainM, pisc, cab, para, crabM, coq, palm] = L;
-  if (chateau) { chateau.position.set(-5, 0, -6); scene.add(chateau); W.chateau = chateau; }
-  if (gauf) { gauf.position.set(11, 0, 1); gauf.rotation.y = -0.7; scene.add(gauf); W.gauf = gauf; }
-  if (pisc) { pisc.position.set(-14, 0, 5); pisc.rotation.y = 0.5; scene.add(pisc); W.pisc = pisc; }
-  if (cab) { cab.position.set(17, 0, -8); cab.rotation.y = -1.0; scene.add(cab); }
-  if (para) [[4, -3, 0.3], [-2, 9, -0.4], [20, 6, 1.0], [-22, -6, 0.2]].forEach(([x, z, ry], i) => { const p = i ? para.clone(true) : para; p.position.set(x, 0, z); p.rotation.y = ry; scene.add(p); });
-  if (palm) [[-26, 10], [24, 14], [-30, -10], [28, -4], [-12, 20], [14, 22]].forEach(([x, z], i) => { const p = i ? palm.clone(true) : palm; p.position.set(x, 0, z); p.rotation.y = rnd(0, 6.28); p.scale.multiplyScalar(rnd(0.85, 1.15)); scene.add(p); });
+  if (chateau) { chateau.position.set(-5, 0, -6); scene.add(chateau); W.chateau = chateau; obsBox(chateau, 0.75); }
+  if (gauf) { gauf.position.set(11, 0, 1); gauf.rotation.y = -0.7; scene.add(gauf); W.gauf = gauf; obsBox(gauf, 0.7); }
+  if (pisc) { pisc.position.set(-14, 0, 5); pisc.rotation.y = 0.5; scene.add(pisc); W.pisc = pisc; obsBox(pisc, 0.78); }
+  if (cab) { cab.position.set(17, 0, -8); cab.rotation.y = -1.0; scene.add(cab); obsBox(cab, 0.78); }
+  if (para) [[4, -3, 0.3], [-2, 9, -0.4], [20, 6, 1.0], [-22, -6, 0.2]].forEach(([x, z, ry], i) => { const p = i ? para.clone(true) : para; p.position.set(x, 0, z); p.rotation.y = ry; scene.add(p); obsBox(p, 0.55); });
+  if (palm) [[-26, 10], [24, 14], [-30, -10], [28, -4], [-12, 20], [14, 22]].forEach(([x, z], i) => { const p = i ? palm.clone(true) : palm; p.position.set(x, 0, z); p.rotation.y = rnd(0, 6.28); p.scale.multiplyScalar(rnd(0.85, 1.15)); scene.add(p); obsC(x, z, 0.9); W.palms = (W.palms || []).concat(p); });
   if (coq) [[2, 4], [-9, 1], [7, -9], [-3, 13], [13, 9], [-17, -4]].forEach(([x, z], i) => { const s = i ? coq.clone(true) : coq; s.position.set(x, 0, z); s.rotation.y = rnd(0, 6.28); scene.add(s); shells.push({ o: s, got: false }); });
   if (crabM) { crab = crabM; crab.position.set(3, 0, -14); scene.add(crab); }
   // rails du petit train le long de la mer
@@ -132,7 +136,7 @@ async function build() {
     const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#fffaf0'; x.beginPath(); x.arc(128, 128, 120, 0, 7); x.fill(); x.lineWidth = 10; x.strokeStyle = '#8a5ac0'; x.stroke(); x.fillStyle = '#3b1f5c'; x.font = 'bold 30px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; for (let h = 1; h <= 12; h++) { const a = h / 12 * Math.PI * 2; x.fillText(h, 128 + Math.sin(a) * 90, 128 - Math.cos(a) * 90); }
     const face_ = new THREE.Mesh(new THREE.CircleGeometry(0.45, 32), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) })); face_.position.set(0, 2.75, 0.05); g.add(face_);
     const hand = (len, w) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, len, 0.02), new THREE.MeshBasicMaterial({ color: 0x3b1f5c })); m.geometry.translate(0, len / 2, 0); m.position.set(0, 2.75, 0.07); g.add(m); return m; };
-    W.hh = hand(0.24, 0.05); W.mh = hand(0.36, 0.03); g.position.set(-1, 0, -13.2); scene.add(g); W.clock = g; setClock(10, 0); }
+    W.hh = hand(0.24, 0.05); W.mh = hand(0.36, 0.03); g.position.set(-1, 0, -13.2); scene.add(g); W.clock = g; obsC(-1, -13.2, 0.3); setClock(10, 0); }
 
   // Hajar (même modèle que le dressing et le jeu 3D)
   const gh = await b64(A3D + 'hajar.glb.b64.txt');
@@ -285,6 +289,14 @@ function finale() {
 }
 
 // ---------- boucle ----------
+const occRay = new THREE.Raycaster(); let faded = new Set();
+function fadeOccluders() { // un palmier ou un parasol entre la caméra et Hajar devient transparent
+  if (!hajar) return; const head = new THREE.Vector3(P.x, P.y + 0.9, P.z), dir = head.clone().sub(cam.position), dist = dir.length(); occRay.set(cam.position, dir.normalize()); occRay.far = dist - 0.4;
+  const cand = (W.palms || []).concat(scene.children.filter((o) => o !== hajar && o !== muezza && o !== crab && o !== train && o.type === 'Group'));
+  const hits = new Set(); for (const h of occRay.intersectObjects(cand, true)) { let o = h.object; if (o.isMesh && o.material) hits.add(o); }
+  hits.forEach((m) => { if (!faded.has(m)) { if (!m.userData.mat0) { m.userData.mat0 = m.material; m.material = (Array.isArray(m.material) ? m.material.map((x) => x.clone()) : m.material.clone()); } [].concat(m.material).forEach((x) => { x.transparent = true; x.opacity = 0.25; x.depthWrite = false; }); } });
+  faded.forEach((m) => { if (!hits.has(m) && m.userData.mat0) { m.material = m.userData.mat0; delete m.userData.mat0; } });
+  faded = hits; }
 const clock = new THREE.Clock(); let T = 0, near = null;
 const actBtn = $('#act'); actBtn.onclick = () => { if (near && !busy) { actBtn.classList.remove('on'); near.go(); } };
 const camPos = new THREE.Vector3(0, 6, 18);
@@ -292,9 +304,9 @@ function loop() {
   requestAnimationFrame(loop); const dt = Math.min(clock.getDelta(), 0.05); T += dt; seaU.t.value = T;
   if (hajar && !busy && !riding) {
     let mx = jv.x + (keys.ArrowRight || keys.d ? 1 : 0) - (keys.ArrowLeft || keys.q || keys.a ? 1 : 0), mz = jv.y + (keys.ArrowDown || keys.s ? 1 : 0) - (keys.ArrowUp || keys.z || keys.w ? 1 : 0);
-    if (target && !mx && !mz) { const d = target.clone().sub(P); d.y = 0; if (d.length() < 0.25) target = null; else { d.normalize(); mx = d.x; mz = d.z; } }
+    if (target && !mx && !mz) { const d = target.clone().sub(P); d.y = 0; const dl = d.length(); if (dl < 0.25 || (target.userData_last != null && Math.abs(target.userData_last - dl) < 0.002)) target = null; else { target.userData_last = dl; d.normalize(); mx = d.x; mz = d.z; } }
     const l = Math.hypot(mx, mz);
-    if (l > 0.08) { const sp = 3.2 * Math.min(1, l); vel.set(mx / l * sp, 0, mz / l * sp); P.addScaledVector(vel, dt); P.x = Math.max(-30, Math.min(30, P.x)); P.z = Math.max(-19.5, Math.min(26, P.z)); face = Math.atan2(vel.x, vel.z); play(acts.marche ? 'marche' : 'run'); if (acts.marche) acts.marche.timeScale = 1.1; }
+    if (l > 0.08) { const k = Math.min(1, l), sp = target ? 5.2 : 1.6 + 4.2 * k; vel.set(mx / l * sp, 0, mz / l * sp); P.addScaledVector(vel, dt); collide(P); P.x = Math.max(-30, Math.min(30, P.x)); P.z = Math.max(-19.5, Math.min(26, P.z)); face = Math.atan2(vel.x, vel.z); play(acts.marche ? 'marche' : 'run', 0.18); const a = acts.marche || acts.run; if (a) a.timeScale = Math.max(0.7, sp / 3.0); }
     else play(acts.repos ? 'repos' : 'run');
   }
   if (hajar) { hajar.position.copy(P); let d = face - hajar.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); hajar.rotation.y += d * Math.min(1, dt * 10); }
@@ -311,7 +323,8 @@ function loop() {
   near = null; if (!busy && !riding) { let best = 1e9; for (const z of zones) { if (z.need && !save.p[z.need]) continue; if (save.p[z.id] && z.id !== 'train' && z.id !== 'toboggan') continue; const at = z.dyn ? z.dyn() : z.at; if (!at) continue; const d = Math.hypot(at.x - P.x, at.z - P.z); if (d < z.r && d < best) { best = d; near = z; } } }
   if (near) { actBtn.textContent = near.lab; actBtn.classList.add('on'); } else actBtn.classList.remove('on');
   // caméra derrière Hajar
-  const want = new THREE.Vector3(P.x, P.y + (riding ? 4 : 4.6), P.z + (riding ? 8 : 8.5)); camPos.lerp(want, Math.min(1, dt * 3)); cam.position.copy(camPos); cam.lookAt(P.x, P.y + 1.1, P.z - 3);
+  const want = new THREE.Vector3(P.x, P.y + (riding ? 4 : 4.0), P.z + (riding ? 8 : 7.2)); camPos.lerp(want, Math.min(1, dt * 4)); cam.position.copy(camPos); cam.lookAt(P.x, P.y + 1.1, P.z - 3);
+  fadeOccluders();
   sun.position.set(P.x + 18, 30, P.z + 14); sun.target.position.set(P.x, 0, P.z);
   r.render(scene, cam);
 }
