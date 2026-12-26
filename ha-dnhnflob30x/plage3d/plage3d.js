@@ -142,7 +142,7 @@ function decor() {
 
 async function build() {
   const L = await Promise.all([
-    load('chateau', 3.4), load('gaufrerie', 3.6), load('train', 2.0), load('piscine', 0, { w: 8.5 }), load('cabines', 3.4),
+    load('chateau', 3.9), load('gaufrerie', 3.6), load('train', 2.0), load('piscine', 0, { w: 8.5 }), load('cabines', 3.4),
     load('parasol', 2.9), load('crabe', 0.42), load('coquillages', 0.4), load('palmier', 6),
   ]);
   const [chateau, gauf, trainM, pisc, cab, para, crabM, coq, palm] = L;
@@ -321,11 +321,11 @@ async function pearlSequence() {
   camOv = null; busy = false; say('La porte secrète du château brille… Va voir ! 🚪', 3000);
   chRound = 0; pearlDone = false;
 }
-function addTower() { if (!W.chateau) return; const i = towers.length; const g = new THREE.Group(); const mat = new THREE.MeshStandardMaterial({ map: sand.material.map, color: 0xffe2a8, roughness: 0.9 });
+function addTower() { if (!W.chateau) return; const i = towers.length; const g = new THREE.Group(); const mat = new THREE.MeshStandardMaterial({ map: sand.material.map, color: 0xf0b866, roughness: 0.9 });
   const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 1.4, 14), mat); cyl.position.y = 0.7; const cone = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.8, 14), mat); cone.position.y = 1.8;
   const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.25), new THREE.MeshStandardMaterial({ color: 0xa05ee0, side: THREE.DoubleSide })); flag.position.set(0.2, 2.45, 0); const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.6), new THREE.MeshStandardMaterial({ color: 0x6a4a2a })); pole.position.y = 2.35;
   g.add(cyl, cone, flag, pole); g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
-  g.position.set(-5 + [-3.1, 3.1, 0][i % 3], 0, -6 + [-0.4, -0.4, -2.4][i % 3]); if (i < 3) obsC(g.position.x, g.position.z, 0.6); g.scale.setScalar(0.01); g.userData.grow = 0; scene.add(g); towers.push(g); sparkleAt(g.position); }
+  g.position.set(-5 + [-4.6, 4.6, -6.2][i % 3], 0, -6 + [0.6, 0.6, -1.4][i % 3]); if (i < 3) obsC(g.position.x, g.position.z, 0.6); g.scale.setScalar(0.01); g.userData.grow = 0; scene.add(g); towers.push(g); sparkleAt(g.position); }
 let doorGlow = null;
 function glowDoor() { if (!W.chateau || doorGlow) return; doorGlow = new THREE.PointLight(0xffd76b, 6, 6); doorGlow.position.set(-5, 0.9, -4.2); scene.add(doorGlow); const s = new THREE.Mesh(new THREE.CircleGeometry(0.55, 24), new THREE.MeshBasicMaterial({ color: 0xffe9a0, transparent: true, opacity: 0.85 })); s.position.set(-5, 0.7, -4.25); scene.add(s); W.doorDisc = s; }
 
@@ -444,7 +444,7 @@ function loop() {
   foam.position.z = -20.5 + Math.sin(T * 0.9) * 0.45; foam.material.opacity = 0.45 + Math.sin(T * 0.9) * 0.15; foam2.position.z = -19.6 + Math.sin(T * 0.9 + 1.2) * 0.35;
   gulls.forEach((g) => { const u = g.userData; u.a += u.sp * dt; g.position.set(Math.cos(u.a) * u.r, u.h + Math.sin(T + u.r) * 0.6, u.cz + Math.sin(u.a) * u.r * 0.4); g.rotation.y = -u.a + (u.sp > 0 ? 0 : Math.PI); const f = Math.sin(T * 7 + u.r) * 0.5; u.wl.rotation.z = f; u.wr.rotation.z = -f; });
   (W.palms || []).forEach((p, i) => { const sk = p.userData.shake || 0; p.rotation.z = Math.sin(T * 0.9 + i) * 0.025 + Math.sin(T * 14) * sk * 0.08; if (sk) p.userData.shake = Math.max(0, sk - dt); });
-  (W.paras || []).forEach((p) => { if (p.userData.spin) { p.rotation.y += p.userData.spin * dt; p.userData.spin = Math.max(0, p.userData.spin - dt * 4); } });
+  (W.paras || []).forEach((p) => { if (p.userData.spin) { p.rotation.z = Math.sin(T * 13) * 0.04 * p.userData.spin / 9; p.userData.spin = Math.max(0, p.userData.spin - dt * 6); if (!p.userData.spin) p.rotation.z = 0; } });
   (W.stars || []).forEach((m) => { if (m.userData.w > 0) { m.userData.w -= dt; m.rotation.z += Math.sin(T * 20) * 0.06; m.position.y = 0.05 + Math.abs(Math.sin(T * 10)) * 0.15 * m.userData.w; } });
   fadeOccluders();
   sun.position.set(P.x + 18, 30, P.z + 14); sun.target.position.set(P.x, 0, P.z);
