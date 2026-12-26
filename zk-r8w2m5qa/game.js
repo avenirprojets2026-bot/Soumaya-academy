@@ -16,8 +16,11 @@ function hh(s) { let x = 2166136261; for (const c of s) { x ^= c.codePointAt(0);
 function say2(text, lang) {
   try {
     const ss = window.speechSynthesis; if (!ss) return;
-    const go = () => { const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = .9; const v = ss.getVoices().find(x => x.lang && x.lang.toLowerCase().replace('_', '-').startsWith(lang.slice(0, 2).toLowerCase())); if (v) u.voice = v; ss.resume(); ss.speak(u); };
-    if (ss.speaking || ss.pending) { ss.cancel(); setTimeout(go, 120); } else go();
+    const pickV = () => { const L = lang.toLowerCase(), vs = ss.getVoices().filter(x => x.lang && x.lang.toLowerCase().replace('_', '-').startsWith(L.slice(0, 2))); return vs.find(x => x.lang.toLowerCase().replace('_', '-') === L && /google/i.test(x.name)) || vs.find(x => x.lang.toLowerCase().replace('_', '-') === L) || vs[0]; };
+    const go = () => { const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = .9; const v = pickV(); if (v) u.voice = v; ss.resume(); ss.speak(u); };
+    // Sur Android, la liste des voix arrive en retard : on attend la voix française au lieu de parler avec la voix par défaut.
+    const start = () => { if (ss.speaking || ss.pending) { ss.cancel(); setTimeout(go, 120); } else go(); };
+    if (!pickV()) { let done = false; const fire = () => { if (done) return; done = true; start(); }; ss.addEventListener && ss.addEventListener('voiceschanged', fire, { once: true }); ss.getVoices(); setTimeout(fire, 900); } else start();
   } catch (e) {}
 }
 const NW = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf', 'vingt'];

@@ -25,7 +25,8 @@
     if (h < 15 || h >= 345) return 'rouge'; if (h < 45) return 'orange'; if (h < 70) return 'jaune'; if (h < 170) return 'vert';
     if (h < 255) return 'bleu'; if (h < 290) return 'violet'; return 'rose';
   }
-  const parle = (t) => { try { if (typeof tts === 'function') tts(t); else { const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; speechSynthesis.cancel(); speechSynthesis.speak(u); } } catch (e) { /* pas de voix */ } };
+  try { speechSynthesis.getVoices(); } catch (e) { /* précharge la liste des voix */ }
+  const parle = (t) => { try { if (typeof tts === 'function') tts(t, 'fr-FR'); else if (typeof say2 === 'function') say2(t, 'fr-FR'); } catch (e) { /* pas de voix */ } };
 
   // 1) Toucher pour entendre, toucher encore pour choisir
   let arme = null, quand = 0;
