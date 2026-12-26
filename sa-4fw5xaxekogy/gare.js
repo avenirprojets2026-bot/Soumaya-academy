@@ -13,7 +13,7 @@
   const dire = (t) => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = 0.95; const v = speechSynthesis.getVoices().filter((x) => /^fr/i.test(x.lang)); if (v.length) u.voice = v.find((x) => /google/i.test(x.name)) || v[0]; speechSynthesis.speak(u); } catch (e) { /* */ } };
   const tone = (f, d = 0.15) => { try { const C = tone.c || (tone.c = new (window.AudioContext || window.webkitAudioContext)()); const o = C.createOscillator(), g = C.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0.12, C.currentTime); g.gain.exponentialRampToValueAtTime(0.001, C.currentTime + d); o.connect(g).connect(C.destination); o.start(); o.stop(C.currentTime + d); } catch (e) { /* */ } };
   const yay = () => { tone(784); setTimeout(() => tone(988), 110); setTimeout(() => tone(1318, 0.3), 220); };
-  const NIV = [['n1', 'P4'], ['n2', 'P4 avancé'], ['n3', 'Pré-P5']];
+  const NIV = [['p4', 'P4']];
   const LIEUX = { hall: ['🏛️', 'Le grand hall', 'g0'], quai: ['🚉', 'Le quai', 'g1'], tableau: ['🕐', 'Le tableau des départs', 'g2'], compart: ['🛋️', 'Le compartiment', 'g3'], wagon: ['✨', 'Le wagon 13', 'g4'] };
   const COMP = { gr: 'Grandeurs : durées, longueurs, monnaie', nu: 'Numération et opérations', es: 'Espace : cartes, échelles, symétrie', li: 'Lire : comprendre et déduire', ec: 'Écrire : la carte postale', ev: 'Éveil : l’Europe et ses pays' };
 
@@ -49,6 +49,8 @@
       n3: [{ q: 'Le code de la porte est le nombre de pays de l’Union européenne (27) multiplié par le numéro du wagon, moins 1. Quel est le code ?', t: 'n', r: 350, ind: ['27 × 13 = ?', '351 − 1.'], c: '27 × 13 = 351 ; 351 − 1 = 350.' }] } },
   };
 
+  Object.values(DEFIS).forEach((D) => { D.q.p4 = [...(D.q.n1 || []), ...(D.q.n2 || [])]; });
+  S.niv = 'p4';
   // ---------- fiches « Le sais-tu ? » ----------
   const FICHES = {
     'ue': ['🇪🇺 L’Union européenne', 'L’Union européenne réunit 27 pays qui travaillent ensemble. Son drapeau a 12 étoiles dorées en cercle sur fond bleu : le nombre 12 symbolise l’harmonie, pas le nombre de pays. Bruxelles accueille ses principales institutions.', 'Que représentent les 12 étoiles du drapeau européen ?', ['12 pays', 'l’harmonie et l’unité', '12 capitales'], 'l’harmonie et l’unité'],
@@ -120,7 +122,7 @@
       card.replaceChildren();
       card.append(h('h3', null, D.titre), h('div', { class: 'say' }, '💬 ' + D.dit));
       if (D.texte) card.append(h('div', { class: 'txt' }, D.texte));
-      card.append(h('div', { class: 'lv' }, NIV.map(([k, t]) => h('button', { class: 'btn sec' + (S.niv === k ? ' on' : ''), type: 'button', onclick: () => { S.niv = k; save(); qi = 0; draw(); } }, t)), h('button', { class: 'btn sec', type: 'button', onclick: () => dire((D.texte ? D.texte + ' ' : '') + Q.q) }, '🔊 Écouter')));
+      card.append(h('div', { class: 'lv' }, h('span', { class: 'chip sel', style: 'cursor:default' }, 'Niveau P4'), h('button', { class: 'btn sec', type: 'button', onclick: () => dire((D.texte ? D.texte + ' ' : '') + Q.q) }, '🔊 Écouter')));
       card.append(h('div', { class: 'q' }, `${qi + 1}/${D.q[S.niv].length} · ${Q.q}`));
       let zone, lire;
       if (Q.t === 'n' || Q.t === 't' || Q.t === 'h') { const inp = h('input', { type: 'text', inputmode: Q.t === 't' ? 'text' : 'decimal', autocomplete: 'off', 'aria-label': 'Ta réponse' }); inp.onkeydown = (e) => { if (e.key === 'Enter') ok(); }; zone = inp; lire = () => inp.value; }
@@ -188,12 +190,12 @@
   function drapeau() {
     const c = shell('g0', '🏳️ Mon drapeau symétrique');
     const C = 8, R = 5; const g = (S.c.drapeau && S.c.drapeau.length === C * R) ? S.c.drapeau.slice() : Array(C * R).fill('#ffffff');
-    let col = '#1f4fbf', axe = S.niv === 'n1' ? 'v' : S.niv === 'n2' ? 'vh' : 'vhd';
+    let col = '#1f4fbf', axe = 'v';
     const grid = h('div', { style: `display:grid;grid-template-columns:repeat(${C},1fr);gap:2px;width:min(420px,100%,80vh);aspect-ratio:${C}/${R};margin:8px auto;background:#333;padding:2px;border-radius:6px` });
     const draw = () => { grid.replaceChildren(...g.map((v, i) => h('div', { style: `background:${v};cursor:pointer`, onclick: () => paint(i) }))); };
     const paint = (i) => { const x = i % C, y = Math.floor(i / C); const pts = [[x, y], [C - 1 - x, y]]; if (axe.includes('h')) pts.push([x, R - 1 - y], [C - 1 - x, R - 1 - y]); pts.forEach(([a, b]) => { g[b * C + a] = col; }); tone(600, 0.06); draw(); };
     const pal = h('div', { class: 'pal' }, ['#1f4fbf', '#ffd23f', '#e63946', '#2a9d4b', '#111111', '#ffffff', '#9b5de5', '#ff8fab'].map((v) => { const b = h('button', { type: 'button', class: v === col ? 'sel' : '', style: `background:${v};width:40px;height:34px` }); b.onclick = () => { col = v; pal.querySelectorAll('button').forEach((x) => x.classList.toggle('sel', x === b)); }; return b; }));
-    const ax = h('div', { class: 'lv' }, [['v', '1 axe vertical (P4)'], ['vh', '2 axes (P4 avancé)']].map(([k, t]) => { const b = h('button', { class: 'btn sec' + (axe.startsWith(k) && (k === 'vh') === axe.includes('h') ? ' on' : ''), type: 'button' }, t); b.onclick = () => { axe = k; ax.querySelectorAll('.btn').forEach((x) => x.classList.toggle('on', x === b)); }; return b; }));
+    const ax = h('div', { class: 'lv' }, [['v', '1 axe vertical'], ['vh', '2 axes']].map(([k, t]) => { const b = h('button', { class: 'btn sec' + (axe.startsWith(k) && (k === 'vh') === axe.includes('h') ? ' on' : ''), type: 'button' }, t); b.onclick = () => { axe = k; ax.querySelectorAll('.btn').forEach((x) => x.classList.toggle('on', x === b)); }; return b; }));
     c.append(h('h3', null, 'Invente le drapeau de ton pays imaginaire'), h('div', { class: 'say' }, 'Colorie une case : sa symétrique se colorie toute seule ! Observe les axes de symétrie.'), ax, pal, grid,
       h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: () => { S.c.drapeau = g.slice(); S.comp.es = (S.comp.es || 0) + 1; save(); yay(); } }, '💾 Enregistrer'), h('button', { class: 'btn sec', type: 'button', onclick: () => { g.fill('#ffffff'); draw(); } }, '🗑️ Tout effacer')));
     draw();

@@ -13,7 +13,7 @@
   const dire = (t) => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = 0.95; const v = speechSynthesis.getVoices().filter((x) => /^fr/i.test(x.lang)); if (v.length) u.voice = v.find((x) => /google/i.test(x.name)) || v[0]; speechSynthesis.speak(u); } catch (e) { /* */ } };
   const tone = (f, d = 0.15) => { try { const C = tone.c || (tone.c = new (window.AudioContext || window.webkitAudioContext)()); const o = C.createOscillator(), g = C.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0.12, C.currentTime); g.gain.exponentialRampToValueAtTime(0.001, C.currentTime + d); o.connect(g).connect(C.destination); o.start(); o.stop(C.currentTime + d); } catch (e) { /* */ } };
   const yay = () => { tone(784); setTimeout(() => tone(988), 110); setTimeout(() => tone(1318, 0.3), 220); };
-  const NIV = [['n1', 'P4'], ['n2', 'P4 avancé'], ['n3', 'Pré-P5']];
+  const NIV = [['p4', 'P4']];
   const LIEUX = { plage: ['🏖️', 'La crique', 'c2'], phare: ['🗼', 'Le phare', 'c3'], grotte: ['💎', 'La grotte aux cristaux', 'c4'], epave: ['⚓', 'L’épave du Nautilette', 'c5'], lagon: ['🐠', 'Le lagon', 'c6'], atelier: ['🐚', 'L’atelier des coquillages', 'c7'] };
   const COMP = { gr: 'Grandeurs : longueurs, durées, monnaie', nu: 'Numération et opérations', es: 'Espace : quadrillage, orientation, symétrie', li: 'Lire : comprendre et déduire', ec: 'Écrire : récit au passé', ev: 'Éveil : le vivant, l’environnement' };
 
@@ -65,6 +65,8 @@
       n3: [{ q: 'Le trésor pèse 3,6 kg. La couronne pèse 450 g et le livre 1,2 kg. Le reste, ce sont des pièces de 15 g. Combien de pièces y a-t-il ?', t: 'n', r: 130, ind: ['Tout en grammes : 3 600 − 450 − 1 200.', '1 950 ÷ 15.'], c: '3 600 − 450 − 1 200 = 1 950 g ; 1 950 ÷ 15 = 130 pièces.' }] } },
   };
 
+  Object.values(DEFIS).forEach((D) => { D.q.p4 = [...(D.q.n1 || []), ...(D.q.n2 || [])]; });
+  S.niv = 'p4';
   // ---------- fiches « Le sais-tu ? » (Livre de la Mer) ----------
   const FICHES = {
     'phare': ['💡 Comment fonctionne un phare ?', 'La lumière d’une lampe passe par une énorme lentille (lentille de Fresnel) qui la concentre en un faisceau visible à plus de 30 km. Chaque phare a son propre rythme d’éclats : les marins le reconnaissent la nuit, comme une signature.', 'Pourquoi chaque phare a-t-il un rythme différent ?', ['pour être plus joli', 'pour que les marins le reconnaissent', 'pour économiser l’électricité'], 'pour que les marins le reconnaissent'],
@@ -136,7 +138,7 @@
       card.replaceChildren();
       card.append(h('h3', null, D.titre), h('div', { class: 'say' }, '💬 ' + D.dit));
       if (D.texte) card.append(h('div', { class: 'txt' }, D.texte));
-      card.append(h('div', { class: 'lv' }, NIV.map(([k, t]) => h('button', { class: 'btn sec' + (S.niv === k ? ' on' : ''), type: 'button', onclick: () => { S.niv = k; save(); qi = 0; draw(); } }, t)), h('button', { class: 'btn sec', type: 'button', onclick: () => dire((D.texte ? D.texte + ' ' : '') + Q.q) }, '🔊 Écouter')));
+      card.append(h('div', { class: 'lv' }, h('span', { class: 'chip sel', style: 'cursor:default' }, 'Niveau P4'), h('button', { class: 'btn sec', type: 'button', onclick: () => dire((D.texte ? D.texte + ' ' : '') + Q.q) }, '🔊 Écouter')));
       card.append(h('div', { class: 'q' }, `${qi + 1}/${D.q[S.niv].length} · ${Q.q}`));
       let zone, lire;
       if (Q.t === 'n' || Q.t === 't' || Q.t === 'h') { const inp = h('input', { type: 'text', inputmode: Q.t === 't' ? 'text' : 'decimal', autocomplete: 'off', 'aria-label': 'Ta réponse' }); inp.onkeydown = (e) => { if (e.key === 'Enter') ok(); }; zone = inp; lire = () => inp.value; }
@@ -207,13 +209,13 @@
     const c = shell('c7', '🌀 Le mandala de coquillages');
     const W = Math.max(220, Math.min(420, innerWidth - 60, innerHeight * 0.45));
     const cv = h('canvas', { width: W, height: W }); const g = cv.getContext('2d');
-    const items = S.c.mandala || []; let ico = '🐚', axes = S.niv === 'n1' ? 2 : S.niv === 'n2' ? 4 : 8;
+    const items = S.c.mandala || []; let ico = '🐚', axes = 2;
     const draw = () => { g.clearRect(0, 0, W, W); g.strokeStyle = '#d2b48c'; g.lineWidth = 1; for (let k = 0; k < axes; k++) { const a = k * Math.PI / axes * 2 / 2; g.beginPath(); g.moveTo(W / 2 - Math.cos(a) * W / 2, W / 2 - Math.sin(a) * W / 2); g.lineTo(W / 2 + Math.cos(a) * W / 2, W / 2 + Math.sin(a) * W / 2); g.stroke(); }
       g.font = `${W / 13}px serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
       items.forEach(([x, y, e, ax]) => { const dx = x - 0.5, dy = y - 0.5, r = Math.hypot(dx, dy), a0 = Math.atan2(dy, dx); for (let k = 0; k < ax; k++) { const a = a0 + k * 2 * Math.PI / ax; g.fillText(e, W / 2 + Math.cos(a) * r * W, W / 2 + Math.sin(a) * r * W); if (ax > 2) { const m = -a0 + k * 2 * Math.PI / ax; g.fillText(e, W / 2 + Math.cos(m) * r * W, W / 2 + Math.sin(m) * r * W); } } }); };
     cv.onpointerdown = (e) => { const b = cv.getBoundingClientRect(); items.push([(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height, ico, axes]); tone(660 + items.length * 10, 0.08); draw(); };
     const pal = h('div', { class: 'pal' }, ['🐚', '⭐', '🦪', '🪸', '💠', '🌸', '🟣', '🔵'].map((e) => { const b = h('button', { type: 'button', class: e === ico ? 'sel' : '' }, e); b.onclick = () => { ico = e; pal.querySelectorAll('button').forEach((x) => x.classList.toggle('sel', x === b)); }; return b; }));
-    const ax = h('div', { class: 'lv' }, [[2, '1 axe (P4)'], [4, '2 axes (P4 avancé)'], [8, '4 axes (Pré-P5)']].map(([n, t]) => { const b = h('button', { class: 'btn sec' + (n === axes ? ' on' : ''), type: 'button' }, t); b.onclick = () => { axes = n; ax.querySelectorAll('.btn').forEach((x) => x.classList.toggle('on', x === b)); draw(); }; return b; }));
+    const ax = h('div', { class: 'lv' }, [[2, '1 axe'], [4, '2 axes'], [8, '4 axes']].map(([n, t]) => { const b = h('button', { class: 'btn sec' + (n === axes ? ' on' : ''), type: 'button' }, t); b.onclick = () => { axes = n; ax.querySelectorAll('.btn').forEach((x) => x.classList.toggle('on', x === b)); draw(); }; return b; }));
     c.append(h('h3', null, 'Pose un coquillage : le jeu dessine ses symétriques !'), h('div', { class: 'say' }, 'Observe : chaque coquillage a son « reflet » de l’autre côté de chaque axe de symétrie.'), ax, pal, h('div', { style: 'text-align:center' }, cv),
       h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: () => { S.c.mandala = items; S.comp.es = (S.comp.es || 0) + 1; save(); yay(); } }, '💾 Enregistrer'), h('button', { class: 'btn sec', type: 'button', onclick: () => { items.pop(); draw(); } }, '↶ Annuler'), h('button', { class: 'btn sec', type: 'button', onclick: () => { items.length = 0; draw(); } }, '🗑️ Tout effacer')));
     draw();
@@ -236,7 +238,7 @@
   }
   function code() {
     const c = shell('c7', '✉️ Le message codé pour Hajar');
-    let k = S.niv === 'n1' ? 1 : S.niv === 'n2' ? 3 : 5;
+    let k = 3;
     const enc = (t, d) => t.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[A-Z]/g, (L) => String.fromCharCode((L.charCodeAt(0) - 65 + d + 26) % 26 + 65));
     const inp = h('textarea', { style: 'min-height:70px', placeholder: 'Écris ton message secret…' }); inp.value = S.c.code || '';
     const out = h('div', { class: 'txt', style: 'font-family:monospace;font-size:20px;letter-spacing:2px' });
