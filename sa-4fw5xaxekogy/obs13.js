@@ -1,4 +1,4 @@
-// Observatoire — « Les 12 explorations » (8 étapes, 3 niveaux : P4, P4 avancé, Pré-P5).
+// Observatoire — « Les 12 explorations » (8 étapes, niveau P4 uniquement).
 // Module autonome : ouvert depuis l'Observatoire (hotspot « Les 12 explorations »). Aucune activité existante n'est modifiée.
 (() => {
   const A = 'assets/obs13/';
@@ -35,7 +35,7 @@
   #o13 .say{position:absolute;left:2%;top:13%;max-width:44%;background:#fffbe9;color:#2b2140;border-radius:16px;padding:10px 14px;font-weight:700;font-size:clamp(13px,1.9vw,18px);z-index:3;pointer-events:none}
   #o13 .say.bas{top:auto;bottom:3%;left:auto;right:2%;max-width:34%}
   #o13 .lv{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
-  #o13 .lv .btn{font-size:clamp(12px,1.6vw,15px);padding:7px 10px}
+  #o13 .lv span{background:#2a2f6b;color:#fff;border-radius:999px;font-weight:800;font-size:clamp(12px,1.6vw,15px);padding:5px 12px}
   #o13 h3{margin:4px 0 8px;font-size:clamp(16px,2.3vw,22px);color:#ffd166}
   #o13 .q{font-size:clamp(14px,2vw,19px);line-height:1.4;margin:6px 0}
   #o13 input{font-size:clamp(16px,2.2vw,20px);padding:8px 10px;border-radius:10px;border:2px solid #8b93ff;background:#fff;color:#1b1240;width:min(240px,60%)}
@@ -58,45 +58,44 @@
   @media (max-aspect-ratio:1/1){#o13 .st{top:0;transform:translateX(-50%)}#o13 .card,#o13 .card.tab{left:2%;right:2%;width:auto;bottom:2%;max-height:calc(98vh - 56.25vw - 8px)}#o13 .say{max-width:90%}}
   `;
 
-  const NIV = [['n1', '🟢 Niveau 1 · P4'], ['n2', '⭐ Niveau 2 · P4 avancé'], ['n3', '🟣 Niveau 3 · Pré-P5 (facultatif)']];
 
   // Types : t (texte), n (nombre), h (heure), c (choix unique), m (choix multiple), o (ordre), b (ligne du tableau)
   const ETAPES = [
     { id: 'o0', titre: '1 · Le télescope', dit: 'Saturne ! On voit vraiment ses anneaux !', q: {
-      n1: [{ q: 'Saturne produit-elle sa propre lumière comme une étoile ?', t: 'c', ch: ['Oui', 'Non'], r: 'Non', ind: ['Une planète ne brille pas toute seule.'], c: 'Non : Saturne réfléchit la lumière du Soleil.' }],
-      n2: [{ q: 'Touche ces planètes de la plus proche à la plus éloignée du Soleil.', t: 'o', ch: ['Saturne', 'Terre', 'Jupiter', 'Mars'], r: ['Terre', 'Mars', 'Jupiter', 'Saturne'], ind: ['Mars est la voisine de la Terre, plus loin du Soleil.'], c: 'Terre → Mars → Jupiter → Saturne. Saturne paraît petite car elle est très loin.' }],
-      n3: [{ q: 'Un télescope grossit 50 fois : la Lune semble 50 fois plus proche. Elle est à 384 000 km. À quelle distance semble-t-elle (en km) ?', t: 'n', r: 7680, ind: ['384 000 ÷ 50.', '384 000 ÷ 100 = 3 840, puis × 2.'], c: '384 000 ÷ 50 = 7 680 km.' }] } },
+      p4: [{ q: 'Saturne produit-elle sa propre lumière comme une étoile ?', t: 'c', ch: ['Oui', 'Non'], r: 'Non', ind: ['Une planète ne brille pas toute seule.'], c: 'Non : Saturne réfléchit la lumière du Soleil.' },
+           { q: 'Touche ces planètes de la plus proche à la plus éloignée du Soleil.', t: 'o', ch: ['Saturne', 'Terre', 'Jupiter', 'Mars'], r: ['Terre', 'Mars', 'Jupiter', 'Saturne'], ind: ['Mars est la voisine de la Terre, plus loin du Soleil.'], c: 'Terre → Mars → Jupiter → Saturne. Saturne paraît petite car elle est très loin.' },
+           { q: 'Une paire de jumelles grossit 10 fois. Un oiseau perché à 200 m semble 10 fois plus proche. À combien de mètres semble-t-il ?', t: 'n', r: 20, ind: ['Il faut diviser par 10.', 'Calcule 200 ÷ 10.'], c: '200 ÷ 10 = 20 m.' }] } },
     { id: 'o1', titre: '2 · Le globe et les heures', dit: 'Quand il fait jour à Bruxelles, il fait nuit de l’autre côté de la Terre !', q: {
-      n1: [{ q: 'En combien d’heures la Terre fait-elle un tour sur elle-même ?', t: 'n', r: 24, ind: ['C’est la durée d’un jour.'], c: 'Environ 24 heures.' }],
-      n2: [{ q: 'Pourquoi y a-t-il le jour et la nuit ?', t: 'c', ch: ['La Terre tourne sur elle-même', 'Le Soleil s’éteint la nuit', 'La Lune cache le Soleil'], r: 'La Terre tourne sur elle-même', ind: ['Le Soleil brille toujours.'], c: 'La Terre tourne autour de son axe : la moitié tournée vers le Soleil est éclairée (jour), l’autre est dans l’ombre (nuit).' },
-           { q: 'Il est 14 h à Bruxelles. À Tokyo, il est 8 heures de plus. Quelle heure est-il à Tokyo ? (ex. 21h)', t: 'h', r: 1320, ind: ['14 + 8.'], c: '14 h + 8 h = 22 h.' }],
-      n3: [{ q: 'Il est 14 h à Bruxelles et 6 heures de moins à New York. Quelle heure est-il à New York ? (ex. 9h)', t: 'h', r: 480, ind: ['14 − 6.'], c: '8 h du matin : le Soleil n’éclaire pas tous les endroits en même temps.' }] } },
+      p4: [{ q: 'En combien d’heures la Terre fait-elle un tour sur elle-même ?', t: 'n', r: 24, ind: ['C’est la durée d’un jour.'], c: 'Environ 24 heures.' },
+           { q: 'Pourquoi y a-t-il le jour et la nuit ?', t: 'c', ch: ['La Terre tourne sur elle-même', 'Le Soleil s’éteint la nuit', 'La Lune cache le Soleil'], r: 'La Terre tourne sur elle-même', ind: ['Le Soleil brille toujours.'], c: 'La Terre tourne autour de son axe : la moitié tournée vers le Soleil est éclairée (jour), l’autre est dans l’ombre (nuit).' },
+           { q: 'Il est 14 h à Bruxelles. À Tokyo, il est 8 heures de plus. Quelle heure est-il à Tokyo ? (ex. 21h)', t: 'h', r: 1320, ind: ['14 + 8.'], c: '14 h + 8 h = 22 h.' },
+           { q: 'Il est 14 h à Bruxelles et 6 heures de moins à New York. Quelle heure est-il à New York ? (ex. 9h)', t: 'h', r: 480, ind: ['14 − 6.'], c: '8 h du matin : le Soleil n’éclaire pas tous les endroits en même temps.' }] } },
     { id: 'o2', titre: '3 · Les constellations', dit: 'Si je relie ces sept étoiles… c’est la Grande Ourse !', q: {
-      n1: [{ q: 'Combien d’étoiles brillantes forment la Grande Ourse (la « casserole ») ?', t: 'n', r: 7, ind: ['4 pour la casserole, et le manche.'], c: '7 étoiles : 4 pour la casserole et 3 pour le manche.' }],
-      n2: [{ q: 'À quoi servait l’étoile Polaire aux voyageurs ?', t: 'c', ch: ['À trouver le nord', 'À éclairer la route', 'À connaître la date'], r: 'À trouver le nord', ind: ['Elle reste presque immobile dans le ciel.'], c: 'Elle indique le nord. On la trouve en prolongeant environ 5 fois le bord de la « casserole ».' }],
-      n3: [{ q: 'Pendant la nuit, les constellations semblent tourner. Pourquoi ?', t: 'c', ch: ['Parce que la Terre tourne sur elle-même', 'Parce que les étoiles se déplacent vite', 'Parce que la Lune les pousse'], r: 'Parce que la Terre tourne sur elle-même', ind: ['Qui bouge vraiment : nous ou les étoiles ?'], c: 'C’est la Terre qui tourne : le ciel semble tourner autour de l’étoile Polaire.' }] } },
+      p4: [{ q: 'Combien d’étoiles brillantes forment la Grande Ourse (la « casserole ») ?', t: 'n', r: 7, ind: ['4 pour la casserole, et le manche.'], c: '7 étoiles : 4 pour la casserole et 3 pour le manche.' },
+           { q: 'À quoi servait l’étoile Polaire aux voyageurs ?', t: 'c', ch: ['À trouver le nord', 'À éclairer la route', 'À connaître la date'], r: 'À trouver le nord', ind: ['Elle reste presque immobile dans le ciel.'], c: 'Elle indique le nord. On la trouve en prolongeant environ 5 fois le bord de la « casserole ».' },
+           { q: 'Pendant la nuit, les constellations semblent tourner. Pourquoi ?', t: 'c', ch: ['Parce que la Terre tourne sur elle-même', 'Parce que les étoiles se déplacent vite', 'Parce que la Lune les pousse'], r: 'Parce que la Terre tourne sur elle-même', ind: ['Qui bouge vraiment : nous ou les étoiles ?'], c: 'C’est la Terre qui tourne : le ciel semble tourner autour de l’étoile Polaire.' }] } },
     { id: 'o3', titre: '4 · Lune, Saturne ou étoile ?', dit: 'Qui brille par lui-même ? Je dois bien observer ces trois astres.', q: {
-      n1: [{ q: 'Ouvre les trois fiches, puis réponds : lequel brille par lui-même ?', t: 'f', ch: ['Lune', 'Saturne', 'Étoile'], r: 'Étoile', ind: ['Lis « Afficher l’explication » dans chaque fiche.'], c: 'L’étoile (comme le Soleil) produit sa lumière. La Lune et Saturne la réfléchissent.' }],
-      n2: [{ q: 'Ouvre les trois fiches, puis réponds : lequel est un satellite ?', t: 'f', ch: ['Lune', 'Saturne', 'Étoile'], r: 'Lune', ind: ['Un satellite tourne autour d’une planète.'], c: 'La Lune : elle tourne autour de la Terre.' },
-           { q: 'Pourquoi la Lune change-t-elle de forme pendant le mois ?', t: 'c', ch: ['On voit plus ou moins sa partie éclairée par le Soleil', 'Elle grossit puis rétrécit', 'Des nuages la cachent'], r: 'On voit plus ou moins sa partie éclairée par le Soleil', ind: ['La moitié de la Lune est toujours éclairée.'], c: 'La Lune est toujours à moitié éclairée ; selon sa position autour de la Terre, on en voit plus ou moins.' }],
-      n3: [{ q: 'Vrai ou faux : « Les étoiles sont plus petites que les planètes. »', t: 'c', ch: ['Vrai', 'Faux'], r: 'Faux', ind: ['Le Soleil est une étoile…'], c: 'Faux : la plupart des étoiles sont bien plus grandes ; elles paraissent petites car elles sont très loin.' }] } },
+      p4: [{ q: 'Ouvre les trois fiches, puis réponds : lequel brille par lui-même ?', t: 'f', ch: ['Lune', 'Saturne', 'Étoile'], r: 'Étoile', ind: ['Lis « Afficher l’explication » dans chaque fiche.'], c: 'L’étoile (comme le Soleil) produit sa lumière. La Lune et Saturne la réfléchissent.' },
+           { q: 'Ouvre les trois fiches, puis réponds : lequel est un satellite ?', t: 'f', ch: ['Lune', 'Saturne', 'Étoile'], r: 'Lune', ind: ['Un satellite tourne autour d’une planète.'], c: 'La Lune : elle tourne autour de la Terre.' },
+           { q: 'Pourquoi la Lune change-t-elle de forme pendant le mois ?', t: 'c', ch: ['On voit plus ou moins sa partie éclairée par le Soleil', 'Elle grossit puis rétrécit', 'Des nuages la cachent'], r: 'On voit plus ou moins sa partie éclairée par le Soleil', ind: ['La moitié de la Lune est toujours éclairée.'], c: 'La Lune est toujours à moitié éclairée ; selon sa position autour de la Terre, on en voit plus ou moins.' },
+           { q: 'Vrai ou faux : « Les étoiles sont plus petites que les planètes. »', t: 'c', ch: ['Vrai', 'Faux'], r: 'Faux', ind: ['Le Soleil est une étoile…'], c: 'Faux : la plupart des étoiles sont bien plus grandes ; elles paraissent petites car elles sont très loin.' }] } },
     { id: 'o4', titre: '5 · Le microscope', dit: 'Dans une seule goutte d’eau, il y a des êtres vivants !', q: {
-      n1: [{ q: 'La paramécie est-elle vivante ?', t: 'c', ch: ['Oui', 'Non'], r: 'Oui', ind: ['Elle bouge et se nourrit.'], c: 'Oui : elle se déplace, se nourrit et grandit.' }],
-      n2: [{ q: 'Comment la paramécie se déplace-t-elle ?', t: 'c', ch: ['Avec ses cils qui battent', 'Avec des pattes', 'Elle ne bouge pas'], r: 'Avec ses cils qui battent', ind: ['Regarde les petits poils autour d’elle.'], c: 'Grâce à ses cils : de tout petits poils qui battent comme des rames.' }],
-      n3: [{ q: 'Le microscope grossit 400 fois. La paramécie mesure 0,2 mm. Quelle taille paraît-elle avoir (en mm) ?', t: 'n', r: 80, ind: ['0,2 × 400.', '0,2 × 400 = 2 × 40.'], c: '0,2 × 400 = 80 mm, soit 8 cm.' }] } },
+      p4: [{ q: 'La paramécie est-elle vivante ?', t: 'c', ch: ['Oui', 'Non'], r: 'Oui', ind: ['Elle bouge et se nourrit.'], c: 'Oui : elle se déplace, se nourrit et grandit.' },
+           { q: 'Comment la paramécie se déplace-t-elle ?', t: 'c', ch: ['Avec ses cils qui battent', 'Avec des pattes', 'Elle ne bouge pas'], r: 'Avec ses cils qui battent', ind: ['Regarde les petits poils autour d’elle.'], c: 'Grâce à ses cils : de tout petits poils qui battent comme des rames.' },
+           { q: 'La loupe grossit 5 fois. Une fourmi mesure 6 mm. Quelle taille paraît-elle avoir (en mm) ?', t: 'n', r: 30, ind: ['Il faut multiplier par 5.', 'Calcule 5 × 6.'], c: '5 × 6 = 30 mm, soit 3 cm.' }] } },
     { id: 'o5', titre: '6 · De l’infiniment grand à l’infiniment petit', dit: 'Du télescope au microscope… quel voyage !', q: {
-      n1: [{ q: 'Qui est le plus grand ?', t: 'c', ch: ['Le Soleil', 'La Terre'], r: 'Le Soleil', ind: ['Le Soleil est une étoile.'], c: 'Le Soleil : on pourrait y mettre plus d’un million de Terres.' }],
-      n2: [{ q: 'Touche du plus grand au plus petit.', t: 'o', ch: ['cellule', 'Terre', 'galaxie', 'goutte d’eau', 'Système solaire'], r: ['galaxie', 'Système solaire', 'Terre', 'goutte d’eau', 'cellule'], ind: ['La galaxie contient des milliards d’étoiles.'], c: 'Galaxie → Système solaire → Terre → goutte d’eau → cellule.' }],
-      n3: [{ q: 'Quelle unité choisir pour la distance Terre-Lune ?', t: 'c', ch: ['le kilomètre', 'le millimètre', 'le mètre'], r: 'le kilomètre', ind: ['C’est une très grande distance.'], c: 'Le kilomètre : 384 000 km. Pour une cellule, on utilise le millième de millimètre (micromètre).' }] } },
+      p4: [{ q: 'Qui est le plus grand ?', t: 'c', ch: ['Le Soleil', 'La Terre'], r: 'Le Soleil', ind: ['Le Soleil est une étoile.'], c: 'Le Soleil : on pourrait y mettre plus d’un million de Terres.' },
+           { q: 'Touche du plus grand au plus petit.', t: 'o', ch: ['cellule', 'Terre', 'galaxie', 'goutte d’eau', 'Système solaire'], r: ['galaxie', 'Système solaire', 'Terre', 'goutte d’eau', 'cellule'], ind: ['La galaxie contient des milliards d’étoiles.'], c: 'Galaxie → Système solaire → Terre → goutte d’eau → cellule.' },
+           { q: 'Quelle unité choisir pour la distance Terre-Lune ?', t: 'c', ch: ['le kilomètre', 'le millimètre', 'le mètre'], r: 'le kilomètre', ind: ['C’est une très grande distance.'], c: 'Le kilomètre : 384 000 km. Pour une cellule, on utilise le millième de millimètre (micromètre).' }] } },
     { id: 'o6', titre: '7 · L’escalier vers la terrasse secrète', dit: 'Encore quelques marches… et tout le ciel est à nous !', q: {
-      n1: [{ q: 'Comment s’appelle notre galaxie ?', t: 't', r: ['voie lactee', 'la voie lactee'], ind: ['Son nom parle de lait.'], c: 'La Voie lactée.' }],
-      n2: [{ q: 'L’escalier a 96 marches réparties en 4 paliers égaux. Combien de marches par palier ?', t: 'n', r: 24, ind: ['96 ÷ 4.'], c: '96 ÷ 4 = 24 marches.' },
-           { q: 'Soumaya a monté les 3/4 de l’escalier. Combien de marches lui reste-t-il ?', t: 'n', r: 24, ind: ['Il reste 1/4 de 96.'], c: 'Il reste 1/4 : 96 ÷ 4 = 24 marches.' }],
-      n3: [{ q: 'Pourquoi voit-on mieux les étoiles loin des villes ?', t: 'c', ch: ['Moins de lumière artificielle', 'Les étoiles sont plus proches', 'Il fait plus chaud'], r: 'Moins de lumière artificielle', ind: ['Pense aux lampadaires.'], c: 'Loin des villes, il y a moins de pollution lumineuse : le ciel est plus noir.' }] } },
+      p4: [{ q: 'Comment s’appelle notre galaxie ?', t: 't', r: ['voie lactee', 'la voie lactee'], ind: ['Son nom parle de lait.'], c: 'La Voie lactée.' },
+           { q: 'L’escalier a 96 marches réparties en 4 paliers égaux. Combien de marches par palier ?', t: 'n', r: 24, ind: ['96 ÷ 4.'], c: '96 ÷ 4 = 24 marches.' },
+           { q: 'Soumaya a monté les 3/4 de l’escalier. Combien de marches lui reste-t-il ?', t: 'n', r: 24, ind: ['Il reste 1/4 de 96.'], c: 'Il reste 1/4 : 96 ÷ 4 = 24 marches.' },
+           { q: 'Pourquoi voit-on mieux les étoiles loin des villes ?', t: 'c', ch: ['Moins de lumière artificielle', 'Les étoiles sont plus proches', 'Il fait plus chaud'], r: 'Moins de lumière artificielle', ind: ['Pense aux lampadaires.'], c: 'Loin des villes, il y a moins de pollution lumineuse : le ciel est plus noir.' }] } },
     { id: 'o7', titre: '8 · Le Vaisseau des Douze Étoiles', dit: 'Chaque exploration réussie allume une étoile du vaisseau !', q: {
-      n1: [{ q: '9 étoiles du vaisseau sont allumées sur 12. Combien en reste-t-il à allumer ?', t: 'n', r: 3, ind: ['12 − 9.'], c: '12 − 9 = 3.' }],
-      n2: [{ q: 'La Lune met environ 27 jours pour faire le tour de la Terre. Combien de tours complets fait-elle environ en un an (365 jours) ?', t: 'n', r: 13, ind: ['365 ÷ 27 ≈ ?', '27 × 13 = 351 ; 27 × 14 = 378.'], c: '365 ÷ 27 ≈ 13,5 : environ 13 tours complets.' }],
-      n3: [{ q: 'Le vaisseau vole à 3 000 km/h. Combien d’heures pour atteindre la Lune (384 000 km) ?', t: 'n', r: 128, ind: ['384 000 ÷ 3 000 = 384 ÷ 3.'], c: '384 000 ÷ 3 000 = 128 h, soit 5 jours et 8 heures.' }] } },
+      p4: [{ q: '9 étoiles du vaisseau sont allumées sur 12. Combien en reste-t-il à allumer ?', t: 'n', r: 3, ind: ['12 − 9.'], c: '12 − 9 = 3.' },
+           { q: 'La Lune met environ 4 semaines pour faire le tour de la Terre. Combien de tours fait-elle environ en 12 semaines ?', t: 'n', r: 3, ind: ['Combien de fois 4 dans 12 ?'], c: '12 ÷ 4 = 3 : environ 3 tours.' },
+           { q: 'Le vaisseau parcourt 3 000 km en 1 heure. Combien de km parcourt-il en 3 heures ?', t: 'n', r: 9000, ind: ['Calcule 3 × 3 000.'], c: '3 × 3 000 = 9 000 km.' }] } },
   ];
   const FICHES = { Lune: ['Satellite', 'La Lune tourne autour de la Terre. Elle n’a pas de lumière : elle renvoie celle du Soleil.', 'La Lune brille-t-elle toute seule ?', 'Non. Elle est éclairée par le Soleil.'], Saturne: ['Planète', 'C’est une géante gazeuse entourée d’anneaux faits surtout de glace.', 'Saturne produit-elle sa propre lumière ?', 'Non. Elle réfléchit la lumière du Soleil.'], 'Étoile': ['Étoile', 'Une étoile est une énorme boule de gaz très chaude. Le Soleil est l’étoile la plus proche de nous.', 'Une étoile produit-elle sa lumière ?', 'Oui. Elle fabrique sa propre lumière et sa chaleur.'] };
   const ROSE = { N: [1, 0], NE: [2, 0], E: [2, 1], SE: [2, 2], S: [1, 2], SO: [0, 2], O: [0, 1], NO: [0, 0] };
@@ -109,7 +108,7 @@
     if (!document.getElementById('o13css')) document.head.append(h('style', { id: 'o13css' }, CSS));
     fermer();
     const sv = lire();
-    etat = { i: 0, niv: sv.niv || 'n2', etoiles: sv.etoiles || 0 };
+    etat = { i: 0, etoiles: sv.etoiles || 0 };
     root = h('div', { id: 'o13', role: 'dialog', 'aria-label': 'Les 12 explorations' });
     st = h('div', { class: 'st' });
     root.append(st);
@@ -148,17 +147,17 @@
 
   function allumer() {
     etat.etoiles = Math.min(12, etat.etoiles + 1);
-    ecrire({ niv: etat.niv, etoiles: etat.etoiles });
+    ecrire({ etoiles: etat.etoiles });
     st.querySelectorAll('.star').forEach((s) => s.classList.toggle('lit', +s.dataset.k < etat.etoiles));
     const cn = st.querySelector('.cnt'); if (cn) cn.textContent = '⭐ ' + etat.etoiles + '/12';
   }
 
   function carte() {
     const E = ETAPES[etat.i];
-    const liste = E.q[etat.niv];
+    const liste = E.q.p4;
     const Q = liste[etat.qi];
     const old = root.querySelector('.card'); if (old) old.remove();
-    const lv = h('div', { class: 'lv' }, NIV.map(([k, t]) => h('button', { class: 'btn sec' + (etat.niv === k ? ' on' : ''), type: 'button', onclick: () => { etat.niv = k; etat.qi = 0; ecrire({ niv: k, etoiles: etat.etoiles }); carte(); } }, t)));
+    const lv = h('div', { class: 'lv' }, h('span', null, '🟢 Niveau P4'));
     const fb = h('div', { class: 'fb', 'aria-live': 'polite' });
     let essais = 0, ind = 0, fini = false;
     let zone, lireRep;
@@ -262,7 +261,7 @@
         h('h2', { style: 'margin:0;color:#ffd166;font-size:clamp(22px,4vw,40px)' }, 'Le Vaisseau des Douze Étoiles décolle !'),
         h('p', { style: 'max-width:640px;font-size:clamp(15px,2.2vw,20px)' }, 'Bravo Soumaya ! Du télescope au microscope, tu as exploré l’Univers : planètes, jour et nuit, constellations, Lune et étoiles, êtres vivants minuscules. Les 12 étoiles brillent pour toi !'),
         h('div', { class: 'row' },
-          h('button', { class: 'btn', type: 'button', onclick: () => { etat.etoiles = 0; ecrire({ niv: etat.niv, etoiles: 0 }); etape(0); } }, '🔁 Refaire le voyage'),
+          h('button', { class: 'btn', type: 'button', onclick: () => { etat.etoiles = 0; ecrire({ etoiles: 0 }); etape(0); } }, '🔁 Refaire le voyage'),
           h('button', { class: 'btn sec', type: 'button', onclick: fermer }, '✖ Fermer'))));
     }, 1400);
   }

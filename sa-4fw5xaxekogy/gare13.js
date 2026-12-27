@@ -1,4 +1,4 @@
-// Gare des Étoiles d'Europe — « Le grand voyage en train » (5 étapes, 3 niveaux : P4, P4 avancé, Pré-P5).
+// Gare des Étoiles d'Europe — « Le grand voyage en train » (5 étapes, niveau P4 uniquement).
 // Module autonome : ouvert depuis la Gare (hotspot « Le grand voyage en train »). Aucune activité existante n'est modifiée.
 (() => {
   const A = 'assets/gare13/';
@@ -35,7 +35,7 @@
   #g13 .say{position:absolute;left:2%;top:13%;max-width:44%;background:#fffbe9;color:#2b2140;border-radius:16px;padding:10px 14px;font-weight:700;font-size:clamp(13px,1.9vw,18px);z-index:3;pointer-events:none}
   #g13 .say.bas{top:auto;bottom:3%;left:auto;right:2%;max-width:34%}
   #g13 .lv{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
-  #g13 .lv .btn{font-size:clamp(12px,1.6vw,15px);padding:7px 10px}
+  #g13 .lv span{background:#2a2f6b;color:#fff;border-radius:999px;font-weight:800;font-size:clamp(12px,1.6vw,15px);padding:5px 12px}
   #g13 h3{margin:4px 0 8px;font-size:clamp(16px,2.3vw,22px);color:#ffd166}
   #g13 .q{font-size:clamp(14px,2vw,19px);line-height:1.4;margin:6px 0}
   #g13 input{font-size:clamp(16px,2.2vw,20px);padding:8px 10px;border-radius:10px;border:2px solid #8b93ff;background:#fff;color:#1b1240;width:min(240px,60%)}
@@ -57,41 +57,39 @@
   @media (max-aspect-ratio:1/1){#g13 .st{top:0;transform:translateX(-50%)}#g13 .card,#g13 .card.tab{left:2%;right:2%;width:auto;bottom:2%;max-height:calc(98vh - 56.25vw - 8px)}#g13 .say{max-width:90%}}
   `;
 
-  const NIV = [['n1', '🟢 Niveau 1 · P4'], ['n2', '⭐ Niveau 2 · P4 avancé'], ['n3', '🟣 Niveau 3 · Pré-P5 (facultatif)']];
 
   // Types : t (texte), n (nombre), h (heure), c (choix unique), m (choix multiple), o (ordre), b (ligne du tableau)
   const ETAPES = [
     { id: 'g0', titre: '1 · La gare en mouvement', dit: 'Écoute… la gare se réveille ! Chaque train part vers un pays différent.', q: {
-      n1: [{ q: 'Le train part pour l’Espagne. Quelle est la capitale de l’Espagne ?', t: 't', r: ['madrid'], ind: ['Elle se trouve au centre du pays.', 'Elle commence par M…'], c: 'Madrid.' },
-           { q: 'Et la capitale de l’Italie ?', t: 't', r: ['rome'], ind: ['C’est la ville du Colisée.'], c: 'Rome.' }],
-      n2: [{ q: 'Combien de pays voisins la Belgique a-t-elle ?', t: 'n', r: 4, ind: ['Pense à la France au sud…', 'Compte aussi le plus petit d’entre eux !'], c: '4 : la France, les Pays-Bas, l’Allemagne et le Luxembourg.' },
-           { q: 'Deux trains partent pour l’Allemagne et l’Italie. Lequel va vers un voisin direct de la Belgique ?', t: 'c', ch: ['Allemagne', 'Italie'], r: 'Allemagne', ind: ['Regarde la frontière à l’est de la Belgique.'], c: 'L’Allemagne touche la Belgique à l’est ; l’Italie n’a pas de frontière avec la Belgique.' }],
-      n3: [{ q: 'Le Benelux réunit la Belgique, les Pays-Bas et… ?', t: 't', r: ['luxembourg', 'le luxembourg'], ind: ['Le « lux » de Benelux…'], c: 'Le Luxembourg. Ces trois voisins se sont unis très tôt (1944) et ont participé à la naissance de l’Union européenne.' },
+      p4: [{ q: 'Le train part pour l’Espagne. Quelle est la capitale de l’Espagne ?', t: 't', r: ['madrid'], ind: ['Elle se trouve au centre du pays.', 'Elle commence par M…'], c: 'Madrid.' },
+           { q: 'Et la capitale de l’Italie ?', t: 't', r: ['rome'], ind: ['C’est la ville du Colisée.'], c: 'Rome.' },
+           { q: 'Combien de pays voisins la Belgique a-t-elle ?', t: 'n', r: 4, ind: ['Pense à la France au sud…', 'Compte aussi le plus petit d’entre eux !'], c: '4 : la France, les Pays-Bas, l’Allemagne et le Luxembourg.' },
+           { q: 'Deux trains partent pour l’Allemagne et l’Italie. Lequel va vers un voisin direct de la Belgique ?', t: 'c', ch: ['Allemagne', 'Italie'], r: 'Allemagne', ind: ['Regarde la frontière à l’est de la Belgique.'], c: 'L’Allemagne touche la Belgique à l’est ; l’Italie n’a pas de frontière avec la Belgique.' },
+           { q: 'Le Benelux réunit la Belgique, les Pays-Bas et… ?', t: 't', r: ['luxembourg', 'le luxembourg'], ind: ['Le « lux » de Benelux…'], c: 'Le Luxembourg. Ces trois voisins se sont unis très tôt (1944) et ont participé à la naissance de l’Union européenne.' },
            { q: 'Combien de pays font partie de l’Union européenne en 2026 ?', t: 'n', r: 27, ind: ['C’est entre 25 et 30.'], c: '27 pays.' }] } },
     { id: 'g1', titre: '2 · Soumaya monte dans le train', dit: 'Le contrôleur : « Ton billet, s’il te plaît ! » Soumaya : « Le voici ! »', q: {
-      n1: [{ q: 'Le train part à 9 h 15. Le voyage dure 45 minutes. À quelle heure arrive-t-il ? (ex. 10h20)', t: 'h', r: 600, ind: ['9 h 15 + 45 min : combien de minutes jusqu’à 10 h ?'], c: '9 h 15 + 45 min = 10 h 00.' },
-           { q: 'Le billet coûte 12,40 €. Soumaya donne 20 €. Combien lui rend-on ?', t: 'n', r: 7.6, ind: ['Complète : 12,40 € + … = 20 €.'], c: '20 − 12,40 = 7,60 €.' }],
-      n2: [{ q: 'Départ 8 h 47. Le train roule 1 h 38 min puis attend 25 min en gare. À quelle heure repart-il ?', t: 'h', r: 650, ind: ['Fais d’abord 8 h 47 + 1 h 38.', '8 h 47 + 1 h 38 = 10 h 25. Ajoute encore 25 min.'], c: '8 h 47 + 1 h 38 = 10 h 25 ; + 25 min = 10 h 50.' },
-           { q: 'Un billet enfant coûte 12,40 €. Combien paient 3 enfants ?', t: 'n', r: 37.2, ind: ['12,40 × 3 = 12 × 3 + 0,40 × 3.'], c: '3 × 12,40 = 37,20 €.' }],
-      n3: [{ q: 'Billet enfant : 12,40 €. Billet adulte : le double moins 3,60 €. Combien paie une famille de 2 adultes et 3 enfants ?', t: 'n', r: 79.6, ind: ['Prix adulte : 2 × 12,40 − 3,60.', 'Adulte = 21,20 €. Calcule 2 × 21,20 + 3 × 12,40.'], c: 'Adulte : 24,80 − 3,60 = 21,20 €. Total : 42,40 + 37,20 = 79,60 €.' }] } },
+      p4: [{ q: 'Le train part à 9 h 15. Le voyage dure 45 minutes. À quelle heure arrive-t-il ? (ex. 10h20)', t: 'h', r: 600, ind: ['9 h 15 + 45 min : combien de minutes jusqu’à 10 h ?'], c: '9 h 15 + 45 min = 10 h 00.' },
+           { q: 'Le billet coûte 12,40 €. Soumaya donne 20 €. Combien lui rend-on ?', t: 'n', r: 7.6, ind: ['Complète : 12,40 € + … = 20 €.'], c: '20 − 12,40 = 7,60 €.' },
+           { q: 'Départ à 8 h 30. Le train roule 1 h 15 min, puis attend 10 min en gare. À quelle heure repart-il ?', t: 'h', r: 595, ind: ['Fais d’abord 8 h 30 + 1 h 15.', '8 h 30 + 1 h 15 = 9 h 45. Ajoute encore 10 min.'], c: '8 h 30 + 1 h 15 = 9 h 45 ; + 10 min = 9 h 55.' },
+           { q: 'Un billet enfant coûte 12,40 €. Combien paient 3 enfants ?', t: 'n', r: 37.2, ind: ['12,40 × 3 = 12 × 3 + 0,40 × 3.'], c: '3 × 12,40 = 37,20 €.' },
+           { q: 'Billet enfant : 12 €. Billet adulte : le double. Combien paie une famille de 2 adultes et 1 enfant ?', t: 'n', r: 60, ind: ['Prix d’un adulte : 2 × 12 €.', 'Calcule 24 + 24 + 12.'], c: 'Un adulte paie 24 €. Total : 24 + 24 + 12 = 60 €.' }] } },
     { id: 'g2', titre: '3 · Le tableau des départs', dit: 'Le tableau change tout seul ! Je dois trouver le bon train.', tableau: true, q: {
-      n1: [{ q: 'Touche sur le tableau le train qui part le premier.', t: 'b', r: 0, ind: ['Compare les heures : laquelle est la plus petite ?'], c: 'Amsterdam, à 09:50.' },
-           { q: 'Il est 9 h 40. Dans combien de minutes part le train pour Paris ?', t: 'n', r: 25, ind: ['De 9 h 40 à 10 h 00, puis jusqu’à 10 h 05.'], c: '20 min jusqu’à 10 h 00, + 5 min = 25 minutes.' }],
-      n2: [{ q: 'Pour Rome : le direct (11:30) roule 12 h. Le train avec correspondance (10:15) roule 8 h 20, attend 1 h 05, puis roule 3 h 10. Touche le train qui arrive le premier à Rome.', t: 'b', r: 2, ind: ['Direct : 11 h 30 + 12 h = ?', 'Correspondance : 10 h 15 + 8 h 20 + 1 h 05 + 3 h 10 = ?'], c: 'Direct : 23 h 30. Correspondance : 10 h 15 + 8 h 20 = 18 h 35 ; + 1 h 05 = 19 h 40 ; + 3 h 10 = 22 h 50. La correspondance arrive la première.' },
-           { q: 'Le train de Berlin (11:00) roule 9 h 45 min. À quelle heure arrive-t-il ?', t: 'h', r: 1245, ind: ['11 h + 9 h = 20 h. Ajoute 45 min.'], c: '11 h 00 + 9 h 45 = 20 h 45.' }],
-      n3: [{ q: 'Un train roule à 240 km/h. Combien de temps met-il pour 600 km ? (ex. 2h15)', t: 'h', r: 150, ind: ['600 ÷ 240 = ? heures.', '2,5 h = 2 h et une demi-heure.'], c: '600 ÷ 240 = 2,5 h = 2 h 30.' },
-           { q: 'Le direct pour Rome parcourt 1 560 km en 12 h. Quelle est sa vitesse moyenne en km/h ?', t: 'n', r: 130, ind: ['Divise la distance par la durée.'], c: '1 560 ÷ 12 = 130 km/h.' }] } },
+      p4: [{ q: 'Touche sur le tableau le train qui part le premier.', t: 'b', r: 0, ind: ['Compare les heures : laquelle est la plus petite ?'], c: 'Amsterdam, à 09:50.' },
+           { q: 'Il est 9 h 40. Dans combien de minutes part le train pour Paris ?', t: 'n', r: 25, ind: ['De 9 h 40 à 10 h 00, puis jusqu’à 10 h 05.'], c: '20 min jusqu’à 10 h 00, + 5 min = 25 minutes.' },
+           { q: 'Pour Rome : le direct (11:30) roule 12 h. Le train avec correspondance (10:15) met 13 h en tout. Touche le train qui arrive le premier à Rome.', t: 'b', r: 2, ind: ['Direct : 11 h 30 + 12 h = ?', 'Correspondance : 10 h 15 + 13 h = ?'], c: 'Direct : 23 h 30. Correspondance : 10 h 15 + 13 h = 23 h 15. La correspondance arrive la première.' },
+           { q: 'Le train de Berlin (11:00) roule 9 h 45 min. À quelle heure arrive-t-il ?', t: 'h', r: 1245, ind: ['11 h + 9 h = 20 h. Ajoute 45 min.'], c: '11 h 00 + 9 h 45 = 20 h 45.' },
+           { q: 'En 1 heure, un train parcourt 200 km. Combien d’heures met-il pour 600 km ?', t: 'n', r: 3, ind: ['Combien de fois 200 dans 600 ?'], c: '3 × 200 = 600 : il met 3 heures.' }] } },
     { id: 'g3', titre: '4 · Dans le wagon avec Muezza', dit: 'Regarde Muezza, on traverse un pays toutes les heures !', q: {
-      n1: [{ q: 'Sélectionne les 4 pays voisins de la Belgique.', t: 'm', ch: ['France', 'Pays-Bas', 'Espagne', 'Allemagne', 'Suisse', 'Luxembourg'], r: ['France', 'Pays-Bas', 'Allemagne', 'Luxembourg'], ind: ['Un au sud, un au nord, un à l’est… et un tout petit au sud-est.'], c: 'France, Pays-Bas, Allemagne, Luxembourg.' }],
-      n2: [{ q: 'Par la fenêtre : un pays très plat, avec des moulins et des canaux. Lequel ?', t: 'c', ch: ['Pays-Bas', 'Suisse', 'Espagne'], r: 'Pays-Bas', ind: ['Une grande partie de ce pays est sous le niveau de la mer.'], c: 'Les Pays-Bas : plats, avec des moulins, des canaux et des polders.' },
-           { q: 'Puis de hautes montagnes enneigées et des lacs. Lequel ?', t: 'c', ch: ['Suisse', 'Pays-Bas', 'Belgique'], r: 'Suisse', ind: ['Pense aux Alpes.'], c: 'La Suisse : les Alpes, des lacs et des chalets.' }],
-      n3: [{ q: 'Touche ces pays du plus grand au plus petit (superficie).', t: 'o', ch: ['Belgique', 'Luxembourg', 'France', 'Allemagne'], r: ['France', 'Allemagne', 'Belgique', 'Luxembourg'], ind: ['La France est le plus grand pays de l’Union européenne.'], c: 'France > Allemagne > Belgique > Luxembourg. Attention : l’Allemagne a pourtant plus d’habitants que la France !' }] } },
+      p4: [{ q: 'Sélectionne les 4 pays voisins de la Belgique.', t: 'm', ch: ['France', 'Pays-Bas', 'Espagne', 'Allemagne', 'Suisse', 'Luxembourg'], r: ['France', 'Pays-Bas', 'Allemagne', 'Luxembourg'], ind: ['Un au sud, un au nord, un à l’est… et un tout petit au sud-est.'], c: 'France, Pays-Bas, Allemagne, Luxembourg.' },
+           { q: 'Par la fenêtre : un pays très plat, avec des moulins et des canaux. Lequel ?', t: 'c', ch: ['Pays-Bas', 'Suisse', 'Espagne'], r: 'Pays-Bas', ind: ['Une grande partie de ce pays est sous le niveau de la mer.'], c: 'Les Pays-Bas : plats, avec des moulins, des canaux et des polders.' },
+           { q: 'Puis de hautes montagnes enneigées et des lacs. Lequel ?', t: 'c', ch: ['Suisse', 'Pays-Bas', 'Belgique'], r: 'Suisse', ind: ['Pense aux Alpes.'], c: 'La Suisse : les Alpes, des lacs et des chalets.' },
+           { q: 'Touche ces pays du plus grand au plus petit (superficie).', t: 'o', ch: ['Belgique', 'Luxembourg', 'France', 'Allemagne'], r: ['France', 'Allemagne', 'Belgique', 'Luxembourg'], ind: ['La France est le plus grand pays de l’Union européenne.'], c: 'France > Allemagne > Belgique > Luxembourg. Attention : l’Allemagne a pourtant plus d’habitants que la France !' }] } },
     { id: 'g4', titre: '5 · Le wagon 13', dit: 'Ce wagon n’est sur aucun plan… Chaque bonne réponse allume une étoile.', porte: true, q: {
-      n1: [{ q: 'Combien d’étoiles y a-t-il sur le drapeau européen ?', t: 'n', r: 12, ind: ['Compte les étoiles autour de la plaque.'], c: '12 étoiles en cercle : le cercle représente l’union entre les peuples d’Europe.' },
-           { q: 'Quelle est la monnaie de la Belgique ?', t: 't', r: ['euro', 'l euro', 'euros'], ind: ['Son symbole est €.'], c: 'L’euro (€).' }],
-      n2: [{ q: '21 des 27 pays de l’Union utilisent l’euro. Est-ce plus que la moitié ?', t: 'c', ch: ['Oui', 'Non'], r: 'Oui', ind: ['La moitié de 27, c’est 13,5.'], c: 'Oui : 21 > 13,5. La fraction est 21/27.' },
-           { q: 'Combien de pays de l’Union n’utilisent pas l’euro ?', t: 'n', r: 6, ind: ['27 − 21.'], c: '27 − 21 = 6 pays.' }],
-      n3: [{ q: 'Énigme : je suis un pays de l’Union, voisin de la Belgique, et ma capitale porte le même nom que moi. Qui suis-je ?', t: 't', r: ['luxembourg', 'le luxembourg'], ind: ['C’est le plus petit des voisins.'], c: 'Le Luxembourg, dont la capitale s’appelle aussi Luxembourg.' }] } },
+      p4: [{ q: 'Combien d’étoiles y a-t-il sur le drapeau européen ?', t: 'n', r: 12, ind: ['Compte les étoiles autour de la plaque.'], c: '12 étoiles en cercle : le cercle représente l’union entre les peuples d’Europe.' },
+           { q: 'Quelle est la monnaie de la Belgique ?', t: 't', r: ['euro', 'l euro', 'euros'], ind: ['Son symbole est €.'], c: 'L’euro (€).' },
+           { q: '21 des 27 pays de l’Union utilisent l’euro. Est-ce plus que la moitié ?', t: 'c', ch: ['Oui', 'Non'], r: 'Oui', ind: ['La moitié de 27, c’est 13,5.'], c: 'Oui : 21 > 13,5. La fraction est 21/27.' },
+           { q: 'Combien de pays de l’Union n’utilisent pas l’euro ?', t: 'n', r: 6, ind: ['27 − 21.'], c: '27 − 21 = 6 pays.' },
+           { q: 'Énigme : je suis un pays de l’Union, voisin de la Belgique, et ma capitale porte le même nom que moi. Qui suis-je ?', t: 't', r: ['luxembourg', 'le luxembourg'], ind: ['C’est le plus petit des voisins.'], c: 'Le Luxembourg, dont la capitale s’appelle aussi Luxembourg.' }] } },
   ];
   const TABLEAU = [['AMSTERDAM', '09:50', 'Quai 2'], ['PARIS', '10:05', 'Quai 4'], ['ROME · corresp.', '10:15', 'Quai 7'], ['BERLIN', '11:00', 'Quai 1'], ['ROME (direct)', '11:30', 'Quai 5']];
   const LIGNES_Y = [0.149, 0.229, 0.308, 0.388, 0.467];
@@ -105,7 +103,7 @@
     if (!document.getElementById('g13css')) document.head.append(h('style', { id: 'g13css' }, CSS));
     fermer();
     const sv = lire();
-    etat = { i: 0, niv: sv.niv || 'n2', etoiles: sv.etoiles || 0 };
+    etat = { i: 0, etoiles: sv.etoiles || 0 };
     root = h('div', { id: 'g13', role: 'dialog', 'aria-label': 'Le grand voyage en train' });
     st = h('div', { class: 'st' });
     root.append(st);
@@ -144,16 +142,16 @@
 
   function allumer() {
     etat.etoiles = Math.min(12, etat.etoiles + 1);
-    ecrire({ niv: etat.niv, etoiles: etat.etoiles });
+    ecrire({ etoiles: etat.etoiles });
     st.querySelectorAll('.star').forEach((s) => s.classList.toggle('lit', +s.dataset.k < etat.etoiles));
   }
 
   function carte() {
     const E = ETAPES[etat.i];
-    const liste = E.q[etat.niv];
+    const liste = E.q.p4;
     const Q = liste[etat.qi];
     const old = root.querySelector('.card'); if (old) old.remove();
-    const lv = h('div', { class: 'lv' }, NIV.map(([k, t]) => h('button', { class: 'btn sec' + (etat.niv === k ? ' on' : ''), type: 'button', onclick: () => { etat.niv = k; etat.qi = 0; ecrire({ niv: k, etoiles: etat.etoiles }); carte(); } }, t)));
+    const lv = h('div', { class: 'lv' }, h('span', null, '🟢 Niveau P4'));
     const fb = h('div', { class: 'fb', 'aria-live': 'polite' });
     let essais = 0, ind = 0, fini = false;
     let zone, lireRep;
@@ -229,7 +227,7 @@
         h('h2', { style: 'margin:0;color:#ffd166;font-size:clamp(22px,4vw,40px)' }, 'Le wagon 13 est ouvert !'),
         h('p', { style: 'max-width:640px;font-size:clamp(15px,2.2vw,20px)' }, 'Bravo Soumaya ! Tu as voyagé à travers l’Europe : capitales, horaires, prix, cartes et monnaie. Les 12 étoiles brillent pour toi. Prochaine destination : les Archives du Temps !'),
         h('div', { class: 'row' },
-          h('button', { class: 'btn', type: 'button', onclick: () => { etat.etoiles = 0; ecrire({ niv: etat.niv, etoiles: 0 }); etape(0); } }, '🔁 Refaire le voyage'),
+          h('button', { class: 'btn', type: 'button', onclick: () => { etat.etoiles = 0; ecrire({ etoiles: 0 }); etape(0); } }, '🔁 Refaire le voyage'),
           h('button', { class: 'btn sec', type: 'button', onclick: fermer }, '✖ Fermer'))));
     }, 1400);
   }
