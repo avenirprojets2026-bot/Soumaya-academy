@@ -1,4 +1,4 @@
-// Archives du Temps — « Le grand voyage dans le temps » (6 étapes, 3 niveaux : P4, P4 avancé, Pré-P5).
+// Archives du Temps — « Le grand voyage dans le temps » (6 étapes, niveau P4 uniquement).
 // Module autonome : ouvert depuis les Archives (hotspot « Le grand voyage dans le temps »). Aucune activité existante n'est modifiée.
 (() => {
   const A = 'assets/temps13/';
@@ -35,7 +35,7 @@
   #t13 .say{position:absolute;left:2%;top:13%;max-width:44%;background:#fffbe9;color:#2b2140;border-radius:16px;padding:10px 14px;font-weight:700;font-size:clamp(13px,1.9vw,18px);z-index:3;pointer-events:none}
   #t13 .say.bas{top:auto;bottom:3%;left:auto;right:2%;max-width:34%}
   #t13 .lv{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
-  #t13 .lv .btn{font-size:clamp(12px,1.6vw,15px);padding:7px 10px}
+  #t13 .lv span{background:#2a2f6b;color:#fff;border-radius:999px;font-weight:800;font-size:clamp(12px,1.6vw,15px);padding:5px 12px}
   #t13 h3{margin:4px 0 8px;font-size:clamp(16px,2.3vw,22px);color:#ffd166}
   #t13 .q{font-size:clamp(14px,2vw,19px);line-height:1.4;margin:6px 0}
   #t13 input{font-size:clamp(16px,2.2vw,20px);padding:8px 10px;border-radius:10px;border:2px solid #8b93ff;background:#fff;color:#1b1240;width:min(240px,60%)}
@@ -58,41 +58,40 @@
   @media (max-aspect-ratio:1/1){#t13 .st{top:0;transform:translateX(-50%)}#t13 .card,#t13 .card.tab{left:2%;right:2%;width:auto;bottom:2%;max-height:calc(98vh - 56.25vw - 8px)}#t13 .say{max-width:90%}}
   `;
 
-  const NIV = [['n1', '🟢 Niveau 1 · P4'], ['n2', '⭐ Niveau 2 · P4 avancé'], ['n3', '🟣 Niveau 3 · Pré-P5 (facultatif)']];
 
   // Types : t (texte), n (nombre), h (heure), c (choix unique), m (choix multiple), o (ordre), b (ligne du tableau)
   const ETAPES = [
     { id: 'a0', titre: '1 · La Grande Horloge s’éveille', dit: 'Écoute… dong ! dong ! L’horloge nous appelle !', q: {
-      n1: [{ q: 'Règle l’horloge sur 3 h 45.', t: 'k', r: 225, ind: ['La petite aiguille est entre le 3 et le 4.', '45 minutes : la grande aiguille est sur le 9.'], c: '3 h 45 : la grande aiguille sur le 9, la petite presque sur le 4.' },
-           { q: 'Il est 3 h 45. Combien de minutes manque-t-il pour arriver à 4 h ?', t: 'n', r: 15, ind: ['Une heure = 60 minutes.'], c: '60 − 45 = 15 minutes.' }],
-      n2: [{ q: 'Règle l’horloge sur 16 h 25 (heure de l’après-midi).', t: 'k', r: 985, ind: ['16 h, c’est 4 h de l’après-midi.', '25 minutes : la grande aiguille sur le 5.'], c: '16 h 25 = 4 h 25 de l’après-midi : grande aiguille sur le 5.' },
-           { q: 'Soumaya part à 13 h 50 et revient à 16 h 25. Combien de temps est-elle partie ? (ex. 2h10)', t: 'h', r: 155, ind: ['De 13 h 50 à 14 h 00 : 10 min.', 'Puis de 14 h à 16 h 25.'], c: '10 min + 2 h + 25 min = 2 h 35.' }],
-      n3: [{ q: 'L’horloge prend 4 minutes de retard par jour. Combien de retard après 3 semaines ? (ex. 1h05)', t: 'h', r: 84, ind: ['3 semaines = 21 jours.', '21 × 4 minutes, puis convertis en heures.'], c: '21 × 4 = 84 min = 1 h 24.' }] } },
+      p4: [{ q: 'Règle l’horloge sur 3 h 45.', t: 'k', r: 225, ind: ['La petite aiguille est entre le 3 et le 4.', '45 minutes : la grande aiguille est sur le 9.'], c: '3 h 45 : la grande aiguille sur le 9, la petite presque sur le 4.' },
+           { q: 'Il est 3 h 45. Combien de minutes manque-t-il pour arriver à 4 h ?', t: 'n', r: 15, ind: ['Une heure = 60 minutes.'], c: '60 − 45 = 15 minutes.' },
+           { q: 'Règle l’horloge sur 16 h 25 (heure de l’après-midi).', t: 'k', r: 985, ind: ['16 h, c’est 4 h de l’après-midi.', '25 minutes : la grande aiguille sur le 5.'], c: '16 h 25 = 4 h 25 de l’après-midi : grande aiguille sur le 5.' },
+           { q: 'Soumaya part à 13 h 50 et revient à 16 h 25. Combien de temps est-elle partie ? (ex. 2h10)', t: 'h', r: 155, ind: ['De 13 h 50 à 14 h 00 : 10 min.', 'Puis de 14 h à 16 h 25.'], c: '10 min + 2 h + 25 min = 2 h 35.' },
+           { q: 'L’horloge prend 4 minutes de retard par jour. Combien de minutes de retard après 1 semaine ?', t: 'n', r: 28, ind: ['1 semaine = 7 jours.', 'Calcule 7 × 4.'], c: '7 × 4 = 28 minutes.' }] } },
     { id: 'a1', titre: '2 · La sphère du temps', dit: 'Les anneaux tournent… on part dans le passé !', q: {
-      n1: [{ q: 'Touche les époques de la plus ancienne à la plus récente.', t: 'o', ch: ['Moyen Âge', 'Aujourd’hui', 'Préhistoire', 'Antiquité'], r: ['Préhistoire', 'Antiquité', 'Moyen Âge', 'Aujourd’hui'], ind: ['La Préhistoire, c’est avant l’écriture.'], c: 'Préhistoire → Antiquité → Moyen Âge → aujourd’hui.' }],
-      n2: [{ q: 'En quel siècle se trouve l’année 1302 ? (écris le nombre)', t: 'n', r: 14, ind: ['L’année 1302 est après 1300.', 'Les années 1301 à 1400 forment le 14e siècle.'], c: '1302 est au XIVe siècle (14e).' },
-           { q: 'Écris 14 en chiffres romains.', t: 't', r: ['xiv'], ind: ['X = 10, V = 5, I = 1.', '4 s’écrit IV.'], c: 'XIV (10 + 4).' }],
-      n3: [{ q: 'La Belgique est devenue indépendante en 1830. Combien d’années se sont écoulées jusqu’en 2026 ?', t: 'n', r: 196, ind: ['2026 − 1830.'], c: '2026 − 1830 = 196 ans, soit presque deux siècles.' },
+      p4: [{ q: 'Touche les époques de la plus ancienne à la plus récente.', t: 'o', ch: ['Moyen Âge', 'Aujourd’hui', 'Préhistoire', 'Antiquité'], r: ['Préhistoire', 'Antiquité', 'Moyen Âge', 'Aujourd’hui'], ind: ['La Préhistoire, c’est avant l’écriture.'], c: 'Préhistoire → Antiquité → Moyen Âge → aujourd’hui.' },
+           { q: 'En quel siècle se trouve l’année 1302 ? (écris le nombre)', t: 'n', r: 14, ind: ['L’année 1302 est après 1300.', 'Les années 1301 à 1400 forment le 14e siècle.'], c: '1302 est au XIVe siècle (14e).' },
+           { q: 'Écris 14 en chiffres romains.', t: 't', r: ['xiv'], ind: ['X = 10, V = 5, I = 1.', '4 s’écrit IV.'], c: 'XIV (10 + 4).' },
+           { q: 'La Belgique est devenue indépendante en 1830. Combien d’années se sont écoulées jusqu’en 2026 ?', t: 'n', r: 196, ind: ['2026 − 1830.'], c: '2026 − 1830 = 196 ans, soit presque deux siècles.' },
            { q: 'En quel siècle se trouve 1830 ? Écris-le en chiffres romains.', t: 't', r: ['xix'], ind: ['1801 à 1900 : le 19e siècle.', '19 = 10 + 9 = X + IX.'], c: 'XIXe siècle.' }] } },
     { id: 'a2', titre: '3 · Au Moyen Âge, devant le château', dit: 'Muezza, regarde ! Un vrai château fort, avec des douves !', q: {
-      n1: [{ q: 'À quoi servaient les douves et le pont-levis ?', t: 'c', ch: ['À protéger le château', 'À décorer l’entrée', 'À pêcher des poissons'], r: 'À protéger le château', ind: ['Pense aux attaques.'], c: 'L’eau empêche d’approcher ; on relève le pont-levis pour fermer l’entrée.' }],
-      n2: [{ q: 'Sélectionne tout ce que faisait le paysan au Moyen Âge.', t: 'm', ch: ['cultiver la terre', 'vivre au château', 'donner une partie de sa récolte au seigneur', 'commander les chevaliers', 'élever des animaux'], r: ['cultiver la terre', 'donner une partie de sa récolte au seigneur', 'élever des animaux'], ind: ['Le seigneur vit au château et commande.'], c: 'Le paysan cultive la terre, élève des animaux et donne une partie de sa récolte au seigneur, qui le protège.' }],
-      n3: [{ q: 'Sélectionne les sources qui aident un historien à connaître le Moyen Âge.', t: 'm', ch: ['les châteaux et les églises', 'les objets des fouilles', 'les manuscrits', 'un dessin animé récent', 'les tapisseries'], r: ['les châteaux et les églises', 'les objets des fouilles', 'les manuscrits', 'les tapisseries'], ind: ['Une source vient de l’époque elle-même.'], c: 'Bâtiments, objets des fouilles, manuscrits et tapisseries datent du Moyen Âge. Un dessin animé récent n’est pas une source de l’époque.' }] } },
+      p4: [{ q: 'À quoi servaient les douves et le pont-levis ?', t: 'c', ch: ['À protéger le château', 'À décorer l’entrée', 'À pêcher des poissons'], r: 'À protéger le château', ind: ['Pense aux attaques.'], c: 'L’eau empêche d’approcher ; on relève le pont-levis pour fermer l’entrée.' },
+           { q: 'Sélectionne tout ce que faisait le paysan au Moyen Âge.', t: 'm', ch: ['cultiver la terre', 'vivre au château', 'donner une partie de sa récolte au seigneur', 'commander les chevaliers', 'élever des animaux'], r: ['cultiver la terre', 'donner une partie de sa récolte au seigneur', 'élever des animaux'], ind: ['Le seigneur vit au château et commande.'], c: 'Le paysan cultive la terre, élève des animaux et donne une partie de sa récolte au seigneur, qui le protège.' },
+           { q: 'Sélectionne les sources qui aident un historien à connaître le Moyen Âge.', t: 'm', ch: ['les châteaux et les églises', 'les objets des fouilles', 'les manuscrits', 'un dessin animé récent', 'les tapisseries'], r: ['les châteaux et les églises', 'les objets des fouilles', 'les manuscrits', 'les tapisseries'], ind: ['Une source vient de l’époque elle-même.'], c: 'Bâtiments, objets des fouilles, manuscrits et tapisseries datent du Moyen Âge. Un dessin animé récent n’est pas une source de l’époque.' }] } },
     { id: 'a3', titre: '4 · Le grimoire des Grands Explorateurs', dit: 'Le livre s’ouvre… et un navire en sort !', q: {
-      n1: [{ q: 'Pourquoi les explorateurs utilisaient-ils une boussole ?', t: 'c', ch: ['Pour trouver le nord', 'Pour mesurer la vitesse', 'Pour connaître l’heure'], r: 'Pour trouver le nord', ind: ['Son aiguille montre toujours la même direction.'], c: 'L’aiguille de la boussole indique le nord : on ne se perd pas en mer.' }],
-      n2: [{ q: 'En 1492, Christophe Colomb traverse l’océan Atlantique. Sur quel continent arrive-t-il ?', t: 't', r: ['amerique', 'l amerique'], ind: ['Ce n’est pas l’Asie, même s’il le croyait.'], c: 'En Amérique ; il pensait atteindre l’Asie (les Indes) en allant vers l’ouest.' },
-           { q: 'Combien d’années séparent 1492 de 2026 ?', t: 'n', r: 534, ind: ['2026 − 1492.'], c: '2026 − 1492 = 534 ans.' }],
-      n3: [{ q: 'Le navire parcourt 150 km par jour. Combien de jours pour 4 500 km ?', t: 'n', r: 30, ind: ['4 500 ÷ 150.', 'Combien de fois 150 dans 450 ?'], c: '4 500 ÷ 150 = 30 jours, soit environ 4 semaines et 2 jours.' }] } },
+      p4: [{ q: 'Pourquoi les explorateurs utilisaient-ils une boussole ?', t: 'c', ch: ['Pour trouver le nord', 'Pour mesurer la vitesse', 'Pour connaître l’heure'], r: 'Pour trouver le nord', ind: ['Son aiguille montre toujours la même direction.'], c: 'L’aiguille de la boussole indique le nord : on ne se perd pas en mer.' },
+           { q: 'En 1492, Christophe Colomb traverse l’océan Atlantique. Sur quel continent arrive-t-il ?', t: 't', r: ['amerique', 'l amerique'], ind: ['Ce n’est pas l’Asie, même s’il le croyait.'], c: 'En Amérique ; il pensait atteindre l’Asie (les Indes) en allant vers l’ouest.' },
+           { q: 'Combien d’années séparent 1492 de 2026 ?', t: 'n', r: 534, ind: ['2026 − 1492.'], c: '2026 − 1492 = 534 ans.' },
+           { q: 'Le navire parcourt 150 km par jour. Combien de km parcourt-il en 4 jours ?', t: 'n', r: 600, ind: ['Calcule 4 × 150.', '4 × 100 + 4 × 50.'], c: '4 × 150 = 600 km.' }] } },
     { id: 'a4', titre: '5 · La carte de Belgique et la rose des vents', dit: 'La carte se soulève ! On voit la mer, les plaines et les Ardennes !', rose: true, q: {
-      n1: [{ q: 'Quelle région de Belgique est la plus haute ?', t: 'c', ch: ['La côte', 'Les Ardennes', 'La Campine'], r: 'Les Ardennes', ind: ['Pense aux forêts et aux collines au sud-est.'], c: 'Les Ardennes, au sud-est : collines et forêts.' }],
-      n2: [{ q: 'Depuis Bruxelles, dans quelle direction se trouve la mer du Nord ? Touche la rose des vents.', t: 'c', ch: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'], r: 'NO', rose: true, ind: ['La côte est à l’ouest de la Belgique…', '… et un peu vers le nord.'], c: 'Au nord-ouest (NO).' },
-           { q: 'Muezza part de Bruxelles vers le sud-est. Où arrive-t-il plutôt ?', t: 'c', ch: ['Dans les Ardennes', 'À la mer du Nord', 'Aux Pays-Bas'], r: 'Dans les Ardennes', ind: ['Le sud-est est à l’opposé du nord-ouest.'], c: 'Dans les Ardennes : la mer est au nord-ouest, les Ardennes au sud-est.' }],
-      n3: [{ q: 'Sur la carte, 1 cm représente 20 km. Entre Bruxelles et Liège, il y a 4,5 cm. Quelle est la distance réelle (en km) ?', t: 'n', r: 90, ind: ['4,5 × 20.'], c: '4,5 × 20 = 90 km.' }] } },
+      p4: [{ q: 'Quelle région de Belgique est la plus haute ?', t: 'c', ch: ['La côte', 'Les Ardennes', 'La Campine'], r: 'Les Ardennes', ind: ['Pense aux forêts et aux collines au sud-est.'], c: 'Les Ardennes, au sud-est : collines et forêts.' },
+           { q: 'Depuis Bruxelles, dans quelle direction se trouve la mer du Nord ? Touche la rose des vents.', t: 'c', ch: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'], r: 'NO', rose: true, ind: ['La côte est à l’ouest de la Belgique…', '… et un peu vers le nord.'], c: 'Au nord-ouest (NO).' },
+           { q: 'Muezza part de Bruxelles vers le sud-est. Où arrive-t-il plutôt ?', t: 'c', ch: ['Dans les Ardennes', 'À la mer du Nord', 'Aux Pays-Bas'], r: 'Dans les Ardennes', ind: ['Le sud-est est à l’opposé du nord-ouest.'], c: 'Dans les Ardennes : la mer est au nord-ouest, les Ardennes au sud-est.' },
+           { q: 'Sur la carte, 1 cm représente 20 km. Entre Bruxelles et Liège, il y a 4 cm et demi. Quelle est la distance réelle (en km) ?', t: 'n', r: 90, ind: ['4 cm représentent 4 × 20 km.', 'Un demi-centimètre représente 10 km.'], c: '4 × 20 = 80 km ; + 10 km = 90 km.' }] } },
     { id: 'a5', titre: '6 · Le juke-box de l’époque de Papa', dit: 'Papa avait des cassettes ! Comment ça marchait ?', q: {
-      n1: [{ q: 'Aujourd’hui, qu’est-ce qui remplace la cassette ?', t: 'c', ch: ['La musique en ligne', 'Le téléphone à fil', 'La lettre'], r: 'La musique en ligne', ind: ['La cassette servait à écouter de la musique.'], c: 'La musique en ligne (sur un téléphone ou un ordinateur).' }],
-      n2: [{ q: 'Papa avait 9 ans en 1995. En quelle année est-il né ?', t: 'n', r: 1986, ind: ['1995 − 9.'], c: '1995 − 9 = 1986.' },
-           { q: 'Quel âge a-t-il en 2026 ?', t: 'n', r: 40, ind: ['2026 − 1986.'], c: '2026 − 1986 = 40 ans.' }],
-      n3: [{ q: 'Sélectionne les avantages du téléphone d’aujourd’hui par rapport à celui de 1995.', t: 'm', ch: ['on peut appeler partout', 'il ne faut jamais le recharger', 'on peut envoyer des photos', 'il ne coûte rien', 'on peut chercher une information'], r: ['on peut appeler partout', 'on peut envoyer des photos', 'on peut chercher une information'], ind: ['Attention aux phrases qui sont fausses.'], c: 'On peut appeler partout, envoyer des photos et s’informer. Mais il faut le recharger, il coûte cher et on peut y passer trop de temps.' }] } },
+      p4: [{ q: 'Aujourd’hui, qu’est-ce qui remplace la cassette ?', t: 'c', ch: ['La musique en ligne', 'Le téléphone à fil', 'La lettre'], r: 'La musique en ligne', ind: ['La cassette servait à écouter de la musique.'], c: 'La musique en ligne (sur un téléphone ou un ordinateur).' },
+           { q: 'Papa avait 9 ans en 1995. En quelle année est-il né ?', t: 'n', r: 1986, ind: ['1995 − 9.'], c: '1995 − 9 = 1986.' },
+           { q: 'Quel âge a-t-il en 2026 ?', t: 'n', r: 40, ind: ['2026 − 1986.'], c: '2026 − 1986 = 40 ans.' },
+           { q: 'Sélectionne les avantages du téléphone d’aujourd’hui par rapport à celui de 1995.', t: 'm', ch: ['on peut appeler partout', 'il ne faut jamais le recharger', 'on peut envoyer des photos', 'il ne coûte rien', 'on peut chercher une information'], r: ['on peut appeler partout', 'on peut envoyer des photos', 'on peut chercher une information'], ind: ['Attention aux phrases qui sont fausses.'], c: 'On peut appeler partout, envoyer des photos et s’informer. Mais il faut le recharger, il coûte cher et on peut y passer trop de temps.' }] } },
   ];
   const ROSE = { N: [1, 0], NE: [2, 0], E: [2, 1], SE: [2, 2], S: [1, 2], SO: [0, 2], O: [0, 1], NO: [0, 0] };
   const roseStyle = (x) => { const p = ROSE[x]; return p ? `grid-column:${p[0] + 1};grid-row:${p[1] + 1};justify-self:center` : ''; };
@@ -104,7 +103,7 @@
     if (!document.getElementById('t13css')) document.head.append(h('style', { id: 't13css' }, CSS));
     fermer();
     const sv = lire();
-    etat = { i: 0, niv: sv.niv || 'n2', etoiles: sv.etoiles || 0 };
+    etat = { i: 0, etoiles: sv.etoiles || 0 };
     root = h('div', { id: 't13', role: 'dialog', 'aria-label': 'Le grand voyage dans le temps' });
     st = h('div', { class: 'st' });
     root.append(st);
@@ -143,16 +142,16 @@
 
   function allumer() {
     etat.etoiles = Math.min(12, etat.etoiles + 1);
-    ecrire({ niv: etat.niv, etoiles: etat.etoiles });
+    ecrire({ etoiles: etat.etoiles });
     st.querySelectorAll('.star').forEach((s) => s.classList.toggle('lit', +s.dataset.k < etat.etoiles));
   }
 
   function carte() {
     const E = ETAPES[etat.i];
-    const liste = E.q[etat.niv];
+    const liste = E.q.p4;
     const Q = liste[etat.qi];
     const old = root.querySelector('.card'); if (old) old.remove();
-    const lv = h('div', { class: 'lv' }, NIV.map(([k, t]) => h('button', { class: 'btn sec' + (etat.niv === k ? ' on' : ''), type: 'button', onclick: () => { etat.niv = k; etat.qi = 0; ecrire({ niv: k, etoiles: etat.etoiles }); carte(); } }, t)));
+    const lv = h('div', { class: 'lv' }, h('span', null, '🟢 Niveau P4'));
     const fb = h('div', { class: 'fb', 'aria-live': 'polite' });
     let essais = 0, ind = 0, fini = false;
     let zone, lireRep;
@@ -243,7 +242,7 @@
         h('h2', { style: 'margin:0;color:#ffd166;font-size:clamp(22px,4vw,40px)' }, 'Le portail du temps est ouvert !'),
         h('p', { style: 'max-width:640px;font-size:clamp(15px,2.2vw,20px)' }, 'Bravo Soumaya ! Tu as voyagé dans le temps : les heures, les siècles, le Moyen Âge, les grands explorateurs, la carte de Belgique et l’époque de Papa. Prochaine destination : l’Observatoire !'),
         h('div', { class: 'row' },
-          h('button', { class: 'btn', type: 'button', onclick: () => { etat.etoiles = 0; ecrire({ niv: etat.niv, etoiles: 0 }); etape(0); } }, '🔁 Refaire le voyage'),
+          h('button', { class: 'btn', type: 'button', onclick: () => { etat.etoiles = 0; ecrire({ etoiles: 0 }); etape(0); } }, '🔁 Refaire le voyage'),
           h('button', { class: 'btn sec', type: 'button', onclick: fermer }, '✖ Fermer'))));
     }, 1400);
   }

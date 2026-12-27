@@ -1,4 +1,4 @@
-// La Chasse au trésor de la Crique des Sirènes (6 étapes, 3 niveaux : P4, P4 avancé, Pré-P5).
+// La Chasse au trésor de la Crique des Sirènes (6 étapes, niveau P4 uniquement).
 // Module autonome : ouvert depuis la carte des mondes. Aucune activité existante n'est modifiée.
 (() => {
   const A = 'assets/tresor13/';
@@ -35,7 +35,7 @@
   #tr13 .say{position:absolute;left:2%;top:13%;max-width:44%;background:#fffbe9;color:#2b2140;border-radius:16px;padding:10px 14px;font-weight:700;font-size:clamp(13px,1.9vw,18px);z-index:3;pointer-events:none}
   #tr13 .say.bas{top:auto;bottom:3%;left:auto;right:2%;max-width:34%}
   #tr13 .lv{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
-  #tr13 .lv .btn{font-size:clamp(12px,1.6vw,15px);padding:7px 10px}
+  #tr13 .lv span{background:#2a2f6b;color:#fff;border-radius:999px;font-weight:800;font-size:clamp(12px,1.6vw,15px);padding:5px 12px}
   #tr13 h3{margin:4px 0 8px;font-size:clamp(16px,2.3vw,22px);color:#ffd166}
   #tr13 .q{font-size:clamp(14px,2vw,19px);line-height:1.4;margin:6px 0}
   #tr13 input{font-size:clamp(16px,2.2vw,20px);padding:8px 10px;border-radius:10px;border:2px solid #8b93ff;background:#fff;color:#1b1240;width:min(240px,60%)}
@@ -58,35 +58,34 @@
   @media (max-aspect-ratio:1/1){#tr13 .st{top:0;transform:translateX(-50%)}#tr13 .card,#tr13 .card.tab{left:2%;right:2%;width:auto;bottom:2%;max-height:calc(98vh - 56.25vw - 8px)}#tr13 .say{max-width:90%}}
   `;
 
-  const NIV = [['n1', '🟢 Niveau 1 · P4'], ['n2', '⭐ Niveau 2 · P4 avancé'], ['n3', '🟣 Niveau 3 · Pré-P5 (facultatif)']];
 
   // Types : t (texte), n (nombre), h (heure), c (choix unique), m (choix multiple), o (ordre), b (ligne du tableau)
   const ETAPES = [
     { id: 't0', titre: '1 · L’arrivée dans la Crique des Sirènes', dit: 'Une bouteille ! Il y a une carte déchirée dedans… Muezza, le trésor existe !', rose: true, q: {
-      n1: [{ q: 'Soumaya regarde vers le nord. Elle fait un quart de tour vers la droite. Vers où regarde-t-elle ? Touche la rose des vents.', t: 'c', ch: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'], r: 'E', rose: true, ind: ['Un quart de tour à droite depuis le nord…'], c: 'Vers l’est (E).' }],
-      n2: [{ q: 'Consigne : 3 pas vers le nord, 2 pas vers l’est, 3 pas vers le sud. Dans quelle direction est Soumaya par rapport à son départ ?', t: 'c', ch: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'], r: 'E', rose: true, ind: ['Les pas vers le nord et vers le sud s’annulent.'], c: 'À l’est : les 3 pas nord et les 3 pas sud s’annulent, il reste 2 pas vers l’est.' },
-           { q: 'À combien de pas de son départ est-elle ?', t: 'n', r: 2, ind: ['Seuls les pas vers l’est comptent.'], c: '2 pas.' }],
-      n3: [{ q: 'Face au nord, Soumaya fait un demi-tour puis un quart de tour à gauche. Vers où regarde-t-elle ?', t: 'c', ch: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'], r: 'E', rose: true, ind: ['Demi-tour : elle regarde le sud.', 'Depuis le sud, un quart de tour à gauche…'], c: 'Demi-tour : sud ; quart de tour à gauche depuis le sud : est.' }] } },
+      p4: [{ q: 'Soumaya regarde vers le nord. Elle fait un quart de tour vers la droite. Vers où regarde-t-elle ? Touche la rose des vents.', t: 'c', ch: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'], r: 'E', rose: true, ind: ['Un quart de tour à droite depuis le nord…'], c: 'Vers l’est (E).' },
+           { q: 'Consigne : 3 pas vers le nord, 2 pas vers l’est, 3 pas vers le sud. Dans quelle direction est Soumaya par rapport à son départ ?', t: 'c', ch: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'], r: 'E', rose: true, ind: ['Les pas vers le nord et vers le sud s’annulent.'], c: 'À l’est : les 3 pas nord et les 3 pas sud s’annulent, il reste 2 pas vers l’est.' },
+           { q: 'À combien de pas de son départ est-elle ?', t: 'n', r: 2, ind: ['Seuls les pas vers l’est comptent.'], c: '2 pas.' },
+           { q: 'Face au nord, Soumaya fait un demi-tour puis un quart de tour à gauche. Vers où regarde-t-elle ?', t: 'c', ch: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'], r: 'E', rose: true, ind: ['Demi-tour : elle regarde le sud.', 'Depuis le sud, un quart de tour à gauche…'], c: 'Demi-tour : sud ; quart de tour à gauche depuis le sud : est.' }] } },
     { id: 't1', titre: '2 · La carte au trésor quadrillée', dit: 'La croix rouge est sur la carte… et chaque carreau vaut 10 mètres !', q: {
-      n1: [{ q: 'Le phare est dans la colonne C et la ligne 2. Écris sa case (ex. B4).', t: 't', r: ['c2', 'c 2'], ind: ['On écrit la lettre puis le chiffre.'], c: 'C2.' }],
-      n2: [{ q: '1 carreau = 10 m. Du bateau au trésor : 4 carreaux vers l’est puis 3 vers le nord. Combien de mètres en tout ?', t: 'n', r: 70, ind: ['4 + 3 carreaux.', '7 × 10 m.'], c: '7 carreaux × 10 m = 70 m.' }],
-      n3: [{ q: 'Chemin A : 6 puis 5 carreaux. Chemin B : 9 carreaux. 1 carreau = 10 m. De combien de mètres le chemin le plus court est-il plus court ?', t: 'n', r: 20, ind: ['A = 11 carreaux = 110 m ; B = 90 m.'], c: 'A = 110 m, B = 90 m : B est plus court de 20 m.' }] } },
+      p4: [{ q: 'Le phare est dans la colonne C et la ligne 2. Écris sa case (ex. B4).', t: 't', r: ['c2', 'c 2'], ind: ['On écrit la lettre puis le chiffre.'], c: 'C2.' },
+           { q: '1 carreau = 10 m. Du bateau au trésor : 4 carreaux vers l’est puis 3 vers le nord. Combien de mètres en tout ?', t: 'n', r: 70, ind: ['4 + 3 carreaux.', '7 × 10 m.'], c: '7 carreaux × 10 m = 70 m.' },
+           { q: 'Chemin A : 6 puis 5 carreaux. Chemin B : 9 carreaux. 1 carreau = 10 m. De combien de mètres le chemin le plus court est-il plus court ?', t: 'n', r: 20, ind: ['A = 11 carreaux = 110 m ; B = 90 m.'], c: 'A = 110 m, B = 90 m : B est plus court de 20 m.' }] } },
     { id: 't2', titre: '3 · L’épave du bateau pirate', dit: 'Le coffre a un code à 4 chiffres. La réponse du problème, c’est le code !', q: {
-      n1: [{ q: 'Le pirate avait 3 sacs de 125 pièces. Combien de pièces en tout ?', t: 'n', r: 375, ind: ['125 + 125 + 125.'], c: '3 × 125 = 375 pièces.' }],
-      n2: [{ q: 'Code = 3 sacs de 248 pièces, moins 6 pièces perdues. Quel est le code ? (écris le nombre)', t: 'n', r: 738, ind: ['3 × 248 = ?', '744 − 6.'], c: '3 × 248 = 744 ; 744 − 6 = 738 → code 0738.' }],
-      n3: [{ q: 'Le capitaine partage 1 260 pièces entre 4 marins, puis garde le double d’une part. Combien de pièces garde-t-il ?', t: 'n', r: 630, ind: ['1 260 ÷ 4 = ?', 'Puis multiplie par 2.'], c: '1 260 ÷ 4 = 315 ; 315 × 2 = 630 pièces.' }] } },
+      p4: [{ q: 'Le pirate avait 3 sacs de 125 pièces. Combien de pièces en tout ?', t: 'n', r: 375, ind: ['125 + 125 + 125.'], c: '3 × 125 = 375 pièces.' },
+           { q: 'Code = 3 sacs de 248 pièces, moins 6 pièces perdues. Quel est le code ? (écris le nombre)', t: 'n', r: 738, ind: ['3 × 248 = ?', '744 − 6.'], c: '3 × 248 = 744 ; 744 − 6 = 738 → code 0738.' },
+           { q: 'Le capitaine partage 840 pièces en 4 parts égales. Il garde 2 parts. Combien de pièces garde-t-il ?', t: 'n', r: 420, ind: ['Une part : 840 ÷ 4 = ?', 'Puis multiplie par 2.'], c: '840 ÷ 4 = 210 ; 210 × 2 = 420 pièces.' }] } },
     { id: 't3', titre: '4 · La grotte des cristaux et la marée', dit: 'La mer monte ! Il faut sortir avant la marée haute !', q: {
-      n1: [{ q: 'Il est 17 h 40. La marée haute est à 18 h 15. Combien de minutes reste-t-il ?', t: 'n', r: 35, ind: ['17 h 40 → 18 h 00 : 20 min.'], c: '20 + 15 = 35 minutes.' }],
-      n2: [{ q: 'L’eau monte de 4 cm toutes les 5 minutes. De combien de centimètres monte-t-elle en 35 minutes ?', t: 'n', r: 28, ind: ['Combien de fois 5 minutes dans 35 ?', '7 × 4 cm.'], c: '35 ÷ 5 = 7 ; 7 × 4 = 28 cm.' }],
-      n3: [{ q: 'Marée basse à 11 h 55, marée haute à 18 h 07. Combien de temps entre les deux ? (ex. 5h20)', t: 'h', r: 372, ind: ['11 h 55 → 12 h 00 : 5 min.', 'Puis 12 h → 18 h 07.'], c: '5 min + 6 h 07 = 6 h 12.' }] } },
+      p4: [{ q: 'Il est 17 h 40. La marée haute est à 18 h 15. Combien de minutes reste-t-il ?', t: 'n', r: 35, ind: ['17 h 40 → 18 h 00 : 20 min.'], c: '20 + 15 = 35 minutes.' },
+           { q: 'L’eau monte de 4 cm toutes les 5 minutes. De combien de centimètres monte-t-elle en 35 minutes ?', t: 'n', r: 28, ind: ['Combien de fois 5 minutes dans 35 ?', '7 × 4 cm.'], c: '35 ÷ 5 = 7 ; 7 × 4 = 28 cm.' },
+           { q: 'Marée basse à 11 h 55, marée haute à 18 h 07. Combien de temps entre les deux ? (ex. 5h20)', t: 'h', r: 372, ind: ['11 h 55 → 12 h 00 : 5 min.', 'Puis 12 h → 18 h 07.'], c: '5 min + 6 h 07 = 6 h 12.' }] } },
     { id: 't4', titre: '5 · Le phare et le message secret', dit: 'Chaque nombre cache une lettre… A vaut 1, B vaut 2 !', q: {
-      n1: [{ q: 'Code : A = 1, B = 2, C = 3… Quelle lettre vaut 5 ?', t: 't', r: ['e'], ind: ['A, B, C, D…'], c: 'E.' }],
-      n2: [{ q: 'Décode le message : 16 – 8 – 1 – 18 – 5.', t: 't', r: ['phare'], ind: ['16 = P.', 'P, H, A…'], c: 'P – H – A – R – E : PHARE.' }],
-      n3: [{ q: '« Le trésor dort là où l’ombre du phare touche le sable à midi. » À midi, en Belgique, vers où est tournée l’ombre ?', t: 'c', ch: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'], r: 'N', rose: true, ind: ['À midi, le Soleil est au sud.'], c: 'Vers le nord : le Soleil est au sud, l’ombre part à l’opposé.' }] } },
+      p4: [{ q: 'Code : A = 1, B = 2, C = 3… Quelle lettre vaut 5 ?', t: 't', r: ['e'], ind: ['A, B, C, D…'], c: 'E.' },
+           { q: 'Décode le message : 16 – 8 – 1 – 18 – 5.', t: 't', r: ['phare'], ind: ['16 = P.', 'P, H, A…'], c: 'P – H – A – R – E : PHARE.' },
+           { q: '« Le trésor dort là où l’ombre du phare touche le sable à midi. » À midi, en Belgique, vers où est tournée l’ombre ?', t: 'c', ch: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'], r: 'N', rose: true, ind: ['À midi, le Soleil est au sud.'], c: 'Vers le nord : le Soleil est au sud, l’ombre part à l’opposé.' }] } },
     { id: 't5', titre: '6 · Le trésor découvert', dit: 'Waouh ! Muezza, on l’a trouvé ! Il faut le partager équitablement !', q: {
-      n1: [{ q: 'Il y a 12 perles pour 3 enfants. Combien chacun en reçoit-il ?', t: 'n', r: 4, ind: ['12 ÷ 3.'], c: '4 perles.' }],
-      n2: [{ q: 'Soumaya garde 1/4 des 48 pièces d’or. Combien de pièces garde-t-elle ?', t: 'n', r: 12, ind: ['Un quart, c’est diviser par 4.'], c: '48 ÷ 4 = 12 pièces.' }],
-      n3: [{ q: 'Sur 60 coquillages, 1/3 sont roses et 1/4 sont bleus. Combien ne sont ni roses ni bleus ?', t: 'n', r: 25, ind: ['Roses : 60 ÷ 3 ; bleus : 60 ÷ 4.', '60 − 20 − 15.'], c: 'Roses 20, bleus 15 ; 60 − 35 = 25 coquillages.' }] } },
+      p4: [{ q: 'Il y a 12 perles pour 3 enfants. Combien chacun en reçoit-il ?', t: 'n', r: 4, ind: ['12 ÷ 3.'], c: '4 perles.' },
+           { q: 'Soumaya garde 1/4 des 48 pièces d’or. Combien de pièces garde-t-elle ?', t: 'n', r: 12, ind: ['Un quart, c’est diviser par 4.'], c: '48 ÷ 4 = 12 pièces.' },
+           { q: 'Sur 60 coquillages, 1/3 sont roses et 1/4 sont bleus. Combien ne sont ni roses ni bleus ?', t: 'n', r: 25, ind: ['Roses : 60 ÷ 3 ; bleus : 60 ÷ 4.', '60 − 20 − 15.'], c: 'Roses 20, bleus 15 ; 60 − 35 = 25 coquillages.' }] } },
   ];
   const FICHES = {};
   const ROSE = { N: [1, 0], NE: [2, 0], E: [2, 1], SE: [2, 2], S: [1, 2], SO: [0, 2], O: [0, 1], NO: [0, 0] };
@@ -99,7 +98,7 @@
     if (!document.getElementById('tr13css')) document.head.append(h('style', { id: 'tr13css' }, CSS));
     fermer();
     const sv = lire();
-    etat = { i: 0, niv: sv.niv || 'n2', etoiles: sv.etoiles || 0 };
+    etat = { i: 0, etoiles: sv.etoiles || 0 };
     root = h('div', { id: 'tr13', role: 'dialog', 'aria-label': 'La Chasse au trésor' });
     st = h('div', { class: 'st' });
     root.append(st);
@@ -138,17 +137,17 @@
 
   function allumer() {
     etat.etoiles = Math.min(12, etat.etoiles + 1);
-    ecrire({ niv: etat.niv, etoiles: etat.etoiles });
+    ecrire({ etoiles: etat.etoiles });
     st.querySelectorAll('.star').forEach((s) => s.classList.toggle('lit', +s.dataset.k < etat.etoiles));
     const cn = st.querySelector('.cnt'); if (cn) cn.textContent = '⭐ ' + etat.etoiles + '/12';
   }
 
   function carte() {
     const E = ETAPES[etat.i];
-    const liste = E.q[etat.niv];
+    const liste = E.q.p4;
     const Q = liste[etat.qi];
     const old = root.querySelector('.card'); if (old) old.remove();
-    const lv = h('div', { class: 'lv' }, NIV.map(([k, t]) => h('button', { class: 'btn sec' + (etat.niv === k ? ' on' : ''), type: 'button', onclick: () => { etat.niv = k; etat.qi = 0; ecrire({ niv: k, etoiles: etat.etoiles }); carte(); } }, t)));
+    const lv = h('div', { class: 'lv' }, h('span', null, '🟢 Niveau P4'));
     const fb = h('div', { class: 'fb', 'aria-live': 'polite' });
     let essais = 0, ind = 0, fini = false;
     let zone, lireRep;
@@ -252,7 +251,7 @@
         h('h2', { style: 'margin:0;color:#ffd166;font-size:clamp(22px,4vw,40px)' }, 'Le trésor de la Crique des Sirènes !'),
         h('p', { style: 'max-width:640px;font-size:clamp(15px,2.2vw,20px)' }, 'Bravo Soumaya ! Rose des vents, carte quadrillée, code du coffre, marées, message secret et partage du trésor : tu as tout résolu. Les 12 étoiles brillent pour toi !'),
         h('div', { class: 'row' },
-          h('button', { class: 'btn', type: 'button', onclick: () => { etat.etoiles = 0; ecrire({ niv: etat.niv, etoiles: 0 }); etape(0); } }, '🔁 Refaire le voyage'),
+          h('button', { class: 'btn', type: 'button', onclick: () => { etat.etoiles = 0; ecrire({ etoiles: 0 }); etape(0); } }, '🔁 Refaire le voyage'),
           h('button', { class: 'btn sec', type: 'button', onclick: fermer }, '✖ Fermer'))));
     }, 1400);
   }
