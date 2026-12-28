@@ -37,13 +37,58 @@
   const partie = () => { const e = H.k(); return (e.p2 = e.p2 || { ok: {} }); };
   const reussi = (id, hote) => { const p = partie(); if (!p.ok[id]) { p.ok[id] = 1; const e = H.k(); e.bonusStars = (e.bonusStars || 0) + 2; e.coins += 4; } H.O(); H.T(); H.R(hote); };
 
+  // Indices lus par aide.js : une phrase par jeu quand la règle générale d'aide.js ne suffit pas.
+  const INDICES = {
+    lire: 'Compte les barres : ce sont les dizaines. Puis compte les petits cubes : ce sont les unités.',
+    comparer: 'La bouche du crocodile s’ouvre toujours vers le plus grand nombre.',
+    compterPieces: 'Commence par le plus gros billet, puis ajoute les autres un par un.',
+    groupes: 'Compte d’abord les groupes, puis les objets dans un groupe. On écrit : groupes × objets.',
+    bonCalcul: 'On ajoute : +. On enlève ou on compare : −. Des groupes pareils : ×. On partage en deux : la moitié.',
+    recipients: 'Imagine que tu remplis l’objet avec une bouteille d’eau : faut-il plus ou moins d’une bouteille ?',
+    plusLourd: 'La balance descend du côté le plus lourd.',
+    solides: 'Imagine l’objet dans tes mains : est-ce qu’il roule ? Est-ce qu’il a des coins ?',
+    faces: 'Prends une vraie boîte et touche : les faces sont plates, les arêtes sont les bords, les sommets sont les coins.',
+    parts: 'Compte toutes les parts, puis compte les parts orange.',
+    figures: 'Compte les côtés : sont-ils droits ? Sont-ils tous de la même longueur ?',
+    cotes: 'Suis le bord de la figure avec ton doigt et compte les côtés droits et les coins.',
+    tour: 'Pars d’un coin et compte chaque petit côté, jusqu’à revenir au départ.',
+    surface: 'Compte les carreaux bleus ligne par ligne.',
+    compareTour: 'Compare les deux nombres de pas : regarde d’abord les dizaines.',
+    unites: 'Mètre et centimètre : longueur. Kilo : poids. Litre : liquide. Heure et minute : temps.',
+    mesurer: 'Regarde le nombre écrit sous le bout du ruban.',
+    vormen: 'Dis le mot à voix haute : il ressemble parfois au mot français.',
+    phrase: 'Une phrase commence par une majuscule et finit par un point.',
+    natures: 'Le nom : on peut dire « le » ou « la » devant. Le verbe : ce que l’on fait. L’adjectif : comment est la chose.',
+    sujet: 'Demande « Qui est-ce qui … ? ». Un garçon : il. Une fille : elle. Plusieurs : ils ou elles. Et moi : nous.',
+    infinitif: 'Dis « il faut … » devant : il faut chanter, il faut finir.',
+    quand: 'Cherche le petit mot de temps : hier, maintenant, demain…',
+    motsOutils: 'Ferme les yeux et pense au mot déjà vu dans un livre.',
+    bienEcrit: 'Dis le mot lentement et écoute le son qui manque.',
+    accords: 'Un seul ou plusieurs ? Avec plusieurs, le verbe finit souvent par -nt et l’adjectif par -s.',
+    undes: 'Avec « des » ou « les », il y en a plusieurs : regarde bien la fin du mot.',
+    determinants: 'Un garçon : le. Une fille : la. Plusieurs : les. Devant a, e, i, o, u : l’.',
+    jours: 'Récite les jours, les mois ou les saisons dans l’ordre.',
+    autrefois: 'Demande-toi : est-ce que je peux encore voir cela aujourd’hui ?',
+    loupe: 'Imagine que tu regardes avec une grosse loupe.',
+    paysages: 'Ferme les yeux et imagine que tu te promènes dans cet endroit.',
+    riviere: 'Suis l’eau : elle descend de la montagne jusqu’à la mer.',
+    moments: 'Pense à ta journée : le matin, le midi, l’après-midi, le soir.',
+    famille: 'Pense à ta propre famille et cherche qui est cette personne.',
+    images: 'Sur un écran, on réfléchit, on garde ses secrets et on demande à un adulte.',
+    espace: 'Pense au ciel : que vois-tu le jour ? Que vois-tu la nuit ?',
+    jourNuit: 'Le côté de la Terre tourné vers le Soleil est éclairé. L’autre côté est dans le noir.',
+    gestes: 'Cherche le geste qui protège la mer et les animaux.',
+    temperature: 'Plus le nombre de degrés est grand, plus il fait chaud.',
+  };
+  const FRANCAIS = ['present', 'feminin'];
+
   // Série de questions sans répétition. clavier = réponse au clavier, sinon choix multiples.
   const serie = (consigne, gen, { n = 6, clavier = false } = {}) => (hote, dire, id) => {
     const lance = () => {
       let qs;
       if (Array.isArray(gen)) qs = mele(gen).slice(0, n).map((x) => (typeof x === 'function' ? x() : x));
       else { qs = []; const vus = new Set(); for (let t = 0; qs.length < n && t < 200; t++) { const q = gen(qs.length); const c = q.cle || q.q; if (!vus.has(c)) { vus.add(c); qs.push(q); } } }
-      const z = i('div');
+      const z = i('div', { 'data-indice': INDICES[id], 'data-matiere': FRANCAIS.includes(id) ? 'francais' : null });
       hote.replaceChildren(i('p', { class: 'prompt' }, consigne), z);
       dire(consigne, false);
       const fin = (ok) => { if (ok >= Math.ceil(qs.length * 0.7)) reussi(id, hote); hote.append(i('div', { class: 'actions' }, bouton('🔁 Encore', lance, 'btn primary'))); };
@@ -58,14 +103,17 @@
   const faux = (r, ...pistes) => { const l = []; for (const x of [...mele(pistes), r + 1, r - 1, r + 2]) if (x >= 0 && x <= 100 && x !== r && !l.includes(x) && l.length < 2) l.push(x); return [r, ...l]; };
 
   // Manipulation : jeu(tour, suite) dessine un défi et appelle suite(true/false)
-  const defis = (consigne, n, jeu) => (hote, dire, id) => {
+  const defis = (consigne, n, jeu, aide) => (hote, dire, id) => {
     let tour = 0, ok = 0;
     const suivant = () => {
       if (tour >= n) { hote.replaceChildren(i('p', { class: 'prompt' }, `${ok} / ${n} réussis !`), i('div', { class: 'actions' }, bouton('🔁 Encore', () => { tour = 0; ok = 0; suivant(); }, 'btn primary'))); if (ok >= Math.ceil(n * 0.7)) reussi(id, hote); return; }
-      const z = i('div');
-      hote.replaceChildren(i('p', { class: 'muted' }, `${consigne} (${tour + 1}/${n})`), z);
+      const z = i('div'), astuce = i('p', { class: 'aide-msg', hidden: true, 'aria-live': 'polite' }, `💡 ${aide}`);
+      let dernier = consigne;
+      const dit = (t, ...reste) => { dernier = t; dire(t, ...reste); };
+      hote.replaceChildren(i('p', { class: 'muted' }, `${consigne} (${tour + 1}/${n})`),
+        i('div', { class: 'aide-barre' }, bouton('🔊 Écouter', () => H.W(dernier, { force: true }), 'btn small'), bouton('💡 Indice', () => { astuce.hidden = false; }, 'btn small'), astuce), z);
       let fini = false;
-      jeu(z, dire, (juste) => { if (fini) return; fini = true; tour++; if (juste) { ok++; H.T(); } setTimeout(() => z.isConnected && suivant(), 2400); });
+      jeu(z, dit, (juste) => { if (fini) return; fini = true; tour++; if (juste) { ok++; H.T(); } setTimeout(() => z.isConnected && suivant(), 2400); });
     };
     suivant();
   };
@@ -124,7 +172,7 @@
       i('div', { class: 'actions wrap' }, bouton('− 1 dizaine', plus(-1, 0)), bouton('+ 1 dizaine', plus(1, 0)), bouton('− 1 unité', plus(0, -1)), bouton('+ 1 unité', plus(0, 1))),
       i('div', { class: 'actions' }, bouton('✅ C’est prêt', () => juge(10 * d + u === but, `${but}, c’est ${Math.floor(but / 10)} dizaines et ${but % 10} unités.`, `Tu as fait ${10 * d + u}. Regarde le premier chiffre : ce sont les dizaines.`, `${but}, c’est ${Math.floor(but / 10)} dizaines et ${but % 10} unités.`), 'btn primary')));
     maj2(); dire(`Montre le nombre ${but}.`);
-  });
+  }, 'Le premier chiffre montre les dizaines, le deuxième montre les unités.');
 
   const payer = defis('Touche les pièces et les billets pour payer le juste prix.', 5, (z, dire, suite) => {
     const [ic, nom] = un([['🧸', 'l’ours'], ['📕', 'le livre'], ['🎒', 'le cartable'], ['⚽', 'le ballon'], ['🎨', 'les peintures'], ['🚲', 'le vélo']]);
@@ -135,7 +183,7 @@
       i('div', { class: 'p2-zone' }, ...PIECES.map(([x]) => piece(x, () => { if (main.length < 12) { main.push(x); aff(); } }))),
       i('div', { class: 'actions' }, bouton('🛒 Payer', () => { const t = main.reduce((a, b) => a + b, 0); juge(t === prix, `Tu as payé ${prix} €.`, t > prix ? `Tu donnes ${t - prix} € de trop.` : `Il manque ${prix - t} €.`, `Il fallait ${prix} €. Commence par les plus gros billets.`); }, 'btn primary')));
     aff(); dire(`${maj(nom)} coûte ${prix} euros. Paie le juste prix.`);
-  });
+  }, 'Commence par le plus gros billet qui ne dépasse pas le prix, puis complète.');
 
   const peser = defis('Ajoute des poids pour que la balance soit droite.', 5, (z, dire, suite) => {
     const [ic, nom, a, b] = un([['🎃', 'la citrouille', 4, 12], ['🐕', 'le chien', 11, 30], ['🎒', 'le cartable', 3, 8], ['🍉', 'la pastèque', 3, 9], ['👧', 'Hajar', 22, 28]]);
@@ -152,7 +200,7 @@
       i('div', { class: 'actions wrap' }, ...[1, 2, 5, 10].map((x) => bouton(`+ ${x} kg`, () => { if (poids.length < 10) { poids.push(x); aff(); } })), bouton('↺ Enlever le dernier', () => { poids.pop(); aff(); }, 'btn small')),
       i('div', { class: 'actions' }, bouton('⚖️ C’est droit !', () => { const t = poids.reduce((x, y) => x + y, 0); juge(t === but, `${maj(nom)} pèse ${but} kilos.`, t < but ? 'La balance penche du côté de l’image : ajoute des poids.' : 'La balance penche du côté des poids : enlèves-en.', `${maj(nom)} pèse ${but} kilos.`); }, 'btn primary')));
     aff(); dire(`Combien pèse ${nom} ? Ajoute des poids.`);
-  });
+  }, 'Pose d’abord un gros poids. Si la balance penche du côté des poids, enlève-le et prends-en un plus petit.');
 
   const colorier = defis('Touche les parts pour les colorier.', 6, (z, dire, suite) => {
     const [txt, n, but] = un([['la moitié', 2, 1], ['un quart', 4, 1], ['deux quarts', 4, 2], ['trois quarts', 4, 3], ['la moitié', 4, 2]]);
@@ -161,7 +209,7 @@
     z.append(i('p', { class: 'prompt' }, `Colorie ${txt} ${forme === 'rond' ? 'de la tarte' : 'du chocolat'}.`), pic,
       i('div', { class: 'actions' }, bouton('✅ C’est prêt', () => juge(coul.size === but, `Tu as colorié ${txt}.`, `Il y a ${n} parts égales. ${n === 4 && txt === 'la moitié' ? 'La moitié, c’est autant de parts coloriées que de parts blanches.' : 'Compte les parts à colorier.'}`, `Il fallait colorier ${but} part${s1(but)} sur ${n}.`), 'btn primary')));
     aff(); dire(`Colorie ${txt}.`);
-  });
+  }, 'La moitié : 2 parts égales, on en prend 1. Un quart : 4 parts égales, on en prend 1.');
 
   const verser = defis('Verse des seaux et des bouteilles pour remplir le bac.', 4, (z, dire, suite) => {
     const but = R(6, 19), juge = essais(dire, suite); let t = 0; const pic = i('div'), tot = i('div', { class: 'p2-total' });
@@ -170,7 +218,7 @@
       i('div', { class: 'actions wrap' }, bouton('🧴 + 1 litre', () => { t = Math.min(20, t + 1); aff(); }), bouton('🫙 + 2 litres', () => { t = Math.min(20, t + 2); aff(); }), bouton('🪣 + 5 litres', () => { t = Math.min(20, t + 5); aff(); }), bouton('↺ Vider', () => { t = 0; aff(); }, 'btn small')),
       i('div', { class: 'actions' }, bouton('✅ C’est prêt', () => juge(t === but, `Il y a ${but} litres.`, t < but ? `Il manque ${but - t} litre${s1(but - t)}.` : `Il y a ${t - but} litre${s1(t - but)} de trop.`, `Il fallait ${but} litres.`), 'btn primary')));
     aff(); dire(`Mets ${but} litres d’eau dans le bac.`);
-  });
+  }, 'Verse d’abord les seaux de 5 litres, puis complète avec les bouteilles.');
 
   const miroir = defis('Complète le dessin de l’autre côté du miroir.', 4, (z, dire, suite) => {
     const L = 3, HT = 4, montre = (ok) => { if (!ok) g.querySelectorAll('[data-c]').forEach((b) => { b.style.background = mod.has(+b.dataset.c) ? '#7fd36b' : ''; }); suite(ok); }, juge = essais(dire, montre), mod = new Set(); while (mod.size < 5) mod.add(R(0, HT - 1) * L + R(0, L - 1));
@@ -183,7 +231,7 @@
     z.append(i('p', { class: 'prompt' }, 'La ligne rose est le pli. Colorie les cases qui se touchent quand on plie.'), g,
       i('div', { class: 'actions' }, bouton('🦋 Plier', () => { const ok = fait.size === mod.size && [...mod].every((c) => fait.has(c)); juge(ok, 'Les deux côtés sont pareils.', 'Une case près du pli reste près du pli.', 'Regarde le bon dessin.'); }, 'btn primary')));
     dire('Complète le dessin de l’autre côté du pli.');
-  });
+  }, 'Compte les cases à partir du pli : la case qui touche le pli à gauche touche aussi le pli à droite.');
 
   const chemin = defis('Guide Muezza jusqu’à la souris avec les flèches.', 4, (z, dire, suite) => {
     const N = 5; let x = R(0, N - 1), y = R(0, N - 1), bx, by; do { bx = R(0, N - 1); by = R(0, N - 1); } while (Math.abs(bx - x) + Math.abs(by - y) < 3);
@@ -193,14 +241,14 @@
     const va = (a, b) => () => { const X = x + a, Y = y + b; if (X < 0 || Y < 0 || X >= N || Y >= N || (x === bx && y === by)) return; x = X; y = Y; n++; aff(); if (x === bx && y === by) { dire(n === pas ? `Bravo ! ${n} pas : c’est le chemin le plus court.` : `Arrivée en ${n} pas ! On pouvait le faire en ${pas} pas.`); suite(true); } };
     z.append(g, tot, i('div', { class: 'actions wrap' }, bouton('⬅️ à gauche', va(-1, 0)), bouton('⬆️ en haut', va(0, -1)), bouton('⬇️ en bas', va(0, 1)), bouton('➡️ à droite', va(1, 0))));
     aff(); dire('Guide Muezza jusqu’à la souris.');
-  });
+  }, 'Regarde si la souris est à gauche ou à droite de Muezza, puis en haut ou en bas.');
 
   // Ranger : liste déjà dans le bon ordre
   const ranger = (consigne, listes) => defis(consigne, 4, (z, dire, suite) => {
     const l = typeof listes === 'function' ? listes() : un(listes); let k = 0, err = 0; const fait = i('div', { class: 'p2-zone', style: 'min-height:52px' }), choix = i('div', { class: 'actions wrap' });
     mele(l).forEach((m) => choix.append(bouton(m, (e) => { if (m === l[k]) { e.currentTarget.remove(); fait.append(i('span', { class: 'p2-rang' }, m)); if (++k === l.length) { dire('Bravo ! Tout est dans l’ordre.'); suite(err < 2); } } else { err++; dire(err === 1 ? 'Pas encore. Cherche ce qui vient avant.' : `Ici, c’est « ${l[k]} ».`); } })));
     z.append(i('p', { class: 'prompt' }, consigne), fait, choix); dire(consigne);
-  });
+  }, 'Cherche d’abord ce qui vient en tout premier. Puis demande-toi : et après ?');
 
   // ——— les jeux ———
   const JEUX = {
