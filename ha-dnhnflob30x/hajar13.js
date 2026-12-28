@@ -1,4 +1,4 @@
-// Hajar Academy — aventures du Royaume des Nuages, du Palais des Étoiles et du Cinéma des Étoiles (3 niveaux : P2, P2 avancé, Pré-P3).
+// Hajar Academy — aventures du Royaume des Nuages, du Palais des Étoiles et du Cinéma des Étoiles (3 niveaux de difficulté, tous de P2).
 // Module autonome : ouvert depuis chaque monde (hotspot « L'aventure … »). Aucune activité existante n'est modifiée.
 (() => {
   const A = 'assets/h13/';
@@ -58,7 +58,7 @@
   @media (max-aspect-ratio:1/1){#h13 .st{top:0;transform:translateX(-50%)}#h13 .card,#h13 .card.tab{left:2%;right:2%;width:auto;bottom:2%;max-height:calc(98vh - 56.25vw - 8px)}#h13 .say{max-width:90%}}
   `;
 
-  const NIV = [['n1', '🟢 Niveau 1 · P2'], ['n2', '⭐ Niveau 2 · P2 avancé'], ['n3', '🟣 Niveau 3 · Pré-P3 (facultatif)']];
+  const NIV = [['n1', '🟢 Niveau 1 · facile'], ['n2', '⭐ Niveau 2 · moyen'], ['n3', '🟣 Niveau 3 · défi']];
 
   // Types : t (texte), n (nombre), h (heure), c (choix unique), m (choix multiple), o (ordre), b (ligne du tableau)
   const MONDES = {
@@ -86,13 +86,13 @@
       { id: 'n6', titre: '6 · Le château illuminé', dit: 'On a réussi ! Le château s’allume fenêtre après fenêtre !', q: {
         n1: [{ q: 'Le château a 3 étages de 4 fenêtres. Compte : combien de fenêtres ?', t: 'n', r: 12, ind: ['4 + 4 + 4.'], c: '4 + 4 + 4 = 12 fenêtres.' }],
         n2: [{ q: 'Le château a 5 rangées de 2 fenêtres. Combien de fenêtres ?', t: 'n', r: 10, ind: ['5 fois 2.'], c: '5 × 2 = 10.' }],
-        n3: [{ q: 'Il y a 18 fenêtres. 9 sont allumées. Quelle fraction est allumée ?', t: 'c', ch: ['la moitié', 'le quart', 'le tiers'], r: 'la moitié', ind: ['9 + 9 = 18.'], c: 'La moitié : 9 est la moitié de 18.' }] } },
+        n3: [{ q: 'Il y a 18 fenêtres. 9 sont allumées. Quelle partie est allumée ?', t: 'c', ch: ['la moitié', 'le quart', 'tout'], r: 'la moitié', ind: ['9 + 9 = 18.'], c: 'La moitié : 9 est la moitié de 18.' }] } },
     ] },
     palais: { titre: 'Le Palais des Étoiles', ico: '👑', fin: 'L’Étoile du Cœur s’ouvre ! Hajar est couronnée princesse des Étoiles !', ETAPES: [
       { id: 'p1', titre: '1 · L’horloge des saisons', dit: 'Papaaa ! L’horloge ne tourne plus ! Muezza, on doit retrouver les quatre saisons !', q: {
         n1: [{ q: 'Remets les saisons dans l’ordre, en commençant par le printemps.', t: 'o', ch: ['hiver', 'été', 'printemps', 'automne'], r: ['printemps', 'été', 'automne', 'hiver'], ind: ['Après le printemps vient la saison chaude.'], c: 'Printemps → été → automne → hiver.' }],
         n2: [{ q: 'En quelle saison est le mois de décembre ?', t: 'c', ch: ['l’hiver', 'l’été', 'le printemps'], r: 'l’hiver', ind: ['C’est le mois de Noël et du froid.'], c: 'L’hiver (il commence le 21 décembre).' }],
-        n3: [{ q: 'Combien de mois y a-t-il dans une année ? Et dans une saison, à peu près ? Écris le nombre de mois par saison.', t: 'n', r: 3, ind: ['12 mois pour 4 saisons.'], c: '12 ÷ 4 = environ 3 mois par saison.' }] } },
+        n3: [{ q: 'Combien de mois y a-t-il dans une année ?', t: 'n', r: 12, ind: ['Récite : janvier, février, mars…'], c: 'De janvier à décembre : 12 mois.' }] } },
       { id: 'p2', titre: '2 · Le lustre de Muezza', dit: 'Regarde, Muezza saute sur les étoiles du sol !', q: {
         n1: [{ q: 'On relie 3 étoiles. Quelle forme obtient-on ?', t: 'c', ch: ['un triangle', 'un carré', 'un rond'], r: 'un triangle', ind: ['Tri = trois.'], c: 'Un triangle : 3 côtés et 3 coins.' }],
         n2: [{ q: 'Combien de côtés a un rectangle ?', t: 'n', r: 4, ind: ['Comme une porte.'], c: '4 côtés : 2 longs et 2 courts.' }],
@@ -104,7 +104,7 @@
       { id: 'p4', titre: '4 · Le carrosse de cristal', dit: 'En route pour la forêt enneigée !', q: {
         n1: [{ q: 'Règle l’horloge sur 3 h et demie.', t: 'k', r: 210, ind: ['Et demie : la grande aiguille sur le 6.'], c: '3 h 30 : petite aiguille entre 3 et 4, grande aiguille sur le 6.' }],
         n2: [{ q: 'Le carrosse part à 2 h et roule 1 h 30. À quelle heure arrive-t-il ? Règle l’horloge.', t: 'k', r: 210, ind: ['2 h + 1 h = 3 h, puis + 30 min.'], c: '3 h 30.' }],
-        n3: [{ q: 'Le carrosse part à 4 h 15 et roule 45 minutes. Règle l’horloge sur l’heure d’arrivée.', t: 'k', r: 300, ind: ['4 h 15 + 45 min : il faut 45 min pour arriver à 5 h.'], c: '4 h 15 + 45 min = 5 h 00.' }] } },
+        n3: [{ q: 'Le carrosse part à 4 h 30 et roule une demi-heure. Règle l’horloge sur l’heure d’arrivée.', t: 'k', r: 300, ind: ['Une demi-heure et une demi-heure font une heure.'], c: '4 h 30 + 30 min = 5 h.' }] } },
       { id: 'p5', titre: '5 · La fontaine d’étoiles', dit: '3 + 4… ça fait 7 ! J’attrape l’étoile 7 !', q: {
         n1: [{ q: 'Attrape l’étoile qui donne 6 + 5.', t: 'c', ch: ['10', '11', '12'], r: '11', ind: ['6 + 4 = 10, puis + 1.'], c: '6 + 5 = 11.' }],
         n2: [{ q: 'Combien font 27 + 8 ?', t: 'n', r: 35, ind: ['27 + 3 = 30, puis + 5.'], c: '27 + 8 = 35.' }],
@@ -112,7 +112,7 @@
       { id: 'p6', titre: '6 · Les marches vers le trône', dit: 'Chaque marche s’allume quand je réussis !', q: {
         n1: [{ q: 'Le trône est en haut de 10 marches. Hajar en a monté 6. Combien en reste-t-il ?', t: 'n', r: 4, ind: ['6 + ? = 10.'], c: '10 − 6 = 4 marches.' }],
         n2: [{ q: 'Range ces nombres du plus petit au plus grand.', t: 'o', ch: ['56', '15', '65', '51'], r: ['15', '51', '56', '65'], ind: ['Regarde d’abord le chiffre des dizaines.'], c: '15 < 51 < 56 < 65.' }],
-        n3: [{ q: 'Quel est le double de 35 ?', t: 'n', r: 70, ind: ['35 + 35.'], c: '35 + 35 = 70.' }] } },
+        n3: [{ q: 'Quel est le double de 10 ?', t: 'n', r: 20, ind: ['10 + 10.'], c: '10 + 10 = 20.' }] } },
       { id: 'p7', titre: '7 · L’Étoile du Cœur', dit: 'Une étoile en forme de cœur… elle s’ouvre !', q: {
         n1: [{ q: 'Combien de jours y a-t-il dans une semaine ?', t: 'n', r: 7, ind: ['Lundi, mardi…'], c: '7 jours.' }],
         n2: [{ q: 'Quel jour vient après mercredi ?', t: 't', r: ['jeudi'], ind: ['Lundi, mardi, mercredi…'], c: 'Jeudi.' }],
@@ -127,10 +127,10 @@
         n1: [{ q: 'Quel fauteuil est entre le 7 et le 9 ?', t: 'n', r: 8, ind: ['7, …, 9.'], c: 'Le 8.' }],
         n2: [{ q: 'Muezza ne veut que les fauteuils pairs. Lequel peut-elle choisir ?', t: 'c', ch: ['13', '16', '21'], r: '16', ind: ['Un nombre pair se termine par 0, 2, 4, 6 ou 8.'], c: '16 est pair (il finit par 6).' }],
         n3: [{ q: 'Une rangée a 10 fauteuils. Le fauteuil 27 est dans quelle rangée ?', t: 'n', r: 3, ind: ['Rangée 1 : 1 à 10, rangée 2 : 11 à 20…'], c: 'Rangée 3 (fauteuils 21 à 30).' }] } },
-      { id: 'c3', titre: '3 · L’horloge des séances', dit: 'Le film commence à 13 h 30 et finit à 14 h 15. Il dure combien de temps ?', q: {
+      { id: 'c3', titre: '3 · L’horloge des séances', dit: 'Le film va commencer ! Muezza, regarde l’horloge : à quelle heure ?', q: {
         n1: [{ q: 'Règle l’horloge sur 2 h.', t: 'k', r: 120, ind: ['La grande aiguille sur le 12.'], c: '2 h 00 : petite aiguille sur le 2, grande aiguille sur le 12.' }],
-        n2: [{ q: 'Règle l’horloge sur 1 h et quart.', t: 'k', r: 75, ind: ['Et quart : la grande aiguille sur le 3.'], c: '1 h 15 : grande aiguille sur le 3.' }],
-        n3: [{ q: 'Le film commence à 13 h 30 et finit à 14 h 15. Combien de minutes dure-t-il ?', t: 'n', r: 45, ind: ['De 13 h 30 à 14 h : 30 min.', 'Puis de 14 h à 14 h 15.'], c: '30 + 15 = 45 minutes.' }] } },
+        n2: [{ q: 'Règle l’horloge sur 1 h et demie.', t: 'k', r: 90, ind: ['Et demie : la grande aiguille sur le 6.'], c: '1 h 30 : grande aiguille sur le 6.' }],
+        n3: [{ q: 'Le film commence à 1 h et finit à 3 h. Combien d’heures dure-t-il ?', t: 'n', r: 2, ind: ['De 1 h à 2 h : 1 heure.', 'Puis de 2 h à 3 h.'], c: '1 + 1 = 2 heures.' }] } },
       { id: 'c4', titre: '4 · Le projecteur', dit: 'Je tourne la manivelle… et l’histoire commence !', q: {
         n1: [{ q: 'Remets l’histoire dans l’ordre.', t: 'o', ch: ['Muezza mange les graines', 'Hajar plante une graine', 'Une fleur pousse'], r: ['Hajar plante une graine', 'Une fleur pousse', 'Muezza mange les graines'], ind: ['D’abord on plante…'], c: 'On plante, la fleur pousse, puis Muezza mange les graines de la fleur.' }],
         n2: [{ q: 'Remets les moments de la journée dans l’ordre.', t: 'o', ch: ['le soir', 'le matin', 'la nuit', 'l’après-midi'], r: ['le matin', 'l’après-midi', 'le soir', 'la nuit'], ind: ['On commence quand on se lève.'], c: 'Matin → après-midi → soir → nuit.' }],
