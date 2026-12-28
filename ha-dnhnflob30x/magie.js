@@ -108,7 +108,7 @@
   }
   function openPlage3d() {
     const o = document.createElement('div'); o.className = 'mg-dress';
-    const f = document.createElement('iframe'); f.src = 'plage3d/index.html?v=4'; f.allow = 'autoplay';
+    const f = document.createElement('iframe'); f.src = 'plage3d/index.html?v=5'; f.allow = 'autoplay';
     const x = document.createElement('button'); x.className = 'x'; x.textContent = '✕'; x.setAttribute('aria-label', 'Fermer');
     x.onclick = () => { f.src = 'about:blank'; o.remove(); };
     o.append(f, x); document.body.append(o);

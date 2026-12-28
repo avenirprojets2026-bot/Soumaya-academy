@@ -351,9 +351,9 @@ function buoys() {
 
 // 4. gaufrerie : rendre la monnaie
 function actGaufres() {
-  const menu = [['🧇 Gaufre', 250], ['🍦 Glace', 200], ['🥞 Crêpe', 150], ['🧃 Jus', 100]];
-  const a = pick(menu), b = pick(menu.filter((x) => x !== a)), tot = a[1] + b[1], paid = tot <= 400 ? 500 : 1000, m = paid - tot;
-  choices('🧇 La gaufrerie « Chez Hajar »', `Muezza commande ${a[0]} (${eur(a[1])}) et ${b[0]} (${eur(b[1])}).<br>Total : <b>${eur(tot)}</b>. Muezza paie avec <b>${eur(paid)}</b>.<br>Combien Hajar rend-elle ?`, shuffle([m, m + 100, Math.max(50, m - 50)]).map(eur), eur(m), () => { close(); gagne('gaufres'); say('Merci et à bientôt ! — Miaou 🐱'); if (muezza) hop(muezza); });
+  const menu = [['🧇 Gaufre', 400], ['🍦 Glace', 300], ['🥞 Crêpe', 200], ['🧃 Jus', 100]];
+  const a = pick(menu), b = pick(menu.filter((x) => x !== a)), tot = a[1] + b[1], paid = tot < 500 ? 500 : 1000, m = paid - tot;
+  choices('🧇 La gaufrerie « Chez Hajar »', `Muezza commande ${a[0]} (${eur(a[1])}) et ${b[0]} (${eur(b[1])}).<br>Total : <b>${eur(tot)}</b>. Muezza paie avec <b>${eur(paid)}</b>.<br>Combien Hajar rend-elle ?`, shuffle([m, m + 100, m > 100 ? m - 100 : m + 200]).map(eur), eur(m), () => { close(); gagne('gaufres'); say('Merci et à bientôt ! — Miaou 🐱'); if (muezza) hop(muezza); });
 }
 
 // 5. petit train : lire l'heure puis balade

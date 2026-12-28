@@ -28,13 +28,13 @@ export function genSoumaya(level = 1) {
 // HAJAR P2 — additions et soustractions jusqu’à 100
 export function genHajar(level = 1) {
   if (R(2)) {
-    const a = 10 + R(level >= 2 ? 70 : 40), b = 1 + R(level >= 2 ? 29 : 9), ok = a + b;
-    const d = pickDistractors(ok, [ok + 1, ok - 1, ok + 10, ok - 10, a + b + 2].filter((x) => x >= 0 && x <= 110));
+    const a = 10 + R(level >= 2 ? 61 : 40), b = 1 + R(level >= 2 ? 29 : 9), ok = a + b;
+    const d = pickDistractors(ok, [ok + 1, ok - 1, ok + 10, ok - 10, a + b + 2].filter((x) => x >= 0 && x <= 100));
     return { skill: 'addition', text: `${a} + ${b} = ?`, say: `${a} plus ${b}, ça fait combien ?`, ok, choices: shuffle([ok, ...d]),
       explain: `${a} + ${b} = ${ok}. Compte d’abord les dizaines, puis les unités.` };
   }
   const a = 20 + R(level >= 2 ? 79 : 30), b = 1 + R(level >= 2 ? 19 : 9), ok = a - b;
-  const d = pickDistractors(ok, [ok + 1, ok - 1, ok + 10, ok - 10, a + b].filter((x) => x >= 0 && x <= 110));
+  const d = pickDistractors(ok, [ok + 1, ok - 1, ok + 10, ok - 10, a + b].filter((x) => x >= 0 && x <= 100));
   return { skill: 'soustraction', text: `${a} − ${b} = ?`, say: `${a} moins ${b}, ça fait combien ?`, ok, choices: shuffle([ok, ...d]),
     explain: `${a} − ${b} = ${ok}. Tu peux recompter à l’envers depuis ${a}.` };
 }
